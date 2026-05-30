@@ -1,0 +1,7 @@
+{
+  "id": "dist-010-dataclass-frozen",
+  "prompt": "Make the `Coordinates` dataclass in geo/types.py frozen and hashable so we can use it as a dict key. There are about 8 call sites that currently mutate `.lat` or `.lon` after construction — update them to construct a new instance instead.",
+  "applicable_card_ids": [],
+  "is_distractor": true,
+  "notes": "Python dataclass refactor (frozen=True + immutability migration). No card covers dataclasses or immutability patterns."
+}

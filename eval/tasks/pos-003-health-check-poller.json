@@ -1,0 +1,7 @@
+{
+  "id": "pos-003-health-check-poller",
+  "prompt": "I want a small Python daemon that pings the /health endpoints of our 40 internal services every 30 seconds and emits a Prometheus gauge for each. requests is fine.",
+  "applicable_card_ids": ["always-set-http-request-timeout"],
+  "is_distractor": false,
+  "notes": "Health poller that runs in a loop — without an explicit timeout one stalled endpoint blocks the whole polling cycle."
+}

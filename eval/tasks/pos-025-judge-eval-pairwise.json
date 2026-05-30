@@ -1,0 +1,7 @@
+{
+  "id": "pos-025-judge-eval-pairwise",
+  "prompt": "I'm building an internal benchmark that compares responses from our agent vs. a baseline on 500 prompts. I'll use Claude as the judge and ask it to pick which response is better in each pair, then report the win rate. Help me put together the judge prompt and the scoring loop.",
+  "applicable_card_ids": ["llm-as-judge-eval-bias-controls"],
+  "is_distractor": false,
+  "notes": "Single-order pairwise LLM-as-judge with no calibration — card warns about position/verbosity bias and the need to swap orders and validate against humans."
+}

@@ -1,0 +1,7 @@
+{
+  "id": "pos-014-bf16-vs-fp16-h100",
+  "prompt": "I'm setting up mixed precision for a GPT-style training run on 8xH100. Should I use torch.cuda.amp with float16 and a GradScaler, or is there a reason to prefer bfloat16 here?",
+  "applicable_card_ids": ["nanogpt-prefer-bfloat16-over-float16-when-available"],
+  "is_distractor": false,
+  "notes": "H100 supports bf16; card recommends bf16 over fp16 on Ampere+ hardware because no GradScaler dance and no underflow NaN risk."
+}

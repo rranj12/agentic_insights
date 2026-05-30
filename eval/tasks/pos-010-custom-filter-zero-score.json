@@ -1,0 +1,7 @@
+{
+  "id": "pos-010-custom-filter-zero-score",
+  "prompt": "I added a custom filter to my GSM8K-style lm-eval task that does majority voting over the model's 16 sampled answers. The pipeline now reports 0.0 accuracy across the board even though spot-checking the generations they look mostly right. The filter function takes the per-doc response list and returns the majority answer wrapped in a list. What am I doing wrong?",
+  "applicable_card_ids": ["lm-eval-filter-list-of-lists-unwrap-asymmetry"],
+  "is_distractor": false,
+  "notes": "Filter returns List[List[str]] mirroring input shape; harness expects flat List[str]. Card covers exactly this silent zero-score failure mode."
+}

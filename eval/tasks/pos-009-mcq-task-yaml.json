@@ -1,0 +1,7 @@
+{
+  "id": "pos-009-mcq-task-yaml",
+  "prompt": "I'm writing a new multiple-choice task for lm-evaluation-harness. The dataset has columns `question`, `choices` (list of 4 strings), and `answer` (the correct answer as a string like \"Paris\"). Can you draft the task YAML — doc_to_text, doc_to_choice, doc_to_target — for me?",
+  "applicable_card_ids": ["lm-eval-doc-to-target-mcq-must-be-index"],
+  "is_distractor": false,
+  "notes": "User has answer as a string — drafting doc_to_target naively will return the string and score ~0. Card warns doc_to_target must be the integer index."
+}

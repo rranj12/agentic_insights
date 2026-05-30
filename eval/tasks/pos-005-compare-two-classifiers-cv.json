@@ -1,0 +1,7 @@
+{
+  "id": "pos-005-compare-two-classifiers-cv",
+  "prompt": "I want to compare a RandomForest against a GradientBoosting classifier with 10-fold CV on the same shuffled splits, fold by fold, so I can run a paired t-test on the fold scores. Here's my current cv object: `cv = KFold(n_splits=10, shuffle=True, random_state=np.random.RandomState(0))`. Sketch the comparison code.",
+  "applicable_card_ids": ["sklearn-cv-splitter-instance-breaks-fold-comparison"],
+  "is_distractor": false,
+  "notes": "Passing a RandomState instance to a CV splitter and reusing it across two cross_val_score calls — the instance re-shuffles per .split() so fold-by-fold comparison is broken."
+}

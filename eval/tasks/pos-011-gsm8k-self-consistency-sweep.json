@@ -1,0 +1,7 @@
+{
+  "id": "pos-011-gsm8k-self-consistency-sweep",
+  "prompt": "For my GSM8K eval in lm-evaluation-harness I want to report greedy accuracy, maj@8, and maj@32 side by side for the same model. My plan was to run the harness three times with different sampling configs and aggregate. Does that approach make sense or is there a better way?",
+  "applicable_card_ids": ["lm-eval-multiple-filter-pipelines-reuse-one-inference-run"],
+  "is_distractor": false,
+  "notes": "Classic case — user proposes three inference runs when filter_list pipelines computed off one sampled run is the idiomatic approach. Card targets exactly this."
+}

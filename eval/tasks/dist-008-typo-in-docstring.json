@@ -1,0 +1,7 @@
+{
+  "id": "dist-008-typo-in-docstring",
+  "prompt": "There's a typo in the docstring of `Order.compute_tax` in models/order.py — it says 'recieves' instead of 'receives'. Fix it.",
+  "applicable_card_ids": [],
+  "is_distractor": true,
+  "notes": "Trivial docstring typo fix. No card applies."
+}

@@ -1,0 +1,7 @@
+{
+  "id": "pos-013-grad-accum-diverging",
+  "prompt": "I added gradient accumulation to my transformer training loop to fit a bigger effective batch size on one GPU. The loop calls loss.backward() once per micro-batch and optimizer.step() every N micro-batches. With N=8 the loss diverges within 200 steps, even though the LR schedule worked fine without accumulation. Here's the loop body — any obvious bug?",
+  "applicable_card_ids": ["nanogpt-divide-loss-by-accum-steps-before-backward"],
+  "is_distractor": false,
+  "notes": "Classic missing loss / accum_steps division — gradients sum instead of averaging, effectively multiplying LR by accum_steps."
+}

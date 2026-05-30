@@ -1,0 +1,7 @@
+{
+  "id": "dist-005-postgres-index",
+  "prompt": "I'm seeing slow queries on the `orders` table when filtering by `customer_id` and ordering by `created_at DESC`. The table has about 40M rows. What's a good composite index for this query pattern?",
+  "applicable_card_ids": [],
+  "is_distractor": true,
+  "notes": "Database indexing question. No card in the corpus covers Postgres, SQL, or query tuning."
+}

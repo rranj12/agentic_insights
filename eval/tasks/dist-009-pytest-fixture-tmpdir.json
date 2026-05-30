@@ -1,0 +1,7 @@
+{
+  "id": "dist-009-pytest-fixture-tmpdir",
+  "prompt": "Refactor the three tests in tests/test_report_writer.py that all create and clean up their own temp directory in setUp/tearDown — use pytest's tmp_path fixture instead so each test gets its own isolated directory automatically.",
+  "applicable_card_ids": [],
+  "is_distractor": true,
+  "notes": "Pytest refactor task. No card covers pytest fixtures, tmp_path, or test plumbing patterns."
+}

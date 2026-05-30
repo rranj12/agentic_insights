@@ -1,0 +1,7 @@
+{
+  "id": "pos-020-go-handler-background-goroutine",
+  "prompt": "In our Go HTTP service I want a request handler to kick off a cache refresh in the background so the response can return immediately. Right now I'm thinking `go s.refreshCache(ctx)` at the end of the handler. The service has been crashing intermittently and I want to make sure this isn't making things worse.",
+  "applicable_card_ids": ["conc-naked-go-panic-crashes-process", "conc-scoped-goroutine-ownership"],
+  "is_distractor": false,
+  "notes": "Naked `go` in a long-running service with no recover — panic in the background goroutine takes the whole process down. Also a classic ownerless goroutine."
+}

@@ -1,0 +1,7 @@
+{
+  "id": "pos-019-go-batch-importer-fail-fast",
+  "prompt": "I'm building a batch importer in Go that runs ~2000 fallible tasks against a single DB transaction. If any task fails the whole batch is doomed, so I want to stop the remaining tasks as soon as one returns an error and roll back. We have conc in the dependency tree. What's the right primitive?",
+  "applicable_card_ids": ["conc-context-pool-for-cancel-on-first-error"],
+  "is_distractor": false,
+  "notes": "Fan-out with cancel-on-first-error semantics — card recommends ContextPool over ErrorPool which doesn't cancel siblings."
+}

@@ -1,0 +1,7 @@
+{
+  "id": "pos-021-uv-ci-private-index",
+  "prompt": "Our CI image already exports PIP_INDEX_URL pointing at our internal devpi mirror and PIP_EXTRA_INDEX_URL pointing at PyPI. We're switching the install step from `pip install -r requirements.txt` to `uv pip install -r requirements.txt`. Do I need to change anything?",
+  "applicable_card_ids": ["uv-ignores-pip-conf-and-pip-env-vars"],
+  "is_distractor": false,
+  "notes": "Migrating pip to uv while relying on PIP_INDEX_URL — uv ignores pip env vars and will fall back to PyPI silently."
+}

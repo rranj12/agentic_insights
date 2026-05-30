@@ -1,0 +1,7 @@
+{
+  "id": "pos-008-make-notebook-reproducible",
+  "prompt": "What's the right way to make a scikit-learn modeling notebook actually reproducible across reruns? I've been putting `np.random.seed(0)` at the top and it doesn't seem to be enough — I still get slightly different numbers run-to-run.",
+  "applicable_card_ids": ["sklearn-reproducibility-use-rng-variable-not-np-seed"],
+  "is_distractor": false,
+  "notes": "The classic 'np.random.seed isn't enough for sklearn' question — the card prescribes a threaded RandomState through every random_state= argument."
+}

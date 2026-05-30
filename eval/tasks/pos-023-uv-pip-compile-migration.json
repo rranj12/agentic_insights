@@ -1,0 +1,7 @@
+{
+  "id": "pos-023-uv-pip-compile-migration",
+  "prompt": "We're replacing pip-compile with `uv pip compile` in our lock workflow. Our requirements.in has entries like `fastapi[all]` and `pydantic[email]` and we want the generated requirements.txt to keep pulling those optional extras like it does today. Will a straight swap work?",
+  "applicable_card_ids": ["uv-pip-compile-strip-extras-by-default"],
+  "is_distractor": false,
+  "notes": "Migration from pip-compile to uv pip compile with extras in the input — uv defaults to --strip-extras and will silently drop them without --no-strip-extras."
+}

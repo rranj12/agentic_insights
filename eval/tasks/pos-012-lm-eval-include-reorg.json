@@ -1,0 +1,7 @@
+{
+  "id": "pos-012-lm-eval-include-reorg",
+  "prompt": "I'm reorganizing our lm-eval tasks directory. We have a `_base_mmlu.yaml` at `tasks/mmlu/_base_mmlu.yaml` and I want to move the 57 subject YAMLs into `tasks/mmlu/subjects/anatomy.yaml` etc. They currently have `include: _base_mmlu.yaml` at the top. Will that still resolve after the move?",
+  "applicable_card_ids": ["lm-eval-yaml-include-resolves-same-dir-only"],
+  "is_distractor": false,
+  "notes": "Moving task YAMLs into a subdirectory while leaving the include as a bare filename — card warns include resolves same-dir only and full path is required."
+}

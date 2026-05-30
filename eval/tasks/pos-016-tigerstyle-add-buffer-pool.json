@@ -1,0 +1,7 @@
+{
+  "id": "pos-016-tigerstyle-add-buffer-pool",
+  "prompt": "I'm adding a new request-batching buffer to our storage layer. This codebase follows TIGER STYLE — no runtime allocation, allocators threaded through constructors at init only, deterministic-latency invariants. I need somewhere to stage up to 8192 inbound messages before flush. Sketch how to wire this into the existing module.",
+  "applicable_card_ids": ["tigerbeetle-static-allocation-only", "tigerbeetle-two-assertions-per-function-minimum"],
+  "is_distractor": false,
+  "notes": "Prompt explicitly cites TIGER STYLE no-runtime-alloc rule and the codebase is described as deterministic-latency, so the static-allocation card applies; new functions in such a codebase should also carry the >=2 assertions/function discipline."
+}

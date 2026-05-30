@@ -1,0 +1,7 @@
+{
+  "id": "pos-006-random-forest-cv-variance",
+  "prompt": "I'm benchmarking a RandomForestClassifier with cross_val_score and I want a realistic estimate of how much the score varies due to the algorithm's randomness, not just from data folds. Right now I pass random_state=42 to the forest. Is there anything I should change about that setup?",
+  "applicable_card_ids": ["sklearn-random-state-int-vs-instance-changes-cv-semantics"],
+  "is_distractor": false,
+  "notes": "User wants to capture estimator-level randomness under CV — integer seed freezes it across folds; the card recommends instance/None to expose true variance."
+}

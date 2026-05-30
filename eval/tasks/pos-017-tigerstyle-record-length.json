@@ -1,0 +1,7 @@
+{
+  "id": "pos-017-tigerstyle-record-length",
+  "prompt": "Working in our Zig storage engine — the one with the TIGER STYLE doc that mandates bit-for-bit cross-architecture determinism and uses VOPR-style simulation testing. I need to add a new on-disk record header with a length prefix and a small flags field. What Zig types should the fields be?",
+  "applicable_card_ids": ["tigerbeetle-explicit-sized-types-no-usize"],
+  "is_distractor": false,
+  "notes": "Prompt signals TIGER STYLE + cross-architecture determinism + VOPR simulation, which is exactly the context where the explicit-sized-types card (avoid usize) applies."
+}

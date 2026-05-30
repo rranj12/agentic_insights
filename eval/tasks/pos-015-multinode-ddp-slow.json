@@ -1,0 +1,7 @@
+{
+  "id": "pos-015-multinode-ddp-slow",
+  "prompt": "We just stood up an 8-node training cluster on regular 25Gb ethernet (no IB). When I launch our DDP job with torchrun it gets through NCCL init but throughput is something like 5% of what a single-node 8-GPU run gives us per-GPU. The intra-node interconnect is fine. What should I check?",
+  "applicable_card_ids": ["nanogpt-disable-nccl-infiniband-on-tcp-only-clusters"],
+  "is_distractor": false,
+  "notes": "Multi-node DDP on TCP/ethernet (no Infiniband) — the card prescribes NCCL_IB_DISABLE=1 to avoid NCCL's slow fallback path."
+}

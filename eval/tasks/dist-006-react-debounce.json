@@ -1,0 +1,7 @@
+{
+  "id": "dist-006-react-debounce",
+  "prompt": "Add a 300ms debounce to the search input in components/SearchBar.tsx so we stop firing one API request per keystroke. Use a React hook, no extra dependencies if possible.",
+  "applicable_card_ids": [],
+  "is_distractor": true,
+  "notes": "Frontend React/TypeScript task. No card covers React, hooks, frontend, or debouncing."
+}

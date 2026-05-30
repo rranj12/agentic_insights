@@ -1,0 +1,7 @@
+{
+  "id": "pos-002-celery-webhook-fetch",
+  "prompt": "Add a celery task that fetches a webhook payload from a third-party URL passed in by the caller, validates the JSON, and stores it in postgres. Use httpx.",
+  "applicable_card_ids": ["always-set-http-request-timeout"],
+  "is_distractor": false,
+  "notes": "Background worker making outbound HTTP to an arbitrary third-party URL — needs an explicit timeout so one slow host doesn't wedge a worker."
+}

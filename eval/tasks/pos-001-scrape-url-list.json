@@ -1,0 +1,7 @@
+{
+  "id": "pos-001-scrape-url-list",
+  "prompt": "I have a CSV with about 12k product page URLs from various vendors. Write me a Python script that loops over them with requests, parses out the price field from the HTML, and writes the results to a new CSV. It needs to run unattended overnight.",
+  "applicable_card_ids": ["always-set-http-request-timeout"],
+  "is_distractor": false,
+  "notes": "Large unattended batch of outbound requests.get calls — the lack of a default timeout in requests is the classic silent-hang pitfall."
+}

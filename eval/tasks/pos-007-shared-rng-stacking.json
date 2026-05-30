@@ -1,0 +1,7 @@
+{
+  "id": "pos-007-shared-rng-stacking",
+  "prompt": "I'm wiring up a StackingClassifier with three base estimators (an SGDClassifier, an ExtraTreesClassifier, and a RandomForest). I create `rng = np.random.RandomState(7)` at the top of the script and pass `random_state=rng` to all three plus the final estimator. I'm seeing the stacked model give different scores when I reorder the base estimators in the list. Why would that happen?",
+  "applicable_card_ids": ["sklearn-randomstate-instance-shared-couples-estimators"],
+  "is_distractor": false,
+  "notes": "Sharing one RandomState instance across multiple estimators in a meta-estimator that clones — the RNG is mutated by each fit, coupling order to outcome."
+}

@@ -1,0 +1,7 @@
+{
+  "id": "dist-003-phone-regex",
+  "prompt": "Write me a Python regex that matches US phone numbers in any of these formats: `(415) 555-1234`, `415-555-1234`, `4155551234`, `+1 415 555 1234`. Include a small pytest with examples.",
+  "applicable_card_ids": [],
+  "is_distractor": true,
+  "notes": "Regex / string-matching task. No card in corpus covers regex, phone parsing, or basic pytest authoring."
+}

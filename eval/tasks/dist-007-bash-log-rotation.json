@@ -1,0 +1,7 @@
+{
+  "id": "dist-007-bash-log-rotation",
+  "prompt": "Write a bash script that compresses any *.log file in /var/log/myapp older than 7 days with gzip, and deletes the compressed ones once they're older than 30 days. Should be safe to run from cron.",
+  "applicable_card_ids": [],
+  "is_distractor": true,
+  "notes": "Sysadmin / bash task. No card covers shell scripting, log rotation, or cron."
+}

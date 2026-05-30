@@ -1,0 +1,7 @@
+{
+  "id": "dist-002-argparse-flag",
+  "prompt": "Add a `--dry-run` boolean flag to our existing argparse setup in scripts/migrate.py. When set, the script should print what it would do but not actually call the database. The other flags should keep working unchanged.",
+  "applicable_card_ids": [],
+  "is_distractor": true,
+  "notes": "Standard CLI flag addition. Nothing in the corpus is about argparse, CLI design, or dry-run patterns."
+}

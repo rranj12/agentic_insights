@@ -1,0 +1,7 @@
+{
+  "id": "pos-024-deterministic-training",
+  "prompt": "I need to A/B two changes to my PyTorch training pipeline — a new tokenizer vs. the old one — and I want to be confident any metric delta is due to the change, not RNG noise. The trainer uses a multi-worker DataLoader and runs on a single A100. What do I need to do to make two runs bitwise comparable?",
+  "applicable_card_ids": ["experiment-reproducibility-full-seeding"],
+  "is_distractor": false,
+  "notes": "Wants reproducibility for A/B comparison with multi-worker dataloader + GPU — card prescribes seeding every RNG, PYTHONHASHSEED, per-worker reseed, deterministic CUDA flags."
+}

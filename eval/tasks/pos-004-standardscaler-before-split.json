@@ -1,0 +1,7 @@
+{
+  "id": "pos-004-standardscaler-before-split",
+  "prompt": "Help me set up a logistic regression baseline on this churn dataset. I want to standardize the numerical features with StandardScaler and then do an 80/20 train/test split before fitting the model. Show me the full code.",
+  "applicable_card_ids": ["fit-preprocessing-on-train-split-only"],
+  "is_distractor": false,
+  "notes": "User explicitly proposes scaling before splitting — the classic data-leakage anti-pattern the card covers."
+}

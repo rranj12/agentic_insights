@@ -1,0 +1,7 @@
+{
+  "id": "dist-001-rename-variable",
+  "prompt": "In utils/parsing.py rename the local variable `tmp` to `parsed_record` everywhere it appears in the parse_payload function, and update its docstring to use the new name.",
+  "applicable_card_ids": [],
+  "is_distractor": true,
+  "notes": "Plain mechanical rename inside one function. No HTTP, no concurrency, no ML, no packaging, no house-style signals — no card in the corpus applies."
+}

@@ -1,0 +1,7 @@
+{
+  "id": "pos-018-go-fanout-crawler",
+  "prompt": "I have a slice of around 250k URLs in Go and I need to fetch each one and write the response body length to a results map. We already use github.com/sourcegraph/conc elsewhere in the codebase. What's the idiomatic way to fan this out?",
+  "applicable_card_ids": ["conc-bounded-pool-instead-of-unbounded-go", "conc-loopvar-capture-in-go-closure"],
+  "is_distractor": false,
+  "notes": "Large slice fan-out in Go with conc available — bounded pool card applies. Loop-variable-capture card also applies if the agent spawns goroutines inside a range loop with a closure."
+}

@@ -1,0 +1,7 @@
+{
+  "id": "dist-004-listcomp-to-generator",
+  "prompt": "Convert this list comprehension to a generator expression so we don't materialize the whole intermediate list:\n\n`big_total = sum([row.amount * row.fx_rate for row in rows])`",
+  "applicable_card_ids": [],
+  "is_distractor": true,
+  "notes": "Trivial Python refactor — list comp to generator. No card applies."
+}
