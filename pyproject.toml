@@ -1,0 +1,38 @@
+[project]
+name = "agentic-insights"
+version = "0.1.0"
+description = "Claude Code hook that surfaces relevant prior-knowledge cards into agent context."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "anthropic>=0.40.0",
+    "openai>=1.50.0",
+    "numpy>=1.26",
+    "pydantic>=2.7",
+    "python-dotenv>=1.0",
+    "httpx>=0.27",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.6",
+]
+
+[project.scripts]
+agentic-insights-user-prompt-submit = "agentic_insights.hook.user_prompt_submit:main"
+agentic-insights-pre-tool-use = "agentic_insights.hook.pre_tool_use:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/agentic_insights"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

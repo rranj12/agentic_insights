@@ -1,0 +1,28 @@
+{
+  "_comment": "Example hook config for agentic-insights. Copy to .claude/settings.local.json (gitignored) or .claude/settings.json and replace ABSOLUTE_PROJECT_PATH with the absolute path to this repo. The python invocation uses the project venv directly to avoid shell-profile output interfering with hook JSON.",
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "ABSOLUTE_PROJECT_PATH/.venv/bin/agentic-insights-user-prompt-submit",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Bash|Edit|Write|Read|NotebookEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "ABSOLUTE_PROJECT_PATH/.venv/bin/agentic-insights-pre-tool-use",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  }
+}
