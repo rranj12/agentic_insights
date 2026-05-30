@@ -1,0 +1,14 @@
+{
+  "anti_pattern": "Adding gradient accumulation to an existing training script, leaving the loss unscaled, and watching loss explode or NaN within a few hundred steps despite an unchanged LR schedule.",
+  "claim": "Divide the per-micro-batch loss by gradient_accumulation_steps before calling backward, so the accumulated gradient equals the mean over the full effective batch.",
+  "evidence_pointer": "https://github.com/karpathy/nanoGPT/blob/master/train.py",
+  "evidence_summary": "nanoGPT does 'loss = loss / gradient_accumulation_steps' with the comment 'scale the loss to account for gradient accumulation'; without this division the gradients sum instead of averaging, effectively multiplying the learning rate by accum_steps and producing divergent training under any LR tuned on a non-accumulating reference.",
+  "id": "nanogpt-divide-loss-by-accum-steps-before-backward",
+  "source_repo": "karpathy/nanoGPT",
+  "tags": [
+    "gradient-accumulation",
+    "loss-scaling",
+    "training-stability"
+  ],
+  "trigger_context": "Hand-rolling a gradient accumulation loop with loss.backward() called once per micro-batch."
+}

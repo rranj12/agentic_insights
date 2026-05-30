@@ -1,0 +1,15 @@
+{
+  "anti_pattern": "Returning a large struct with an embedded pointer to its own buffer from init, then watching the buffer pointer dangle after the return-value move.",
+  "claim": "Initialize large structs in place by passing an out-pointer (fn init(target: *T) !void) rather than returning the value by copy.",
+  "evidence_pointer": "https://github.com/tigerbeetle/tigerbeetle/blob/main/docs/TIGER_STYLE.md",
+  "evidence_summary": "In-place init guarantees pointer stability for self-referential fields and avoids intermediate stack copies that can blow the stack or invalidate internal pointers; once one field is in-place, the whole containing struct must be too because the pattern is viral.",
+  "id": "tigerbeetle-in-place-init-via-out-pointer",
+  "source_repo": "tigerbeetle/tigerbeetle",
+  "tags": [
+    "initialization",
+    "zig",
+    "pointer-stability",
+    "house-style"
+  ],
+  "trigger_context": "Initializing a large struct with self-referential fields in Zig code where pointer stability is a documented invariant (real-time / deterministic-latency systems, simulation harnesses with stable pointers). Signals: existing `init(target: *T)` patterns, TIGER STYLE conventions. For general Zig, return-by-value is idiomatic."
+}

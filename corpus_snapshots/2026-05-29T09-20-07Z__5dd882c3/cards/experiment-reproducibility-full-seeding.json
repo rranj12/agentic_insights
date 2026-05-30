@@ -1,0 +1,14 @@
+{
+  "id": "experiment-reproducibility-full-seeding",
+  "trigger_context": "Making a training run, simulation, or data pipeline reproducible across executions — comparing two runs, or a task asking to 'set the seed' or 'make results deterministic'.",
+  "claim": "Seed every RNG the run touches — Python `random`, NumPy, and the framework RNG (torch/tf) — set `PYTHONHASHSEED`, reseed each parallel dataloader worker, and on GPU enable the deterministic-algorithm flags.",
+  "evidence_summary": "`np.random.seed()` alone leaves Python's `random`, the framework RNG, hash-based dict/set ordering, and per-worker dataloader RNG unseeded, so 'seeded' runs still diverge. GPU kernels and multi-worker loaders are independent nondeterminism sources a single seed call does not cover. Miss any of them and two runs that should be identical differ, confounding any A/B comparison between them.",
+  "evidence_pointer": "https://docs.pytorch.org/docs/stable/notes/randomness.html",
+  "anti_pattern": "Author adds `np.random.seed(42)`, declares the run reproducible, then can't reproduce a number — or attributes a metric delta to a code change when it's just RNG variance.",
+  "source_repo": "hand-written",
+  "tags": [
+    "ml",
+    "reproducibility",
+    "experiments"
+  ]
+}

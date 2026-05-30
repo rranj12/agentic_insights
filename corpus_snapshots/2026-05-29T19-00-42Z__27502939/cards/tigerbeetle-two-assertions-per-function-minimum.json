@@ -1,0 +1,15 @@
+{
+  "anti_pattern": "Writing a function that trusts its caller and returns without asserting input ranges, so corrupted state propagates silently until it surfaces as data loss far downstream.",
+  "claim": "Assert all arguments, return values, pre/postconditions, and invariants such that assertion density averages at least two assertions per function, and pair each invariant across at least two code paths (e.g., before write and after read).",
+  "evidence_pointer": "https://github.com/tigerbeetle/tigerbeetle/blob/main/docs/TIGER_STYLE.md",
+  "evidence_summary": "Assertions downgrade silent correctness bugs into loud liveness bugs and act as force multipliers for fuzzers like VOPR; a single check is insufficient because the goal is to catch the property at every boundary where data crosses valid/invalid space.",
+  "id": "tigerbeetle-two-assertions-per-function-minimum",
+  "source_repo": "tigerbeetle/tigerbeetle",
+  "tags": [
+    "assertions",
+    "safety",
+    "nasa-power-of-ten",
+    "house-style"
+  ],
+  "trigger_context": "Implementing or reviewing a function in a codebase that documents a high-assertion-density discipline (e.g., NASA Power of Ten lineage, TigerBeetle's TIGER STYLE). Signals: existing functions have multiple asserts each, STYLE docs prescribe assertion density. Not applicable to codebases that use exceptions, typed errors, or property tests as the primary correctness tool."
+}
