@@ -79,7 +79,7 @@ def record_eval_outcome(
     *,
     task_id: str,
     eval_pass_id: str,
-    judge_predicted_divergence: float,
+    judge_predicted_divergence: float | None,
     observed_divergence: float,
     quality_score: float,
     action_outcome: str = "",
@@ -88,7 +88,9 @@ def record_eval_outcome(
     root: Path | None = None,
 ) -> None:
     """Eval-harness append. Fills the judge fields for a card that was
-    actually run through both branches."""
+    actually run through both branches. `judge_predicted_divergence` may be
+    None for baseline passes that run before the in-loop counterfactual
+    judge exists."""
     event = SurfacingEvent(
         ts=time.time(),
         card_id=card_id,
