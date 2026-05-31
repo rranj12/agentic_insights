@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Extract prior-knowledge cards from a source doc using Claude Sonnet.
+"""Extract prior-knowledge cards from a source doc.
 
 Reads a documentation file from disk, asks the model to extract cards in the
 project schema, validates each card, and writes one JSON per card to an output

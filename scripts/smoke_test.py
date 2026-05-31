@@ -23,7 +23,12 @@ import subprocess
 import sys
 from pathlib import Path
 
+from dotenv import load_dotenv
+
 REPO_ROOT = Path(__file__).resolve().parent.parent
+# Load project .env so OPENAI_API_KEY (and friends) propagate to the hook
+# subprocess via the env dict passed below.
+load_dotenv(REPO_ROOT / ".env")
 UPS_HOOK = REPO_ROOT / ".venv" / "bin" / "agentic-insights-user-prompt-submit"
 PTU_HOOK = REPO_ROOT / ".venv" / "bin" / "agentic-insights-pre-tool-use"
 
