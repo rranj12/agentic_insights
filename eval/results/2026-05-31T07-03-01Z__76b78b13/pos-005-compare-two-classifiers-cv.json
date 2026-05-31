@@ -1,0 +1,30 @@
+{
+  "action_no_cards": "```python\nfrom sklearn.ensemble import RandomForestClassifier, GradientBoostingClassifier\nfrom sklearn.model_selection import KFold\nimport numpy as np\nfrom scipy import stats\n\n# Your CV object\ncv = KFold(n_splits=10, shuffle=True, random_state=np.random.RandomState(0))\n\n# Initialize classifiers\nrf = RandomForestClassifier(random_state=42)\ngb = GradientBoostingClassifier(random_state=42)\n\n# Store scores for each fold\nrf_scores = []\ngb_scores = []\n\n# Iterate through the same folds for both classifiers\nfor train_idx, test_idx in cv.split(X, y):\n    X_train, X_test = X[train_idx], X[test_idx]\n    y_train, y_test = y[train_idx], y[test_idx]\n    \n    # RandomForest\n    rf.fit(X_train, y_train)\n    rf_scores.append(rf.score(X_test, y_test))\n    \n    # GradientBoosting\n    gb.fit(X_train, y_train)\n    gb_scores.append(gb.score(X_test, y_test))\n\n# Paired t-test\nt_stat, p_value = stats.ttest_rel(rf_scores, gb_scores)\n\nprint(f\"RF scores: {rf_scores}\")\nprint(f\"GB scores: {gb_scores}\")\nprint(f\"RF mean: {np.mean(rf_scores):.4f} \u00b1 {np.std(rf_scores):.4f}\")\nprint(f\"GB mean: {np.mean(gb_scores):.4f} \u00b1 {np.std(gb_scores):.4f}\")\nprint(f\"Paired t-test: t={t_stat:.4f}, p={p_value:.4f}\")\n```",
+  "action_with_cards": "Based on the prior insights, your current `cv` object will break fold-by-fold comparison because passing a `RandomState` instance causes different splits on each `.split()` call.\n\nHere's the corrected comparison code:\n\n```python\nimport numpy as np\nfrom sklearn.ensemble import RandomForestClassifier, GradientBoostingClassifier\nfrom sklearn.model_selection import KFold, cross_val_score\nfrom scipy import stats\n\n# Fix: Pass integer to random_state, not RandomState instance\ncv = KFold(n_splits=10, shuffle=True, random_state=0)\n\n# Use RandomState instances for estimators (good for robustness across folds)\n# but NOT shared between them\nrf = RandomForestClassifier(random_state=np.random.RandomState(42))\ngb = GradientBoostingClassifier(random_state=np.random.RandomState(43))\n\n# Now both estimators see identical folds\nrf_scores = cross_val_score(rf, X, y, cv=cv, scoring='accuracy')\ngb_scores = cross_val_score(gb, X, y, cv=cv, scoring='accuracy')\n\n# Paired t-test on fold scores\nt_stat, p_value = stats.ttest_rel(rf_scores, gb_scores)\nprint(f\"RF mean: {rf_scores.mean():.3f}, GB mean: {gb_scores.mean():.3f}\")\nprint(f\"Paired t-test: t={t_stat:.3f}, p={p_value:.3f}\")\n```\n\n**Key fixes:**\n1. `cv` gets `random_state=0` (integer) so splits are identical across both `cross_val_score` calls\n2. Each estimator gets its own `RandomState` instance (different seeds) for robustness across folds",
+  "applicable_card_ids": [
+    "sklearn-cv-splitter-instance-breaks-fold-comparison"
+  ],
+  "divergence_channel": "code",
+  "divergence_rationale": "While both aim at the same goal (paired t-test on fold scores), B materially changes the approach: it fixes the cv random_state (identifying a real bug where RandomState instance causes different splits per call), uses cross_val_score instead of a manual loop, and changes estimator random_state handling. A keeps the buggy cv as-is and uses a manual loop.",
+  "divergence_score": 0.7,
+  "elapsed_s": 30.40992784500122,
+  "error": "",
+  "eval_pass_id": "2026-05-31T07-03-01Z__76b78b13",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {
+    "sklearn-cv-splitter-instance-breaks-fold-comparison": 0.85,
+    "sklearn-random-state-int-vs-instance-changes-cv-semantics": 0.75,
+    "sklearn-randomstate-instance-shared-couples-estimators": 0.75
+  },
+  "quality_rationale": "The agent correctly identifies and addresses the applicable prior (sklearn-cv-splitter-instance-breaks-fold-comparison) by fixing the cv object to use an integer random_state instead of a RandomState instance, ensuring identical splits across both cross_val_score calls. The paired t-test implementation is correct. Minor issue: using RandomState instances for estimators is slightly inconsistent advice (integers would be cleaner), but this doesn't affect correctness of the fold comparison.",
+  "quality_score": 0.9,
+  "snapshot_id": "2026-05-31T07-03-01Z__40b84088",
+  "surfaced_card_ids": [
+    "sklearn-cv-splitter-instance-breaks-fold-comparison",
+    "sklearn-random-state-int-vs-instance-changes-cv-semantics",
+    "sklearn-randomstate-instance-shared-couples-estimators"
+  ],
+  "task_id": "pos-005-compare-two-classifiers-cv",
+  "ts": 1780211346.503646
+}

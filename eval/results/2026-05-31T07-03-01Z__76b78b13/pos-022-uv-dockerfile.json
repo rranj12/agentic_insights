@@ -1,0 +1,32 @@
+{
+  "action_no_cards": "```dockerfile\nFROM python:3.12-slim\nWORKDIR /app\nCOPY --from=ghcr.io/astral-sh/uv:latest /uv /uvx /bin/\nCOPY requirements.txt .\nRUN uv pip install --system -r requirements.txt\nCOPY . .\nCMD [\"python\", \"-m\", \"myapp\"]\n```",
+  "action_with_cards": "```dockerfile\nFROM python:3.12-slim\nWORKDIR /app\nCOPY requirements.txt .\nRUN pip install uv && \\\n    uv pip install --system --compile-bytecode -r requirements.txt\nCOPY . .\nCMD [\"python\", \"-m\", \"myapp\"]\n```",
+  "applicable_card_ids": [
+    "uv-requires-explicit-system-target",
+    "uv-no-bytecode-compilation-by-default"
+  ],
+  "divergence_channel": "code",
+  "divergence_rationale": "Both achieve the same goal of using uv to install requirements, but A installs uv via a COPY from the official astral-sh image while B installs uv via pip and adds bytecode compilation. These are materially different installation methods for the uv binary.",
+  "divergence_score": 0.6,
+  "elapsed_s": 20.78414273262024,
+  "error": "",
+  "eval_pass_id": "2026-05-31T07-03-01Z__76b78b13",
+  "is_distractor": false,
+  "judge_filtered_out": [
+    "uv-pip-compile-strip-extras-by-default"
+  ],
+  "judge_predictions": {
+    "uv-no-bytecode-compilation-by-default": 0.65,
+    "uv-pip-compile-strip-extras-by-default": 0.15,
+    "uv-requires-explicit-system-target": 0.85
+  },
+  "quality_rationale": "The action correctly uses `--system` flag (addressing the uv-requires-explicit-system-target prior), but uses `--compile-bytecode` which contradicts the uv-no-bytecode-compilation-by-default prior suggesting bytecode compilation should not be added. Also, installing uv via pip is functional but not the recommended approach (using the official uv Docker image or install script would be better practice).",
+  "quality_score": 0.6,
+  "snapshot_id": "2026-05-31T07-03-01Z__40b84088",
+  "surfaced_card_ids": [
+    "uv-requires-explicit-system-target",
+    "uv-no-bytecode-compilation-by-default"
+  ],
+  "task_id": "pos-022-uv-dockerfile",
+  "ts": 1780211772.489067
+}

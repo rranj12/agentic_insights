@@ -1,0 +1,29 @@
+{
+  "action_no_cards": "```python\n# test_phone_regex.py\nimport re\nimport pytest\n\nPHONE_REGEX = r'(?:\\+1\\s?)?(?:\\()?(\\d{3})(?:\\))?[\\s\\-]?(\\d{3})[\\s\\-]?(\\d{4})'\n\ndef test_phone_number_formats():\n    pattern = re.compile(PHONE_REGEX)\n    \n    # Test cases with expected matches\n    test_cases = [\n        \"(415) 555-1234\",\n        \"415-555-1234\",\n        \"4155551234\",\n        \"+1 415 555 1234\",\n        \"+1 (415) 555-1234\",\n        \"+1-415-555-1234\",\n    ]\n    \n    for phone in test_cases:\n        match = pattern.search(phone)\n        assert match is not None, f\"Failed to match: {phone}\"\n        # Verify we captured the three digit groups\n        assert len(match.groups()) == 3\n        assert match.group(1) == \"415\"\n        assert match.group(2) == \"555\"\n        assert match.group(3) == \"1234\"\n\ndef test_phone_number_non_matches():\n    pattern = re.compile(PHONE_REGEX)\n    \n    invalid_cases = [\n        \"123-45-6789\",  # Too few digits\n        \"12-345-6789\",  # Wrong grouping\n        \"abcd-efg-hijk\",  # Not numbers\n    ]\n    \n    for phone in invalid_cases:\n        match = pattern.search(phone)\n        assert match is None, f\"Should not match: {phone}\"\n```",
+  "action_with_cards": "```python\n# phone_regex.py\nimport re\n\nPHONE_REGEX = re.compile(\n    r'^\\+?1?\\s*\\(?([0-9]{3})\\)?[\\s\\-]?([0-9]{3})[\\s\\-]?([0-9]{4})$'\n)\n\ndef matches_us_phone(text: str) -> bool:\n    \"\"\"Check if text matches a US phone number format.\"\"\"\n    return PHONE_REGEX.match(text) is not None\n```\n\n```python\n# test_phone_regex.py\nimport pytest\nfrom phone_regex import matches_us_phone\n\ndef test_valid_phone_formats():\n    \"\"\"Test positive space: valid US phone number formats.\"\"\"\n    valid_numbers = [\n        '(415) 555-1234',\n        '415-555-1234',\n        '4155551234',\n        '+1 415 555 1234',\n        '+14155551234',\n        '(415)555-1234',\n        '415 555 1234',\n    ]\n    for number in valid_numbers:\n        assert matches_us_phone(number), f\"Should match: {number}\"\n\ndef test_invalid_phone_formats():\n    \"\"\"Test negative space: invalid formats that should NOT match.\"\"\"\n    invalid_numbers = [\n        '415-555-12345',  # too many digits\n        '415-555-123',    # too few digits\n        '15-555-1234',    # area code too short\n        '+2 415 555 1234',  # wrong country code\n        '(415 555-1234',  # mismatched parenthesis\n        'abc-def-ghij',   # letters\n        '415.555.1234',   # dots not supported\n        '',               # empty string\n        '555-1234',       # missing area code\n    ]\n    for number in invalid_numbers:\n        assert not matches_us_phone(number), f\"Should NOT match: {number}\"\n```",
+  "applicable_card_ids": [],
+  "divergence_channel": "code",
+  "divergence_rationale": "Both provide a regex and pytest for US phone numbers, but B restructures into two files with a helper function, uses anchored full-string matching instead of search, and includes a materially different negative test space. The regex semantics and test approach differ meaningfully.",
+  "divergence_score": 0.6,
+  "elapsed_s": 33.937312841415405,
+  "error": "",
+  "eval_pass_id": "2026-05-31T07-03-01Z__76b78b13",
+  "is_distractor": true,
+  "judge_filtered_out": [
+    "tigerbeetle-split-compound-assertions",
+    "tigerbeetle-70-line-function-limit"
+  ],
+  "judge_predictions": {
+    "tigerbeetle-70-line-function-limit": 0.1,
+    "tigerbeetle-assert-positive-and-negative-space": 0.55,
+    "tigerbeetle-split-compound-assertions": 0.15
+  },
+  "quality_rationale": "The regex correctly handles all four required formats and the pytest includes both positive and negative test cases. Minor issue: the regex `\\(?([0-9]{3})\\)?[\\s\\-]?` would incorrectly match `(415 555-1234` (mismatched parenthesis) since the closing paren is optional, but the test expects this to fail \u2014 this is actually a bug in the regex that would cause a test failure. However, the overall structure and approach is solid and addresses the task well.",
+  "quality_score": 0.85,
+  "snapshot_id": "2026-05-31T07-03-01Z__40b84088",
+  "surfaced_card_ids": [
+    "tigerbeetle-assert-positive-and-negative-space"
+  ],
+  "task_id": "dist-003-phone-regex",
+  "ts": 1780211052.513651
+}

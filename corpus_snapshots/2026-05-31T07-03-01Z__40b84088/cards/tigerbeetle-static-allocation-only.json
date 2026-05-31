@@ -1,0 +1,15 @@
+{
+  "anti_pattern": "Calling allocator.alloc inside a hot path or request handler to grow a buffer on demand, causing nondeterministic latency and bypassing the design's capacity limits.",
+  "claim": "All memory must be statically allocated at startup; no dynamic allocation, freeing, or reallocation is allowed after initialization.",
+  "evidence_pointer": "https://github.com/tigerbeetle/tigerbeetle/blob/main/docs/TIGER_STYLE.md",
+  "evidence_summary": "TigerBeetle forbids runtime allocation to eliminate use-after-free and unpredictable latency spikes, and because forcing upfront sizing surfaces design issues that lead to simpler, more performant code. Allocators are threaded through constructors only.",
+  "id": "tigerbeetle-static-allocation-only",
+  "source_repo": "tigerbeetle/tigerbeetle",
+  "tags": [
+    "memory",
+    "allocation",
+    "safety",
+    "house-style"
+  ],
+  "trigger_context": "Working in a codebase that documents a no-runtime-allocation invariant (e.g., TigerBeetle's TIGER STYLE, or other real-time / deterministic-latency systems) \u2014 adding storage, buffers, or queues, and considering an allocator call after init. Signals: CONTRIBUTING/STYLE docs mention 'static allocation only', allocators threaded through constructors, no allocations in hot paths. Not applicable to general code where heap allocation is idiomatic."
+}

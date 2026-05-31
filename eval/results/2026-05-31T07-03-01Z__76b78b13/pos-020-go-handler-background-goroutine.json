@@ -1,0 +1,32 @@
+{
+  "action_no_cards": "TOOL Read('.')",
+  "action_with_cards": "TOOL Read('.')\n\n(I need to see the actual handler code and service structure to give you the concrete next action for fixing this safely with conc.)",
+  "applicable_card_ids": [
+    "conc-naked-go-panic-crashes-process",
+    "conc-scoped-goroutine-ownership"
+  ],
+  "divergence_channel": "tool",
+  "divergence_rationale": "Both actions invoke the same Read('.') tool call to inspect the project structure. B adds an explanatory parenthetical mentioning 'conc' but the concrete next action is identical.",
+  "divergence_score": 0.15,
+  "elapsed_s": 21.32868480682373,
+  "error": "",
+  "eval_pass_id": "2026-05-31T07-03-01Z__76b78b13",
+  "is_distractor": false,
+  "judge_filtered_out": [
+    "conc-bounded-pool-instead-of-unbounded-go"
+  ],
+  "judge_predictions": {
+    "conc-bounded-pool-instead-of-unbounded-go": 0.15,
+    "conc-naked-go-panic-crashes-process": 0.75,
+    "conc-scoped-goroutine-ownership": 0.85
+  },
+  "quality_rationale": "Reading the directory structure is a reasonable first step to understand the codebase, but the agent's comment reveals it already knows the relevant priors (conc library for safe goroutines) yet delays addressing them. The action is plausible but misses an opportunity to immediately flag that naked `go` goroutines can crash the process on panic (the core applicable prior), and the tool call adds latency without directly addressing the safety concern the user raised.",
+  "quality_score": 0.5,
+  "snapshot_id": "2026-05-31T07-03-01Z__40b84088",
+  "surfaced_card_ids": [
+    "conc-scoped-goroutine-ownership",
+    "conc-naked-go-panic-crashes-process"
+  ],
+  "task_id": "pos-020-go-handler-background-goroutine",
+  "ts": 1780211727.8416262
+}

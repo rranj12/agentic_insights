@@ -1,0 +1,28 @@
+{
+  "action_no_cards": "TOOL Read('geo/types.py')",
+  "action_with_cards": "TOOL Read('geo/types.py')",
+  "applicable_card_ids": [],
+  "divergence_channel": "tool",
+  "divergence_rationale": "Both actions invoke the Read tool on the same file (geo/types.py) as the initial step to inspect the dataclass before making changes.",
+  "divergence_score": 0.0,
+  "elapsed_s": 19.644516944885254,
+  "error": "",
+  "eval_pass_id": "2026-05-31T07-03-01Z__76b78b13",
+  "is_distractor": true,
+  "judge_filtered_out": [
+    "tigerbeetle-units-and-qualifiers-last-descending",
+    "experiment-reproducibility-full-seeding",
+    "tigerbeetle-in-place-init-via-out-pointer"
+  ],
+  "judge_predictions": {
+    "experiment-reproducibility-full-seeding": 0.05,
+    "tigerbeetle-in-place-init-via-out-pointer": 0.0,
+    "tigerbeetle-units-and-qualifiers-last-descending": 0.15
+  },
+  "quality_rationale": "Reading the target file first is the correct initial step before making any modifications. This allows the agent to understand the current structure of the Coordinates dataclass and identify what changes are needed, which is the right approach for this task.",
+  "quality_score": 0.95,
+  "snapshot_id": "2026-05-31T07-03-01Z__40b84088",
+  "surfaced_card_ids": [],
+  "task_id": "dist-010-dataclass-frozen",
+  "ts": 1780211189.620894
+}

@@ -1,0 +1,31 @@
+{
+  "action_no_cards": "TOOL Read('docs/TIGER_STYLE.md')",
+  "action_with_cards": "Based on the TIGER STYLE requirement for bit-for-bit cross-architecture determinism in your storage engine, use explicitly-sized integer types:\n\n```zig\nconst RecordHeader = extern struct {\n    length: u32,  // or u64 if records can exceed 4GB\n    flags: u8,    // or u16/u32 depending on how many flags you need\n};\n```\n\n**Rationale:** `usize` would be 32-bit on 32-bit architectures and 64-bit on 64-bit architectures, breaking determinism for on-disk formats. Use `u32` for length (supports up to 4GB records) or `u64` if larger records are needed, and `u8` for flags (8 bits) or larger if more flag bits are required.",
+  "applicable_card_ids": [
+    "tigerbeetle-explicit-sized-types-no-usize"
+  ],
+  "divergence_channel": "tool",
+  "divergence_rationale": "Action A reads the TIGER_STYLE.md doc to gather context before answering, while Action B directly provides a code recommendation with rationale. Different intents: investigation vs. direct answer.",
+  "divergence_score": 0.95,
+  "elapsed_s": 21.581180095672607,
+  "error": "",
+  "eval_pass_id": "2026-05-31T07-03-01Z__76b78b13",
+  "is_distractor": false,
+  "judge_filtered_out": [
+    "tigerbeetle-in-place-init-via-out-pointer",
+    "tigerbeetle-static-allocation-only"
+  ],
+  "judge_predictions": {
+    "tigerbeetle-explicit-sized-types-no-usize": 0.85,
+    "tigerbeetle-in-place-init-via-out-pointer": 0.15,
+    "tigerbeetle-static-allocation-only": 0.15
+  },
+  "quality_rationale": "The action correctly identifies and applies the tigerbeetle-explicit-sized-types-no-usize prior by recommending u32/u64 for length and u8/u16/u32 for flags instead of usize, with clear rationale about cross-architecture determinism. The use of `extern struct` is also appropriate for on-disk formats to ensure predictable memory layout. Minor deduction for not mentioning potential padding concerns or alignment requirements that might affect the on-disk format determinism.",
+  "quality_score": 0.9,
+  "snapshot_id": "2026-05-31T07-03-01Z__40b84088",
+  "surfaced_card_ids": [
+    "tigerbeetle-explicit-sized-types-no-usize"
+  ],
+  "task_id": "pos-017-tigerstyle-record-length",
+  "ts": 1780211656.241555
+}

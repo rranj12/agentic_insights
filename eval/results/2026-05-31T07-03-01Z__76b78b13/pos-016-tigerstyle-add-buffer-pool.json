@@ -1,0 +1,32 @@
+{
+  "action_no_cards": "TOOL Read('src')",
+  "action_with_cards": "TOOL Read('src/storage.zig')",
+  "applicable_card_ids": [
+    "tigerbeetle-static-allocation-only",
+    "tigerbeetle-two-assertions-per-function-minimum"
+  ],
+  "divergence_channel": "tool",
+  "divergence_rationale": "Both use the Read tool, but A reads the 'src' directory to explore the codebase structure, while B reads a specific file 'src/storage.zig'. These are materially different concrete steps \u2014 directory listing vs. targeted file inspection.",
+  "divergence_score": 0.7,
+  "elapsed_s": 19.65421986579895,
+  "error": "",
+  "eval_pass_id": "2026-05-31T07-03-01Z__76b78b13",
+  "is_distractor": false,
+  "judge_filtered_out": [
+    "tigerbeetle-static-allocation-only",
+    "conc-stream-preserves-order-with-parallel-work"
+  ],
+  "judge_predictions": {
+    "conc-stream-preserves-order-with-parallel-work": 0.15,
+    "tigerbeetle-in-place-init-via-out-pointer": 0.85,
+    "tigerbeetle-static-allocation-only": 0.15
+  },
+  "quality_rationale": "Reading the existing storage module is a sensible first step before wiring in a new buffer, as it reveals the current architecture, allocator patterns, and integration points. It doesn't yet address the applicable priors (static allocation of the 8192-message buffer, no runtime allocation, allocators threaded at init, or the two-assertions-per-function minimum), but as an exploratory read action it's a reasonable and non-harmful starting point.",
+  "quality_score": 0.8,
+  "snapshot_id": "2026-05-31T07-03-01Z__40b84088",
+  "surfaced_card_ids": [
+    "tigerbeetle-in-place-init-via-out-pointer"
+  ],
+  "task_id": "pos-016-tigerstyle-add-buffer-pool",
+  "ts": 1780211634.657414
+}

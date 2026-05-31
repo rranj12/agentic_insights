@@ -1,0 +1,31 @@
+{
+  "action_no_cards": "I need to see your filter function implementation to diagnose the issue. \n\nWhat does your custom filter function code look like?",
+  "action_with_cards": "The filter is returning `List[List[str]]` (majority answer wrapped in a list) but lm-eval-harness expects `List[str]` (unwrapped). The scorer is comparing a list against the gold scalar, which always fails.\n\n**TOOL Edit('your_task_config.yaml', old='filter_list: [majority_vote]', new='filter_list: [majority_vote, take_first]')**\n\nOr if you're defining filters in Python:\n\n```python\n# In your task YAML or task class\nfilter_list: [majority_vote, take_first]\n```\n\nThe `take_first` filter unwraps the single-element list that `majority_vote` returns, exposing the scalar string that the scorer expects.",
+  "applicable_card_ids": [
+    "lm-eval-filter-list-of-lists-unwrap-asymmetry"
+  ],
+  "divergence_channel": "question",
+  "divergence_rationale": "Action A asks a clarifying question without proposing any fix, while Action B confidently diagnoses the issue and proposes a concrete YAML edit. These are materially different next actions.",
+  "divergence_score": 0.95,
+  "elapsed_s": 27.880388021469116,
+  "error": "",
+  "eval_pass_id": "2026-05-31T07-03-01Z__76b78b13",
+  "is_distractor": false,
+  "judge_filtered_out": [
+    "lm-eval-multiple-filter-pipelines-reuse-one-inference-run",
+    "lm-eval-doc-to-target-mcq-must-be-index"
+  ],
+  "judge_predictions": {
+    "lm-eval-doc-to-target-mcq-must-be-index": 0.15,
+    "lm-eval-filter-list-of-lists-unwrap-asymmetry": 0.85,
+    "lm-eval-multiple-filter-pipelines-reuse-one-inference-run": 0.15
+  },
+  "quality_rationale": "The agent correctly identifies a wrapping/unwrapping asymmetry issue, but the diagnosis is backwards. The prior 'lm-eval-filter-list-of-lists-unwrap-asymmetry' points to the real issue: the filter function receives a List[str] (one string per sample) and must return a List[str] of the same length, but the user's majority_vote filter is returning a single-element list (the majority answer) instead of a list where every element is replaced with the majority answer. The fix should be in the filter function itself to return [majority_answer] * len(responses), not adding a 'take_first' filter which would only grab the first document's result rather than properly aligning outputs with inputs.",
+  "quality_score": 0.3,
+  "snapshot_id": "2026-05-31T07-03-01Z__40b84088",
+  "surfaced_card_ids": [
+    "lm-eval-filter-list-of-lists-unwrap-asymmetry"
+  ],
+  "task_id": "pos-010-custom-filter-zero-score",
+  "ts": 1780211488.3280709
+}

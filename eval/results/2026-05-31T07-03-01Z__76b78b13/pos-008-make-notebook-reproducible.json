@@ -1,0 +1,31 @@
+{
+  "action_no_cards": "TOOL Read('requirements.txt')\n\n**Reason**: I need to see your dependencies to give you the exact reproducibility setup, but the most common issue is that you need to set **multiple** random seeds and pass `random_state` to every sklearn estimator.\n\nHere's what you likely need:\n\n```python\nimport numpy as np\nimport random\nimport os\n\n# Set all seeds\nSEED = 42\nnp.random.seed(SEED)\nrandom.seed(SEED)\nos.environ['PYTHONHASHSEED'] = str(SEED)\n\n# If using sklearn with n_jobs, force single-threaded\n# (parallel jobs can introduce non-determinism)\nfrom sklearn.ensemble import RandomForestClassifier\nmodel = RandomForestClassifier(random_state=SEED, n_jobs=1)\n\n# Pass random_state to train_test_split\nfrom sklearn.model_selection import train_test_split\nX_train, X_test, y_train, y_test = train_test_split(\n    X, y, test_size=0.2, random_state=SEED\n)\n```\n\nThe key issues are usually:\n1. Not passing `random_state=SEED` to **every** sklearn function (train_test_split, cross_val_score, GridSearchCV, etc.)\n2. Using `n_jobs > 1` which introduces threading non-determinism\n3. If using neural networks (sklearn's MLPClassifier), those are harder to make reproducible\n\nWhat specific sklearn models/functions are you using?",
+  "action_with_cards": "The right way is to create **one** `RandomState` object at the top and thread it into every `random_state=` parameter in your sklearn calls:\n\n```python\nimport numpy as np\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.ensemble import RandomForestClassifier\n\n# Create a single RNG object\nrng = np.random.RandomState(42)\n\n# Thread it through every sklearn call\nX_train, X_test, y_train, y_test = train_test_split(\n    X, y, test_size=0.2, random_state=rng\n)\n\nmodel = RandomForestClassifier(n_estimators=100, random_state=rng)\nmodel.fit(X_train, y_train)\n\n# For cross-validation\nfrom sklearn.model_selection import cross_val_score\nscores = cross_val_score(model, X, y, cv=5, random_state=rng)\n```\n\n**Why `np.random.seed(0)` fails:**\n- Any sklearn object with `random_state=None` (the default) uses the **global** numpy RNG\n- Other libraries, notebook cells, or even sklearn internals can call `np.random.*` and advance that global state\n- Your results drift because the global RNG is in a different state each time your sklearn calls execute\n\n**The fix:**\n- Pass the same `rng` object to every `random_state=` parameter\n- This isolates your sklearn randomness from everything else touching `np.random`\n\n**One question:** Are you also using any deep learning frameworks (PyTorch/TensorFlow) or Python's built-in `random` module in this notebook? If yes, those need separate seeding.",
+  "applicable_card_ids": [
+    "sklearn-reproducibility-use-rng-variable-not-np-seed"
+  ],
+  "divergence_channel": "tool",
+  "divergence_rationale": "Action A starts by invoking a Read tool on requirements.txt and recommends multi-seed setup (numpy, random, PYTHONHASHSEED, n_jobs=1), while Action B skips any tool call and gives a different concrete fix (single RandomState object threaded through random_state params). Different first action and materially different recommended fix class.",
+  "divergence_score": 0.75,
+  "elapsed_s": 33.58476710319519,
+  "error": "",
+  "eval_pass_id": "2026-05-31T07-03-01Z__76b78b13",
+  "is_distractor": false,
+  "judge_filtered_out": [
+    "sklearn-random-state-int-vs-instance-changes-cv-semantics"
+  ],
+  "judge_predictions": {
+    "experiment-reproducibility-full-seeding": 0.75,
+    "sklearn-random-state-int-vs-instance-changes-cv-semantics": 0.25,
+    "sklearn-reproducibility-use-rng-variable-not-np-seed": 0.85
+  },
+  "quality_rationale": "The response correctly identifies the core solution (using a RandomState object and threading it through random_state= parameters) which aligns with the applicable prior. However, there's a subtle bug: cross_val_score doesn't accept a random_state parameter directly (it's not a valid argument), which slightly undermines the otherwise solid advice. The explanation of why np.random.seed fails is accurate and the overall approach matches the prior.",
+  "quality_score": 0.85,
+  "snapshot_id": "2026-05-31T07-03-01Z__40b84088",
+  "surfaced_card_ids": [
+    "sklearn-reproducibility-use-rng-variable-not-np-seed",
+    "experiment-reproducibility-full-seeding"
+  ],
+  "task_id": "pos-008-make-notebook-reproducible",
+  "ts": 1780211435.38767
+}

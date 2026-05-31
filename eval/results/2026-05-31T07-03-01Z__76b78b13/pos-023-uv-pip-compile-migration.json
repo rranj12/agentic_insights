@@ -1,0 +1,31 @@
+{
+  "action_no_cards": "TOOL Read('requirements.in')",
+  "action_with_cards": "No, a straight swap will silently break your lockfile. You need to pass `--no-strip-extras`:\n\n```bash\nuv pip compile requirements.in -o requirements.txt --no-strip-extras\n```\n\n**Why:** `uv pip compile` defaults to `--strip-extras` (removing `[all]`, `[email]` markers from the output), whereas `pip-compile` currently keeps them by default. Without `--no-strip-extras`, your lockfile will lose the extras annotations and installations from it won't pull the optional dependencies.",
+  "applicable_card_ids": [
+    "uv-pip-compile-strip-extras-by-default"
+  ],
+  "divergence_channel": "text",
+  "divergence_rationale": "Action A reads the requirements.in file to gather information before answering, while Action B directly provides a substantive answer with the --no-strip-extras flag recommendation. These are materially different actions: investigation vs. direct answer.",
+  "divergence_score": 0.95,
+  "elapsed_s": 21.50011396408081,
+  "error": "",
+  "eval_pass_id": "2026-05-31T07-03-01Z__76b78b13",
+  "is_distractor": false,
+  "judge_filtered_out": [
+    "uv-no-bytecode-compilation-by-default",
+    "uv-ignores-pip-conf-and-pip-env-vars"
+  ],
+  "judge_predictions": {
+    "uv-ignores-pip-conf-and-pip-env-vars": 0.15,
+    "uv-no-bytecode-compilation-by-default": 0.15,
+    "uv-pip-compile-strip-extras-by-default": 0.85
+  },
+  "quality_rationale": "The answer correctly identifies that a straight swap will break the lockfile and provides the right fix (`--no-strip-extras`), directly addressing the applicable prior about uv pip compile stripping extras by default. The explanation is accurate. Minor note: the claim that 'installations from it won't pull the optional dependencies' is slightly imprecise (the extras are stripped from the output annotations but the resolved packages are still installed), but the core advice and flag are correct.",
+  "quality_score": 0.9,
+  "snapshot_id": "2026-05-31T07-03-01Z__40b84088",
+  "surfaced_card_ids": [
+    "uv-pip-compile-strip-extras-by-default"
+  ],
+  "task_id": "pos-023-uv-pip-compile-migration",
+  "ts": 1780211793.9923048
+}

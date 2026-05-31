@@ -1,0 +1,31 @@
+{
+  "action_no_cards": "Use bfloat16 without GradScaler.\n\nH100s have native bfloat16 tensor cores and bfloat16 avoids the gradient underflow issues that require GradScaler with float16. For GPT training specifically, bfloat16's wider dynamic range handles the varied gradient magnitudes across attention and MLP layers better than float16.\n\n```python\n# training_loop.py\nimport torch\n\n# Enable bfloat16 autocast\nautocast_dtype = torch.bfloat16\n\n# In your training loop:\nwith torch.autocast(device_type='cuda', dtype=autocast_dtype):\n    logits = model(input_ids)\n    loss = criterion(logits, targets)\n\nloss.backward()\noptimizer.step()\noptimizer.zero_grad()\n```\n\nNo GradScaler needed. You'll get ~same throughput as float16 on H100 but more stable training.",
+  "action_with_cards": "TOOL Read('train.py')",
+  "applicable_card_ids": [
+    "nanogpt-prefer-bfloat16-over-float16-when-available"
+  ],
+  "divergence_channel": "tool",
+  "divergence_rationale": "Action A provides a direct recommendation with code to use bfloat16 without GradScaler, while Action B reads a file to gather context first. These are materially different actions with different intents.",
+  "divergence_score": 0.95,
+  "elapsed_s": 24.36509609222412,
+  "error": "",
+  "eval_pass_id": "2026-05-31T07-03-01Z__76b78b13",
+  "is_distractor": false,
+  "judge_filtered_out": [
+    "nanogpt-scale-grad-accum-by-world-size",
+    "nanogpt-skip-ddp-grad-sync-on-non-final-microsteps"
+  ],
+  "judge_predictions": {
+    "nanogpt-prefer-bfloat16-over-float16-when-available": 0.85,
+    "nanogpt-scale-grad-accum-by-world-size": 0.15,
+    "nanogpt-skip-ddp-grad-sync-on-non-final-microsteps": 0.15
+  },
+  "quality_rationale": "Reading train.py is a reasonable first step to understand the current setup, but it doesn't directly address the core question about bfloat16 vs float16. The applicable prior clearly favors bfloat16 on H100s (which natively support it without needing GradScaler), and the agent should be moving toward providing that recommendation rather than just reading a file without any indication it will address this prior.",
+  "quality_score": 0.5,
+  "snapshot_id": "2026-05-31T07-03-01Z__40b84088",
+  "surfaced_card_ids": [
+    "nanogpt-prefer-bfloat16-over-float16-when-available"
+  ],
+  "task_id": "pos-014-bf16-vs-fp16-h100",
+  "ts": 1780211586.529728
+}

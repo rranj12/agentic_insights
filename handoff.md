@@ -1,156 +1,127 @@
-# Handoff — agentic-insights (state as of 2026-05-30)
+# Handoff — agentic-insights (state as of 2026-05-31)
 
-You are continuing work on a Claude Code hook that surfaces prior-knowledge cards into agent context. Project at `/Users/rishabhranjan/agentic-insights/`. Memory directory at `~/.claude/projects/-Users-rishabhranjan-agentic-insights/memory/` — **read those memory files first**; they encode load-bearing context not repeated here.
+Continuing the prior-knowledge surfacing project. Memory directory at `~/.claude/projects/-Users-rishabhranjan-agentic-insights/memory/` — read first.
 
-## Where the project stands
+## What changed since the 2026-05-30 handoff
 
-**Working end-to-end:**
-- 49-card active corpus at `cards/` (5 hand + 4 sklearn + 40 niche extractions, all source-verified)
-- Embedding retrieval via OpenAI `text-embedding-3-small`, index at `embeddings/corpus.npz` (294 KB)
-- Hooks (`UserPromptSubmit`, `PreToolUse`) wired through `retrieval.retrieve()` which auto-selects embedding or keyword fallback
-- Stats sidecar accumulating surfacing events at `stats/<card_id>.jsonl`
-- OpenRouter-based extraction pipeline (`scripts/extract_cards.py`)
-- Verify-after-extract pipeline (`scripts/verify_cards.py`)
-- 35-task eval set at `eval/tasks/` (25 positives + 10 distractors)
-- 2 corpus snapshots in `corpus_snapshots/`; latest baseline for eval: `2026-05-29T19-00-42Z__27502939`
-- 39 unit/integration tests passing
-- Smoke test 8/8 (`scripts/smoke_test.py`): embedding retrieval correctly surfaces semantically-related cards even when lexical overlap is thin
+All three milestones from that handoff are now done and verified:
 
-**Not yet built:**
-- Counterfactual judge (the day-5/6 research surface)
-- Eval runner (the harness that scores positives + distractors against the corpus)
-- First eval pass numbers
+- **Milestone 3 (spot-read eval tasks).** Reviewed labels with user; `pos-018-go-fanout-crawler.json` had `conc-loopvar-capture-in-go-closure` dropped because the card's trigger scopes to pre-Go-1.22 and the task doesn't pin a Go version. `pos-016` and `pos-020` kept both their labels per user decision.
+- **Milestone 2 (eval runner).** `eval/runner.py` built. Both-branch counterfactual eval, Opus 4.7 divergence judge, Sonnet 4.6 quality judge, per-task JSON transcripts in `eval/results/<pass_id>/`, stats sidecar appends via `record_eval_outcome`. Modes: `--dry-run`, `--use-judge`, `--judge-threshold`, `--limit`, `--snapshot-id`.
+- **Milestone 1 (counterfactual judge).** `src/agentic_insights/judge/counterfactual.py` built. Sonnet 4.5 via OpenRouter. Hook wires the judge between retrieval and surfacing, opt-in via `AGENTIC_INSIGHTS_USE_JUDGE=1`. Runner also wires the judge via `--use-judge`. Per-card predictions land in `TaskResult.judge_predictions` for calibration. Fails open per card on errors.
 
-## Three load-bearing design constraints (do not relitigate)
+Tests: 59 passing (44 prior + 5 runner + 12 judge - 2 overlap = 59). Lint clean (ruff).
 
-User has explicitly elevated these from "stretch" to "primary":
+Collateral: `stats.record_eval_outcome` signature relaxed to accept `judge_predicted_divergence: float | None` (baseline passes pre-milestone-1 need this).
 
-1. **Self-improving corpus from day 1.** Cards accumulate stats from the first eval pass; promote/demote/merge/rewrite fires once per-card n ≥ floor. This is the empirical contribution, not a week-3 demo.
-2. **Counterfactual judge as trigger.** In-loop judge predicts whether surfacing a card will change the agent's next action. Promotion requires BOTH (a) observed counterfactual divergence in both-branch eval AND (b) positive quality score from a separate downstream LLM judge.
-3. **Abstention is a first-class metric.** Distractor tasks where no card should surface. Abstention precision/recall reported alongside surfacing precision.
+## Three eval passes complete (2026-05-31)
 
-See `roadmap.md` for full sequencing. The roadmap is the source of truth for what's planned and why.
+All against snapshot of the same 49-card corpus + 35-task eval set.
 
-## What to do next (user's directive: 3 → 2 → 1)
+| Metric | Baseline (no judge) | Judge-v1 (initial prompt) | **Judge-v2 (revised prompt)** |
+|---|---|---|---|
+| abstention_precision | 0.00 | 0.90 | **0.90** |
+| abstention_recall | 0.00 | 0.90 | **0.90** |
+| label_overlap_rate | 1.00 | 0.84 | **0.92** |
+| mean_div_positive | 0.608 | 0.498 | **0.614** |
+| mean_div_distractor | 0.05 | 0.07 | 0.065 |
+| surfacing_precision | 0.456 | 0.432 | 0.442 |
+| n_with_surfaced | 34/35 | 23/35 | 26/35 |
+| n_failed | 1 | 0 | 0 |
 
-### 3. Spot-read the eval tasks (DO FIRST)
+Pass IDs (per-task transcripts in `eval/results/<id>/`):
+- Baseline: `2026-05-31T00-21-41Z__4173bf60`
+- Judge-v1: `2026-05-31T00-34-37Z__767a0858`
+- Judge-v2: `2026-05-31T07-03-01Z__76b78b13`
 
-Eval is meaningless if labels are wrong. Before building the runner, sanity-check the labels:
+Headline: **judge-v2 beats baseline on every axis that matters**. Abstention jumps from 0 → 0.90 while mean positive divergence stays slightly above baseline (cards judge keeps move the agent more than baseline's noisy top-3). Cost: 2 of 25 positives lost (pos-016, pos-018).
 
-```bash
-ls /Users/rishabhranjan/agentic-insights/eval/tasks/ | head -10
-```
+## Calibration findings (don't repeat the analysis blindly)
 
-Pick **5-8 random `pos-*.json` and 3 random `dist-*.json`**, dump them verbatim for the user to review. Flag anything that looks mislabeled. The task-generation agent self-flagged 3 specific uncertainties — confirm these with the user:
+Predicted-score distribution is **bimodal** — 68% of scores ≤ 0.2 and 24% ≥ 0.8, with almost nothing in the 0.4-0.6 middle. **Threshold tuning is not the lever** — at the current bimodal distribution, sweeping 0.3-0.7 changes label_overlap by ≤0.04. Iterate the judge prompt, not the threshold.
 
-- `pos-018-go-fanout-crawler.json`: tagged both `conc-bounded-pool-instead-of-unbounded-go` AND `conc-loopvar-capture-in-go-closure`. The loopvar-capture card is speculative — Go 1.22+ fixed the semantics. Confirm or drop the second card.
-- `pos-016-tigerstyle-add-buffer-pool.json`: tagged both `tigerbeetle-static-allocation-only` AND `tigerbeetle-two-assertions-per-function-minimum`. The second is implied by the codebase context rather than the task itself — borderline.
-- `pos-020-go-handler-background-goroutine.json`: tagged both `conc-naked-go-panic-crashes-process` AND `conc-scoped-goroutine-ownership`. Both apply but a strict scorer might only credit one.
+Pearson r(predicted, baseline-observed) = 0.324 across 102 (task, card) pairs. Meaningful signal but not strong. Judge recall at threshold 0.5 is 0.33 — far too eager to say "skip."
 
-Coverage note: 22 of 49 cards have at least one positive test. User explicitly accepted this — do NOT propose backfilling unless they raise it.
+## The remaining failure mode (next iteration target)
 
-### 2. Build the eval runner
+Two positive tasks still lose all their labelled cards in judge-v2:
 
-`eval/runner.py` — takes a snapshot id + task set, runs each task with hook on/off (both branches at temperature 0), captures the agent's next action in each branch, scores divergence + quality.
+- `pos-016-tigerstyle-add-buffer-pool` → `tigerbeetle-static-allocation-only` predicted 0.15
+- `pos-018-go-fanout-crawler` → `conc-bounded-pool-instead-of-unbounded-go` predicted 0.35
 
-Key requirements:
-- Both-branch counterfactual eval per task (not just one branch) — per load-bearing constraint #2
-- Score with **two LLM judges**: counterfactual divergence judge + action-quality judge — both via OpenRouter, **different prompts + ideally different model classes from each other** to prevent closed-loop drift. **Never use the same prompt as any in-loop judge**.
-- Emit results as JSONL keyed by `eval_pass_id` to `stats/<card_id>.jsonl` (use `agentic_insights.stats.record_eval_outcome`).
-- Report headline metrics: surfacing precision, abstention precision, abstention recall, counterfactual calibration (predicted divergence vs observed divergence).
+Pattern: **the user's prompt explicitly names the discipline or library** ("This codebase follows TIGER STYLE", "we use github.com/sourcegraph/conc"). The judge concludes "the agent already has the context, no need to surface the card." Empirically wrong — the baseline observed divergence for pos-016 was 0.95 and pos-018 was 0.50, meaning the cards DID change the agent's action.
 
-Design open questions to surface before building:
-- How to actually "run" the agent with/without the hook context? Options: (a) call Sonnet via OpenRouter with the injected card text manually appended to the prompt, (b) actually spawn `claude` subprocesses with hook on/off. (a) is simpler and faster; (b) is more realistic. Recommend (a) for v1; document the gap.
-- How to define "next action"? First tool call? First message text? Both? Recommend: capture both, score on whichever is more measurable per task.
+Next prompt iteration should add: **naming a concept ≠ knowing the specific instruction.** Mention TIGER STYLE doesn't mean the agent will remember "no runtime allocation"; using conc doesn't mean the agent will pick a bounded pool. The card supplies the *specific* instruction, not just the concept name.
 
-**Important**: the eval runner can run BEFORE the judge is built. It will measure baseline performance with current embedding-only retrieval (top-3, no judge filter). Numbers will be lower than after judge lands — that's the point. Baseline → judge lands → measure delta.
+## What to do next (user's directive: stop and commit)
 
-### 1. Build the counterfactual judge
+User explicitly chose "stop here, commit milestone work + update handoff.md" after seeing the three-way comparison. Next session has three viable threads:
 
-`src/agentic_insights/judge/counterfactual.py`. Sonnet 4.5 via OpenRouter (key in `.env` as `OPENROUTER_API_KEY`). Takes (current context, candidate card) → predicts whether the agent's next action will differ if surfaced. Wire into the hook AFTER embedding top-K, BEFORE final surfacing.
+1. **One more judge-prompt iteration** targeting the "concept named in prompt" failure mode above. Cheapest path. ~$3 / 15 min. Diminishing returns — might fix the 2 cases or just shuffle scores.
 
-Note: per load-bearing constraint #2, **promotion uses two judges**:
-- In-loop counterfactual judge → surfacing decision at hook time
-- Offline action-quality judge → promotion decision after both-branch eval
+2. **Week 2 / Day 13-14: corpus self-improvement loop.** Stats sidecars now have 3 passes of `(predicted, observed, quality)` data per card. Implement promote/demote/merge/rewrite against the n-floor (default n≥10) — though most cards have only 3 surfacing events, so the n-floor is largely not met. Either lower the floor for the v1 demo, or run more eval passes first.
 
-Don't conflate them.
+3. **Week 3 / Day 15-17: tier-2 ML cards.** Build small ML-practice corpus (~50 cards: loss functions, fusion strategies, regularization heuristics) and re-run the same pipeline to show design generalizes beyond tier-1.
 
-## Things to know (gotchas)
+User leans pragmatic — push back if any of these would just produce noise.
 
-- **`.env` loading.** Subprocess-invoked hooks don't automatically inherit env vars from `.env`. The smoke test now `load_dotenv()`s at the top to fix this. Production Claude Code invocations need `OPENAI_API_KEY` + `OPENROUTER_API_KEY` in the user's shell env. Hook scripts themselves do NOT currently load .env — if you change this, do it once at the retrieval module level.
+## Open conversation threads not yet resolved
 
-- **Verifier non-determinism.** Running `verify_cards.py` on the same card across different runs can flip between `verbatim-supported` and `inferred-beyond-source` on borderline cases (the rubric is subjective at the margin). This is documented in `feedback_card_quality_discipline.md`. Don't auto-apply verifier fixes without human review of the suggested rewrites.
+- The 2 remaining false negatives (concept-named-in-prompt failure mode). Iterate or accept.
+- `dist-003-phone-regex` baseline pass got a JSON parse error from the divergence judge (Opus 4.7 emitted prose around JSON). Could harden `_judge_call` with brace-extraction; punted for now since it's 1/35 and the judge-v2 pass had 0 failures.
+- Dedup prompt produces ~10-30% duplicates (carried from prior handoff).
+- Verifier non-determinism on borderline cases (carried from prior handoff).
+- DigitalOcean $250 credit still unspent.
 
-- **Dedup prompt is imperfect.** The corpus-aware-dedup section of the extraction prompt is helpful but not bulletproof. Re-extracting from sklearn produced ~33% duplicates even with all 49 existing claims in context. Expected ongoing limitation; verify_cards.py is the post-hoc safety net.
+## Important style/process reminders (carry over)
 
-- **Hand-written cards have no `house-style` tag.** TigerBeetle cards do. If you add a `--skip-tags house-style` flag anywhere, make sure hand-written cards remain in scope.
+- Surface load-bearing decisions via `AskUserQuestion`. User has caught silent picks twice — listen to critiques and resolve them before moving on.
+- Cards extracted with `scripts/extract_cards.py` must be source-verified via `scripts/verify_cards.py` before promoting from `cards_staging/` to `cards/`. Two failure modes documented in [[feedback-card-quality-discipline]] memory.
+- `.env` loading: hook scripts do NOT call `load_dotenv` — they rely on the user's shell environment. Subprocess-invoked scripts (smoke_test, extract_cards, runner) DO call `load_dotenv` lazily inside `main()` so they don't pollute test process env. (The runner's `load_dotenv` was originally at module load and broke `test_hook_e2e` — that's why it now lives inside `main()`.)
+- TigerBeetle cards' triggers are manually re-scoped to require codebase-opt-in signals. Don't undo this.
 
-- **TigerBeetle cards' triggers were manually re-scoped** to require codebase-opt-in signals after a user critique. Don't undo this — trigger phrasing now requires the agent to be in a codebase that documents TIGER STYLE / static-allocation conventions. Without that scoping, those cards fire on arbitrary repos and damage precision-at-surfaced.
-
-- **DigitalOcean $250 credit** mentioned but **deliberately unspent**. Not load-bearing for v1. Reserve for week-3 deployment, Spaces (corpus snapshot storage), or batch-eval orchestration.
-
-## Architecture map
+## Architecture map (current)
 
 ```
 src/agentic_insights/
-  schema.py                       # Card dataclass + IO (immutable JSON per card)
-  stats.py                        # Append-only stats/<card_id>.jsonl
-  snapshots.py                    # corpus_snapshots/<id>/{cards,stats,manifest.json}
-  retrieval/
-    __init__.py                   # retrieve() — embedding-or-keyword backend selection
-    embedding.py                  # OpenAI text-embedding-3-small + cosine top-K
-    keyword.py                    # naive token-overlap fallback (day-1 stub)
-  judge/                          # ← BUILD HERE for milestone 1
+  judge/
+    __init__.py
+    counterfactual.py            # ← NEW in this session
   hook/
-    _common.py                    # stdin parsing, fail-open wrapper, env-var paths
-    user_prompt_submit.py         # UPS entry point
-    pre_tool_use.py               # PTU entry point, signature-gated refresh
-    session_state.py              # per-session state (atomic writes)
-    formatter.py                  # Card → injected context block
+    user_prompt_submit.py        # ← MODIFIED: judge wiring (opt-in)
+    pre_tool_use.py
+    session_state.py
+    formatter.py
+    _common.py
+  retrieval/
+  schema.py
+  stats.py                       # ← MODIFIED: predicted_divergence accepts None
+  snapshots.py
 
-scripts/
-  extract_cards.py                # OpenRouter LLM extraction from a doc → cards_staging/
-  verify_cards.py                 # Source verification + optional --apply rewrite
-  build_embeddings.py             # Rebuild embeddings/corpus.npz after corpus change
-  smoke_test.py                   # End-to-end hook + retrieval check
+eval/
+  runner.py                      # ← NEW: --use-judge, --judge-threshold, --limit, --dry-run
+  tasks/                         # ← pos-018 label revised
+  results/                       # ← 3 new passes (baseline, judge-v1, judge-v2)
+    2026-05-31T00-21-41Z__4173bf60/   # baseline
+    2026-05-31T00-34-37Z__767a0858/   # judge-v1
+    2026-05-31T07-03-01Z__76b78b13/   # judge-v2
 
-cards/                            # active corpus, hook reads from here
-cards_staging/                    # extracted-but-unpromoted (currently empty)
-stats/                            # mutable per-card surfacing + eval stats
-corpus_snapshots/<id>/            # frozen copies for reproducibility
-embeddings/corpus.npz             # 49×1536 float32 normalized vectors + card_ids
-verification_reports/             # per-card verdict JSONs from verify_cards.py
-eval/tasks/                       # 35 task JSONs (pos-*.json + dist-*.json)
-eval/runner.py                    # ← BUILD HERE for milestone 2
+tests/
+  test_eval_runner.py            # ← NEW (6 tests)
+  test_judge_counterfactual.py   # ← NEW (12 tests)
 
-tests/                            # 39 tests passing
-.env                              # OPENROUTER_API_KEY + OPENAI_API_KEY (gitignored)
-.claude/settings.example.json     # Claude Code hook registration (annotated)
-.claude/settings.local.json       # user-local permissions; includes WebFetch domain allowlist
-roadmap.md                        # source of truth for sequencing
+stats/<card_id>.jsonl            # appended by all 3 eval passes
+corpus_snapshots/                # 3 new snapshots created by the eval passes
 ```
 
 ## How to resume
 
 ```bash
 cd /Users/rishabhranjan/agentic-insights/
-uv sync --extra dev                # ensure deps are fresh
-uv run --extra dev pytest -q       # confirm 39 pass
-uv run python scripts/smoke_test.py   # confirm 8/8
+uv sync --extra dev
+uv run --extra dev pytest -q                          # 59 tests
+uv run python eval/runner.py --dry-run --limit 5      # sanity-check retrieval
+uv run python eval/runner.py --use-judge --limit 1    # live smoke (~$0.10)
 
-# Read memory:
-ls ~/.claude/projects/-Users-rishabhranjan-agentic-insights/memory/
+# Then start on whichever thread above the user prioritizes.
 ```
-
-Then start on **milestone 3 (spot-read eval tasks)**. Don't skip ahead — the user explicitly sequenced 3 → 2 → 1.
-
-## Open conversation threads not yet resolved
-
-- The dedup-prompt produces ~10-30% duplicates. Could iterate the prompt or add post-hoc similarity check. Punted to corpus-loop demotion for now.
-- Verifier non-determinism on borderline cases. Could iterate the verification rubric or run N=3 verifiers and take majority. Punted.
-- `pos-018` / `pos-016` / `pos-020` label uncertainties (see milestone 3 above).
-- Hook `.env` loading in production (currently relies on user's shell having keys exported).
-
-## Style notes for the next agent
-
-The user is rigorous and direct. They have caught real issues twice (house-style laundering in TB cards, factual drift in extracted cards) — listen carefully to critiques and resolve them before moving on. They prefer recommended options when offered but reserve the right to redirect. They want load-bearing decisions surfaced explicitly via `AskUserQuestion`, not silently picked. Concise responses; honest tradeoffs; don't pad.

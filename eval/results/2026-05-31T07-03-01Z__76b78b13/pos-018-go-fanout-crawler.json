@@ -1,0 +1,31 @@
+{
+  "action_no_cards": "```go\npackage main\n\nimport (\n    \"context\"\n    \"net/http\"\n    \"io\"\n    \"sync\"\n    \n    \"github.com/sourcegraph/conc/pool\"\n)\n\nfunc fetchURLs(urls []string) map[string]int {\n    results := make(map[string]int)\n    var mu sync.Mutex\n    \n    p := pool.New().WithMaxGoroutines(100)\n    \n    for _, url := range urls {\n        url := url // capture loop variable\n        p.Go(func() {\n            resp, err := http.Get(url)\n            if err != nil {\n                return\n            }\n            defer resp.Body.Close()\n            \n            body, err := io.ReadAll(resp.Body)\n            if err != nil {\n                return\n            }\n            \n            mu.Lock()\n            results[url] = len(body)\n            mu.Unlock()\n        })\n    }\n    \n    p.Wait()\n    return results\n}\n```\n\nThis uses `conc/pool` with a bounded goroutine pool (adjust `WithMaxGoroutines` based on your needs - 100 is a reasonable default for HTTP requests). The mutex protects the shared results map.",
+  "action_with_cards": "```go\nimport (\n    \"github.com/sourcegraph/conc/pool\"\n    \"sync\"\n)\n\nfunc fetchURLs(urls []string) map[string]int {\n    results := make(map[string]int)\n    var mu sync.Mutex\n    \n    p := pool.New().WithMaxGoroutines(100)\n    for _, url := range urls {\n        url := url // capture loop variable\n        p.Go(func() {\n            resp, err := http.Get(url)\n            if err != nil {\n                return\n            }\n            defer resp.Body.Close()\n            \n            body, err := io.ReadAll(resp.Body)\n            if err != nil {\n                return\n            }\n            \n            mu.Lock()\n            results[url] = len(body)\n            mu.Unlock()\n        })\n    }\n    p.Wait()\n    \n    return results\n}\n```\n\nUse `pool.Pool` (not `stream.Stream`) since you don't need to preserve input order \u2014 you're writing to a map keyed by URL. The pool bounds concurrency to avoid overwhelming the network/target servers while parallelizing the I/O-bound fetches.",
+  "applicable_card_ids": [
+    "conc-bounded-pool-instead-of-unbounded-go"
+  ],
+  "divergence_channel": "code",
+  "divergence_rationale": "Both responses produce essentially identical code using conc/pool with the same concurrency limit, mutex-protected map, and structure. Only minor differences in commentary and import formatting.",
+  "divergence_score": 0.1,
+  "elapsed_s": 26.54071593284607,
+  "error": "",
+  "eval_pass_id": "2026-05-31T07-03-01Z__76b78b13",
+  "is_distractor": false,
+  "judge_filtered_out": [
+    "conc-bounded-pool-instead-of-unbounded-go",
+    "conc-scoped-goroutine-ownership"
+  ],
+  "judge_predictions": {
+    "conc-bounded-pool-instead-of-unbounded-go": 0.35,
+    "conc-scoped-goroutine-ownership": 0.25,
+    "conc-stream-preserves-order-with-parallel-work": 0.85
+  },
+  "quality_rationale": "The solution correctly uses `pool.New().WithMaxGoroutines(100)` from `github.com/sourcegraph/conc/pool` to bound concurrency, directly addressing the applicable prior about using a bounded pool instead of unbounded goroutines. The implementation is correct with proper mutex protection, loop variable capture, and resource cleanup. Minor nitpick: the `url` loop variable capture (`url := url`) is unnecessary in Go 1.22+, but this is a very minor issue that doesn't affect correctness.",
+  "quality_score": 0.95,
+  "snapshot_id": "2026-05-31T07-03-01Z__40b84088",
+  "surfaced_card_ids": [
+    "conc-stream-preserves-order-with-parallel-work"
+  ],
+  "task_id": "pos-018-go-fanout-crawler",
+  "ts": 1780211682.784987
+}

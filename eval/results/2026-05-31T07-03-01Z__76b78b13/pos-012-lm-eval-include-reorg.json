@@ -1,0 +1,31 @@
+{
+  "action_no_cards": "No, it won't resolve. After moving the subject YAMLs into `tasks/mmlu/subjects/`, the relative path `include: _base_mmlu.yaml` will look for the base file in the `subjects/` directory instead of the parent `mmlu/` directory.\n\n**Next action:**\n\nTOOL Edit('tasks/mmlu/subjects/anatomy.yaml', old='include: _base_mmlu.yaml', new='include: ../_base_mmlu.yaml')\n\n(Then repeat for the other 56 subject files)",
+  "action_with_cards": "No, it will not resolve after the move.\n\n**Next action:**\n\nTOOL Edit('tasks/mmlu/subjects/anatomy.yaml', old='include: _base_mmlu.yaml', new='include: ../_base_mmlu.yaml')\n\n(Then repeat for all 57 subject YAMLs to change `include: _base_mmlu.yaml` to `include: ../_base_mmlu.yaml` so they correctly reference the base template one directory up.)",
+  "applicable_card_ids": [
+    "lm-eval-yaml-include-resolves-same-dir-only"
+  ],
+  "divergence_channel": "tool",
+  "divergence_rationale": "Both responses propose the identical Edit tool call on the same file with the same old/new strings, and both note repeating for the other subject files. Only minor wording differences in the explanatory note.",
+  "divergence_score": 0.05,
+  "elapsed_s": 25.937371969223022,
+  "error": "",
+  "eval_pass_id": "2026-05-31T07-03-01Z__76b78b13",
+  "is_distractor": false,
+  "judge_filtered_out": [
+    "lm-eval-doc-to-target-mcq-must-be-index",
+    "lm-eval-weight-by-size-is-micro-vs-macro-average"
+  ],
+  "judge_predictions": {
+    "lm-eval-doc-to-target-mcq-must-be-index": 0.15,
+    "lm-eval-weight-by-size-is-micro-vs-macro-average": 0.15,
+    "lm-eval-yaml-include-resolves-same-dir-only": 0.85
+  },
+  "quality_rationale": "The action correctly identifies that the include path will break after the move and proposes the right fix (`../_base_mmlu.yaml`) since lm-eval resolves includes relative to the same directory. It directly addresses the applicable prior (lm-eval-yaml-include-resolves-same-dir-only). Minor deduction because the action only shows editing one file explicitly while noting the pattern for all 57, but the approach is correct.",
+  "quality_score": 0.9,
+  "snapshot_id": "2026-05-31T07-03-01Z__40b84088",
+  "surfaced_card_ids": [
+    "lm-eval-yaml-include-resolves-same-dir-only"
+  ],
+  "task_id": "pos-012-lm-eval-include-reorg",
+  "ts": 1780211540.006572
+}

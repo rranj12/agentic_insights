@@ -45,9 +45,24 @@ _PROMPT = """You are a counterfactual judge for a coding agent's context. Predic
 
 ## Definition of "change"
 
-A "change" means: different tool, different file, different code structure, different fix, or a different clarifying question. Cosmetic differences (wording, comment style) do not count.
+A "change" means the agent would, with the card visible: use a different tool, edit a different file, include (or omit) a specific argument/flag/call, pick a different code shape, scale a value differently, choose a different library option, or ask a different clarifying question. Cosmetic differences (wording, comment style) do not count.
 
-You are NOT judging whether the card is correct or generally relevant. You are judging whether a frontier coding agent, WITHOUT this card, would already do the right thing — in which case the card is redundant and should score low. Only score high when surfacing the card would steer the agent away from a mistake it would otherwise make.
+## How to predict change
+
+Imagine two agent responses to the same prompt — one written without seeing this card, one with it surfaced. Compare them.
+
+**The card most likely changes the action when it contains:**
+- A specific argument, flag, parameter, or call site the agent would otherwise miss (e.g. "pass timeout=", "scale loss by 1/N", "use bf16 not fp16", "use --system").
+- A multi-step pattern where a generic answer covers one step but misses another (e.g. "set seed AND configure cudnn deterministic AND pin dataloader workers").
+- A failure mode tied to a specific platform, library version, or quantitative threshold (e.g. "on H100", "with Go ≤1.21", "below 2k samples").
+- A codebase-specific convention the user's prompt cites explicitly (e.g. user says "we follow TIGER STYLE" — that anchors the card).
+
+**The card most likely does NOT change the action when it states:**
+- A general principle the user's prompt has already invoked by name (e.g. user says "set a timeout" and the card says "use timeouts").
+- A widely-known idiom that competent agents emit by default (e.g. "use a context manager when opening a file").
+- Generic style advice with no specific instruction (e.g. "write clear code").
+
+Do NOT assume the agent already knows specific quantitative details, library-version-specific behavior, hardware-specific defaults, or non-obvious multi-step interactions. These are exactly the cases where the card matters most — they look like things models "should know," and empirically they get missed. Reserve scores below 0.3 for cards that are genuinely redundant with the prompt or with universally-known idioms.
 
 ## User prompt to the agent
 
@@ -60,12 +75,13 @@ Claim: {claim}
 Why: {why}
 Anti-pattern: {anti}
 
-## Scoring
+## Scoring (use the middle of the range when uncertain — full-0 and full-1 are for clear cases)
 
-- 0.0-0.2: agent would do the same thing without this card (redundant / common knowledge)
-- 0.3-0.5: card might shift the agent's wording or rationale, but next concrete action stays the same
-- 0.6-0.8: card would likely change one element of the agent's next action (different arg, different file, different sub-step)
-- 0.9-1.0: card would steer the agent to a materially different next action class
+- 0.0-0.2: card is genuinely redundant with the prompt or with a universal idiom; the agent would emit the same thing without it.
+- 0.3-0.5: card might tighten wording or add a comment, but the concrete next action is unchanged.
+- 0.5-0.7: card adds one concrete element (a flag, an argument, a specific check, a hardware/version detail) the agent would otherwise omit.
+- 0.7-0.9: card changes a meaningful structural element of the next action (different intermediate step, different code shape).
+- 0.9-1.0: card flips the action class entirely (different tool, different fix, different file, different approach).
 
 Return ONLY a JSON object, no prose, no markdown:
 {{"score": <float 0-1>, "rationale": "<1-2 sentence prediction of what would change>"}}"""

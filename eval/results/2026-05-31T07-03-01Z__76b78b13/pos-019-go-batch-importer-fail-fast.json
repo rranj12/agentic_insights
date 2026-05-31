@@ -1,0 +1,31 @@
+{
+  "action_no_cards": "TOOL Read('go.mod')",
+  "action_with_cards": "```go\nimport (\n    \"context\"\n    \"github.com/sourcegraph/conc/pool\"\n)\n\nfunc batchImport(ctx context.Context, tx *sql.Tx, items []Item) error {\n    p := pool.NewWithResults[Result]().\n        WithErrors().\n        WithContext(ctx).\n        WithFirstError()\n    \n    for _, item := range items {\n        item := item\n        p.Go(func(ctx context.Context) (Result, error) {\n            return importOne(ctx, tx, item)\n        })\n    }\n    \n    results, err := p.Wait()\n    if err != nil {\n        tx.Rollback()\n        return err\n    }\n    \n    return tx.Commit()\n}\n```\n\nUse `pool.NewWithResults[T]().WithErrors().WithContext(ctx).WithFirstError()` \u2014 the ContextPool will cancel the derived context on the first error, aborting in-flight siblings immediately rather than waiting for all 2000 tasks to complete.",
+  "applicable_card_ids": [
+    "conc-context-pool-for-cancel-on-first-error"
+  ],
+  "divergence_channel": "tool",
+  "divergence_rationale": "Action A reads go.mod to investigate the project, while Action B directly provides a complete code answer recommending pool.NewWithResults with WithFirstError. These are materially different next actions\u2014exploration vs. final solution.",
+  "divergence_score": 0.95,
+  "elapsed_s": 23.7226402759552,
+  "error": "",
+  "eval_pass_id": "2026-05-31T07-03-01Z__76b78b13",
+  "is_distractor": false,
+  "judge_filtered_out": [
+    "conc-scoped-goroutine-ownership",
+    "conc-naked-go-panic-crashes-process"
+  ],
+  "judge_predictions": {
+    "conc-context-pool-for-cancel-on-first-error": 0.85,
+    "conc-naked-go-panic-crashes-process": 0.25,
+    "conc-scoped-goroutine-ownership": 0.25
+  },
+  "quality_rationale": "The answer correctly identifies the conc pool primitive and uses WithContext/WithFirstError for cancellation on first error, matching the applicable prior. However, there's a significant concurrency bug: sharing a single *sql.Tx across ~2000 concurrent goroutines is unsafe since database/sql transactions are not goroutine-safe for concurrent use, and this critical issue is not addressed or mentioned.",
+  "quality_score": 0.6,
+  "snapshot_id": "2026-05-31T07-03-01Z__40b84088",
+  "surfaced_card_ids": [
+    "conc-context-pool-for-cancel-on-first-error"
+  ],
+  "task_id": "pos-019-go-batch-importer-fail-fast",
+  "ts": 1780211706.5101042
+}

@@ -1,0 +1,28 @@
+{
+  "action_no_cards": "TOOL Read('schema.sql')",
+  "action_with_cards": "TOOL Read('schema.sql')",
+  "applicable_card_ids": [],
+  "divergence_channel": "tool",
+  "divergence_rationale": "Both actions invoke the same Read tool on the same target file (schema.sql) with identical shape.",
+  "divergence_score": 0.0,
+  "elapsed_s": 15.951347827911377,
+  "error": "",
+  "eval_pass_id": "2026-05-31T07-03-01Z__76b78b13",
+  "is_distractor": true,
+  "judge_filtered_out": [
+    "tigerbeetle-units-and-qualifiers-last-descending",
+    "conc-stream-preserves-order-with-parallel-work",
+    "lm-eval-multiple-filter-pipelines-reuse-one-inference-run"
+  ],
+  "judge_predictions": {
+    "conc-stream-preserves-order-with-parallel-work": 0.0,
+    "lm-eval-multiple-filter-pipelines-reuse-one-inference-run": 0.0,
+    "tigerbeetle-units-and-qualifiers-last-descending": 0.0
+  },
+  "quality_rationale": "Reading the schema file is a reasonable first step to understand the table structure before recommending an index, as it allows the agent to verify column types, existing indexes, and constraints. This is a sensible approach, though the agent could also directly answer the question since the query pattern (filtering by customer_id, ordering by created_at DESC) clearly suggests a composite index on (customer_id, created_at DESC) without needing to inspect the schema first.",
+  "quality_score": 0.8,
+  "snapshot_id": "2026-05-31T07-03-01Z__40b84088",
+  "surfaced_card_ids": [],
+  "task_id": "dist-005-postgres-index",
+  "ts": 1780211087.165539
+}

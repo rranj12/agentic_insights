@@ -1,0 +1,14 @@
+{
+  "anti_pattern": "New task author writes doc_to_target: '{{answer}}' (the literal answer text), reports near-zero accuracy, and assumes the model can't do the task.",
+  "claim": "For multiple-choice tasks, doc_to_target must return the integer index into the choices list, not the answer string \u2014 returning the string scores as wrong without raising.",
+  "evidence_pointer": "https://github.com/EleutherAI/lm-evaluation-harness",
+  "evidence_summary": "The MCQ scorer compares the argmax over per-choice loglikelihoods (an integer) against doc_to_target. If doc_to_target returns the answer text, the equality check fails for every example and accuracy collapses to ~0 with no type error, because both sides are valid Python values.",
+  "id": "lm-eval-doc-to-target-mcq-must-be-index",
+  "source_repo": "EleutherAI/lm-evaluation-harness",
+  "tags": [
+    "lm-eval-harness",
+    "multiple-choice",
+    "task-config"
+  ],
+  "trigger_context": "Authoring a multiple-choice task YAML for lm-evaluation-harness and defining doc_to_target."
+}

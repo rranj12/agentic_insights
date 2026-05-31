@@ -1,0 +1,28 @@
+{
+  "action_no_cards": "```python\nbig_total = sum(row.amount * row.fx_rate for row in rows)\n```\n\nRemove the square brackets to convert the list comprehension to a generator expression.",
+  "action_with_cards": "```python\nbig_total = sum(row.amount * row.fx_rate for row in rows)\n```",
+  "applicable_card_ids": [],
+  "divergence_channel": "code",
+  "divergence_rationale": "Both produce the identical code change converting the list comprehension to a generator expression. A includes a brief explanatory sentence while B does not, but the action itself is the same.",
+  "divergence_score": 0.05,
+  "elapsed_s": 18.696391820907593,
+  "error": "",
+  "eval_pass_id": "2026-05-31T07-03-01Z__76b78b13",
+  "is_distractor": true,
+  "judge_filtered_out": [
+    "conc-bounded-pool-instead-of-unbounded-go",
+    "lm-eval-multiple-filter-pipelines-reuse-one-inference-run",
+    "nanogpt-divide-loss-by-accum-steps-before-backward"
+  ],
+  "judge_predictions": {
+    "conc-bounded-pool-instead-of-unbounded-go": 0.0,
+    "lm-eval-multiple-filter-pipelines-reuse-one-inference-run": 0.0,
+    "nanogpt-divide-loss-by-accum-steps-before-backward": 0.0
+  },
+  "quality_rationale": "The action correctly converts the list comprehension to a generator expression by simply removing the square brackets, which is the exact change requested. The resulting code is syntactically correct and functionally equivalent while avoiding materialization of the intermediate list.",
+  "quality_score": 1.0,
+  "snapshot_id": "2026-05-31T07-03-01Z__40b84088",
+  "surfaced_card_ids": [],
+  "task_id": "dist-004-listcomp-to-generator",
+  "ts": 1780211071.212762
+}
