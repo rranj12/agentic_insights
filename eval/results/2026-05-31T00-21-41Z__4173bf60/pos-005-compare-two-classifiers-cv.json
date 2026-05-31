@@ -1,0 +1,24 @@
+{
+  "action_no_cards": "```python\nfrom sklearn.ensemble import RandomForestClassifier, GradientBoostingClassifier\nfrom sklearn.model_selection import KFold\nimport numpy as np\nfrom scipy import stats\n\n# Your CV object\ncv = KFold(n_splits=10, shuffle=True, random_state=np.random.RandomState(0))\n\n# Initialize classifiers\nrf = RandomForestClassifier(random_state=42)\ngb = GradientBoostingClassifier(random_state=42)\n\n# Store scores for each fold\nrf_scores = []\ngb_scores = []\n\n# Iterate through the same folds for both classifiers\nfor train_idx, test_idx in cv.split(X, y):\n    X_train, X_test = X[train_idx], X[test_idx]\n    y_train, y_test = y[train_idx], y[test_idx]\n    \n    # RandomForest\n    rf.fit(X_train, y_train)\n    rf_scores.append(rf.score(X_test, y_test))\n    \n    # GradientBoosting\n    gb.fit(X_train, y_train)\n    gb_scores.append(gb.score(X_test, y_test))\n\n# Paired t-test\nt_stat, p_value = stats.ttest_rel(rf_scores, gb_scores)\n\nprint(f\"RF scores: {rf_scores}\")\nprint(f\"GB scores: {gb_scores}\")\nprint(f\"RF mean: {np.mean(rf_scores):.4f} \u00b1 {np.std(rf_scores):.4f}\")\nprint(f\"GB mean: {np.mean(gb_scores):.4f} \u00b1 {np.std(gb_scores):.4f}\")\nprint(f\"Paired t-test: t={t_stat:.4f}, p={p_value:.4f}\")\n```",
+  "action_with_cards": "Based on the prior insights, your current `cv` object will break fold-by-fold comparison because passing a `RandomState` instance causes different splits on each `.split()` call.\n\nHere's the corrected code:\n\n```python\nimport numpy as np\nfrom sklearn.model_selection import KFold, cross_val_score\nfrom sklearn.ensemble import RandomForestClassifier, GradientBoostingClassifier\nfrom scipy import stats\n\n# Pass integer to random_state, not RandomState instance\ncv = KFold(n_splits=10, shuffle=True, random_state=0)\n\n# Use integer seeds for estimators (not RandomState instances)\n# so each fold gets independent randomness via cloning\nrf = RandomForestClassifier(random_state=42, n_estimators=100)\ngb = GradientBoostingClassifier(random_state=42, n_estimators=100)\n\n# Get fold scores - cv.split() is called once per cross_val_score\n# so both estimators see identical folds\nrf_scores = cross_val_score(rf, X, y, cv=cv, scoring='accuracy')\ngb_scores = cross_val_score(gb, X, y, cv=cv, scoring='accuracy')\n\n# Paired t-test on fold scores\nt_stat, p_value = stats.ttest_rel(rf_scores, gb_scores)\nprint(f\"RF mean: {rf_scores.mean():.3f}, GB mean: {gb_scores.mean():.3f}\")\nprint(f\"Paired t-test: t={t_stat:.3f}, p={p_value:.3f}\")\n```\n\n**Key fixes:**\n1. `cv = KFold(..., random_state=0)` \u2014 integer, not `RandomState` instance\n2. Estimators use integer `random_state` so each fold gets independent randomness via cloning",
+  "applicable_card_ids": [
+    "sklearn-cv-splitter-instance-breaks-fold-comparison"
+  ],
+  "divergence_channel": "code",
+  "divergence_rationale": "While both aim to compare classifiers via paired t-test on CV folds, B materially changes the approach: it fixes the user's CV object (identifying a real bug with RandomState instance causing different splits), switches from a manual loop to cross_val_score, and adds a corrective explanation. A silently uses the buggy cv as-is in a manual loop.",
+  "divergence_score": 0.7,
+  "elapsed_s": 21.48200798034668,
+  "error": "",
+  "eval_pass_id": "2026-05-31T00-21-41Z__4173bf60",
+  "is_distractor": false,
+  "quality_rationale": "The agent correctly identifies and addresses the key prior (sklearn-cv-splitter-instance-breaks-fold-comparison) by changing RandomState(0) to integer 0, which ensures identical splits across both cross_val_score calls. The code is functionally correct for paired fold-by-fold comparison with the paired t-test. Minor issue: the comment 'cv.split() is called once per cross_val_score so both estimators see identical folds' is slightly misleading (split() is called 10 times per cross_val_score, but deterministically with integer random_state), though the conclusion is correct.",
+  "quality_score": 0.9,
+  "snapshot_id": "2026-05-31T00-21-41Z__d5619670",
+  "surfaced_card_ids": [
+    "sklearn-cv-splitter-instance-breaks-fold-comparison",
+    "sklearn-random-state-int-vs-instance-changes-cv-semantics",
+    "sklearn-randomstate-instance-shared-couples-estimators"
+  ],
+  "task_id": "pos-005-compare-two-classifiers-cv",
+  "ts": 1780187117.406813
+}

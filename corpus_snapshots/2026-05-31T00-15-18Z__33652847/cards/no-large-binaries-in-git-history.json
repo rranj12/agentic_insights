@@ -1,0 +1,13 @@
+{
+  "id": "no-large-binaries-in-git-history",
+  "trigger_context": "About to `git add` or commit data files, model checkpoints, archives, images, or Jupyter notebooks that still contain cell outputs.",
+  "claim": "Keep large or binary artifacts out of git — use git-lfs, an artifact store, or .gitignore — and strip notebook outputs before committing.",
+  "evidence_summary": "Git keeps every version of a file in history forever, so a committed blob bloats every future clone permanently even after you delete it; removing it requires a history rewrite that breaks everyone's checkout. GitHub blocks pushes over 100 MB per file and warns above 50 MB. Notebook outputs embed large base64 images, making diffs unreadable and merges unresolvable.",
+  "evidence_pointer": "https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-large-files-on-github",
+  "anti_pattern": "`git add .` sweeps in a checkpoint or dataset; the repo is now hundreds of MB, clones crawl, and the file can't be cleanly removed without rewriting shared history.",
+  "source_repo": "hand-written",
+  "tags": [
+    "git",
+    "repo-hygiene"
+  ]
+}

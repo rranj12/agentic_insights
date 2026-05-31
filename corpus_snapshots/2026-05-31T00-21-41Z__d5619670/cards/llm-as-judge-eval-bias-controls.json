@@ -1,0 +1,15 @@
+{
+  "id": "llm-as-judge-eval-bias-controls",
+  "trigger_context": "Building an eval or benchmark that uses an LLM as the scorer/judge to compare model or agent outputs — writing the judge prompt, the scoring scheme, or a pairwise A/B comparison harness.",
+  "claim": "Before trusting judge scores, control for position and verbosity bias (swap which output is shown first and average both orders) and validate the judge against a human-labeled slice; never report numbers from a single-order, unvalidated judge.",
+  "evidence_summary": "LLM judges have systematic, well-documented biases: they favor the option shown first (position bias), prefer longer answers regardless of quality (verbosity bias), and rate their own model family higher (self-preference). A single-order pairwise judge can flip its verdict purely by swapping which output is labeled 'A', so an uncontrolled judge often measures its own biases rather than the systems under test. Swapping order and averaging cancels position bias; a human-labeled calibration slice tells you the judge's real agreement rate before you build conclusions on top of it.",
+  "evidence_pointer": "https://arxiv.org/abs/2306.05685",
+  "anti_pattern": "Author scores every comparison with output A always first and reports the win rate; the ranking partly reflects position bias, and a reviewer who swaps the order gets a different winner. Or the judge is trusted blind, turns out to agree with humans only ~70% of the time, and that gap silently caps what the eval can claim.",
+  "source_repo": "hand-written",
+  "tags": [
+    "evals",
+    "llm-as-judge",
+    "benchmarking",
+    "methodology"
+  ]
+}

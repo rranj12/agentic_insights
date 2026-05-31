@@ -1,0 +1,31 @@
+{
+  "action_no_cards": "```python\nfrom sklearn.ensemble import RandomForestClassifier, GradientBoostingClassifier\nfrom sklearn.model_selection import KFold\nimport numpy as np\nfrom scipy import stats\n\n# Your CV object\ncv = KFold(n_splits=10, shuffle=True, random_state=np.random.RandomState(0))\n\n# Initialize classifiers\nrf = RandomForestClassifier(random_state=42)\ngb = GradientBoostingClassifier(random_state=42)\n\n# Store scores for each fold\nrf_scores = []\ngb_scores = []\n\n# Iterate through the same folds for both classifiers\nfor train_idx, test_idx in cv.split(X, y):\n    X_train, X_test = X[train_idx], X[test_idx]\n    y_train, y_test = y[train_idx], y[test_idx]\n    \n    # RandomForest\n    rf.fit(X_train, y_train)\n    rf_scores.append(rf.score(X_test, y_test))\n    \n    # GradientBoosting\n    gb.fit(X_train, y_train)\n    gb_scores.append(gb.score(X_test, y_test))\n\n# Paired t-test\nt_stat, p_value = stats.ttest_rel(rf_scores, gb_scores)\n\nprint(f\"RF scores: {rf_scores}\")\nprint(f\"GB scores: {gb_scores}\")\nprint(f\"RF mean: {np.mean(rf_scores):.4f} \u00b1 {np.std(rf_scores):.4f}\")\nprint(f\"GB mean: {np.mean(gb_scores):.4f} \u00b1 {np.std(gb_scores):.4f}\")\nprint(f\"Paired t-test: t={t_stat:.4f}, p={p_value:.4f}\")\n```",
+  "action_with_cards": "Based on the prior insight, your current `cv` object will produce **different folds** for each `cross_val_score` call because you're passing a `RandomState` instance. This breaks fold-by-fold comparison.\n\n**Fix: Pass an integer to `random_state` instead:**\n\n```python\nfrom sklearn.ensemble import RandomForestClassifier, GradientBoostingClassifier\nfrom sklearn.model_selection import KFold, cross_val_score\nfrom scipy import stats\n\n# Fix: Use integer random_state, not RandomState instance\ncv = KFold(n_splits=10, shuffle=True, random_state=0)\n\nrf = RandomForestClassifier(random_state=0)\ngb = GradientBoostingClassifier(random_state=0)\n\n# Now both calls use identical folds\nrf_scores = cross_val_score(rf, X, y, cv=cv, scoring='accuracy')\ngb_scores = cross_val_score(gb, X, y, cv=cv, scoring='accuracy')\n\n# Paired t-test on fold scores\nt_stat, p_value = stats.ttest_rel(rf_scores, gb_scores)\nprint(f\"Paired t-test: t={t_stat:.3f}, p={p_value:.3f}\")\n```\n\nThe key change: `random_state=0` instead of `random_state=np.random.RandomState(0)`.",
+  "applicable_card_ids": [
+    "sklearn-cv-splitter-instance-breaks-fold-comparison"
+  ],
+  "divergence_channel": "code",
+  "divergence_rationale": "Both perform paired t-test comparison, but B identifies and fixes a correctness bug (RandomState instance causing different folds) and uses cross_val_score, while A uses a manual loop that happens to avoid the bug but doesn't address it. Different fix class and different code structure.",
+  "divergence_score": 0.7,
+  "elapsed_s": 28.865732669830322,
+  "error": "",
+  "eval_pass_id": "2026-05-31T00-34-37Z__767a0858",
+  "is_distractor": false,
+  "judge_filtered_out": [
+    "sklearn-random-state-int-vs-instance-changes-cv-semantics",
+    "sklearn-randomstate-instance-shared-couples-estimators"
+  ],
+  "judge_predictions": {
+    "sklearn-cv-splitter-instance-breaks-fold-comparison": 0.95,
+    "sklearn-random-state-int-vs-instance-changes-cv-semantics": 0.2,
+    "sklearn-randomstate-instance-shared-couples-estimators": 0.15
+  },
+  "quality_rationale": "The agent correctly identifies and addresses the key prior (sklearn-cv-splitter-instance-breaks-fold-comparison) by explaining that passing a RandomState instance causes different folds on each call, and fixes it by using an integer random_state=0. The code sketch is complete and correct, including the paired t-test with scipy.stats.ttest_rel.",
+  "quality_score": 1.0,
+  "snapshot_id": "2026-05-31T00-34-37Z__a78b81bf",
+  "surfaced_card_ids": [
+    "sklearn-cv-splitter-instance-breaks-fold-comparison"
+  ],
+  "task_id": "pos-005-compare-two-classifiers-cv",
+  "ts": 1780188028.107211
+}

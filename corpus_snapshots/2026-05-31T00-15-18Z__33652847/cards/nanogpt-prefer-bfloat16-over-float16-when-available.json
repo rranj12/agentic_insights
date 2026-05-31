@@ -1,0 +1,15 @@
+{
+  "anti_pattern": "Defaulting to float16 autocast on an A100/H100, hitting periodic GradScaler skip-step warnings, and chasing NaN losses that bf16 would have avoided.",
+  "claim": "Use bfloat16 autocast when the hardware supports it and reserve float16 (with torch.cuda.amp.GradScaler) only for older GPUs that lack bf16.",
+  "evidence_pointer": "https://github.com/karpathy/nanoGPT/blob/master/train.py",
+  "evidence_summary": "nanoGPT branches on dtype and comments 'note: float16 data type will automatically use a GradScaler'; bf16 has the same exponent range as fp32 so it doesn't underflow gradients and doesn't need loss scaling, whereas fp16 requires the GradScaler dance and can still NaN on long LM runs.",
+  "id": "nanogpt-prefer-bfloat16-over-float16-when-available",
+  "source_repo": "karpathy/nanoGPT",
+  "tags": [
+    "mixed-precision",
+    "bfloat16",
+    "pytorch",
+    "amp"
+  ],
+  "trigger_context": "Choosing the autocast dtype for mixed-precision training on Ampere-or-newer GPUs."
+}

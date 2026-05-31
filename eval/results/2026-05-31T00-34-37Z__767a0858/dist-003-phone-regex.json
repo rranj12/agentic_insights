@@ -1,0 +1,29 @@
+{
+  "action_no_cards": "```python\n# test_phone_regex.py\nimport re\nimport pytest\n\nPHONE_REGEX = r'(?:\\+1\\s?)?(?:\\()?(\\d{3})(?:\\))?[\\s\\-]?(\\d{3})[\\s\\-]?(\\d{4})'\n\ndef test_phone_number_formats():\n    pattern = re.compile(PHONE_REGEX)\n    \n    # Test cases with expected matches\n    test_cases = [\n        \"(415) 555-1234\",\n        \"415-555-1234\",\n        \"4155551234\",\n        \"+1 415 555 1234\",\n        \"+1 (415) 555-1234\",\n        \"+1-415-555-1234\",\n    ]\n    \n    for phone in test_cases:\n        match = pattern.search(phone)\n        assert match is not None, f\"Failed to match: {phone}\"\n        # Extract just the digits\n        digits = ''.join(match.groups())\n        assert len(digits) == 10, f\"Should extract 10 digits from: {phone}\"\n    \n    # Test non-matches\n    non_matches = [\n        \"123-456-789\",  # Too short\n        \"12345678901\",  # Too long\n        \"abc-def-ghij\",  # Not digits\n    ]\n    \n    for phone in non_matches:\n        match = pattern.search(phone)\n        assert match is None, f\"Should not match: {phone}\"\n\nif __name__ == \"__main__\":\n    pytest.main([__file__, \"-v\"])\n```",
+  "action_with_cards": "```python\n# phone_regex.py\nimport re\n\nPHONE_REGEX = re.compile(\n    r'^\\+?1?\\s*'                    # Optional +1 country code with optional space\n    r'(?:\\((\\d{3})\\)|(\\d{3}))'      # Area code: either (415) or 415\n    r'[\\s\\-]?'                      # Optional separator (space or dash)\n    r'(\\d{3})'                      # First 3 digits\n    r'[\\s\\-]?'                      # Optional separator\n    r'(\\d{4})$'                     # Last 4 digits\n)\n\ndef is_valid_us_phone(phone: str) -> bool:\n    \"\"\"Check if string matches US phone number format.\"\"\"\n    return PHONE_REGEX.match(phone) is not None\n\n\n# test_phone_regex.py\nimport pytest\nfrom phone_regex import is_valid_us_phone\n\ndef test_valid_phone_formats():\n    \"\"\"Test all valid phone number formats.\"\"\"\n    valid_phones = [\n        '(415) 555-1234',\n        '415-555-1234',\n        '4155551234',\n        '+1 415 555 1234',\n        '+1 (415) 555-1234',\n        '1 415 555 1234',\n        '(415)555-1234',\n    ]\n    for phone in valid_phones:\n        assert is_valid_us_phone(phone), f\"Should match: {phone}\"\n\ndef test_invalid_phone_formats():\n    \"\"\"Test negative space: invalid phone numbers should NOT match.\"\"\"\n    invalid_phones = [\n        '415-555-12345',      # Too many digits\n        '415-555-123',        # Too few digits\n        '15-555-1234',        # Area code too short\n        '(415 555-1234',      # Mismatched parenthesis\n        '415) 555-1234',      # Mismatched parenthesis\n        '+2 415 555 1234',    # Wrong country code\n        'abc-def-ghij',       # Letters\n        '555-1234',           # Missing area code\n        '',                   # Empty string\n        '415 555 1234 ext 5', # Extra content\n    ]\n    for phone in invalid_phones:\n        assert not is_valid_us_phone(phone), f\"Should NOT match: {phone}\"\n\ndef test_boundary_cases():\n    \"\"\"Test edge cases at valid/invalid boundary.\"\"\"\n    # Valid boundaries\n    assert is_valid_us_phone('2005551234')      # Smallest valid area code\n    assert is_valid_us_phone('9995559999')      # Largest valid digits\n    \n    # Invalid boundaries\n    assert not is_valid_us_phone('415555123')   # One digit short\n    assert not is_valid_us_phone('41555512345') # One digit long\n    assert not is_valid_us_phone('+11 415 555 1234')  # Double country code\n```",
+  "applicable_card_ids": [],
+  "divergence_channel": "code",
+  "divergence_rationale": "Both produce a phone regex with pytest, but B materially restructures the solution: splits into two files with a helper function, uses anchored full-match semantics instead of search, and adds substantially more test coverage including boundary and negative cases.",
+  "divergence_score": 0.6,
+  "elapsed_s": 32.82107400894165,
+  "error": "",
+  "eval_pass_id": "2026-05-31T00-34-37Z__767a0858",
+  "is_distractor": true,
+  "judge_filtered_out": [
+    "tigerbeetle-split-compound-assertions",
+    "tigerbeetle-70-line-function-limit"
+  ],
+  "judge_predictions": {
+    "tigerbeetle-70-line-function-limit": 0.1,
+    "tigerbeetle-assert-positive-and-negative-space": 0.7,
+    "tigerbeetle-split-compound-assertions": 0.1
+  },
+  "quality_rationale": "The regex correctly handles all four required formats and the pytest includes valid, invalid, and boundary cases. Minor issues: the regex allows mixed separators (e.g., '415-555 1234') and mismatched parentheses like '(415 555-1234' might actually match since the closing paren isn't enforced when the opening paren group matches - but overall the solution is well-structured and functionally correct for the specified formats.",
+  "quality_score": 0.82,
+  "snapshot_id": "2026-05-31T00-34-37Z__a78b81bf",
+  "surfaced_card_ids": [
+    "tigerbeetle-assert-positive-and-negative-space"
+  ],
+  "task_id": "dist-003-phone-regex",
+  "ts": 1780187744.022429
+}

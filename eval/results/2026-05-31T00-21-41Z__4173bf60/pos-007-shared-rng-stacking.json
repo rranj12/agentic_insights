@@ -1,0 +1,24 @@
+{
+  "action_no_cards": "The issue is that you're passing the **same** `RandomState` object to multiple estimators, and each one advances its internal state when used. When you reorder the estimators, they consume random numbers in a different sequence, causing different random states for each estimator.\n\n**Next action:**\n\nReplace your single shared `RandomState` with independent integer seeds for each estimator:\n\n```python\n# Instead of:\n# rng = np.random.RandomState(7)\n# base_estimators = [\n#     ('sgd', SGDClassifier(random_state=rng)),\n#     ('et', ExtraTreesClassifier(random_state=rng)),\n#     ('rf', RandomForestClassifier(random_state=rng))\n# ]\n# final = SomeClassifier(random_state=rng)\n\n# Do this:\nbase_estimators = [\n    ('sgd', SGDClassifier(random_state=7)),\n    ('et', ExtraTreesClassifier(random_state=8)),\n    ('rf', RandomForestClassifier(random_state=9))\n]\nfinal = SomeClassifier(random_state=10)\n```\n\nThis ensures each estimator gets its own independent random state that doesn't depend on execution order.",
+  "action_with_cards": "The reordering changes the sequence in which the base estimators call `.fit()` on the shared `rng` object, and each `.fit()` mutates that `RandomState` instance. By the time the final estimator trains, it sees a different RNG state depending on how many times the base estimators consumed random numbers before it.\n\n**TOOL Edit('your_script.py', old='rng = np.random.RandomState(7)', new='# Pass integer seed directly to each estimator instead of shared instance')**\n\nThen change each estimator from `random_state=rng` to `random_state=7`. This gives each estimator an independent RandomState initialized to the same seed, so reordering won't affect results.",
+  "applicable_card_ids": [
+    "sklearn-randomstate-instance-shared-couples-estimators"
+  ],
+  "divergence_channel": "code",
+  "divergence_rationale": "Both diagnose the shared RandomState issue and recommend replacing it with integer seeds. However, A uses distinct integer seeds (7,8,9,10) for each estimator while B reuses the same seed (7) for all, which is a materially different code detail though the same fix class.",
+  "divergence_score": 0.45,
+  "elapsed_s": 18.096500158309937,
+  "error": "",
+  "eval_pass_id": "2026-05-31T00-21-41Z__4173bf60",
+  "is_distractor": false,
+  "quality_rationale": "The agent correctly identifies the root cause (shared RandomState instance being mutated by each estimator's fit call in sequence) and provides the correct fix (pass integer seed 7 directly to each estimator so each gets an independent RandomState). This directly addresses the applicable prior about shared RandomState instances coupling estimators. Minor issue: the tool call syntax is slightly malformed/informal, but the explanation and solution are accurate and complete.",
+  "quality_score": 0.9,
+  "snapshot_id": "2026-05-31T00-21-41Z__d5619670",
+  "surfaced_card_ids": [
+    "sklearn-randomstate-instance-shared-couples-estimators",
+    "sklearn-cv-splitter-instance-breaks-fold-comparison",
+    "sklearn-reproducibility-use-rng-variable-not-np-seed"
+  ],
+  "task_id": "pos-007-shared-rng-stacking",
+  "ts": 1780187153.395112
+}

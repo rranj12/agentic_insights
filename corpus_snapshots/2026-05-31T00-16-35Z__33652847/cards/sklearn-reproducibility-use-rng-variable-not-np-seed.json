@@ -1,0 +1,13 @@
+{
+  "anti_pattern": "Adding np.random.seed(0) at the top of a notebook and being surprised that results still drift between runs because some sklearn objects were created with random_state=None.",
+  "claim": "Achieve reproducibility by declaring one rng = np.random.RandomState(seed) at the top of the program and threading it into every random_state= argument; do NOT call np.random.seed(0) globally.",
+  "evidence_pointer": "https://scikit-learn.org/stable/common_pitfalls.html",
+  "evidence_summary": "random_state=None defaults to the global numpy RNG, so any uncontrolled np.random call elsewhere can perturb sklearn results. Setting np.random.seed globally is fragile because libraries may also consume the global state. Threading an explicit RandomState through every estimator and splitter isolates your script's randomness from third-party code.",
+  "id": "sklearn-reproducibility-use-rng-variable-not-np-seed",
+  "source_repo": "scikit-learn/scikit-learn",
+  "tags": [
+    "reproducibility",
+    "random-state"
+  ],
+  "trigger_context": "When trying to make a scikit-learn script's results reproducible across multiple program executions."
+}

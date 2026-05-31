@@ -1,0 +1,15 @@
+{
+  "anti_pattern": "Trying to smoke-test a GPT recipe on a laptop by only lowering batch_size to 1 while keeping block_size=1024 and dropout=0.1, then concluding the code is broken because iterations take minutes and loss barely moves.",
+  "claim": "When running the toy/debug config, shrink block_size (context), batch_size, n_layer/n_head/n_embd, AND set dropout=0.0 rather than only shrinking batch size.",
+  "evidence_pointer": "https://github.com/karpathy/nanoGPT",
+  "evidence_summary": "nanoGPT's Shakespeare-on-MacBook recipe uses block_size=64, batch_size=12, and explicitly eases regularization with --dropout=0.0; dropout is counterproductive on tiny models where the bottleneck is capacity, not overfitting, and a large block_size dominates attention cost on CPU even at batch_size=1.",
+  "id": "nanogpt-dial-down-block-size-and-dropout-on-cpu-or-mac",
+  "source_repo": "karpathy/nanoGPT",
+  "tags": [
+    "debugging",
+    "small-scale",
+    "transformer",
+    "dropout"
+  ],
+  "trigger_context": "Running a transformer training script as a smoke test on CPU, MacBook MPS, or a tiny GPU."
+}

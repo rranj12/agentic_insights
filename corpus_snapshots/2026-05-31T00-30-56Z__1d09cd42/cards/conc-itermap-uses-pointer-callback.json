@@ -1,0 +1,15 @@
+{
+  "anti_pattern": "Developer writes iter.Map(users, func(u User) string { return u.Name }) expecting a value receiver, gets a compile error, then 'fixes' it as func(u *User) string { u.Name = strings.ToLower(u.Name); return u.Name } and silently mutates the caller's slice.",
+  "claim": "The mapper signature is func(*T) R (pointer to the element), not func(T) R; treat the pointer as read-only unless you intend to mutate the input slice in place.",
+  "evidence_pointer": "https://github.com/sourcegraph/conc",
+  "evidence_summary": "The README's concMap example shows iter.Map(input, f) with f func(*int) int \u2014 the callback receives *T to avoid copying and to permit in-place updates. Passing a value-taking function won't compile; assuming the pointer is to a local copy can lead to accidental mutation of the caller's slice across goroutines (a data race if the same index is touched elsewhere).",
+  "id": "conc-itermap-uses-pointer-callback",
+  "source_repo": "sourcegraph/conc",
+  "tags": [
+    "go",
+    "iter",
+    "api-shape",
+    "pitfall"
+  ],
+  "trigger_context": "Calling iter.Map(input, f) from github.com/sourcegraph/conc/iter to concurrently transform a slice."
+}

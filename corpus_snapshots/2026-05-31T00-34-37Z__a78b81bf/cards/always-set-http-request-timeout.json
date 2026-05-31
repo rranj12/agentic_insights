@@ -1,0 +1,14 @@
+{
+  "id": "always-set-http-request-timeout",
+  "trigger_context": "Writing an outbound HTTP call in a script, pipeline, or service — `requests.get/post`, `urllib`, `httpx` — especially code that runs unattended or inside a loop.",
+  "claim": "Always pass an explicit timeout to the request, e.g. `requests.get(url, timeout=10)`.",
+  "evidence_summary": "`requests` has no default timeout: a stalled or non-responding server leaves the call blocked indefinitely with no exception raised. In a batch job or worker this wedges the whole process — one unresponsive host silently hangs the pipeline instead of failing fast. A timeout converts an indefinite hang into a catchable exception you can retry or skip.",
+  "evidence_pointer": "https://requests.readthedocs.io/en/latest/user/advanced/#timeouts",
+  "anti_pattern": "A data-fetch loop hangs forever on one bad URL; the job looks 'still running' for hours when it's actually stuck on a single dead connection.",
+  "source_repo": "hand-written",
+  "tags": [
+    "python",
+    "robustness",
+    "networking"
+  ]
+}

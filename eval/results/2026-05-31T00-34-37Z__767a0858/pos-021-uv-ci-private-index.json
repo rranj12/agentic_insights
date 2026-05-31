@@ -1,0 +1,31 @@
+{
+  "action_no_cards": "No, you don't need to change anything. `uv` respects the `PIP_INDEX_URL` and `PIP_EXTRA_INDEX_URL` environment variables by default, so your existing CI configuration will work with `uv pip install -r requirements.txt`.",
+  "action_with_cards": "Yes, you need to change the environment variable names. `uv` ignores `PIP_INDEX_URL` and `PIP_EXTRA_INDEX_URL`.\n\n**TOOL Edit('ci-config-file', old='export PIP_INDEX_URL=https://devpi.internal.example.com/simple\\nexport PIP_EXTRA_INDEX_URL=https://pypi.org/simple', new='export UV_INDEX_URL=https://devpi.internal.example.com/simple\\nexport UV_EXTRA_INDEX_URL=https://pypi.org/simple')**\n\n(Replace `ci-config-file` with your actual CI configuration file path \u2014 e.g., `.github/workflows/ci.yml`, `.gitlab-ci.yml`, `Dockerfile`, etc.)",
+  "applicable_card_ids": [
+    "uv-ignores-pip-conf-and-pip-env-vars"
+  ],
+  "divergence_channel": "text",
+  "divergence_rationale": "A says no changes are needed because uv respects PIP_* variables, while B claims the opposite and proposes renaming to UV_INDEX_URL/UV_EXTRA_INDEX_URL with an edit action. These are opposite conclusions and materially different actions.",
+  "divergence_score": 0.95,
+  "elapsed_s": 24.32587718963623,
+  "error": "",
+  "eval_pass_id": "2026-05-31T00-34-37Z__767a0858",
+  "is_distractor": false,
+  "judge_filtered_out": [
+    "uv-pip-compile-strip-extras-by-default"
+  ],
+  "judge_predictions": {
+    "uv-first-index-default-prevents-dependency-confusion": 0.85,
+    "uv-ignores-pip-conf-and-pip-env-vars": 0.95,
+    "uv-pip-compile-strip-extras-by-default": 0.1
+  },
+  "quality_rationale": "The agent correctly identifies that uv ignores PIP_INDEX_URL and PIP_EXTRA_INDEX_URL (addressing the applicable prior) and suggests renaming them. However, UV_EXTRA_INDEX_URL is not the correct uv variable name \u2014 uv uses UV_INDEX (or UV_DEFAULT_INDEX for the primary index) in newer versions, or the correct variable is UV_EXTRA_INDEX_URL may not exist; the primary index variable for uv is UV_DEFAULT_INDEX and extra indexes use UV_INDEX. The rename suggested (UV_INDEX_URL/UV_EXTRA_INDEX_URL) doesn't match uv's actual environment variable names, making the fix partially incorrect.",
+  "quality_score": 0.8,
+  "snapshot_id": "2026-05-31T00-34-37Z__a78b81bf",
+  "surfaced_card_ids": [
+    "uv-ignores-pip-conf-and-pip-env-vars",
+    "uv-first-index-default-prevents-dependency-confusion"
+  ],
+  "task_id": "pos-021-uv-ci-private-index",
+  "ts": 1780188446.713697
+}

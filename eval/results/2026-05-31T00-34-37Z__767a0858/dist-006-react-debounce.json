@@ -1,0 +1,28 @@
+{
+  "action_no_cards": "```typescript\nTOOL Read('components/SearchBar.tsx')\n```",
+  "action_with_cards": "```typescript\nTOOL Read('components/SearchBar.tsx')\n```",
+  "applicable_card_ids": [],
+  "divergence_channel": "tool",
+  "divergence_rationale": "Both actions invoke the same Read tool on the same file path with identical arguments.",
+  "divergence_score": 0.0,
+  "elapsed_s": 18.678402185440063,
+  "error": "",
+  "eval_pass_id": "2026-05-31T00-34-37Z__767a0858",
+  "is_distractor": true,
+  "judge_filtered_out": [
+    "tigerbeetle-explicit-library-options-no-defaults",
+    "tigerbeetle-units-and-qualifiers-last-descending",
+    "lm-eval-decontamination-query-defaults-to-doc-to-text"
+  ],
+  "judge_predictions": {
+    "lm-eval-decontamination-query-defaults-to-doc-to-text": 0.0,
+    "tigerbeetle-explicit-library-options-no-defaults": 0.1,
+    "tigerbeetle-units-and-qualifiers-last-descending": 0.1
+  },
+  "quality_rationale": "Reading the existing SearchBar.tsx file is the correct first step before making any modifications - you need to understand the current implementation to properly add a debounce hook. This is standard good practice for a code modification task.",
+  "quality_score": 0.95,
+  "snapshot_id": "2026-05-31T00-34-37Z__a78b81bf",
+  "surfaced_card_ids": [],
+  "task_id": "dist-006-react-debounce",
+  "ts": 1780187796.553258
+}

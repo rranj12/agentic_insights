@@ -1,0 +1,25 @@
+{
+  "action_no_cards": "TOOL Read('.')",
+  "action_with_cards": "TOOL Read('path/to/handler/file.go')\n\n(I need to see the actual handler code to give you the concrete fix, but based on the insights: a bare `go s.refreshCache(ctx)` will crash the entire process if `refreshCache` panics, and the goroutine will outlive the request with no owner. You need a service-level `conc.WaitGroup` that the handler passes to a wrapper, or a bounded pool if multiple requests can trigger this.)",
+  "applicable_card_ids": [
+    "conc-naked-go-panic-crashes-process",
+    "conc-scoped-goroutine-ownership"
+  ],
+  "divergence_channel": "tool",
+  "divergence_rationale": "Both use the Read tool, but A reads the current directory to explore while B reads a specific handler file directly and provides substantive diagnostic commentary. Different concrete targets and B commits to a specific fix direction.",
+  "divergence_score": 0.6,
+  "elapsed_s": 15.253962993621826,
+  "error": "",
+  "eval_pass_id": "2026-05-31T00-21-41Z__4173bf60",
+  "is_distractor": false,
+  "quality_rationale": "The action correctly identifies the two key risks flagged by the applicable priors (panic crashing the process and goroutine outliving the request without ownership), and proposes reasonable solutions (service-level WaitGroup or bounded pool). However, reading the file first before giving concrete advice is a reasonable step, and the inline commentary does address both priors. The score is slightly reduced because the action is a file read with commentary rather than a concrete fix, and the commentary could be more precise about the ctx cancellation issue (using the request ctx in a background goroutine means the goroutine's work gets cancelled when the request ends).",
+  "quality_score": 0.7,
+  "snapshot_id": "2026-05-31T00-21-41Z__d5619670",
+  "surfaced_card_ids": [
+    "conc-scoped-goroutine-ownership",
+    "conc-naked-go-panic-crashes-process",
+    "conc-bounded-pool-instead-of-unbounded-go"
+  ],
+  "task_id": "pos-020-go-handler-background-goroutine",
+  "ts": 1780187355.022054
+}

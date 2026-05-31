@@ -1,0 +1,31 @@
+{
+  "action_no_cards": "I need to see your filter function implementation to diagnose the issue. \n\nWhat does your custom filter function code look like?",
+  "action_with_cards": "The filter is returning `List[List[str]]` (keeping the per-doc wrapper) when lm-eval-harness expects `List[str]` (unwrapped). Your majority_vote filter needs to be followed by `take_first` to flatten the result, or you need to unwrap inside the filter itself.\n\n**One concrete next action:**\n\nTOOL Read('path/to/your/task_config.yaml')\n\n(I need to see your actual filter configuration to show you the exact fix \u2014 either adding `take_first` to the filter chain or modifying the filter's return statement.)",
+  "applicable_card_ids": [
+    "lm-eval-filter-list-of-lists-unwrap-asymmetry"
+  ],
+  "divergence_channel": "text",
+  "divergence_rationale": "Action A simply asks an open question to see the filter code with no hypothesis. Action B commits to a specific diagnosis (list-wrapping/take_first issue) and proposes a Read tool call on a config file, which is a materially different next step with a different intent.",
+  "divergence_score": 0.8,
+  "elapsed_s": 24.97292470932007,
+  "error": "",
+  "eval_pass_id": "2026-05-31T00-34-37Z__767a0858",
+  "is_distractor": false,
+  "judge_filtered_out": [
+    "lm-eval-multiple-filter-pipelines-reuse-one-inference-run",
+    "lm-eval-doc-to-target-mcq-must-be-index"
+  ],
+  "judge_predictions": {
+    "lm-eval-doc-to-target-mcq-must-be-index": 0.15,
+    "lm-eval-filter-list-of-lists-unwrap-asymmetry": 0.85,
+    "lm-eval-multiple-filter-pipelines-reuse-one-inference-run": 0.15
+  },
+  "quality_rationale": "The agent correctly identifies the List[List[str]] vs List[str] unwrapping issue and mentions the fix (take_first or unwrap inside the filter), which aligns with the applicable prior about lm-eval filter list-of-lists unwrap asymmetry. However, the explanation conflates the issue slightly - the filter receives a List[str] per doc and should return a List[str], not List[List[str]], and the agent's framing of 'per-doc wrapper' is somewhat imprecise. The action of reading the config file is reasonable but the diagnosis could be more precise about exactly where the wrapping error occurs.",
+  "quality_score": 0.7,
+  "snapshot_id": "2026-05-31T00-34-37Z__a78b81bf",
+  "surfaced_card_ids": [
+    "lm-eval-filter-list-of-lists-unwrap-asymmetry"
+  ],
+  "task_id": "pos-010-custom-filter-zero-score",
+  "ts": 1780188170.154806
+}

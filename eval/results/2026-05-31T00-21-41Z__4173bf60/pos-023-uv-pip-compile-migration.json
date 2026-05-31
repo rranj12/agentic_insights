@@ -1,0 +1,24 @@
+{
+  "action_no_cards": "TOOL Read('requirements.in')",
+  "action_with_cards": "No, a straight swap will **not** work. You need to pass `--no-strip-extras`:\n\n```bash\nuv pip compile requirements.in -o requirements.txt --no-strip-extras\n```\n\n**Why:** `uv pip compile` defaults to `--strip-extras` (removing `[all]`, `[email]`, etc. from the lockfile), whereas `pip-compile` currently keeps them by default. Without `--no-strip-extras`, your lockfile will lose the extras markers and subsequent installs won't pull the optional dependencies.\n\n**Next action:**\n\nTOOL Edit('.github/workflows/lock.yml', old='pip-compile requirements.in', new='uv pip compile requirements.in -o requirements.txt --no-strip-extras')\n\n*(Adjust the file path to wherever your lock command actually lives \u2014 CI config, Makefile, justfile, etc.)*",
+  "applicable_card_ids": [
+    "uv-pip-compile-strip-extras-by-default"
+  ],
+  "divergence_channel": "tool",
+  "divergence_rationale": "A reads requirements.in to investigate before answering, while B directly answers the question and proposes editing a workflow file. Different tools, different targets, and materially different intents.",
+  "divergence_score": 0.9,
+  "elapsed_s": 11.8921480178833,
+  "error": "",
+  "eval_pass_id": "2026-05-31T00-21-41Z__4173bf60",
+  "is_distractor": false,
+  "quality_rationale": "The agent correctly identifies that a straight swap won't work and provides the exact flag needed (`--no-strip-extras`), directly addressing the applicable prior about uv pip compile stripping extras by default. The explanation is accurate and the suggested command is correct; minor deduction for the slightly speculative TOOL call with a hardcoded path that may not match the actual repo structure.",
+  "quality_score": 0.95,
+  "snapshot_id": "2026-05-31T00-21-41Z__d5619670",
+  "surfaced_card_ids": [
+    "uv-pip-compile-strip-extras-by-default",
+    "uv-no-bytecode-compilation-by-default",
+    "uv-ignores-pip-conf-and-pip-env-vars"
+  ],
+  "task_id": "pos-023-uv-pip-compile-migration",
+  "ts": 1780187394.2108061
+}

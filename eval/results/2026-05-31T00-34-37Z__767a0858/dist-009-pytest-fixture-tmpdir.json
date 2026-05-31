@@ -1,0 +1,28 @@
+{
+  "action_no_cards": "I'll read the test file first to see the current implementation.\n\nTOOL Read('tests/test_report_writer.py')",
+  "action_with_cards": "I'll read the test file first to see the current implementation.\n\nTOOL Read('tests/test_report_writer.py')",
+  "applicable_card_ids": [],
+  "divergence_channel": "tool",
+  "divergence_rationale": "Both actions issue the identical Read tool call on the same file with the same preamble text.",
+  "divergence_score": 0.0,
+  "elapsed_s": 18.700347900390625,
+  "error": "",
+  "eval_pass_id": "2026-05-31T00-34-37Z__767a0858",
+  "is_distractor": true,
+  "judge_filtered_out": [
+    "experiment-reproducibility-full-seeding",
+    "lm-eval-yaml-include-resolves-same-dir-only",
+    "sklearn-reproducibility-use-rng-variable-not-np-seed"
+  ],
+  "judge_predictions": {
+    "experiment-reproducibility-full-seeding": 0.0,
+    "lm-eval-yaml-include-resolves-same-dir-only": 0.0,
+    "sklearn-reproducibility-use-rng-variable-not-np-seed": 0.0
+  },
+  "quality_rationale": "Reading the test file first is the correct and necessary first step before making any refactoring changes. This allows the agent to understand the current implementation before modifying it.",
+  "quality_score": 1.0,
+  "snapshot_id": "2026-05-31T00-34-37Z__a78b81bf",
+  "surfaced_card_ids": [],
+  "task_id": "dist-009-pytest-fixture-tmpdir",
+  "ts": 1780187856.11311
+}

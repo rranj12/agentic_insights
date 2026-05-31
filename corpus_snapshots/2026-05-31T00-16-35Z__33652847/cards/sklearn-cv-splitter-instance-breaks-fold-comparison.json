@@ -1,0 +1,14 @@
+{
+  "anti_pattern": "cv = KFold(shuffle=True, random_state=rng); then comparing cross_val_score(lda, X, y, cv=cv) against cross_val_score(nb, X, y, cv=cv) fold-by-fold and concluding one estimator beats the other on fold 3.",
+  "claim": "Pass an integer to a CV splitter's random_state (not a RandomState instance) when you intend to compare estimators fold-by-fold across multiple cross_val_score calls — instances re-shuffle on every .split() call so the folds differ between calls and per-fold comparisons become meaningless.",
+  "evidence_pointer": "https://scikit-learn.org/stable/common_pitfalls.html",
+  "evidence_summary": "A KFold instance with a RandomState yields different splits each time .split() is called. cross_val_score calls .split() internally, so two successive cross_val_score(est, X, y, cv=cv) calls evaluate the two estimators on different folds, inflating the apparent variance of the difference. Within a single GridSearchCV.fit, .split() is called only once so this is safe.",
+  "id": "sklearn-cv-splitter-instance-breaks-fold-comparison",
+  "source_repo": "scikit-learn/scikit-learn",
+  "tags": [
+    "random-state",
+    "cross-validation",
+    "model-comparison"
+  ],
+  "trigger_context": "When using a shuffled CV splitter (e.g. KFold(shuffle=True, ...)) to compare two or more estimators by calling cross_val_score / GridSearchCV multiple times with the same cv object."
+}

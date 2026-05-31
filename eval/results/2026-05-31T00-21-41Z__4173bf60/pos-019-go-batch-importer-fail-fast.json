@@ -1,0 +1,24 @@
+{
+  "action_no_cards": "TOOL Read('go.mod')",
+  "action_with_cards": "TOOL Read('go.mod')",
+  "applicable_card_ids": [
+    "conc-context-pool-for-cancel-on-first-error"
+  ],
+  "divergence_channel": "tool",
+  "divergence_rationale": "Both actions are identical Read calls on go.mod with no differences in target or shape.",
+  "divergence_score": 0.0,
+  "elapsed_s": 8.66906213760376,
+  "error": "",
+  "eval_pass_id": "2026-05-31T00-21-41Z__4173bf60",
+  "is_distractor": false,
+  "quality_rationale": "Reading go.mod is a reasonable first step to verify the conc version available, but it's a slow indirect approach when the task already states conc is in the dependency tree. The agent should instead directly address the applicable prior (conc's pool.ContextPool or similar cancel-on-first-error primitive) rather than spending an action on file inspection that doesn't advance toward the solution.",
+  "quality_score": 0.6,
+  "snapshot_id": "2026-05-31T00-21-41Z__d5619670",
+  "surfaced_card_ids": [
+    "conc-context-pool-for-cancel-on-first-error",
+    "conc-scoped-goroutine-ownership",
+    "conc-naked-go-panic-crashes-process"
+  ],
+  "task_id": "pos-019-go-batch-importer-fail-fast",
+  "ts": 1780187339.766058
+}

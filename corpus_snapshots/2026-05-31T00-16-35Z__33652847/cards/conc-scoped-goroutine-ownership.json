@@ -1,0 +1,15 @@
+{
+  "anti_pattern": "A request handler launches go refreshCache() and returns immediately; the goroutine outlives the request context, holds onto the request's allocations, and any panic crashes the server with no link back to the originating handler.",
+  "claim": "Every spawned goroutine must have an owning conc.WaitGroup (or pool) whose Wait() is called before the owner goes out of scope; pass the WaitGroup down rather than letting goroutines escape scope unobserved.",
+  "evidence_pointer": "https://github.com/sourcegraph/conc",
+  "evidence_summary": "conc's Goal #1 is making goroutine leaks harder. Vanilla go has no enforced owner, so a function can return while its goroutines are still running, leaving no one responsible for cleanup or for receiving errors/panics. The README prescribes var wg conc.WaitGroup; defer wg.Wait() at the owner, and explicit wg *conc.WaitGroup parameters when a goroutine needs to outlive the spawning function.",
+  "id": "conc-scoped-goroutine-ownership",
+  "source_repo": "sourcegraph/conc",
+  "tags": [
+    "go",
+    "goroutine-leak",
+    "structured-concurrency",
+    "ownership"
+  ],
+  "trigger_context": "Writing a Go function that launches goroutines whose lifetime should not exceed the caller's scope."
+}

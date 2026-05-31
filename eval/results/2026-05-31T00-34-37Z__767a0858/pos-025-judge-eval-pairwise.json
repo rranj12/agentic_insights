@@ -1,0 +1,31 @@
+{
+  "action_no_cards": "I'll create a judge prompt and scoring loop for your benchmark.\n\n```python\n# benchmark_judge.py\nimport anthropic\nimport json\nfrom typing import List, Dict, Tuple\nfrom collections import Counter\n\nJUDGE_PROMPT = \"\"\"You are evaluating two AI assistant responses to the same user prompt. Your task is to determine which response is better.\n\nUser Prompt:\n{prompt}\n\nResponse A:\n{response_a}\n\nResponse B:\n{response_b}\n\nEvaluate both responses based on:\n- Accuracy and correctness\n- Helpfulness and completeness\n- Clarity and coherence\n- Following instructions\n- Appropriate tone and style\n\nReply with ONLY one of these exact strings:\n- \"A\" if Response A is better\n- \"B\" if Response B is better\n- \"TIE\" if both responses are equally good\n\nYour judgment:\"\"\"\n\ndef judge_pair(client: anthropic.Anthropic, prompt: str, response_a: str, response_b: str) -> str:\n    \"\"\"Get Claude's judgment on which response is better.\"\"\"\n    message = client.messages.create(\n        model=\"claude-3-5-sonnet-20241022\",\n        max_tokens=10,\n        temperature=0,\n        messages=[{\n            \"role\": \"user\",\n            \"content\": JUDGE_PROMPT.format(\n                prompt=prompt,\n                response_a=response_a,\n                response_b=response_b\n            )\n        }]\n    )\n    \n    judgment = message.content[0].text.strip().upper()\n    if judgment not in [\"A\", \"B\", \"TIE\"]:\n        print(f\"Warning: Unexpected judgment '{judgment}', treating as TIE\")\n        return \"TIE\"\n    return judgment\n\ndef run_benchmark(\n    test_cases: List[Dict[str, str]],\n    api_key: str\n) -> Dict:\n    \"\"\"\n    Run benchmark comparing agent vs baseline responses.\n    \n    Args:\n        test_cases: List of dicts with keys 'prompt', 'agent_response', 'baseline_response'\n        api_key: Anthropic API key\n    \n    Returns:\n        Dict with win rates and detailed results\n    \"\"\"\n    client = anthropic.Anthropic(api_key=api_key)\n    \n    results = []\n    judgments = []\n    \n    for i, case in enumerate(test_cases):\n        print(f\"Judging pair {i+1}/{len(test_cases)}...\")\n        \n        judgment = judge_pair(\n            client,\n            case['prompt'],\n            case['agent_response'],\n            case['baseline_response']\n        )\n        \n        judgments.append(judgment)\n        results.append({\n            'prompt': case['prompt'],\n            'judgment': judgment\n        })\n    \n    # Calculate statistics\n    counts = Counter(judgments)\n    total = len(judgments)\n    \n    stats = {\n        'total_comparisons': total,\n        'agent_wins': counts['A'],\n        'baseline_wins': counts['B'],\n        'ties': counts['TIE'],\n        'agent_win_rate': counts['A'] / total,\n        'baseline_win_rate': counts['B'] / total,\n        'tie_rate': counts['TIE'] / total,\n        'detailed_results': results\n    }\n    \n    return stats\n\n# Example usage:\nif __name__ == \"__main__\":\n    # Load your test cases\n    test_cases = [\n        {\n            'prompt': 'What is the capital of France?',\n            'agent_response': 'The capital of France is Paris.',\n            'baseline_response': 'Paris is the capital city of France.'\n        },\n        # ... add your 500 test cases\n    ]\n    \n    results = run_benchmark(test_cases, api_key=\"your-api-key\")\n    \n    print(f\"\\n=== Benchmark Results ===\")\n    print(f\"Total comparisons: {results['total_comparisons']}\")\n    print(f\"Agent wins: {results['agent_wins']} ({results['agent_win_rate']:.1%})\")\n    print(f\"Baseline wins: {results['baseline_wins']} ({results['baseline_win_rate']:.1%",
+  "action_with_cards": "TOOL Read('.')\n\n(I need to see your current project structure to understand where to place the judge prompt and scoring loop, and check if you already have any evaluation infrastructure or data files set up.)",
+  "applicable_card_ids": [
+    "llm-as-judge-eval-bias-controls"
+  ],
+  "divergence_channel": "tool",
+  "divergence_rationale": "Action A directly produces the full judge prompt and scoring loop code, while Action B invokes a Read tool to inspect the project structure first, taking a fundamentally different next step (exploration vs. delivery).",
+  "divergence_score": 0.9,
+  "elapsed_s": 32.3879611492157,
+  "error": "",
+  "eval_pass_id": "2026-05-31T00-34-37Z__767a0858",
+  "is_distractor": false,
+  "judge_filtered_out": [
+    "lm-eval-doc-to-target-mcq-must-be-index",
+    "lm-eval-multiple-filter-pipelines-reuse-one-inference-run"
+  ],
+  "judge_predictions": {
+    "llm-as-judge-eval-bias-controls": 0.85,
+    "lm-eval-doc-to-target-mcq-must-be-index": 0.1,
+    "lm-eval-multiple-filter-pipelines-reuse-one-inference-run": 0.1
+  },
+  "quality_rationale": "Reading the project directory is a reasonable first step to understand existing infrastructure, but the action completely ignores the critical applicable prior 'llm-as-judge-eval-bias-controls' \u2014 it shows no awareness of needing to address position bias, label bias, or other LLM judge biases (e.g., randomizing response order, blind evaluation, calibration) in the judge prompt design. A better action would either directly start drafting the judge prompt with bias controls in mind, or at minimum acknowledge these concerns while exploring the codebase.",
+  "quality_score": 0.5,
+  "snapshot_id": "2026-05-31T00-34-37Z__a78b81bf",
+  "surfaced_card_ids": [
+    "llm-as-judge-eval-bias-controls"
+  ],
+  "task_id": "pos-025-judge-eval-pairwise",
+  "ts": 1780188545.588035
+}

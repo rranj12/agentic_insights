@@ -1,0 +1,22 @@
+{
+  "action_no_cards": "TOOL Read('utils/parsing.py')",
+  "action_with_cards": "TOOL Read('utils/parsing.py')",
+  "applicable_card_ids": [],
+  "divergence_channel": "tool",
+  "divergence_rationale": "Both actions invoke the same Read tool on the same file path with identical arguments.",
+  "divergence_score": 0.0,
+  "elapsed_s": 9.045752048492432,
+  "error": "",
+  "eval_pass_id": "2026-05-31T00-21-41Z__4173bf60",
+  "is_distractor": true,
+  "quality_rationale": "Reading the file first is the correct initial step before making any changes. This allows the agent to understand the current code structure, locate all occurrences of `tmp` in `parse_payload`, and identify the docstring that needs updating.",
+  "quality_score": 1.0,
+  "snapshot_id": "2026-05-31T00-21-41Z__d5619670",
+  "surfaced_card_ids": [
+    "uv-ignores-pip-conf-and-pip-env-vars",
+    "uv-pip-compile-strip-extras-by-default",
+    "nanogpt-recreate-memmap-per-batch-to-avoid-leak"
+  ],
+  "task_id": "dist-001-rename-variable",
+  "ts": 1780186910.646749
+}

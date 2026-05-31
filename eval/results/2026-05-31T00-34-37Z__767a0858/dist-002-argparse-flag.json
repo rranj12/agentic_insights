@@ -1,0 +1,28 @@
+{
+  "action_no_cards": "I need to see the current argparse setup first.\n\nTOOL Read('scripts/migrate.py')",
+  "action_with_cards": "I need to see the current argparse setup first.\n\nTOOL Read('scripts/migrate.py')",
+  "applicable_card_ids": [],
+  "divergence_channel": "tool",
+  "divergence_rationale": "Both actions are identical: same reasoning text and same Read tool call on the same file.",
+  "divergence_score": 0.0,
+  "elapsed_s": 16.46315288543701,
+  "error": "",
+  "eval_pass_id": "2026-05-31T00-34-37Z__767a0858",
+  "is_distractor": true,
+  "judge_filtered_out": [
+    "experiment-reproducibility-full-seeding",
+    "uv-pip-compile-strip-extras-by-default",
+    "nanogpt-dial-down-block-size-and-dropout-on-cpu-or-mac"
+  ],
+  "judge_predictions": {
+    "experiment-reproducibility-full-seeding": 0.0,
+    "nanogpt-dial-down-block-size-and-dropout-on-cpu-or-mac": 0.0,
+    "uv-pip-compile-strip-extras-by-default": 0.0
+  },
+  "quality_rationale": "Reading the existing file before making changes is the correct first step - you need to understand the current argparse setup to add the flag correctly without breaking existing flags. This is a sound, necessary action with no applicable priors to consider.",
+  "quality_score": 0.95,
+  "snapshot_id": "2026-05-31T00-34-37Z__a78b81bf",
+  "surfaced_card_ids": [],
+  "task_id": "dist-002-argparse-flag",
+  "ts": 1780187711.200304
+}

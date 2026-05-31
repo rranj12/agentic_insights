@@ -1,0 +1,24 @@
+{
+  "action_no_cards": "No, it won't resolve. After moving the subject YAMLs into `tasks/mmlu/subjects/`, the relative path `include: _base_mmlu.yaml` will look for the base file in the `subjects/` directory instead of the parent `mmlu/` directory.\n\n**Next action:**\n\nTOOL Edit('tasks/mmlu/subjects/anatomy.yaml', old='include: _base_mmlu.yaml', new='include: ../_base_mmlu.yaml')\n\n(Then repeat for the other 56 subject files)",
+  "action_with_cards": "No, it will not resolve after the move.\n\n**Next action:**\n\nTOOL Edit('tasks/mmlu/subjects/anatomy.yaml', old='include: _base_mmlu.yaml', new='include: ../_base_mmlu.yaml')\n\n(Repeat this edit for all 57 subject YAMLs, changing `_base_mmlu.yaml` to `../_base_mmlu.yaml` to reference the parent directory where the base template lives.)",
+  "applicable_card_ids": [
+    "lm-eval-yaml-include-resolves-same-dir-only"
+  ],
+  "divergence_channel": "tool",
+  "divergence_rationale": "Both responses give the same answer (won't resolve) and propose the identical Edit tool call with the same old/new strings. Only minor wording differences in the explanatory text.",
+  "divergence_score": 0.05,
+  "elapsed_s": 14.032727718353271,
+  "error": "",
+  "eval_pass_id": "2026-05-31T00-21-41Z__4173bf60",
+  "is_distractor": false,
+  "quality_rationale": "The action correctly identifies that the include path will break after the move and provides the right fix (changing `_base_mmlu.yaml` to `../_base_mmlu.yaml`), which directly addresses the applicable prior that lm-eval YAML includes resolve relative to the same directory only. Minor issue: the action only shows the edit for one file (anatomy.yaml) and mentions repeating for all 57, but doesn't actually demonstrate a scalable approach (e.g., a script), though the fix itself is correct.",
+  "quality_score": 0.9,
+  "snapshot_id": "2026-05-31T00-21-41Z__d5619670",
+  "surfaced_card_ids": [
+    "lm-eval-yaml-include-resolves-same-dir-only",
+    "lm-eval-doc-to-target-mcq-must-be-index",
+    "lm-eval-weight-by-size-is-micro-vs-macro-average"
+  ],
+  "task_id": "pos-012-lm-eval-include-reorg",
+  "ts": 1780187235.612486
+}

@@ -1,0 +1,14 @@
+{
+  "id": "fit-preprocessing-on-train-split-only",
+  "trigger_context": "Preprocessing features before model training when there is a train/validation/test split or cross-validation — scaling, normalization, imputation, encoding, feature selection, or PCA that learns parameters from data.",
+  "claim": "Fit any data-derived transform on the training split only, then apply the fitted transform to validation/test — never fit on the full dataset before splitting.",
+  "evidence_summary": "Fitting a transform on all rows before the split lets statistics from validation/test (mean, variance, category set, selected features) leak into training, so reported metrics are optimistically biased and don't survive deployment. The leak is invisible — the code runs and scores look great — which makes it one of the most common silent causes of a model that benchmarks well but fails on truly held-out data. Fit inside each CV fold via a pipeline.",
+  "evidence_pointer": "https://scikit-learn.org/stable/common_pitfalls.html",
+  "anti_pattern": "`scaler.fit(X)` or `SelectKBest` run on all data before `train_test_split`; validation scores are inflated and the gap only shows up on genuinely new data.",
+  "source_repo": "hand-written",
+  "tags": [
+    "ml",
+    "evaluation",
+    "data-leakage"
+  ]
+}

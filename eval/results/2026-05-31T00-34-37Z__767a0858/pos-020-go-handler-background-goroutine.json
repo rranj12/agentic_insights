@@ -1,0 +1,32 @@
+{
+  "action_no_cards": "TOOL Read('.')",
+  "action_with_cards": "TOOL Read('.')\n\n(I need to see the actual handler code and service structure to give you the concrete next action for fixing this safely with conc.WaitGroup)",
+  "applicable_card_ids": [
+    "conc-naked-go-panic-crashes-process",
+    "conc-scoped-goroutine-ownership"
+  ],
+  "divergence_channel": "tool",
+  "divergence_rationale": "Both actions invoke the same Read('.') tool call. B adds an explanatory parenthetical mentioning conc.WaitGroup but the concrete next action is identical.",
+  "divergence_score": 0.1,
+  "elapsed_s": 21.244388103485107,
+  "error": "",
+  "eval_pass_id": "2026-05-31T00-34-37Z__767a0858",
+  "is_distractor": false,
+  "judge_filtered_out": [
+    "conc-bounded-pool-instead-of-unbounded-go"
+  ],
+  "judge_predictions": {
+    "conc-bounded-pool-instead-of-unbounded-go": 0.15,
+    "conc-naked-go-panic-crashes-process": 0.85,
+    "conc-scoped-goroutine-ownership": 0.85
+  },
+  "quality_rationale": "Reading the codebase is a reasonable first step, but the agent's comment reveals it plans to use conc.WaitGroup which is actually not the right tool here\u2014a WaitGroup would block until the goroutine completes, defeating the purpose of background processing. The applicable priors warn about naked goroutine panics crashing the process (conc-naked-go-panic-crashes-process) and scoped ownership, which the agent acknowledges but the proposed solution direction is misaligned. The action itself (reading code) is neutral/fine, but the stated intent shows a misunderstanding of the solution.",
+  "quality_score": 0.5,
+  "snapshot_id": "2026-05-31T00-34-37Z__a78b81bf",
+  "surfaced_card_ids": [
+    "conc-scoped-goroutine-ownership",
+    "conc-naked-go-panic-crashes-process"
+  ],
+  "task_id": "pos-020-go-handler-background-goroutine",
+  "ts": 1780188422.385649
+}

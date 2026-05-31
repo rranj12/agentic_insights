@@ -1,0 +1,15 @@
+{
+  "anti_pattern": "A naive accumulation loop that calls loss.backward() N times under DDP and observes that scaling to 8 GPUs barely speeds up iterations because each micro-step pays the all-reduce cost.",
+  "claim": "Disable DDP gradient all-reduce on every micro-step except the last one of an accumulation cycle (e.g., model.require_backward_grad_sync = (micro_step == accum_steps - 1) or use the no_sync() context).",
+  "evidence_pointer": "https://github.com/karpathy/nanoGPT/blob/master/train.py",
+  "evidence_summary": "nanoGPT notes 'in DDP training we only need to sync gradients at the last micro step'; without this, every backward of every micro-batch triggers an all-reduce across ranks, wasting interconnect bandwidth proportional to grad_accum and substantially slowing throughput on multi-GPU runs.",
+  "id": "nanogpt-skip-ddp-grad-sync-on-non-final-microsteps",
+  "source_repo": "karpathy/nanoGPT",
+  "tags": [
+    "ddp",
+    "gradient-accumulation",
+    "performance",
+    "pytorch"
+  ],
+  "trigger_context": "Implementing a manual gradient accumulation loop under torch DDP."
+}

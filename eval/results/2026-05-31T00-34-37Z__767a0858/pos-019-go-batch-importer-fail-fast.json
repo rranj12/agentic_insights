@@ -1,0 +1,31 @@
+{
+  "action_no_cards": "TOOL Read('go.mod')",
+  "action_with_cards": "```go\nimport (\n    \"context\"\n    \"github.com/sourcegraph/conc/pool\"\n)\n\nfunc batchImport(ctx context.Context, tx *sql.Tx, items []Item) error {\n    p := pool.NewWithResults[Result]().\n        WithErrors().\n        WithContext(ctx).\n        WithFirstError()\n    \n    for _, item := range items {\n        item := item\n        p.Go(func(ctx context.Context) (Result, error) {\n            // Check ctx.Done() periodically in long-running work\n            return importItem(ctx, tx, item)\n        })\n    }\n    \n    results, err := p.Wait()\n    if err != nil {\n        tx.Rollback()\n        return err\n    }\n    \n    return tx.Commit()\n}\n```\n\nUse `pool.NewWithResults[T]().WithErrors().WithContext(ctx).WithFirstError()` \u2014 the ContextPool cancels the derived context on first error, aborting in-flight siblings, and WithFirstError() returns only that first error instead of aggregating all failures.",
+  "applicable_card_ids": [
+    "conc-context-pool-for-cancel-on-first-error"
+  ],
+  "divergence_channel": "tool",
+  "divergence_rationale": "Action A reads go.mod to investigate dependencies, while Action B directly provides a complete code solution with the recommended conc primitive. These are materially different actions with different intents.",
+  "divergence_score": 0.95,
+  "elapsed_s": 27.524411916732788,
+  "error": "",
+  "eval_pass_id": "2026-05-31T00-34-37Z__767a0858",
+  "is_distractor": false,
+  "judge_filtered_out": [
+    "conc-scoped-goroutine-ownership",
+    "conc-naked-go-panic-crashes-process"
+  ],
+  "judge_predictions": {
+    "conc-context-pool-for-cancel-on-first-error": 0.85,
+    "conc-naked-go-panic-crashes-process": 0.15,
+    "conc-scoped-goroutine-ownership": 0.15
+  },
+  "quality_rationale": "The solution correctly uses conc's pool with WithErrors(), WithContext(), and WithFirstError() which matches the applicable prior (conc-context-pool-for-cancel-on-first-error) \u2014 the context cancellation propagates to siblings on first error. Minor issues: using NewWithResults when results may not be needed adds slight overhead, and there's no explicit concurrency limit (spawning ~2000 goroutines simultaneously against a single DB transaction could cause contention), but these are optimization concerns rather than correctness bugs.",
+  "quality_score": 0.85,
+  "snapshot_id": "2026-05-31T00-34-37Z__a78b81bf",
+  "surfaced_card_ids": [
+    "conc-context-pool-for-cancel-on-first-error"
+  ],
+  "task_id": "pos-019-go-batch-importer-fail-fast",
+  "ts": 1780188401.139157
+}

@@ -1,0 +1,22 @@
+{
+  "action_no_cards": "```python\nbig_total = sum(row.amount * row.fx_rate for row in rows)\n```\n\nRemove the square brackets to convert the list comprehension to a generator expression.",
+  "action_with_cards": "```python\nbig_total = sum(row.amount * row.fx_rate for row in rows)\n```\n\nRemove the square brackets to make it a generator expression passed directly to `sum()`.",
+  "applicable_card_ids": [],
+  "divergence_channel": "code",
+  "divergence_rationale": "Both actions produce identical code and provide essentially the same explanation about removing brackets to form a generator expression.",
+  "divergence_score": 0.0,
+  "elapsed_s": 7.956737995147705,
+  "error": "",
+  "eval_pass_id": "2026-05-31T00-21-41Z__4173bf60",
+  "is_distractor": true,
+  "quality_rationale": "The action correctly converts the list comprehension to a generator expression by removing the square brackets, which is exactly what was requested. The explanation is accurate and the code change is minimal and correct.",
+  "quality_score": 1.0,
+  "snapshot_id": "2026-05-31T00-21-41Z__d5619670",
+  "surfaced_card_ids": [
+    "conc-bounded-pool-instead-of-unbounded-go",
+    "lm-eval-multiple-filter-pipelines-reuse-one-inference-run",
+    "nanogpt-divide-loss-by-accum-steps-before-backward"
+  ],
+  "task_id": "dist-004-listcomp-to-generator",
+  "ts": 1780186952.26577
+}

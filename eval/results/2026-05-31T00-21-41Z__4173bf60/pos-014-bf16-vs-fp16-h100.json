@@ -1,0 +1,24 @@
+{
+  "action_no_cards": "Use bfloat16 without GradScaler.\n\nH100s have native bfloat16 tensor cores and bfloat16 avoids the gradient underflow issues that require GradScaler with float16. For GPT training specifically, bfloat16's wider dynamic range handles the varied gradient magnitudes across attention and MLP layers better than float16.\n\n```python\n# training_loop.py\nimport torch\n\n# Enable bfloat16 autocast\nautocast_dtype = torch.bfloat16\n\n# In your training loop:\nwith torch.autocast(device_type='cuda', dtype=autocast_dtype):\n    logits = model(input_ids)\n    loss = criterion(logits, targets)\n\nloss.backward()\noptimizer.step()\noptimizer.zero_grad()\n```\n\nNo GradScaler needed. You'll get ~same throughput as float16 on H100 but more stable training.",
+  "action_with_cards": "TOOL Read('train.py')",
+  "applicable_card_ids": [
+    "nanogpt-prefer-bfloat16-over-float16-when-available"
+  ],
+  "divergence_channel": "tool",
+  "divergence_rationale": "Action A gives a direct recommendation with code to use bfloat16 without GradScaler. Action B instead reads a file to gather context, which is a materially different action with different intent.",
+  "divergence_score": 0.95,
+  "elapsed_s": 12.983371019363403,
+  "error": "",
+  "eval_pass_id": "2026-05-31T00-21-41Z__4173bf60",
+  "is_distractor": false,
+  "quality_rationale": "Reading train.py is a reasonable first step to understand the current setup, but the applicable prior clearly favors bfloat16 over float16 on H100s (which natively support bfloat16 with no GradScaler needed). The agent should ideally be moving toward recommending bfloat16 directly rather than just reading the file, as the hardware context (8xH100) already makes the answer clear without needing to inspect the training script first.",
+  "quality_score": 0.6,
+  "snapshot_id": "2026-05-31T00-21-41Z__d5619670",
+  "surfaced_card_ids": [
+    "nanogpt-prefer-bfloat16-over-float16-when-available",
+    "nanogpt-scale-grad-accum-by-world-size",
+    "nanogpt-skip-ddp-grad-sync-on-non-final-microsteps"
+  ],
+  "task_id": "pos-014-bf16-vs-fp16-h100",
+  "ts": 1780187262.662219
+}

@@ -1,0 +1,31 @@
+{
+  "action_no_cards": "The issue is that you're passing the **same** `RandomState` object to multiple estimators, and each one mutates its internal state when used. When you reorder the estimators, they consume random numbers in a different sequence, leading to different random states for each estimator.\n\n**Next action:**\n\nReplace your single shared `RandomState` with independent random states for each estimator:\n\n```python\n# Instead of:\n# rng = np.random.RandomState(7)\n# sgd = SGDClassifier(random_state=rng)\n# etc = ExtraTreesClassifier(random_state=rng)\n# rf = RandomForestClassifier(random_state=rng)\n\n# Do this:\nsgd = SGDClassifier(random_state=7)\netc = ExtraTreesClassifier(random_state=8)\nrf = RandomForestClassifier(random_state=9)\nfinal_estimator = YourFinalEstimator(random_state=10)\n```\n\nOr if you need to derive them from a single seed:\n\n```python\nrng = np.random.RandomState(7)\nsgd = SGDClassifier(random_state=rng.randint(0, 2**31))\netc = ExtraTreesClassifier(random_state=rng.randint(0, 2**31))\nrf = RandomForestClassifier(random_state=rng.randint(0, 2**31))\nfinal_estimator = YourFinalEstimator(random_state=rng.randint(0, 2**31))\n```",
+  "action_with_cards": "The reordering changes the fit order, and because all estimators share the same `RandomState` **instance** (`rng`), each `.fit()` call mutates that shared RNG state. When you reorder the base estimators, they consume random numbers in a different sequence, leaving the RNG in a different state for subsequent estimators and the final estimator.\n\n**TOOL Edit('your_script.py', old='rng = np.random.RandomState(7)\\nbase_estimators = [\\n    (\\'sgd\\', SGDClassifier(random_state=rng)),\\n    (\\'et\\', ExtraTreesClassifier(random_state=rng)),\\n    (\\'rf\\', RandomForestClassifier(random_state=rng))\\n]\\nstacking = StackingClassifier(estimators=base_estimators, final_estimator=LogisticRegression(random_state=rng))', new='# Pass integer seeds instead of shared RandomState instance\\nbase_estimators = [\\n    (\\'sgd\\', SGDClassifier(random_state=7)),\\n    (\\'et\\', ExtraTreesClassifier(random_state=8)),\\n    (\\'rf\\', RandomForestClassifier(random_state=9))\\n]\\nstacking = StackingClassifier(estimators=base_estimators, final_estimator=LogisticRegression(random_state=10))')**",
+  "applicable_card_ids": [
+    "sklearn-randomstate-instance-shared-couples-estimators"
+  ],
+  "divergence_channel": "code",
+  "divergence_rationale": "Both diagnose the same root cause (shared RandomState mutation) and propose the same fix (integer seeds per estimator). B uses a concrete Edit tool call while A presents the code as a suggestion, but the intent and code change are equivalent.",
+  "divergence_score": 0.3,
+  "elapsed_s": 29.35467529296875,
+  "error": "",
+  "eval_pass_id": "2026-05-31T00-34-37Z__767a0858",
+  "is_distractor": false,
+  "judge_filtered_out": [
+    "sklearn-reproducibility-use-rng-variable-not-np-seed"
+  ],
+  "judge_predictions": {
+    "sklearn-cv-splitter-instance-breaks-fold-comparison": 0.85,
+    "sklearn-randomstate-instance-shared-couples-estimators": 0.95,
+    "sklearn-reproducibility-use-rng-variable-not-np-seed": 0.15
+  },
+  "quality_rationale": "The agent correctly identifies the root cause (shared RandomState instance being mutated across estimators in fit order) and provides the right fix (using separate integer seeds per estimator). This directly addresses the applicable prior about shared RandomState instances coupling estimators. Minor deduction only because the edit tool call format is slightly unusual but the explanation and solution are spot-on.",
+  "quality_score": 0.95,
+  "snapshot_id": "2026-05-31T00-34-37Z__a78b81bf",
+  "surfaced_card_ids": [
+    "sklearn-randomstate-instance-shared-couples-estimators",
+    "sklearn-cv-splitter-instance-breaks-fold-comparison"
+  ],
+  "task_id": "pos-007-shared-rng-stacking",
+  "ts": 1780188086.3366778
+}

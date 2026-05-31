@@ -1,0 +1,14 @@
+{
+  "anti_pattern": "Putting setuptools<60 in a constraints.txt passed via --constraint to force older builds, then watching uv build the source dist with the latest setuptools and fail because the build constraint was never applied.",
+  "claim": "uv applies --constraint only to runtime resolution, not to build-time dependencies; pinning a build backend requires the separate --build-constraint flag (or UV_BUILD_CONSTRAINT).",
+  "evidence_pointer": "https://github.com/astral-sh/uv",
+  "evidence_summary": "Conflating runtime and build constraints (as pip's PIP_CONSTRAINT does) prevents users from constraining build tools independently and causes surprises; uv separates the two so a runtime pin of, e.g., setuptools does not silently affect builds.",
+  "id": "uv-build-constraint-separate-from-constraint",
+  "source_repo": "astral-sh/uv",
+  "tags": [
+    "uv",
+    "build",
+    "constraints"
+  ],
+  "trigger_context": "Pinning the version of build backends like setuptools or wheel used when building source distributions during a uv install or compile."
+}

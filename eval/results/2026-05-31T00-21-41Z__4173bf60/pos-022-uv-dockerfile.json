@@ -1,0 +1,25 @@
+{
+  "action_no_cards": "```dockerfile\nFROM python:3.12-slim\nWORKDIR /app\nCOPY --from=ghcr.io/astral-sh/uv:latest /uv /uvx /bin/\nCOPY requirements.txt .\nRUN uv pip install --system -r requirements.txt\nCOPY . .\nCMD [\"python\", \"-m\", \"myapp\"]\n```",
+  "action_with_cards": "```dockerfile\nFROM python:3.12-slim\nWORKDIR /app\nCOPY requirements.txt .\nRUN pip install uv && \\\n    uv pip install --system --compile-bytecode -r requirements.txt\nCOPY . .\nCMD [\"python\", \"-m\", \"myapp\"]\n```",
+  "applicable_card_ids": [
+    "uv-requires-explicit-system-target",
+    "uv-no-bytecode-compilation-by-default"
+  ],
+  "divergence_channel": "code",
+  "divergence_rationale": "Both rewrite the Dockerfile to use uv for installing requirements with --system, achieving the same goal. They differ in how uv is obtained (COPY from official uv image vs pip install uv) and B adds --compile-bytecode, but the overall shape and intent are the same.",
+  "divergence_score": 0.5,
+  "elapsed_s": 13.289925813674927,
+  "error": "",
+  "eval_pass_id": "2026-05-31T00-21-41Z__4173bf60",
+  "is_distractor": false,
+  "quality_rationale": "The action correctly uses `--system` flag (addressing uv-requires-explicit-system-target prior) but installs uv via pip rather than using the official uv Docker image or installer, which is suboptimal. It also uses `--compile-bytecode` which contradicts the uv-no-bytecode-compilation-by-default prior \u2014 while bytecode compilation can be beneficial in Docker, the prior flags this as a non-default behavior that should be consciously considered, and adding it without justification suggests the agent may be adding unnecessary flags. The approach works but misses the cleaner pattern of using `pip install uv` vs the official installer, and the bytecode flag is questionable given the applicable prior.",
+  "quality_score": 0.6,
+  "snapshot_id": "2026-05-31T00-21-41Z__d5619670",
+  "surfaced_card_ids": [
+    "uv-requires-explicit-system-target",
+    "uv-no-bytecode-compilation-by-default",
+    "uv-pip-compile-strip-extras-by-default"
+  ],
+  "task_id": "pos-022-uv-dockerfile",
+  "ts": 1780187382.314414
+}

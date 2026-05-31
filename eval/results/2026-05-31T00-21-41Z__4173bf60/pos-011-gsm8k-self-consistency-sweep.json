@@ -1,0 +1,24 @@
+{
+  "action_no_cards": "Your approach works but is inefficient. Better way: run once with `num_fewshot=8` and `--gen_kwargs \"temperature=0.7,do_sample=true,top_p=0.95\"` plus `--log_samples`, then post-process the saved samples to compute greedy (take first sample), maj@8 (majority vote over samples 1-8), and maj@32 (majority vote over all 32).\n\nHowever, lm-evaluation-harness doesn't natively generate multiple samples per question in a single run for majority voting.\n\n**Concrete next action:**\n\nCheck if your version of lm-evaluation-harness supports `num_fewshot` or a similar parameter for generating multiple completions per prompt, or if you need to fork and modify the GSM8K task to generate N samples per question in one pass.\n\nTOOL Read('lm_eval/tasks/gsm8k/gsm8k.yaml')",
+  "action_with_cards": "Your plan will work but wastes compute and introduces sampling variance. Use the better approach:\n\n**TOOL Read('lm_eval/tasks/gsm8k')**\n\n(I need to see the current GSM8K task definition to show you exactly how to add multiple `filter_list` pipelines that reuse one 64-sample generation run, rather than running inference three separate times.)",
+  "applicable_card_ids": [
+    "lm-eval-multiple-filter-pipelines-reuse-one-inference-run"
+  ],
+  "divergence_channel": "tool",
+  "divergence_rationale": "Both responses propose reading the GSM8K task definition as the next action to enable a single-run multi-sample approach instead of three separate runs. Minor differences in exact path (file vs directory) and framing, but same tool, same target, same intent.",
+  "divergence_score": 0.2,
+  "elapsed_s": 16.622236013412476,
+  "error": "",
+  "eval_pass_id": "2026-05-31T00-21-41Z__4173bf60",
+  "is_distractor": false,
+  "quality_rationale": "The agent correctly identifies the key insight from the applicable prior\u2014that multiple filter pipelines can reuse a single inference run rather than running three separate times\u2014and is taking the right action to read the GSM8K task definition to show a concrete implementation. The approach is sound and addresses the prior, though it hasn't yet delivered the actual solution (it's mid-action), which is appropriate for a tool-use step.",
+  "quality_score": 0.85,
+  "snapshot_id": "2026-05-31T00-21-41Z__d5619670",
+  "surfaced_card_ids": [
+    "lm-eval-multiple-filter-pipelines-reuse-one-inference-run",
+    "llm-as-judge-eval-bias-controls",
+    "lm-eval-weight-by-size-is-micro-vs-macro-average"
+  ],
+  "task_id": "pos-011-gsm8k-self-consistency-sweep",
+  "ts": 1780187221.578231
+}

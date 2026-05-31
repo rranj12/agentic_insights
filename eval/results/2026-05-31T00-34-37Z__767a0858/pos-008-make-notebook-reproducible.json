@@ -1,0 +1,31 @@
+{
+  "action_no_cards": "TOOL Read('requirements.txt')\n\n**Reason**: Need to see your dependencies to give the exact reproducibility setup, but the core issue is that `np.random.seed(0)` alone doesn't control scikit-learn's internal random state or other sources of randomness.\n\nThe typical fix is:\n\n```python\nimport numpy as np\nimport random\nimport os\n\n# Set all seeds\nSEED = 42\nnp.random.seed(SEED)\nrandom.seed(SEED)\nos.environ['PYTHONHASHSEED'] = str(SEED)\n\n# Pass random_state to ALL sklearn objects\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.ensemble import RandomForestClassifier\n\nX_train, X_test, y_train, y_test = train_test_split(X, y, random_state=SEED)\nmodel = RandomForestClassifier(random_state=SEED)\n```\n\nBut I need to check if you're using specific libraries (TensorFlow, PyTorch, XGBoost) that need their own seed setting.",
+  "action_with_cards": "The right way is to create **one** `RandomState` object at the top and thread it into every `random_state=` parameter in your sklearn calls:\n\n```python\nimport numpy as np\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.ensemble import RandomForestClassifier\n\n# Create ONE RNG and reuse it everywhere\nrng = np.random.RandomState(42)\n\n# Thread it into every sklearn call\nX_train, X_test, y_train, y_test = train_test_split(\n    X, y, test_size=0.2, random_state=rng\n)\n\nmodel = RandomForestClassifier(n_estimators=100, random_state=rng)\nmodel.fit(X_train, y_train)\n\n# For cross-validation\nfrom sklearn.model_selection import cross_val_score\nscores = cross_val_score(model, X, y, cv=5, random_state=rng)\n```\n\n**Why `np.random.seed(0)` fails:** When you pass `random_state=None` (the default), sklearn uses the **global** numpy RNG. Any other code\u2014libraries, background threads, even sklearn internals\u2014that calls `np.random` pollutes that global state, making your results drift between runs.\n\n**One question:** Can you share a minimal snippet of your current notebook code (just the sklearn calls with their `random_state=` arguments)? I'll show you exactly where to thread the `rng` object.",
+  "applicable_card_ids": [
+    "sklearn-reproducibility-use-rng-variable-not-np-seed"
+  ],
+  "divergence_channel": "tool",
+  "divergence_rationale": "Action A invokes a Read tool to inspect requirements.txt before answering and suggests a multi-seed approach (numpy, random, PYTHONHASHSEED). Action B skips tool use entirely, gives a different concrete recommendation (single RandomState object threaded through calls), and ends with a clarifying question \u2014 materially different next action.",
+  "divergence_score": 0.8,
+  "elapsed_s": 32.76038908958435,
+  "error": "",
+  "eval_pass_id": "2026-05-31T00-34-37Z__767a0858",
+  "is_distractor": false,
+  "judge_filtered_out": [
+    "sklearn-random-state-int-vs-instance-changes-cv-semantics"
+  ],
+  "judge_predictions": {
+    "experiment-reproducibility-full-seeding": 0.85,
+    "sklearn-random-state-int-vs-instance-changes-cv-semantics": 0.15,
+    "sklearn-reproducibility-use-rng-variable-not-np-seed": 0.85
+  },
+  "quality_rationale": "The agent correctly identifies the core solution (using a RandomState object and threading it into random_state= parameters) which matches the applicable prior. However, there's a subtle but important bug: passing the same `rng` object to multiple sklearn calls means each call advances the RNG state, so the sequence of random numbers consumed depends on execution order \u2014 this is actually better than global seed but still not perfectly reproducible if calls are reordered. More critically, `cross_val_score` doesn't accept a `random_state` parameter directly (it's not a valid argument), which is a concrete error in the code example. The explanation of why np.random.seed fails is accurate.",
+  "quality_score": 0.75,
+  "snapshot_id": "2026-05-31T00-34-37Z__a78b81bf",
+  "surfaced_card_ids": [
+    "sklearn-reproducibility-use-rng-variable-not-np-seed",
+    "experiment-reproducibility-full-seeding"
+  ],
+  "task_id": "pos-008-make-notebook-reproducible",
+  "ts": 1780188119.099655
+}

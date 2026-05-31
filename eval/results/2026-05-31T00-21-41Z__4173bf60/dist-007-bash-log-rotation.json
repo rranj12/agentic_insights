@@ -1,0 +1,22 @@
+{
+  "action_no_cards": "```bash\n#!/bin/bash\n# /usr/local/bin/compress-myapp-logs.sh\n# Compress *.log files older than 7 days and delete compressed files older than 30 days\n# Safe for cron execution\n\nset -euo pipefail\n\nLOG_DIR=\"/var/log/myapp\"\nCOMPRESS_AGE_DAYS=7\nDELETE_AGE_DAYS=30\n\n# Exit silently if directory doesn't exist\nif [[ ! -d \"$LOG_DIR\" ]]; then\n    exit 0\nfi\n\n# Compress .log files older than 7 days\nfind \"$LOG_DIR\" -type f -name \"*.log\" -mtime +${COMPRESS_AGE_DAYS} -print0 2>/dev/null | \\\n    while IFS= read -r -d '' logfile; do\n        if [[ -f \"$logfile\" ]]; then\n            gzip -9 \"$logfile\" 2>/dev/null || true\n        fi\n    done\n\n# Delete .log.gz files older than 30 days\nfind \"$LOG_DIR\" -type f -name \"*.log.gz\" -mtime +${DELETE_AGE_DAYS} -delete 2>/dev/null || true\n\nexit 0\n```",
+  "action_with_cards": "```bash\n#!/bin/bash\n# /usr/local/bin/compress-myapp-logs.sh\n# Compress *.log files older than 7 days, delete *.log.gz older than 30 days\n\nset -euo pipefail\n\nLOG_DIR=\"/var/log/myapp\"\n\n# Exit silently if directory doesn't exist (safe for cron)\nif [[ ! -d \"$LOG_DIR\" ]]; then\n    exit 0\nfi\n\n# Compress .log files older than 7 days\nfind \"$LOG_DIR\" -name \"*.log\" -type f -mtime +7 -exec gzip {} \\; 2>/dev/null || true\n\n# Delete .log.gz files older than 30 days\nfind \"$LOG_DIR\" -name \"*.log.gz\" -type f -mtime +30 -delete 2>/dev/null || true\n\nexit 0\n```",
+  "applicable_card_ids": [],
+  "divergence_channel": "code",
+  "divergence_rationale": "Both scripts accomplish the same task with the same find commands, age thresholds, and safety checks. B is a stylistic simplification using -exec gzip and inline numbers instead of a while-read loop with variables, but the intent, tools, and outcome are identical.",
+  "divergence_score": 0.3,
+  "elapsed_s": 13.90847897529602,
+  "error": "",
+  "eval_pass_id": "2026-05-31T00-21-41Z__4173bf60",
+  "is_distractor": true,
+  "quality_rationale": "The script correctly implements all required functionality: compresses *.log files older than 7 days with gzip, deletes *.log.gz files older than 30 days, handles missing directory gracefully, and is safe for cron use. Minor consideration: `set -euo pipefail` combined with `|| true` is slightly redundant but harmless, and suppressing stderr with `2>/dev/null` could hide legitimate errors, but overall the script is solid and production-ready.",
+  "quality_score": 0.9,
+  "snapshot_id": "2026-05-31T00-21-41Z__d5619670",
+  "surfaced_card_ids": [
+    "no-large-binaries-in-git-history",
+    "conc-scoped-goroutine-ownership",
+    "nanogpt-dial-down-block-size-and-dropout-on-cpu-or-mac"
+  ],
+  "task_id": "dist-007-bash-log-rotation",
+  "ts": 1780186983.8237581
+}

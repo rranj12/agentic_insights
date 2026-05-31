@@ -1,0 +1,14 @@
+{
+  "anti_pattern": "Running uv pip install requests in a Dockerfile (no venv present) expecting it to install into the container's Python like pip does, and instead getting an error because uv refuses to find a target environment.",
+  "claim": "uv installs into the currently active venv or auto-discovers a .venv in the cwd/parents; to install into the system Python you must pass --system or --python /path/to/python explicitly.",
+  "evidence_pointer": "https://github.com/astral-sh/uv",
+  "evidence_summary": "uv inverts pip's default of installing globally when no venv is active, since global installs commonly break the system Python; opt-in is required to make accidental system-wide installs hard.",
+  "id": "uv-requires-explicit-system-target",
+  "source_repo": "astral-sh/uv",
+  "tags": [
+    "uv",
+    "environments",
+    "docker"
+  ],
+  "trigger_context": "Running uv pip install in an environment with no activated virtualenv (e.g., a Docker container, CI runner, or shell where the user expects pip-like behavior)."
+}

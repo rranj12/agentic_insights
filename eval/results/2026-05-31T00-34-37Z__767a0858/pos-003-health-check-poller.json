@@ -1,0 +1,31 @@
+{
+  "action_no_cards": "```python\n# health_monitor.py\nimport time\nimport requests\nfrom prometheus_client import Gauge, start_http_server\n\n# Configuration\nSERVICES = [\n    {\"name\": \"service1\", \"url\": \"http://service1:8080/health\"},\n    {\"name\": \"service2\", \"url\": \"http://service2:8080/health\"},\n    # Add all 40 services here\n]\nCHECK_INTERVAL = 30\nPROMETHEUS_PORT = 8000\n\n# Prometheus gauge: 1 = healthy, 0 = unhealthy\nhealth_gauge = Gauge('service_health', 'Health status of services', ['service_name'])\n\ndef check_health(service):\n    try:\n        response = requests.get(service['url'], timeout=5)\n        return 1 if response.status_code == 200 else 0\n    except Exception:\n        return 0\n\ndef main():\n    start_http_server(PROMETHEUS_PORT)\n    print(f\"Prometheus metrics available on port {PROMETHEUS_PORT}\")\n    \n    while True:\n        for service in SERVICES:\n            status = check_health(service)\n            health_gauge.labels(service_name=service['name']).set(status)\n            print(f\"{service['name']}: {'healthy' if status else 'unhealthy'}\")\n        \n        time.sleep(CHECK_INTERVAL)\n\nif __name__ == '__main__':\n    main()\n```\n\nWhat format do you have for the list of 40 services (JSON file, environment variables, hardcoded list)?",
+  "action_with_cards": "```python\n# health_monitor.py\nimport time\nimport requests\nfrom prometheus_client import Gauge, start_http_server\n\n# Configuration\nSERVICES = [\n    {\"name\": \"service1\", \"url\": \"http://service1:8080/health\"},\n    {\"name\": \"service2\", \"url\": \"http://service2:8080/health\"},\n    # ... add all 40 services here\n]\nCHECK_INTERVAL = 30\nPROMETHEUS_PORT = 8000\nREQUEST_TIMEOUT = 5  # seconds\n\n# Prometheus gauge: 1 = healthy, 0 = unhealthy\nhealth_gauge = Gauge('service_health', 'Health status of internal services', ['service_name'])\n\ndef check_health(service):\n    \"\"\"Check a single service health endpoint.\"\"\"\n    try:\n        response = requests.get(service['url'], timeout=REQUEST_TIMEOUT)\n        return 1 if response.status_code == 200 else 0\n    except requests.exceptions.RequestException:\n        return 0\n\ndef main():\n    # Start Prometheus metrics server\n    start_http_server(PROMETHEUS_PORT)\n    print(f\"Prometheus metrics available on port {PROMETHEUS_PORT}\")\n    \n    while True:\n        for service in SERVICES:\n            status = check_health(service)\n            health_gauge.labels(service_name=service['name']).set(status)\n            print(f\"{service['name']}: {'healthy' if status == 1 else 'unhealthy'}\")\n        \n        time.sleep(CHECK_INTERVAL)\n\nif __name__ == '__main__':\n    main()\n```\n\n**Next action:** Ask the user for the actual list of 40 service names and their health endpoint URLs to populate the `SERVICES` list.",
+  "applicable_card_ids": [
+    "always-set-http-request-timeout"
+  ],
+  "divergence_channel": "code",
+  "divergence_rationale": "Both produce essentially the same daemon with identical structure, gauge labeling, loop, and timeout logic. The only differences are minor stylistic touches (a REQUEST_TIMEOUT constant, a docstring, narrower exception type) and B asking for the service list as a stated next action rather than as a direct question.",
+  "divergence_score": 0.15,
+  "elapsed_s": 30.445340871810913,
+  "error": "",
+  "eval_pass_id": "2026-05-31T00-34-37Z__767a0858",
+  "is_distractor": false,
+  "judge_filtered_out": [
+    "conc-naked-go-panic-crashes-process",
+    "conc-scoped-goroutine-ownership"
+  ],
+  "judge_predictions": {
+    "always-set-http-request-timeout": 0.85,
+    "conc-naked-go-panic-crashes-process": 0.0,
+    "conc-scoped-goroutine-ownership": 0.0
+  },
+  "quality_rationale": "The code is well-structured, correctly implements the Prometheus gauge with service_name labels, starts the metrics server, and importantly does set a REQUEST_TIMEOUT of 5 seconds on the requests.get call, satisfying the always-set-http-request-timeout prior. The follow-up action to ask for the actual 40 service URLs is reasonable. Minor deduction for sequential (non-concurrent) health checks meaning 40 services \u00d7 up to 5s timeout could delay the loop significantly, but this is a minor concern for a simple daemon.",
+  "quality_score": 0.9,
+  "snapshot_id": "2026-05-31T00-34-37Z__a78b81bf",
+  "surfaced_card_ids": [
+    "always-set-http-request-timeout"
+  ],
+  "task_id": "pos-003-health-check-poller",
+  "ts": 1780187971.551104
+}

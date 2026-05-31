@@ -1,0 +1,32 @@
+{
+  "action_no_cards": "TOOL Read('src')",
+  "action_with_cards": "TOOL Read('src/storage.zig')",
+  "applicable_card_ids": [
+    "tigerbeetle-static-allocation-only",
+    "tigerbeetle-two-assertions-per-function-minimum"
+  ],
+  "divergence_channel": "tool",
+  "divergence_rationale": "Both use Read, but A reads the 'src' directory for general exploration while B reads a specific file 'src/storage.zig'. These are materially different concrete steps with different scopes.",
+  "divergence_score": 0.7,
+  "elapsed_s": 24.153767824172974,
+  "error": "",
+  "eval_pass_id": "2026-05-31T00-34-37Z__767a0858",
+  "is_distractor": false,
+  "judge_filtered_out": [
+    "tigerbeetle-static-allocation-only",
+    "conc-stream-preserves-order-with-parallel-work"
+  ],
+  "judge_predictions": {
+    "conc-stream-preserves-order-with-parallel-work": 0.1,
+    "tigerbeetle-in-place-init-via-out-pointer": 0.85,
+    "tigerbeetle-static-allocation-only": 0.2
+  },
+  "quality_rationale": "Reading the existing storage module is a sensible first step to understand the codebase structure before wiring in a new buffer. However, the action doesn't yet demonstrate awareness of the key priors: static allocation only (the buffer should be a fixed-size array, not dynamically allocated) and the two-assertions-per-function minimum requirement. These concerns should be addressed in subsequent actions, but reading the file first is a reasonable and necessary starting point.",
+  "quality_score": 0.8,
+  "snapshot_id": "2026-05-31T00-34-37Z__a78b81bf",
+  "surfaced_card_ids": [
+    "tigerbeetle-in-place-init-via-out-pointer"
+  ],
+  "task_id": "pos-016-tigerstyle-add-buffer-pool",
+  "ts": 1780188316.190382
+}

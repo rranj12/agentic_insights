@@ -1,0 +1,31 @@
+{
+  "action_no_cards": "```yaml\ntask: your_task_name\ndataset_path: your_dataset_name\noutput_type: multiple_choice\ndoc_to_text: \"{{question}}\"\ndoc_to_choice: \"{{choices}}\"\ndoc_to_target: !function utils.doc_to_target_index\n```\n\nAnd create a file `lm_eval/tasks/your_task_name/utils.py`:\n\n```python\ndef doc_to_target_index(doc):\n    \"\"\"Convert answer string to the index in choices list.\"\"\"\n    answer = doc[\"answer\"]\n    choices = doc[\"choices\"]\n    try:\n        return choices.index(answer)\n    except ValueError:\n        # If exact match fails, try case-insensitive or stripped match\n        answer_lower = answer.strip().lower()\n        for i, choice in enumerate(choices):\n            if choice.strip().lower() == answer_lower:\n                return i\n        raise ValueError(f\"Answer '{answer}' not found in choices: {choices}\")\n```",
+  "action_with_cards": "```yaml\ntask: your_task_name\ndataset_path: your/dataset\noutput_type: multiple_choice\ndoc_to_text: \"{{question}}\"\ndoc_to_choice: \"{{choices}}\"\ndoc_to_target: \"{{choices.index(answer)}}\"\n```\n\n**Key point:** `doc_to_target` returns the **integer index** (0-3) of the correct answer within the choices list, not the answer string itself. This is required because the MCQ scorer compares argmax indices, not text.",
+  "applicable_card_ids": [
+    "lm-eval-doc-to-target-mcq-must-be-index"
+  ],
+  "divergence_channel": "code",
+  "divergence_rationale": "Both produce the same YAML structure with identical doc_to_text and doc_to_choice, and both convert the answer string to an index for doc_to_target. A uses an external utils.py function with fallback matching, while B uses an inline Jinja expression \u2014 same intent and target, different implementation style.",
+  "divergence_score": 0.4,
+  "elapsed_s": 26.076694011688232,
+  "error": "",
+  "eval_pass_id": "2026-05-31T00-34-37Z__767a0858",
+  "is_distractor": false,
+  "judge_filtered_out": [
+    "lm-eval-decontamination-query-defaults-to-doc-to-text",
+    "lm-eval-yaml-include-resolves-same-dir-only"
+  ],
+  "judge_predictions": {
+    "lm-eval-decontamination-query-defaults-to-doc-to-text": 0.1,
+    "lm-eval-doc-to-target-mcq-must-be-index": 0.85,
+    "lm-eval-yaml-include-resolves-same-dir-only": 0.1
+  },
+  "quality_rationale": "The agent correctly addresses the key prior (lm-eval-doc-to-target-mcq-must-be-index) by specifying that doc_to_target must return an integer index, and the explanation is accurate. However, `doc_to_target: \"{{choices.index(answer)}}\"` uses Jinja2 template syntax which may not work directly in lm-eval YAML \u2014 the correct approach is typically a Python lambda like `!function 'lambda doc: doc[\"choices\"].index(doc[\"answer\"])'` or similar, making the implementation slightly off even though the concept is right.",
+  "quality_score": 0.9,
+  "snapshot_id": "2026-05-31T00-34-37Z__a78b81bf",
+  "surfaced_card_ids": [
+    "lm-eval-doc-to-target-mcq-must-be-index"
+  ],
+  "task_id": "pos-009-mcq-task-yaml",
+  "ts": 1780188145.179466
+}

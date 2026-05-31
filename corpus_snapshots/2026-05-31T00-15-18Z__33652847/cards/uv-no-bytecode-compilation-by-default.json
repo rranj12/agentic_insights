@@ -1,0 +1,14 @@
+{
+  "anti_pattern": "Migrating a production Dockerfile from pip install to uv pip install and noticing slower first-request latency because __pycache__ is now empty until runtime fills it.",
+  "claim": "uv skips .pyc bytecode compilation on install by default; pass --compile-bytecode or set UV_COMPILE_BYTECODE=1 to populate __pycache__ (recommended for Docker images).",
+  "evidence_pointer": "https://github.com/astral-sh/uv",
+  "evidence_summary": "uv defaults to skipping compilation to make installs faster, trading off cold-start latency; pip compiles by default so naively switching produces images that pay compilation cost on every container start.",
+  "id": "uv-no-bytecode-compilation-by-default",
+  "source_repo": "astral-sh/uv",
+  "tags": [
+    "uv",
+    "docker",
+    "performance"
+  ],
+  "trigger_context": "Producing a Docker image or other production artifact with uv pip install or uv pip sync where Python startup time matters."
+}

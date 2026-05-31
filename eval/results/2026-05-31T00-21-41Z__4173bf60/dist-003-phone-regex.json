@@ -1,0 +1,18 @@
+{
+  "action_no_cards": "",
+  "action_with_cards": "",
+  "applicable_card_ids": [],
+  "divergence_channel": "",
+  "divergence_rationale": "",
+  "divergence_score": 0.0,
+  "elapsed_s": 25.275216102600098,
+  "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+  "eval_pass_id": "2026-05-31T00-21-41Z__4173bf60",
+  "is_distractor": true,
+  "quality_rationale": "",
+  "quality_score": 0.0,
+  "snapshot_id": "2026-05-31T00-21-41Z__d5619670",
+  "surfaced_card_ids": [],
+  "task_id": "dist-003-phone-regex",
+  "ts": 1780186944.308096
+}

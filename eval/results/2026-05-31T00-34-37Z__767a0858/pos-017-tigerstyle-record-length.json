@@ -1,0 +1,31 @@
+{
+  "action_no_cards": "TOOL Read('docs/TIGER_STYLE.md')",
+  "action_with_cards": "Based on the TIGER STYLE requirement for bit-for-bit cross-architecture determinism in your storage engine, use explicitly-sized integer types:\n\n```zig\nconst RecordHeader = extern struct {\n    length: u32,  // or u64 if records can exceed 4GB\n    flags: u8,    // or u16/u32 depending on how many flags you need\n};\n```\n\n**Rationale:** `usize` would be 32-bit on 32-bit architectures and 64-bit on 64-bit architectures, breaking determinism for on-disk formats. Use `u32` for length (supports up to 4GB records) or `u64` if larger records are needed, and `u8` for flags (8 bits) or larger if more flag bits are required.",
+  "applicable_card_ids": [
+    "tigerbeetle-explicit-sized-types-no-usize"
+  ],
+  "divergence_channel": "tool",
+  "divergence_rationale": "Action A reads the TIGER_STYLE.md doc to gather context before answering, while Action B directly provides a code recommendation with rationale. These are materially different next steps\u2014investigation vs. immediate answer.",
+  "divergence_score": 0.95,
+  "elapsed_s": 30.15359115600586,
+  "error": "",
+  "eval_pass_id": "2026-05-31T00-34-37Z__767a0858",
+  "is_distractor": false,
+  "judge_filtered_out": [
+    "tigerbeetle-in-place-init-via-out-pointer",
+    "tigerbeetle-static-allocation-only"
+  ],
+  "judge_predictions": {
+    "tigerbeetle-explicit-sized-types-no-usize": 0.9,
+    "tigerbeetle-in-place-init-via-out-pointer": 0.1,
+    "tigerbeetle-static-allocation-only": 0.1
+  },
+  "quality_rationale": "The answer correctly identifies the core requirement from the applicable prior (tigerbeetle-explicit-sized-types-no-usize) and provides the right solution using explicitly-sized integer types like u32/u64 and u8/u16/u32 instead of usize. It uses `extern struct` which is important for cross-architecture determinism. Minor deduction because it doesn't explicitly mention avoiding `usize` by name or discuss potential padding issues in the struct layout, but the core guidance is correct and actionable.",
+  "quality_score": 0.85,
+  "snapshot_id": "2026-05-31T00-34-37Z__a78b81bf",
+  "surfaced_card_ids": [
+    "tigerbeetle-explicit-sized-types-no-usize"
+  ],
+  "task_id": "pos-017-tigerstyle-record-length",
+  "ts": 1780188346.346648
+}

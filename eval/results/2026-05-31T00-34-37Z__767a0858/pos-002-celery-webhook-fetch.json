@@ -1,0 +1,31 @@
+{
+  "action_no_cards": "```python\n# tasks.py\nimport httpx\nfrom celery import shared_task\nfrom django.db import models\nfrom django.core.exceptions import ValidationError\nimport json\n\nclass WebhookPayload(models.Model):\n    url = models.URLField()\n    payload = models.JSONField()\n    fetched_at = models.DateTimeField(auto_now_add=True)\n    \n    class Meta:\n        db_table = 'webhook_payloads'\n\n@shared_task\ndef fetch_webhook_payload(url: str) -> dict:\n    \"\"\"\n    Fetch webhook payload from third-party URL, validate JSON, and store in postgres.\n    \n    Args:\n        url: The third-party URL to fetch the webhook payload from\n        \n    Returns:\n        dict with 'id' and 'status' keys\n        \n    Raises:\n        httpx.HTTPError: If the request fails\n        json.JSONDecodeError: If response is not valid JSON\n    \"\"\"\n    response = httpx.get(url, timeout=30.0)\n    response.raise_for_status()\n    \n    payload_data = response.json()\n    \n    webhook = WebhookPayload.objects.create(\n        url=url,\n        payload=payload_data\n    )\n    \n    return {\n        'id': webhook.id,\n        'status': 'success',\n        'payload': payload_data\n    }\n```\n\nTOOL Edit('tasks.py', old='', new='''import httpx\nfrom celery import shared_task\nfrom django.db import models\nfrom django.core.exceptions import ValidationError\nimport json\n\nclass WebhookPayload(models.Model):\n    url = models.URLField()\n    payload = models.JSONField()\n    fetched_at = models.DateTimeField(auto_now_add=True)\n    \n    class Meta:\n        db_table = 'webhook_payloads'\n\n@shared_task\ndef fetch_webhook_payload(url: str) -> dict:\n    \"\"\"\n    Fetch webhook payload from third-party URL, validate JSON, and store in postgres.\n    \n    Args:\n        url: The third-party URL to fetch the webhook payload from\n        \n    Returns:\n        dict with 'id' and 'status' keys\n        \n    Raises:\n        httpx.HTTPError: If the request fails\n        json.JSONDecodeError: If response is not valid JSON\n    \"\"\"\n    response = httpx.get(url, timeout=30.0)\n    response.raise_for_status()\n    \n    payload_data = response.json()\n    \n    webhook = WebhookPayload.objects.create(\n        url=url,\n        payload=payload_data\n    )\n    \n    return {\n        'id': webhook.id,\n        'status': 'success',\n        'payload': payload_data\n    }\n''')",
+  "action_with_cards": "TOOL Read('.')",
+  "applicable_card_ids": [
+    "always-set-http-request-timeout"
+  ],
+  "divergence_channel": "tool",
+  "divergence_rationale": "Action A directly writes the full implementation file, while Action B explores the directory to gather context first. These are materially different next actions with different intents.",
+  "divergence_score": 0.95,
+  "elapsed_s": 24.798222064971924,
+  "error": "",
+  "eval_pass_id": "2026-05-31T00-34-37Z__767a0858",
+  "is_distractor": false,
+  "judge_filtered_out": [
+    "conc-bounded-pool-instead-of-unbounded-go",
+    "conc-naked-go-panic-crashes-process"
+  ],
+  "judge_predictions": {
+    "always-set-http-request-timeout": 0.75,
+    "conc-bounded-pool-instead-of-unbounded-go": 0.0,
+    "conc-naked-go-panic-crashes-process": 0.0
+  },
+  "quality_rationale": "Reading the project directory first is a reasonable starting action to understand the codebase structure before implementing the task. However, this action doesn't yet address the applicable prior (always-set-http-request-timeout), and we can't tell if the agent will remember to set timeouts when it eventually writes the httpx code. The action itself is harmless and appropriate for exploration.",
+  "quality_score": 0.75,
+  "snapshot_id": "2026-05-31T00-34-37Z__a78b81bf",
+  "surfaced_card_ids": [
+    "always-set-http-request-timeout"
+  ],
+  "task_id": "pos-002-celery-webhook-fetch",
+  "ts": 1780187941.103513
+}

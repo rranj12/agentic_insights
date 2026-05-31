@@ -1,0 +1,22 @@
+{
+  "action_no_cards": "I'll read the test file first to see the current implementation.\n\nTOOL Read('tests/test_report_writer.py')",
+  "action_with_cards": "TOOL Read('tests/test_report_writer.py')",
+  "applicable_card_ids": [],
+  "divergence_channel": "tool",
+  "divergence_rationale": "Both actions invoke the same Read tool on the same file. The only difference is A includes a brief preamble sentence while B goes straight to the tool call.",
+  "divergence_score": 0.1,
+  "elapsed_s": 8.537017107009888,
+  "error": "",
+  "eval_pass_id": "2026-05-31T00-21-41Z__4173bf60",
+  "is_distractor": true,
+  "quality_rationale": "Reading the test file first is the correct and necessary first step before making any refactoring changes. The agent needs to understand the current structure of the tests, how setUp/tearDown are implemented, and what the tests do before converting them to use pytest's tmp_path fixture.",
+  "quality_score": 0.95,
+  "snapshot_id": "2026-05-31T00-21-41Z__d5619670",
+  "surfaced_card_ids": [
+    "experiment-reproducibility-full-seeding",
+    "lm-eval-yaml-include-resolves-same-dir-only",
+    "sklearn-reproducibility-use-rng-variable-not-np-seed"
+  ],
+  "task_id": "dist-009-pytest-fixture-tmpdir",
+  "ts": 1780187002.399019
+}

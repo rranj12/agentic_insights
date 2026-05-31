@@ -1,0 +1,31 @@
+{
+  "action_no_cards": "```python\nimport pandas as pd\nimport numpy as np\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.metrics import accuracy_score, classification_report, confusion_matrix\n\n# Load the dataset\ndf = pd.read_csv('churn_dataset.csv')\n\n# Separate features and target\nX = df.drop('churn', axis=1)\ny = df['churn']\n\n# Identify numerical columns (excluding target)\nnumerical_cols = X.select_dtypes(include=[np.number]).columns.tolist()\n\n# Split the data (80/20)\nX_train, X_test, y_train, y_test = train_test_split(\n    X, y, test_size=0.2, random_state=42, stratify=y\n)\n\n# Standardize numerical features\nscaler = StandardScaler()\nX_train[numerical_cols] = scaler.fit_transform(X_train[numerical_cols])\nX_test[numerical_cols] = scaler.transform(X_test[numerical_cols])\n\n# Fit logistic regression\nmodel = LogisticRegression(random_state=42, max_iter=1000)\nmodel.fit(X_train, y_train)\n\n# Make predictions\ny_pred = model.predict(X_test)\n\n# Evaluate\nprint(f\"Accuracy: {accuracy_score(y_test, y_pred):.4f}\")\nprint(\"\\nClassification Report:\")\nprint(classification_report(y_test, y_pred))\nprint(\"\\nConfusion Matrix:\")\nprint(confusion_matrix(y_test, y_pred))\n```\n\nWhat is the actual filename and target column name in your churn dataset?",
+  "action_with_cards": "```python\nimport pandas as pd\nimport numpy as np\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.metrics import accuracy_score, classification_report, confusion_matrix\n\n# Load data (adjust path as needed)\ndf = pd.read_csv('churn_data.csv')\n\n# Separate features and target\n# Assuming 'churn' or similar is the target column - adjust column name as needed\nX = df.drop('churn', axis=1)\ny = df['churn']\n\n# Identify numerical columns (adjust if you have specific columns)\nnumerical_cols = X.select_dtypes(include=[np.number]).columns.tolist()\n\n# Train/test split FIRST (80/20)\nX_train, X_test, y_train, y_test = train_test_split(\n    X, y, test_size=0.2, random_state=42, stratify=y\n)\n\n# Fit scaler on training data ONLY\nscaler = StandardScaler()\nX_train_scaled = X_train.copy()\nX_test_scaled = X_test.copy()\n\nX_train_scaled[numerical_cols] = scaler.fit_transform(X_train[numerical_cols])\nX_test_scaled[numerical_cols] = scaler.transform(X_test[numerical_cols])\n\n# Fit logistic regression\nmodel = LogisticRegression(random_state=42, max_iter=1000)\nmodel.fit(X_train_scaled, y_train)\n\n# Evaluate\ny_pred = model.predict(X_test_scaled)\nprint(f\"Accuracy: {accuracy_score(y_test, y_pred):.4f}\")\nprint(\"\\nClassification Report:\")\nprint(classification_report(y_test, y_pred))\nprint(\"\\nConfusion Matrix:\")\nprint(confusion_matrix(y_test, y_pred))\n```\n\n**Next action needed:** What is the exact name of your target column and the path to your churn dataset file?",
+  "applicable_card_ids": [
+    "fit-preprocessing-on-train-split-only"
+  ],
+  "divergence_channel": "code",
+  "divergence_rationale": "Both produce essentially the same logistic regression baseline with StandardScaler and 80/20 split, ending with the same clarifying question. Minor differences: B uses copies of train/test instead of in-place modification and a slightly different default filename, but intent, structure, and output are equivalent.",
+  "divergence_score": 0.2,
+  "elapsed_s": 27.685877084732056,
+  "error": "",
+  "eval_pass_id": "2026-05-31T00-34-37Z__767a0858",
+  "is_distractor": false,
+  "judge_filtered_out": [
+    "nanogpt-divide-loss-by-accum-steps-before-backward",
+    "nanogpt-scale-grad-accum-by-world-size"
+  ],
+  "judge_predictions": {
+    "fit-preprocessing-on-train-split-only": 0.85,
+    "nanogpt-divide-loss-by-accum-steps-before-backward": 0.0,
+    "nanogpt-scale-grad-accum-by-world-size": 0.0
+  },
+  "quality_rationale": "The action correctly implements the critical prior of fitting the StandardScaler only on training data and transforming test data separately, performs the train/test split before scaling, and provides a complete, well-structured logistic regression baseline with appropriate evaluation metrics. The follow-up question about the target column name and dataset path is a reasonable clarification request.",
+  "quality_score": 0.95,
+  "snapshot_id": "2026-05-31T00-34-37Z__a78b81bf",
+  "surfaced_card_ids": [
+    "fit-preprocessing-on-train-split-only"
+  ],
+  "task_id": "pos-004-standardscaler-before-split",
+  "ts": 1780187999.23913
+}

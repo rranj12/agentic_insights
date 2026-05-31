@@ -1,0 +1,15 @@
+{
+  "anti_pattern": "Code does for _, url := range urls { go fetch(url) } over a 100k-URL slice; the process spawns 100k goroutines, opens 100k sockets, hits the file-descriptor limit, and starts dropping connections.",
+  "claim": "Use pool.New().WithMaxGoroutines(n) (or iter.ForEach / iter.Map) to cap concurrency instead of issuing one go per item.",
+  "evidence_pointer": "https://github.com/sourcegraph/conc",
+  "evidence_summary": "A for ... { go work(x) } loop spawns one goroutine per input element, which can exhaust memory or saturate downstream resources for large inputs. The README's stream-processing and slice-processing examples replace the hand-rolled worker-pool + feeder-channel pattern (~15 lines with sync.WaitGroup + chan plumbing) with pool.New().WithMaxGoroutines(10) or a single iter.ForEach(values, handle) call, making the concurrency bound explicit and audit-able.",
+  "id": "conc-bounded-pool-instead-of-unbounded-go",
+  "source_repo": "sourcegraph/conc",
+  "tags": [
+    "go",
+    "concurrency-limit",
+    "worker-pool",
+    "backpressure"
+  ],
+  "trigger_context": "Fanning out work over a slice or channel in Go where the input size is large or unbounded."
+}

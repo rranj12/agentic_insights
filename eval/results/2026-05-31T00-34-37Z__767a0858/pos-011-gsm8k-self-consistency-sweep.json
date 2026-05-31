@@ -1,0 +1,31 @@
+{
+  "action_no_cards": "Your approach works but is inefficient. Better way: run once with `num_fewshot=8` and `--gen_kwargs \"temperature=0.7,do_sample=true,top_p=0.95\"` plus `--log_samples`, then post-process the saved samples to compute greedy (take first sample), maj@8 (majority vote over samples 1-8), and maj@32 (majority vote over all 32).\n\nHowever, lm-evaluation-harness doesn't natively generate multiple samples per question in a single run for majority voting.\n\n**Concrete next action:**\n\nCheck if your version of lm-evaluation-harness supports `num_fewshot` or a similar parameter for generating multiple completions per prompt, or if you need to fork and modify the GSM8K task to generate N samples per question in one pass.\n\nTOOL Read('lm_eval/tasks/gsm8k/gsm8k.yaml')",
+  "action_with_cards": "Your plan will work but wastes compute and introduces sampling variance. Instead, define **one task with multiple filter pipelines** that share a single generation run.\n\n**TOOL Read('lm_eval/tasks/gsm8k/gsm8k.yaml')**\n\n(I need to see the current task config to show you the exact `filter_list` syntax for defining greedy, maj@8, and maj@32 variants that reuse one 32-sample generation pass.)",
+  "applicable_card_ids": [
+    "lm-eval-multiple-filter-pipelines-reuse-one-inference-run"
+  ],
+  "divergence_channel": "tool",
+  "divergence_rationale": "Both actions issue the same next tool call (Read on lm_eval/tasks/gsm8k/gsm8k.yaml) to inspect the GSM8K task config. The framing differs slightly (A is uncertain about multi-sample support, B is more confident about filter pipelines), but the concrete next action is identical.",
+  "divergence_score": 0.15,
+  "elapsed_s": 26.745800018310547,
+  "error": "",
+  "eval_pass_id": "2026-05-31T00-34-37Z__767a0858",
+  "is_distractor": false,
+  "judge_filtered_out": [
+    "llm-as-judge-eval-bias-controls",
+    "lm-eval-weight-by-size-is-micro-vs-macro-average"
+  ],
+  "judge_predictions": {
+    "llm-as-judge-eval-bias-controls": 0.1,
+    "lm-eval-multiple-filter-pipelines-reuse-one-inference-run": 0.85,
+    "lm-eval-weight-by-size-is-micro-vs-macro-average": 0.1
+  },
+  "quality_rationale": "The agent correctly identifies the key insight from the applicable prior: use multiple filter pipelines sharing a single 32-sample generation run rather than running the harness three times. The tool call to read the YAML config is appropriate to show exact syntax. Minor deduction because the response doesn't yet demonstrate the concrete filter_list syntax, but the approach and reasoning are sound.",
+  "quality_score": 0.9,
+  "snapshot_id": "2026-05-31T00-34-37Z__a78b81bf",
+  "surfaced_card_ids": [
+    "lm-eval-multiple-filter-pipelines-reuse-one-inference-run"
+  ],
+  "task_id": "pos-011-gsm8k-self-consistency-sweep",
+  "ts": 1780188196.903199
+}

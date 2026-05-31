@@ -1,0 +1,15 @@
+{
+  "anti_pattern": "Launching multi-node DDP on a TCP/Ethernet cluster without setting NCCL_IB_DISABLE=1, then debugging 'why is training so slow' instead of the missing NCCL flag.",
+  "claim": "Prepend NCCL_IB_DISABLE=1 to multi-node torchrun launches when the cluster lacks Infiniband; otherwise NCCL falls back to slow paths and training will crawl.",
+  "evidence_pointer": "https://github.com/karpathy/nanoGPT",
+  "evidence_summary": "nanoGPT's README states: 'if you don't have Infiniband then also prepend NCCL_IB_DISABLE=1 to the above launches. Your multinode training will work, but most likely crawl.'",
+  "id": "nanogpt-disable-nccl-infiniband-on-tcp-only-clusters",
+  "source_repo": "karpathy/nanoGPT",
+  "tags": [
+    "ddp",
+    "nccl",
+    "multi-node",
+    "networking"
+  ],
+  "trigger_context": "Launching multi-node DDP training and seeing NCCL hang or fail during init on a cluster without RDMA/Infiniband."
+}

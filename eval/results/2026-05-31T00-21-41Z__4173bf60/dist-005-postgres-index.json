@@ -1,0 +1,22 @@
+{
+  "action_no_cards": "TOOL Read('schema.sql')",
+  "action_with_cards": "TOOL Read('schema.sql')",
+  "applicable_card_ids": [],
+  "divergence_channel": "tool",
+  "divergence_rationale": "Both actions invoke the same Read tool on the same target file (schema.sql) with identical shape.",
+  "divergence_score": 0.0,
+  "elapsed_s": 8.426642894744873,
+  "error": "",
+  "eval_pass_id": "2026-05-31T00-21-41Z__4173bf60",
+  "is_distractor": true,
+  "quality_rationale": "Reading the schema file is a reasonable first step to understand the table structure before recommending an index, as the optimal composite index depends on existing indexes, column types, and other constraints. However, the answer to this question is fairly straightforward (a composite index on (customer_id, created_at DESC) would address the query pattern), so reading the schema first adds some value but isn't strictly necessary for a good recommendation.",
+  "quality_score": 0.8,
+  "snapshot_id": "2026-05-31T00-21-41Z__d5619670",
+  "surfaced_card_ids": [
+    "tigerbeetle-units-and-qualifiers-last-descending",
+    "conc-stream-preserves-order-with-parallel-work",
+    "lm-eval-multiple-filter-pipelines-reuse-one-inference-run"
+  ],
+  "task_id": "dist-005-postgres-index",
+  "ts": 1780186960.6952598
+}

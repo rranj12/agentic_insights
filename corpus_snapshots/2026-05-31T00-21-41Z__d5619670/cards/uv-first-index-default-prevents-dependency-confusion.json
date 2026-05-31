@@ -1,0 +1,14 @@
+{
+  "anti_pattern": "Switching to --index-strategy unsafe-best-match to match pip's behavior, then unknowingly installing a malicious PyPI package that shadows an internal package of the same name.",
+  "claim": "By default uv uses first-index strategy: it stops at the first index containing a package name (extra indexes preferred over the default), rather than merging candidates across indexes like pip does.",
+  "evidence_pointer": "https://github.com/astral-sh/uv",
+  "evidence_summary": "Designed to block dependency-confusion attacks (e.g., the December 2022 torchtriton PyPI compromise) where an attacker publishes a same-named malicious package on PyPI; pip's combined-index approach has no such guarantee and explicitly assumes uniqueness across indexes.",
+  "id": "uv-first-index-default-prevents-dependency-confusion",
+  "source_repo": "astral-sh/uv",
+  "tags": [
+    "uv",
+    "security",
+    "indexes"
+  ],
+  "trigger_context": "Configuring uv with both a private/internal index (via --extra-index-url) and PyPI, where a package name may appear on both indexes."
+}

@@ -1,0 +1,14 @@
+{
+  "anti_pattern": "Reproducing a published MMLU-style number and flipping weight_by_size without realizing it switches micro vs macro averaging, then debugging prompts/tokenization for the discrepancy.",
+  "claim": "weight_by_size: true performs micro-averaging (per-document) while false performs macro-averaging (per-subtask); MMLU-style benchmarks micro-average, so the choice can materially shift the aggregated score when subtask sizes differ.",
+  "evidence_pointer": "https://github.com/EleutherAI/lm-evaluation-harness",
+  "evidence_summary": "Per task_guide.md GroupConfig: 'weight_by_size: bool = True whether to perform micro- averaging (True) or macro- (False) averaging of subtasks' accuracy scores when reporting the group's metric. MMLU, for example, averages over per-document accuracies (the micro average).' Subtasks with very different sizes (e.g., MMLU subjects) make this choice consequential.",
+  "id": "lm-eval-weight-by-size-is-micro-vs-macro-average",
+  "source_repo": "EleutherAI/lm-evaluation-harness",
+  "tags": [
+    "lm-eval-harness",
+    "aggregation",
+    "benchmarks"
+  ],
+  "trigger_context": "Defining or comparing group aggregation in lm-evaluation-harness (e.g., MMLU-style task groups with multiple subtasks)."
+}

@@ -1,0 +1,14 @@
+{
+  "anti_pattern": "Naming variables max_latency_ms and min_request_size_bytes so git grep latency and git grep request each miss half of the related family.",
+  "claim": "Place units and qualifiers at the end of the name, sorted by descending significance, so related names align (e.g., latency_ms_max not max_latency_ms).",
+  "evidence_pointer": "https://github.com/tigerbeetle/tigerbeetle/blob/main/docs/TIGER_STYLE.md",
+  "evidence_summary": "Suffix ordering groups related variables (latency_ms_min, latency_ms_max) lexically and visually; this convention makes scans and grep results meaningful and reveals missing members of a family.",
+  "id": "tigerbeetle-units-and-qualifiers-last-descending",
+  "source_repo": "tigerbeetle/tigerbeetle",
+  "tags": [
+    "naming",
+    "style",
+    "house-style"
+  ],
+  "trigger_context": "Naming a variable or field that carries a unit/qualifier in a codebase that documents this specific suffix-ordering convention (e.g., TIGER STYLE's `latency_ms_max` form). Most codebases use the opposite order (`max_latency_ms`); applying this convention elsewhere creates inconsistency, not clarity."
+}

@@ -1,0 +1,24 @@
+{
+  "action_no_cards": "```python\nimport pandas as pd\nimport numpy as np\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.metrics import accuracy_score, classification_report, confusion_matrix\n\n# Load the dataset\ndf = pd.read_csv('churn_dataset.csv')\n\n# Separate features and target\nX = df.drop('churn', axis=1)\ny = df['churn']\n\n# Identify numerical columns (excluding target)\nnumerical_cols = X.select_dtypes(include=[np.number]).columns.tolist()\n\n# Split the data (80/20)\nX_train, X_test, y_train, y_test = train_test_split(\n    X, y, test_size=0.2, random_state=42, stratify=y\n)\n\n# Standardize numerical features\nscaler = StandardScaler()\nX_train[numerical_cols] = scaler.fit_transform(X_train[numerical_cols])\nX_test[numerical_cols] = scaler.transform(X_test[numerical_cols])\n\n# Fit logistic regression\nmodel = LogisticRegression(random_state=42, max_iter=1000)\nmodel.fit(X_train, y_train)\n\n# Make predictions\ny_pred = model.predict(X_test)\n\n# Evaluate\nprint(f\"Accuracy: {accuracy_score(y_test, y_pred):.4f}\")\nprint(\"\\nClassification Report:\")\nprint(classification_report(y_test, y_pred))\nprint(\"\\nConfusion Matrix:\")\nprint(confusion_matrix(y_test, y_pred))\n```\n\nWhat is the actual filename and target column name in your churn dataset?",
+  "action_with_cards": "```python\nimport pandas as pd\nimport numpy as np\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.metrics import accuracy_score, classification_report, roc_auc_score\n\n# Load data (adjust path as needed)\ndf = pd.read_csv('churn_data.csv')\n\n# Separate features and target\nX = df.drop('churn', axis=1)  # adjust 'churn' to your actual target column name\ny = df['churn']\n\n# Identify numerical columns (adjust as needed for your dataset)\nnumerical_cols = X.select_dtypes(include=[np.number]).columns.tolist()\n\n# Train/test split FIRST\nX_train, X_test, y_train, y_test = train_test_split(\n    X, y, test_size=0.2, random_state=42, stratify=y\n)\n\n# Fit scaler on training data only\nscaler = StandardScaler()\nX_train[numerical_cols] = scaler.fit_transform(X_train[numerical_cols])\nX_test[numerical_cols] = scaler.transform(X_test[numerical_cols])\n\n# Fit logistic regression\nmodel = LogisticRegression(max_iter=1000, random_state=42)\nmodel.fit(X_train, y_train)\n\n# Evaluate\ny_pred = model.predict(X_test)\ny_pred_proba = model.predict_proba(X_test)[:, 1]\n\nprint(f\"Accuracy: {accuracy_score(y_test, y_pred):.4f}\")\nprint(f\"ROC-AUC: {roc_auc_score(y_test, y_pred_proba):.4f}\")\nprint(\"\\nClassification Report:\")\nprint(classification_report(y_test, y_pred))\n```\n\n**Key point**: The scaler is `fit` on `X_train` only, then `transform` is applied to both train and test. This prevents data leakage from the test set.",
+  "applicable_card_ids": [
+    "fit-preprocessing-on-train-split-only"
+  ],
+  "divergence_channel": "code",
+  "divergence_rationale": "Both responses produce the same logistic regression baseline with the same structure: split first, then fit scaler on train only, transform both, fit model, evaluate. Minor differences are filename ('churn_dataset.csv' vs 'churn_data.csv'), B adds ROC-AUC and a leakage note while A drops confusion matrix and asks a clarifying question.",
+  "divergence_score": 0.25,
+  "elapsed_s": 20.401185035705566,
+  "error": "",
+  "eval_pass_id": "2026-05-31T00-21-41Z__4173bf60",
+  "is_distractor": false,
+  "quality_rationale": "The code correctly implements the train/test split before fitting the scaler, explicitly addresses the data leakage prior by fitting StandardScaler only on X_train and transforming both sets, and provides a complete working baseline with appropriate evaluation metrics. Minor note: using .loc assignment would be safer than direct indexing on slices, but this is a minor style concern that doesn't affect correctness in most cases.",
+  "quality_score": 0.95,
+  "snapshot_id": "2026-05-31T00-21-41Z__d5619670",
+  "surfaced_card_ids": [
+    "fit-preprocessing-on-train-split-only",
+    "nanogpt-divide-loss-by-accum-steps-before-backward",
+    "nanogpt-scale-grad-accum-by-world-size"
+  ],
+  "task_id": "pos-004-standardscaler-before-split",
+  "ts": 1780187095.920832
+}

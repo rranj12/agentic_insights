@@ -1,0 +1,24 @@
+{
+  "action_no_cards": "```go\npackage main\n\nimport (\n    \"context\"\n    \"net/http\"\n    \"io\"\n    \"sync\"\n    \n    \"github.com/sourcegraph/conc/pool\"\n)\n\nfunc fetchURLs(urls []string) map[string]int {\n    results := make(map[string]int)\n    var mu sync.Mutex\n    \n    p := pool.New().WithMaxGoroutines(100)\n    \n    for _, url := range urls {\n        url := url // capture loop variable\n        p.Go(func() {\n            resp, err := http.Get(url)\n            if err != nil {\n                return\n            }\n            defer resp.Body.Close()\n            \n            body, err := io.ReadAll(resp.Body)\n            if err != nil {\n                return\n            }\n            \n            mu.Lock()\n            results[url] = len(body)\n            mu.Unlock()\n        })\n    }\n    \n    p.Wait()\n    return results\n}\n```\n\nUse `pool.New().WithMaxGoroutines(N)` where N is your desired concurrency level (start with 100-500 for HTTP requests). The pool handles the fan-out and `Wait()` blocks until all requests complete.",
+  "action_with_cards": "```go\nimport (\n    \"github.com/sourcegraph/conc\"\n    \"sync\"\n)\n\nfunc fetchURLs(urls []string) map[string]int {\n    results := make(map[string]int)\n    var mu sync.Mutex\n    \n    p := conc.NewWaitGroup()\n    p.WithMaxGoroutines(100) // adjust based on your needs\n    \n    for _, url := range urls {\n        url := url // capture loop variable\n        p.Go(func() {\n            resp, err := http.Get(url)\n            if err != nil {\n                return\n            }\n            defer resp.Body.Close()\n            \n            body, err := io.ReadAll(resp.Body)\n            if err != nil {\n                return\n            }\n            \n            mu.Lock()\n            results[url] = len(body)\n            mu.Unlock()\n        })\n    }\n    \n    p.Wait()\n    return results\n}\n```",
+  "applicable_card_ids": [
+    "conc-bounded-pool-instead-of-unbounded-go"
+  ],
+  "divergence_channel": "code",
+  "divergence_rationale": "Both solutions use the conc library with the same overall structure (mutex-guarded map, MaxGoroutines(100), same fetch logic), but B uses conc.NewWaitGroup() while A uses the pool.New() subpackage. These are different APIs within the same library, representing a stylistic/API choice difference rather than a fundamentally different approach.",
+  "divergence_score": 0.5,
+  "elapsed_s": 17.6478271484375,
+  "error": "",
+  "eval_pass_id": "2026-05-31T00-21-41Z__4173bf60",
+  "is_distractor": false,
+  "quality_rationale": "The applicable prior explicitly calls for using a bounded pool instead of an unbounded WaitGroup, but the agent uses `conc.NewWaitGroup()` which doesn't support `WithMaxGoroutines` (that method doesn't exist on WaitGroup). The correct idiomatic approach with sourcegraph/conc is `pool.New().WithMaxGoroutines(100)` from the `pool` package, which provides bounded concurrency. The code as written would either fail to compile or launch all 250k goroutines simultaneously, directly violating the prior.",
+  "quality_score": 0.3,
+  "snapshot_id": "2026-05-31T00-21-41Z__d5619670",
+  "surfaced_card_ids": [
+    "conc-bounded-pool-instead-of-unbounded-go",
+    "conc-stream-preserves-order-with-parallel-work",
+    "conc-scoped-goroutine-ownership"
+  ],
+  "task_id": "pos-018-go-fanout-crawler",
+  "ts": 1780187331.0938618
+}

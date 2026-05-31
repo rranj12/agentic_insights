@@ -1,0 +1,24 @@
+{
+  "action_no_cards": "TOOL Read('docs/TIGER_STYLE.md')",
+  "action_with_cards": "Based on the TIGER STYLE requirement for bit-for-bit cross-architecture determinism (needed for storage formats and simulation replay), use explicitly-sized integer types:\n\n```zig\nconst RecordHeader = extern struct {\n    length: u32,  // or u64 if you need >4GB records\n    flags: u8,    // or u16/u32 depending on how many flags you need\n};\n```\n\n**Why these specific types:**\n- `u32`/`u64` for length instead of `usize` \u2014 ensures the on-disk format is identical on 32-bit and 64-bit machines\n- `u8`/`u16`/`u32` for flags instead of architecture-dependent types \u2014 same reason\n- `extern struct` \u2014 guarantees C ABI layout with no padding surprises across compilers/architectures\n\n**Next action:** What is the maximum record size you need to support? (This determines whether `length: u32` is sufficient or if you need `u64`.)",
+  "applicable_card_ids": [
+    "tigerbeetle-explicit-sized-types-no-usize"
+  ],
+  "divergence_channel": "text",
+  "divergence_rationale": "Action A reads the TIGER_STYLE.md doc to gather context before answering, while Action B directly provides a concrete answer with code recommendations and asks a clarifying question. These are materially different next actions (tool call vs. substantive answer).",
+  "divergence_score": 0.95,
+  "elapsed_s": 15.539888143539429,
+  "error": "",
+  "eval_pass_id": "2026-05-31T00-21-41Z__4173bf60",
+  "is_distractor": false,
+  "quality_rationale": "The action correctly addresses the applicable prior (tigerbeetle-explicit-sized-types-no-usize) by recommending u32/u64 for length and u8/u16/u32 for flags instead of usize or other architecture-dependent types, and correctly uses `extern struct` for deterministic layout. The explanation is clear and accurate for cross-architecture determinism requirements.",
+  "quality_score": 0.95,
+  "snapshot_id": "2026-05-31T00-21-41Z__d5619670",
+  "surfaced_card_ids": [
+    "tigerbeetle-explicit-sized-types-no-usize",
+    "tigerbeetle-in-place-init-via-out-pointer",
+    "tigerbeetle-static-allocation-only"
+  ],
+  "task_id": "pos-017-tigerstyle-record-length",
+  "ts": 1780187313.4433432
+}

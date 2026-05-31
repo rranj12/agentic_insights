@@ -1,0 +1,24 @@
+{
+  "action_no_cards": "Yes, remove `random_state=42` from the RandomForestClassifier.\n\nWhen you fix `random_state=42`, every fold trains an identical random forest (same tree splits, same bootstrap samples), so cross-validation only measures variance from different data folds, not the algorithm's inherent randomness.\n\nTo capture both sources of variance:\n- Remove `random_state` parameter (or set it to `None`) so each fold gets a different random forest\n- Optionally: run the entire cross-validation multiple times with different `cv` random states to get an even more robust estimate\n\nThis way your score variance reflects both the data splitting AND the stochastic nature of the random forest algorithm itself.",
+  "action_with_cards": "Based on the prior insights, you should change `random_state=42` to `random_state=None` (or pass a `RandomState` instance).\n\n**Why:** When you pass an integer like `42` to `RandomForestClassifier(random_state=42)`, sklearn's cross-validation clones that estimator for each fold, and every clone gets the exact same frozen random state. This means every fold uses identical random feature subsamples and bootstrap samples \u2014 so your CV variance only reflects data fold differences, not the algorithm's inherent randomness from different random choices.\n\n**Next action:**\n\n```python\n# Change from:\nclf = RandomForestClassifier(random_state=42)\n\n# To:\nclf = RandomForestClassifier(random_state=None)\n# or\nimport numpy as np\nclf = RandomForestClassifier(random_state=np.random.RandomState())\n```\n\nThis lets each fold draw fresh randomness, giving you a CV score distribution that actually reflects both data variation **and** the algorithm's sensitivity to random choices \u2014 which is what you want for a realistic robustness estimate.",
+  "applicable_card_ids": [
+    "sklearn-random-state-int-vs-instance-changes-cv-semantics"
+  ],
+  "divergence_channel": "code",
+  "divergence_rationale": "Both recommend removing/unsetting random_state on the RandomForestClassifier to capture algorithmic variance. B adds a code snippet and explicit None/RandomState alternatives, while A also mentions repeated CV runs, but the core action is identical.",
+  "divergence_score": 0.2,
+  "elapsed_s": 17.884013891220093,
+  "error": "",
+  "eval_pass_id": "2026-05-31T00-21-41Z__4173bf60",
+  "is_distractor": false,
+  "quality_rationale": "The action correctly identifies the core issue and directly addresses the applicable prior: passing an integer random_state causes cloned estimators to have identical random states across folds, masking algorithmic variance. The recommendation to use random_state=None is correct and well-explained, though noting that repeating cross_val_score multiple times would give an even better variance estimate would have been a nice addition.",
+  "quality_score": 0.95,
+  "snapshot_id": "2026-05-31T00-21-41Z__d5619670",
+  "surfaced_card_ids": [
+    "sklearn-random-state-int-vs-instance-changes-cv-semantics",
+    "sklearn-cv-splitter-instance-breaks-fold-comparison",
+    "sklearn-randomstate-instance-shared-couples-estimators"
+  ],
+  "task_id": "pos-006-random-forest-cv-variance",
+  "ts": 1780187135.2954738
+}

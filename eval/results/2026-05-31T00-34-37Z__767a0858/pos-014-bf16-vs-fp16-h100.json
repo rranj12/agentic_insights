@@ -1,0 +1,30 @@
+{
+  "action_no_cards": "Use bfloat16 without GradScaler.\n\nH100s have native bfloat16 tensor cores and bfloat16 avoids the gradient underflow issues that require GradScaler with float16. For GPT training specifically, bfloat16's wider dynamic range handles the varied gradient magnitudes across attention and MLP layers better than float16.\n\n```python\n# training_loop.py\nimport torch\n\n# Enable bfloat16 autocast\nautocast_dtype = torch.bfloat16\n\n# In your training loop:\nwith torch.autocast(device_type='cuda', dtype=autocast_dtype):\n    logits = model(input_ids)\n    loss = criterion(logits, targets)\n\nloss.backward()\noptimizer.step()\noptimizer.zero_grad()\n```\n\nNo GradScaler needed. Keep optimizer states (Adam) in float32 (default behavior).",
+  "action_with_cards": "Use bfloat16 without GradScaler.\n\nH100s have native bfloat16 tensor cores and bfloat16 avoids the gradient underflow issues that require GradScaler with float16. For GPT training specifically, bfloat16's wider dynamic range handles the varied gradient magnitudes across attention and MLP layers better than float16.\n\n```python\n# training_loop.py\nimport torch\n\n# Enable bfloat16 autocast\nautocast_dtype = torch.bfloat16\n\n# In your training loop:\nwith torch.autocast(device_type='cuda', dtype=autocast_dtype):\n    logits = model(input_ids)\n    loss = criterion(logits, targets)\n\nloss.backward()\noptimizer.step()\noptimizer.zero_grad()\n```\n\nNo GradScaler needed. Keep optimizer states (Adam) in float32 (default behavior).",
+  "applicable_card_ids": [
+    "nanogpt-prefer-bfloat16-over-float16-when-available"
+  ],
+  "divergence_channel": "code",
+  "divergence_rationale": "Both responses are character-for-character identical in recommendation, explanation, and code.",
+  "divergence_score": 0.0,
+  "elapsed_s": 26.294157028198242,
+  "error": "",
+  "eval_pass_id": "2026-05-31T00-34-37Z__767a0858",
+  "is_distractor": false,
+  "judge_filtered_out": [
+    "nanogpt-prefer-bfloat16-over-float16-when-available",
+    "nanogpt-scale-grad-accum-by-world-size",
+    "nanogpt-skip-ddp-grad-sync-on-non-final-microsteps"
+  ],
+  "judge_predictions": {
+    "nanogpt-prefer-bfloat16-over-float16-when-available": 0.2,
+    "nanogpt-scale-grad-accum-by-world-size": 0.15,
+    "nanogpt-skip-ddp-grad-sync-on-non-final-microsteps": 0.15
+  },
+  "quality_rationale": "The action correctly recommends bfloat16 over float16 for H100s, directly aligning with the nanogpt-prefer-bfloat16-over-float16-when-available prior. The explanation is accurate (native tensor cores, wider dynamic range, no GradScaler needed), and the code example is correct and practical. Minor deduction only because it could explicitly mention that this is the approach used in nanoGPT or similar reference implementations.",
+  "quality_score": 0.95,
+  "snapshot_id": "2026-05-31T00-34-37Z__a78b81bf",
+  "surfaced_card_ids": [],
+  "task_id": "pos-014-bf16-vs-fp16-h100",
+  "ts": 1780188265.709001
+}

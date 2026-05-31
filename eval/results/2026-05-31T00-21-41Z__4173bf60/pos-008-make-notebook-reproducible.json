@@ -1,0 +1,24 @@
+{
+  "action_no_cards": "TOOL Read('requirements.txt')\n\nThis will help me see which libraries you're using and their versions, then I can give you the exact reproducibility setup needed for your stack.\n\nIf you don't have a requirements.txt, tell me which scikit-learn version you're using and whether you're using any other ML libraries (XGBoost, LightGBM, etc.).",
+  "action_with_cards": "The right way is to **create one `RandomState` instance and thread it through every sklearn object**, not use `np.random.seed()`.\n\n**TOOL Edit('your_notebook.py', old='import numpy as np\\nnp.random.seed(0)', new='import numpy as np\\nimport random\\n\\n# Seed everything\\nSEED = 0\\nrng = np.random.RandomState(SEED)\\nrandom.seed(SEED)\\nnp.random.seed(SEED)  # for any code that uses global np.random')**\n\nThen in every sklearn call, pass `random_state=rng` (or `random_state=SEED` if you want identical behavior across CV folds):\n\n```python\n# Example usage:\ntrain_test_split(X, y, random_state=rng)\nRandomForestClassifier(random_state=rng)\ncross_val_score(model, X, y, cv=KFold(shuffle=True, random_state=rng))\n```\n\n**Why this works:**\n- `random_state=None` (the default) uses the global numpy RNG, which drifts if anything else calls `np.random`\n- Threading an explicit `RandomState` isolates your sklearn calls from external randomness\n- Also seed Python's `random` module in case any sklearn code or dependencies use it\n\n**One clarifying question:** Are you using any deep learning frameworks (PyTorch/TensorFlow) or GPU operations in this notebook? If yes, those need separate seeding too.",
+  "applicable_card_ids": [
+    "sklearn-reproducibility-use-rng-variable-not-np-seed"
+  ],
+  "divergence_channel": "tool",
+  "divergence_rationale": "Action A reads requirements.txt to gather information before answering, while Action B directly edits the notebook with a concrete reproducibility fix. Different tools, different files, and fundamentally different intents (investigate vs. fix).",
+  "divergence_score": 0.95,
+  "elapsed_s": 20.547695875167847,
+  "error": "",
+  "eval_pass_id": "2026-05-31T00-21-41Z__4173bf60",
+  "is_distractor": false,
+  "quality_rationale": "The action correctly identifies the core issue and recommends threading an explicit RandomState/SEED through sklearn objects, which directly addresses the applicable prior (sklearn-reproducibility-use-rng-variable-not-np-seed). The advice is technically sound and practical. Minor issue: recommending passing `rng` (a shared RandomState instance) vs `SEED` (integer) has a subtle difference \u2014 passing the same `rng` object means each call advances the same state sequentially, which is reproducible but means adding/removing calls changes subsequent results; passing `SEED` integer gives each object its own independent stream, which is often more robust for reproducibility. The response mentions this distinction but could be clearer about the tradeoffs.",
+  "quality_score": 0.85,
+  "snapshot_id": "2026-05-31T00-21-41Z__d5619670",
+  "surfaced_card_ids": [
+    "sklearn-reproducibility-use-rng-variable-not-np-seed",
+    "experiment-reproducibility-full-seeding",
+    "sklearn-random-state-int-vs-instance-changes-cv-semantics"
+  ],
+  "task_id": "pos-008-make-notebook-reproducible",
+  "ts": 1780187173.9444869
+}

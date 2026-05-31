@@ -1,0 +1,15 @@
+{
+  "anti_pattern": "Service spawns go handleEvent(e) in a loop; one event triggers a nil-pointer panic and the entire HTTP server process exits, taking all in-flight requests with it.",
+  "claim": "Wrap goroutines in conc.WaitGroup.Go (or a conc/pool) so a panic inside the goroutine is captured with its child stacktrace and re-raised at Wait() instead of crashing the whole process.",
+  "evidence_pointer": "https://github.com/sourcegraph/conc",
+  "evidence_summary": "A goroutine spawned with plain go has no owner that can observe a panic; an unrecovered panic in any goroutine terminates the entire process, and naive recover() patterns lose the child stack. conc's README dedicates Goal #2 to this: Wait() re-panics with the captured value plus debug.Stack() from the child, replacing ~25 lines of boilerplate (custom error type + done channel + defer/recover/debug.Stack) with wg.Go(fn); wg.Wait().",
+  "id": "conc-naked-go-panic-crashes-process",
+  "source_repo": "sourcegraph/conc",
+  "tags": [
+    "go",
+    "concurrency",
+    "panic-handling",
+    "structured-concurrency"
+  ],
+  "trigger_context": "About to spawn a background goroutine in Go with a bare go func() (no recover) inside a long-running service."
+}

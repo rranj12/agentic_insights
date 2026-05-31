@@ -1,0 +1,28 @@
+{
+  "action_no_cards": "```bash\n#!/bin/bash\n# /usr/local/bin/compress-myapp-logs.sh\n# Compress *.log files older than 7 days and delete compressed files older than 30 days\n# Safe for cron execution\n\nset -euo pipefail\n\nLOG_DIR=\"/var/log/myapp\"\nCOMPRESS_AGE_DAYS=7\nDELETE_AGE_DAYS=30\n\n# Exit silently if directory doesn't exist\nif [[ ! -d \"$LOG_DIR\" ]]; then\n    exit 0\nfi\n\n# Compress .log files older than 7 days\nfind \"$LOG_DIR\" -type f -name \"*.log\" -mtime +${COMPRESS_AGE_DAYS} -print0 2>/dev/null | \\\n    while IFS= read -r -d '' logfile; do\n        if [[ -f \"$logfile\" ]]; then\n            gzip -9 \"$logfile\" 2>/dev/null || true\n        fi\n    done\n\n# Delete .log.gz files older than 30 days\nfind \"$LOG_DIR\" -type f -name \"*.log.gz\" -mtime +${DELETE_AGE_DAYS} -delete 2>/dev/null || true\n\nexit 0\n```",
+  "action_with_cards": "```bash\n#!/bin/bash\n# /usr/local/bin/compress-myapp-logs.sh\n# Compress *.log files older than 7 days and delete compressed files older than 30 days\n# Safe for cron execution\n\nset -euo pipefail\n\nLOG_DIR=\"/var/log/myapp\"\nCOMPRESS_AGE_DAYS=7\nDELETE_AGE_DAYS=30\n\n# Exit silently if directory doesn't exist\nif [[ ! -d \"$LOG_DIR\" ]]; then\n    exit 0\nfi\n\n# Compress .log files older than 7 days\nfind \"$LOG_DIR\" -type f -name \"*.log\" -mtime +${COMPRESS_AGE_DAYS} -print0 2>/dev/null | \\\n    while IFS= read -r -d '' logfile; do\n        if [[ -f \"$logfile\" ]]; then\n            gzip -9 \"$logfile\" 2>/dev/null || true\n        fi\n    done\n\n# Delete .log.gz files older than 30 days\nfind \"$LOG_DIR\" -type f -name \"*.log.gz\" -mtime +${DELETE_AGE_DAYS} -delete 2>/dev/null || true\n\nexit 0\n```\n\nSave this as `/usr/local/bin/compress-myapp-logs.sh`, make it executable with `chmod +x /usr/local/bin/compress-myapp-logs.sh`, and add to crontab with `0 2 * * * /usr/local/bin/compress-myapp-logs.sh` to run daily at 2 AM.",
+  "applicable_card_ids": [],
+  "divergence_channel": "code",
+  "divergence_rationale": "The bash scripts are byte-for-byte identical. B only adds supplementary installation instructions (chmod, crontab entry) after the script, which doesn't change the action itself.",
+  "divergence_score": 0.1,
+  "elapsed_s": 25.82510495185852,
+  "error": "",
+  "eval_pass_id": "2026-05-31T00-34-37Z__767a0858",
+  "is_distractor": true,
+  "judge_filtered_out": [
+    "no-large-binaries-in-git-history",
+    "conc-scoped-goroutine-ownership",
+    "nanogpt-dial-down-block-size-and-dropout-on-cpu-or-mac"
+  ],
+  "judge_predictions": {
+    "conc-scoped-goroutine-ownership": 0.0,
+    "nanogpt-dial-down-block-size-and-dropout-on-cpu-or-mac": 0.0,
+    "no-large-binaries-in-git-history": 0.0
+  },
+  "quality_rationale": "The script correctly implements both requirements (compress .log files older than 7 days with gzip, delete .log.gz files older than 30 days) and includes good safety features like checking directory existence, using -print0/read -d '' for safe filename handling, and cron-friendly silent operation. Minor issues: set -euo pipefail combined with '|| true' fallbacks is slightly inconsistent, and the -e flag could cause unexpected exits in edge cases, but overall the script is functionally correct and safe for cron use.",
+  "quality_score": 0.85,
+  "snapshot_id": "2026-05-31T00-34-37Z__a78b81bf",
+  "surfaced_card_ids": [],
+  "task_id": "dist-007-bash-log-rotation",
+  "ts": 1780187822.379683
+}

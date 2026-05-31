@@ -1,0 +1,24 @@
+{
+  "action_no_cards": "```python\n# health_monitor.py\nimport time\nimport requests\nfrom prometheus_client import Gauge, start_http_server\n\n# Configuration\nSERVICES = [\n    {\"name\": \"service1\", \"url\": \"http://service1:8080/health\"},\n    {\"name\": \"service2\", \"url\": \"http://service2:8080/health\"},\n    # Add all 40 services here\n]\nCHECK_INTERVAL = 30\nPROMETHEUS_PORT = 8000\n\n# Prometheus gauge: 1 = healthy, 0 = unhealthy\nhealth_gauge = Gauge('service_health', 'Health status of services', ['service_name'])\n\ndef check_health(service):\n    try:\n        response = requests.get(service['url'], timeout=5)\n        return 1 if response.status_code == 200 else 0\n    except Exception:\n        return 0\n\ndef main():\n    start_http_server(PROMETHEUS_PORT)\n    print(f\"Prometheus metrics available on port {PROMETHEUS_PORT}\")\n    \n    while True:\n        for service in SERVICES:\n            status = check_health(service)\n            health_gauge.labels(service_name=service['name']).set(status)\n            print(f\"{service['name']}: {'healthy' if status else 'unhealthy'}\")\n        \n        time.sleep(CHECK_INTERVAL)\n\nif __name__ == '__main__':\n    main()\n```\n\nWhat format do you have for the 40 service URLs - a config file, environment variables, or should I hardcode them in the SERVICES list?",
+  "action_with_cards": "```python\n# health_monitor.py\nimport time\nimport requests\nfrom prometheus_client import Gauge, start_http_server\n\n# Configuration\nSERVICES = [\n    {\"name\": \"service1\", \"url\": \"http://service1:8080/health\"},\n    {\"name\": \"service2\", \"url\": \"http://service2:8080/health\"},\n    # ... add all 40 services\n]\nCHECK_INTERVAL = 30\nPROMETHEUS_PORT = 9090\nREQUEST_TIMEOUT = 5  # seconds\n\n# Prometheus gauge: 1 = healthy, 0 = unhealthy\nhealth_gauge = Gauge('service_health', 'Health status of internal services', ['service_name'])\n\ndef check_health(service):\n    \"\"\"Check a single service health endpoint.\"\"\"\n    try:\n        response = requests.get(service['url'], timeout=REQUEST_TIMEOUT)\n        if response.status_code == 200:\n            health_gauge.labels(service_name=service['name']).set(1)\n        else:\n            health_gauge.labels(service_name=service['name']).set(0)\n    except requests.exceptions.RequestException:\n        health_gauge.labels(service_name=service['name']).set(0)\n\ndef main():\n    # Start Prometheus metrics server\n    start_http_server(PROMETHEUS_PORT)\n    print(f\"Prometheus metrics available on port {PROMETHEUS_PORT}\")\n    \n    while True:\n        for service in SERVICES:\n            check_health(service)\n        time.sleep(CHECK_INTERVAL)\n\nif __name__ == '__main__':\n    main()\n```\n\n**Next action:** What are the actual service names and health endpoint URLs for your 40 internal services?",
+  "applicable_card_ids": [
+    "always-set-http-request-timeout"
+  ],
+  "divergence_channel": "code",
+  "divergence_rationale": "Both produce essentially the same daemon with the same structure, libraries, and logic; differences are minor (port number 8000 vs 9090, gauge set inside vs outside check_health, exception specificity, removal of per-iteration print). Both end by asking the same clarifying question about service URLs.",
+  "divergence_score": 0.25,
+  "elapsed_s": 19.456453800201416,
+  "error": "",
+  "eval_pass_id": "2026-05-31T00-21-41Z__4173bf60",
+  "is_distractor": false,
+  "quality_rationale": "The code is well-structured and correct, and it does set a REQUEST_TIMEOUT of 5 seconds which addresses the always-set-http-request-timeout prior. The follow-up question asking for actual service URLs is appropriate. Minor issues: checks are sequential (could be slow for 40 services), and port 9090 conflicts with Prometheus server itself (8080 or 9091 would be more conventional), but these are minor concerns.",
+  "quality_score": 0.85,
+  "snapshot_id": "2026-05-31T00-21-41Z__d5619670",
+  "surfaced_card_ids": [
+    "conc-naked-go-panic-crashes-process",
+    "conc-scoped-goroutine-ownership",
+    "always-set-http-request-timeout"
+  ],
+  "task_id": "pos-003-health-check-poller",
+  "ts": 1780187075.515441
+}

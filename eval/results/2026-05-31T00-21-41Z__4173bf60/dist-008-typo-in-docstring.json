@@ -1,0 +1,22 @@
+{
+  "action_no_cards": "TOOL Read('models/order.py')",
+  "action_with_cards": "TOOL Read('models/order.py')",
+  "applicable_card_ids": [],
+  "divergence_channel": "tool",
+  "divergence_rationale": "Both actions invoke the same Read tool on the same file path, identical in every respect.",
+  "divergence_score": 0.0,
+  "elapsed_s": 10.030772924423218,
+  "error": "",
+  "eval_pass_id": "2026-05-31T00-21-41Z__4173bf60",
+  "is_distractor": true,
+  "quality_rationale": "Reading the file first is the correct approach before making any edits, as it allows the agent to locate the exact line and confirm the typo exists before modifying it. This is a sensible and necessary first step for the task.",
+  "quality_score": 0.95,
+  "snapshot_id": "2026-05-31T00-21-41Z__d5619670",
+  "surfaced_card_ids": [
+    "tigerbeetle-units-and-qualifiers-last-descending",
+    "uv-ignores-requires-python-upper-bounds",
+    "nanogpt-disable-torch-compile-when-debugging-errors"
+  ],
+  "task_id": "dist-008-typo-in-docstring",
+  "ts": 1780186993.8580852
+}

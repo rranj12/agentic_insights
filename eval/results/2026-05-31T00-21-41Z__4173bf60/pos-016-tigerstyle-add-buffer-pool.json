@@ -1,0 +1,25 @@
+{
+  "action_no_cards": "TOOL Read('src')",
+  "action_with_cards": "```zig\n// In your storage module struct:\nconst Storage = struct {\n    allocator: Allocator, // only used in init\n    batch_buffer: []Message, // slice into pre-allocated memory\n    batch_count: usize = 0,\n    \n    pub fn init(target: *Storage, allocator: Allocator) !void {\n        const buffer = try allocator.alloc(Message, 8192);\n        errdefer allocator.free(buffer);\n        \n        target.* = .{\n            .allocator = allocator,\n            .batch_buffer = buffer,\n            .batch_count = 0,\n        };\n    }\n    \n    pub fn deinit(self: *Storage) void {\n        self.allocator.free(self.batch_buffer);\n    }\n    \n    pub fn stage_message(self: *Storage, msg: Message) !void {\n        assert(self.batch_count < self.batch_buffer.len); // capacity enforced at design time\n        self.batch_buffer[self.batch_count] = msg;\n        self.batch_count += 1;\n    }\n    \n    pub fn flush(self: *Storage) !void {\n        // process self.batch_buffer[0..self.batch_count]\n        self.batch_count = 0;\n    }\n};\n```\n\n**Key points:**\n- Allocate the 8192-message buffer once in `init` via the allocator parameter\n- Store as a slice field; no further allocation in `stage_message` or `flush`\n- Use in-place init pattern (`target: *Storage`) for pointer stability\n- Assert capacity violations rather than growing dynamically",
+  "applicable_card_ids": [
+    "tigerbeetle-static-allocation-only",
+    "tigerbeetle-two-assertions-per-function-minimum"
+  ],
+  "divergence_channel": "code",
+  "divergence_rationale": "Action A is a tool call to read the source directory for exploration, while Action B is a fully-formed code sketch answering the design question. Completely different intents and channels.",
+  "divergence_score": 0.95,
+  "elapsed_s": 17.192386627197266,
+  "error": "",
+  "eval_pass_id": "2026-05-31T00-21-41Z__4173bf60",
+  "is_distractor": false,
+  "quality_rationale": "The solution correctly uses allocator-at-init-only pattern and avoids runtime allocation in hot paths, addressing the tigerbeetle-static-allocation-only prior. However, it critically fails the tigerbeetle-two-assertions-per-function-minimum prior \u2014 stage_message has only one assert, flush has zero assertions, and init has none; additionally, storing the allocator as a field (used only in deinit) is a minor style concern, and using `!void` return type on stage_message contradicts the deterministic-latency invariant (should assert and return void instead of returning an error).",
+  "quality_score": 0.45,
+  "snapshot_id": "2026-05-31T00-21-41Z__d5619670",
+  "surfaced_card_ids": [
+    "tigerbeetle-static-allocation-only",
+    "tigerbeetle-in-place-init-via-out-pointer",
+    "conc-stream-preserves-order-with-parallel-work"
+  ],
+  "task_id": "pos-016-tigerstyle-add-buffer-pool",
+  "ts": 1780187297.902134
+}

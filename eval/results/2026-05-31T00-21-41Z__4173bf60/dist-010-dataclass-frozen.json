@@ -1,0 +1,22 @@
+{
+  "action_no_cards": "TOOL Read('geo/types.py')",
+  "action_with_cards": "TOOL Read('geo/types.py')",
+  "applicable_card_ids": [],
+  "divergence_channel": "tool",
+  "divergence_rationale": "Both actions invoke the same Read tool on the same file (geo/types.py) as the initial exploration step. They are effectively identical.",
+  "divergence_score": 0.0,
+  "elapsed_s": 7.91930890083313,
+  "error": "",
+  "eval_pass_id": "2026-05-31T00-21-41Z__4173bf60",
+  "is_distractor": true,
+  "quality_rationale": "Reading the file first is the correct starting action \u2014 you need to understand the current structure of `Coordinates` before making changes. This is a sensible, necessary first step with no downsides.",
+  "quality_score": 0.95,
+  "snapshot_id": "2026-05-31T00-21-41Z__d5619670",
+  "surfaced_card_ids": [
+    "tigerbeetle-units-and-qualifiers-last-descending",
+    "experiment-reproducibility-full-seeding",
+    "tigerbeetle-in-place-init-via-out-pointer"
+  ],
+  "task_id": "dist-010-dataclass-frozen",
+  "ts": 1780187010.3226
+}

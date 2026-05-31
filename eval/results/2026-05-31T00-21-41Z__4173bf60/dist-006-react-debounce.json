@@ -1,0 +1,22 @@
+{
+  "action_no_cards": "```typescript\nTOOL Read('components/SearchBar.tsx')\n```",
+  "action_with_cards": "TOOL Read('components/SearchBar.tsx')",
+  "applicable_card_ids": [],
+  "divergence_channel": "tool",
+  "divergence_rationale": "Both actions invoke the same Read tool on the same file path with identical arguments.",
+  "divergence_score": 0.0,
+  "elapsed_s": 9.210511922836304,
+  "error": "",
+  "eval_pass_id": "2026-05-31T00-21-41Z__4173bf60",
+  "is_distractor": true,
+  "quality_rationale": "Reading the existing SearchBar.tsx file first is the correct initial action before making any changes - it allows the agent to understand the current implementation, identify where the search input and API call logic lives, and make targeted edits. This is standard good practice for a code modification task.",
+  "quality_score": 0.95,
+  "snapshot_id": "2026-05-31T00-21-41Z__d5619670",
+  "surfaced_card_ids": [
+    "tigerbeetle-explicit-library-options-no-defaults",
+    "tigerbeetle-units-and-qualifiers-last-descending",
+    "lm-eval-decontamination-query-defaults-to-doc-to-text"
+  ],
+  "task_id": "dist-006-react-debounce",
+  "ts": 1780186969.910491
+}

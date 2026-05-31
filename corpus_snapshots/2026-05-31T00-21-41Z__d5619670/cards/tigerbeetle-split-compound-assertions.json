@@ -1,0 +1,14 @@
+{
+  "anti_pattern": "Writing assert(index < len and buffer[index] != 0) and getting a single line-number failure with no indication of which clause failed during a long simulation run.",
+  "claim": "Split compound assertions into separate statements (assert(a); assert(b);) rather than combining them with and, so failure messages identify the exact failing condition.",
+  "evidence_pointer": "https://github.com/tigerbeetle/tigerbeetle/blob/main/docs/TIGER_STYLE.md",
+  "evidence_summary": "When assert(a and b) fires, the debugger only knows the conjunction failed; splitting them pinpoints which clause violated the invariant, which matters when triaging a rare fuzzer-found crash.",
+  "id": "tigerbeetle-split-compound-assertions",
+  "source_repo": "tigerbeetle/tigerbeetle",
+  "tags": [
+    "assertions",
+    "debuggability",
+    "house-style"
+  ],
+  "trigger_context": "Writing an assertion that checks multiple conditions in a codebase that uses assertions heavily (TIGER STYLE / NASA-style invariants) where debuggability of which sub-clause fired matters at triage time. Less relevant in codebases that use rich error types or test frameworks with structured failure messages."
+}

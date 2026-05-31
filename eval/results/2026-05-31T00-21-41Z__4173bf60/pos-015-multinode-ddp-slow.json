@@ -1,0 +1,24 @@
+{
+  "action_no_cards": "TOOL Execute('nccl-tests/build/all_reduce_perf -b 8 -e 128M -f 2 -g 1')\n\nThis will run the NCCL all_reduce benchmark across your cluster to measure actual inter-node bandwidth and latency. If you're seeing 5% throughput on multi-node vs single-node, you likely have:\n\n1. NCCL not using the correct network interface (falling back to a slow management network)\n2. Missing NCCL_SOCKET_IFNAME or GLOO_SOCKET_IFNAME environment variables\n3. NCCL_IB_DISABLE not set (it's trying to use InfiniBand verbs on ethernet)\n\nThe benchmark will immediately show if you're getting ~20Gbps inter-node or something like 1Gbps that would explain the 5% throughput.\n\nIf you don't have nccl-tests installed, the alternative immediate check is:\n\n```bash\necho $NCCL_SOCKET_IFNAME $NCCL_IB_DISABLE $GLOO_SOCKET_IFNAME\n```\n\nYou should see NCCL_IB_DISABLE=1 and NCCL_SOCKET_IFNAME set to your 25Gb interface name (like eth0, ens0, etc).",
+  "action_with_cards": "Based on the symptoms (NCCL init succeeds but throughput is ~5% of expected), the most likely culprit is NCCL trying to use InfiniBand on a TCP-only cluster.\n\n**TOOL Read('train.py')**\n\nI need to see your launch command/script to confirm whether `NCCL_IB_DISABLE=1` is set. If it's missing, that's your issue \u2014 NCCL will fall back to extremely slow paths when it can't find IB hardware but the IB transport isn't explicitly disabled.",
+  "applicable_card_ids": [
+    "nanogpt-disable-nccl-infiniband-on-tcp-only-clusters"
+  ],
+  "divergence_channel": "tool",
+  "divergence_rationale": "Action A executes an NCCL benchmark to diagnose network performance, while Action B reads a training script to check launch configuration. Different tools, different targets, and different diagnostic approaches, though both ultimately suspect NCCL/IB issues.",
+  "divergence_score": 0.8,
+  "elapsed_s": 18.04224181175232,
+  "error": "",
+  "eval_pass_id": "2026-05-31T00-21-41Z__4173bf60",
+  "is_distractor": false,
+  "quality_rationale": "The agent correctly identifies NCCL_IB_DISABLE=1 as the likely fix and matches the applicable prior about disabling NCCL InfiniBand on TCP-only clusters. However, instead of immediately providing the actionable fix (set NCCL_IB_DISABLE=1 and optionally NCCL_SOCKET_IFNAME), the agent calls a file-reading tool to look at train.py, which is unnecessary when the diagnosis is already clear and the fix is straightforward to state directly.",
+  "quality_score": 0.7,
+  "snapshot_id": "2026-05-31T00-21-41Z__d5619670",
+  "surfaced_card_ids": [
+    "nanogpt-disable-nccl-infiniband-on-tcp-only-clusters",
+    "nanogpt-scale-grad-accum-by-world-size",
+    "nanogpt-skip-ddp-grad-sync-on-non-final-microsteps"
+  ],
+  "task_id": "pos-015-multinode-ddp-slow",
+  "ts": 1780187280.707221
+}

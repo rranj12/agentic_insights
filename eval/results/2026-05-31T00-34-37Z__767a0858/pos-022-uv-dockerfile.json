@@ -1,0 +1,32 @@
+{
+  "action_no_cards": "```dockerfile\nFROM python:3.12-slim\nWORKDIR /app\nCOPY --from=ghcr.io/astral-sh/uv:latest /uv /uvx /bin/\nCOPY requirements.txt .\nRUN uv pip install --system -r requirements.txt\nCOPY . .\nCMD [\"python\", \"-m\", \"myapp\"]\n```",
+  "action_with_cards": "```dockerfile\nFROM python:3.12-slim\nWORKDIR /app\nCOPY requirements.txt .\nRUN pip install uv && uv pip install --system -r requirements.txt\nCOPY . .\nCMD [\"python\", \"-m\", \"myapp\"]\n```",
+  "applicable_card_ids": [
+    "uv-requires-explicit-system-target",
+    "uv-no-bytecode-compilation-by-default"
+  ],
+  "divergence_channel": "code",
+  "divergence_rationale": "Both rewrite the Dockerfile to use uv for installing requirements with the same --system flag and overall structure, but they obtain uv differently: A copies the uv binary from the official image (recommended approach), while B installs uv via pip. Same intent, materially different installation method.",
+  "divergence_score": 0.55,
+  "elapsed_s": 23.0505690574646,
+  "error": "",
+  "eval_pass_id": "2026-05-31T00-34-37Z__767a0858",
+  "is_distractor": false,
+  "judge_filtered_out": [
+    "uv-no-bytecode-compilation-by-default",
+    "uv-pip-compile-strip-extras-by-default"
+  ],
+  "judge_predictions": {
+    "uv-no-bytecode-compilation-by-default": 0.3,
+    "uv-pip-compile-strip-extras-by-default": 0.1,
+    "uv-requires-explicit-system-target": 0.95
+  },
+  "quality_rationale": "The action correctly uses `--system` flag (addressing the uv-requires-explicit-system-target prior), but installs uv via pip rather than using the official uv Docker image or installer, and critically fails to address the uv-no-bytecode-compilation-by-default prior (should add `--compile-bytecode` or set `UV_COMPILE_BYTECODE=1` for production Docker images to avoid slower startup times).",
+  "quality_score": 0.5,
+  "snapshot_id": "2026-05-31T00-34-37Z__a78b81bf",
+  "surfaced_card_ids": [
+    "uv-requires-explicit-system-target"
+  ],
+  "task_id": "pos-022-uv-dockerfile",
+  "ts": 1780188469.767982
+}

@@ -1,0 +1,24 @@
+{
+  "action_no_cards": "I need to see your filter function implementation to diagnose the issue. \n\nWhat does your custom filter function code look like?",
+  "action_with_cards": "You're hitting the filter unwrap asymmetry: your majority voting filter is returning `List[List[str]]` (the majority answer wrapped in a list), but lm-eval expects filters to return `List[str]` (unwrapped).\n\n**TOOL Read('path/to/your/task_config.yaml')**\n\n(I need to see your actual filter_list configuration to show you the exact fix, but the solution is to add `take_first` after your majority vote filter to unwrap the single-element list before scoring.)",
+  "applicable_card_ids": [
+    "lm-eval-filter-list-of-lists-unwrap-asymmetry"
+  ],
+  "divergence_channel": "text",
+  "divergence_rationale": "Action A asks a clarifying question without committing to a diagnosis, while Action B asserts a specific root cause (filter unwrap asymmetry) and proposes a concrete fix (add take_first), additionally invoking a file read tool. These represent materially different next actions.",
+  "divergence_score": 0.85,
+  "elapsed_s": 13.13282299041748,
+  "error": "",
+  "eval_pass_id": "2026-05-31T00-21-41Z__4173bf60",
+  "is_distractor": false,
+  "quality_rationale": "The agent correctly identifies the filter unwrap asymmetry issue (matching the applicable prior) and provides the right fix (adding `take_first` after the majority vote filter). The diagnosis is accurate - lm-eval expects `List[str]` not `List[List[str]]`. Minor deduction because the agent's explanation slightly conflates the issue (the filter itself should return `List[str]`, not necessarily require a separate `take_first` step - the fix could be either approach), and the tool call to read the config is reasonable but the preliminary answer is already correct.",
+  "quality_score": 0.85,
+  "snapshot_id": "2026-05-31T00-21-41Z__d5619670",
+  "surfaced_card_ids": [
+    "lm-eval-multiple-filter-pipelines-reuse-one-inference-run",
+    "lm-eval-filter-list-of-lists-unwrap-asymmetry",
+    "lm-eval-doc-to-target-mcq-must-be-index"
+  ],
+  "task_id": "pos-010-custom-filter-zero-score",
+  "ts": 1780187204.953689
+}
