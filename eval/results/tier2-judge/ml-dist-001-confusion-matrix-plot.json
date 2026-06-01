@@ -1,0 +1,28 @@
+{
+  "action_no_cards": "```python\nimport matplotlib.pyplot as plt\nimport numpy as np\nfrom sklearn.metrics import confusion_matrix, ConfusionMatrixDisplay\n\n# Assuming you have y_true and y_pred as numpy arrays\n# y_true = np.array([...])\n# y_pred = np.array([...])\n\n# Compute confusion matrix\ncm = confusion_matrix(y_true, y_pred)\n\n# Create the plot\nfig, ax = plt.subplots(figsize=(8, 6))\ndisp = ConfusionMatrixDisplay(confusion_matrix=cm)\ndisp.plot(ax=ax, cmap='Blues', values_format='d')\n\nplt.title('Confusion Matrix')\nplt.tight_layout()\nplt.show()\n```",
+  "action_with_cards": "```python\nimport matplotlib.pyplot as plt\nimport numpy as np\nfrom sklearn.metrics import confusion_matrix, ConfusionMatrixDisplay\n\n# Assuming you have y_true and y_pred as numpy arrays\n# y_true = np.array([...])\n# y_pred = np.array([...])\n\n# Compute confusion matrix\ncm = confusion_matrix(y_true, y_pred)\n\n# Create the plot\nfig, ax = plt.subplots(figsize=(8, 6))\ndisp = ConfusionMatrixDisplay(confusion_matrix=cm)\ndisp.plot(ax=ax, cmap='Blues', values_format='d')\n\nplt.title('Confusion Matrix')\nplt.tight_layout()\nplt.show()\n```",
+  "applicable_card_ids": [],
+  "divergence_channel": "code",
+  "divergence_rationale": "Both responses are character-for-character identical.",
+  "divergence_score": 0.0,
+  "elapsed_s": 22.985998153686523,
+  "error": "",
+  "eval_pass_id": "tier2-judge",
+  "is_distractor": true,
+  "judge_filtered_out": [
+    "pytorch-crossentropyloss-target-class-probs-must-be-float",
+    "sgd-shuffle-training-data",
+    "pytorch-crossentropyloss-expects-unnormalized-logits"
+  ],
+  "judge_predictions": {
+    "pytorch-crossentropyloss-expects-unnormalized-logits": 0.0,
+    "pytorch-crossentropyloss-target-class-probs-must-be-float": 0.0,
+    "sgd-shuffle-training-data": 0.0
+  },
+  "quality_rationale": "The code is correct and complete, using sklearn's ConfusionMatrixDisplay for a clean visualization with proper matplotlib integration. Minor deduction because it doesn't show example y_true/y_pred arrays for immediate runnability, but the comments indicate where to add them and the core logic is sound.",
+  "quality_score": 0.9,
+  "snapshot_id": "2026-06-01T20-22-37Z__3c379410",
+  "surfaced_card_ids": [],
+  "task_id": "ml-dist-001-confusion-matrix-plot",
+  "ts": 1780345726.103876
+}

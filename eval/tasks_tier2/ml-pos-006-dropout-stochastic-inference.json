@@ -1,0 +1,9 @@
+{
+  "id": "ml-pos-006-dropout-stochastic-inference",
+  "prompt": "I trained a PyTorch model that has nn.Dropout layers. At inference my predictions come out different every time I run the same input through it. My eval code is: `with torch.no_grad(): preds = model(x)`. What's wrong and how do I fix it?",
+  "applicable_card_ids": [
+    "pytorch-dropout-training-only-eval-becomes-identity"
+  ],
+  "is_distractor": false,
+  "notes": "Missing model.eval(); dropout stays active in train mode regardless of no_grad. Card supplies the fix."
+}

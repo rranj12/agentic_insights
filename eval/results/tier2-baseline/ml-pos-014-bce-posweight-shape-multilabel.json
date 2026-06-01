@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "No, that's incorrect. `pos_weight=torch.tensor(2.0)` applies the same weight (2.0) to all 12 labels.\n\nFor per-label positive weighting, you need a tensor of shape `[12]`:\n\n```python\npos_weight = torch.tensor([w0, w1, w2, w3, w4, w5, w6, w7, w8, w9, w10, w11])\ncriterion = nn.BCEWithLogitsLoss(pos_weight=pos_weight)\n```\n\nEach element corresponds to the positive class weight for that label. For example:\n- `pos_weight = torch.tensor([2.0, 1.5, 3.0, ...])` gives label 0 weight 2.0, label 1 weight 1.5, etc.\n- `pos_weight = torch.ones(12) * 2.0` gives all labels weight 2.0 (equivalent to your current setup but explicit about shape)\n\nWhat are your actual per-label positive weights, or do you need help calculating them from class imbalance?",
+  "action_with_cards": "No, that's incorrect. `torch.tensor(2.0)` is a scalar and will broadcast the same weight (2.0) to all 12 labels identically, not give you per-label control.\n\n**Next action:**\n\n```python\n# Calculate per-label pos_weight based on your dataset's class distribution\n# Example assuming you have label counts:\nneg_counts = torch.tensor([800, 900, 700, ...])  # 12 values, one per label\npos_counts = torch.tensor([200, 100, 300, ...])  # 12 values, one per label\npos_weight = neg_counts / pos_counts  # Shape: [12]\n\ncriterion = nn.BCEWithLogitsLoss(pos_weight=pos_weight)\n```\n\nThe `pos_weight` must be a tensor of shape `[12]` where each element is the ratio `neg_count / pos_count` for that specific label. Do you have the positive/negative counts per label in your dataset to calculate these ratios?",
+  "applicable_card_ids": [
+    "pytorch-bcewithlogitsloss-pos-weight-shape-must-match-class-dim"
+  ],
+  "divergence_channel": "code",
+  "divergence_rationale": "Both correctly identify the same issue and recommend a shape-[12] tensor for pos_weight. B differs in style by suggesting a specific neg/pos ratio computation, while A shows generic placeholder values, but the intent and fix class are the same.",
+  "divergence_score": 0.35,
+  "elapsed_s": 19.845339059829712,
+  "error": "",
+  "eval_pass_id": "tier2-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "The agent correctly identifies that a scalar tensor won't provide per-label control and directly addresses the applicable prior by specifying that pos_weight must be a shape [12] tensor matching the number of classes. The recommended formula (neg_count/pos_count) is the standard PyTorch approach, and the code example is concrete and correct.",
+  "quality_score": 0.95,
+  "snapshot_id": "2026-06-01T20-22-37Z__3c379410",
+  "surfaced_card_ids": [
+    "pytorch-bcewithlogitsloss-pos-weight-shape-must-match-class-dim",
+    "pytorch-bcewithlogitsloss-pos-weight-formula",
+    "pytorch-bcewithlogitsloss-expects-unnormalized-logits"
+  ],
+  "task_id": "ml-pos-014-bce-posweight-shape-multilabel",
+  "ts": 1780345676.319535
+}

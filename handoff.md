@@ -1,6 +1,106 @@
-# Handoff — agentic-insights (state as of 2026-05-31)
+# Handoff — agentic-insights (state as of 2026-06-01)
 
 Continuing the prior-knowledge surfacing project. Memory directory at `~/.claude/projects/-Users-rishabhranjan-agentic-insights/memory/` — read first.
+
+---
+
+## Tier-2 generalization test (2026-06-01) — DESIGN TRAVELS, greenlight full tier-2
+
+**Goal:** before investing in a full ~50-card tier-2 corpus or the self-improvement
+loop, prove the validated tier-1 design (judge-v2) travels to a second domain, cold,
+with the judge prompt UNCHANGED. Cheap, high-signal.
+
+**What was built (all kept separable from tier-1):**
+- `cards_tier2/` — 18 cards, sub-area = **regularization heuristics + loss-function
+  selection** (user-chosen via AskUserQuestion). Sources: PyTorch 2.12 generated docs
+  (CrossEntropyLoss, BCEWithLogitsLoss, NLLLoss, Dropout, AdamW) + sklearn SGD &
+  linear_model user-guide pages. Every card tagged `tier-2`. Tier-1 `cards/` is
+  byte-for-byte untouched; separability mechanism = **subdir + tag + own embedding
+  index** (`embeddings/corpus_tier2.npz`, gitignored — rebuild below).
+- Verify-then-stage discipline held: extraction → `verify_cards.py` → 9 verbatim /
+  6 faithful / **3 inferred-beyond-source** (the documented factual-drift mode:
+  "incorrect results", "must sum to 1"). The 3 were rewritten to doc-faithful wording
+  (reviewed verdicts, applied saved `suggested_fix`) and the residual must/required
+  nit hand-tightened. 0 unsupported.
+- `eval/tasks_tier2/` — 15 positives + 5 distractors (tier-1 ratio). Labels spot-read
+  with user before any scored pass (kept pos-005 dual label; dist-003 split→abstain;
+  kept pos-007/pos-015 AdamW contrast pair). `ml-pos-015` is a deliberate
+  **concept-named probe** (prompt says "decoupled weight decay") — the tier-2 analog
+  of tier-1's pos-016/018, to test whether that failure mode recurs.
+
+**Three-pass results** (cards=18, tasks=20, k=3, `counterfactual.py` UNCHANGED;
+snapshot `2026-06-01T20-22-37Z__3c379410`; transcripts in
+`eval/results/tier2-{baseline,judge}/`):
+
+| Metric | Tier-2 Baseline | **Tier-2 Judge** | (tier-1 judge-v2 ref) |
+|---|---|---|---|
+| abstention_precision | 0.00 | **1.00** | 0.90 |
+| abstention_recall | 0.00 | **1.00** | 0.90 |
+| label_overlap_rate | 1.00 | **1.00** | 0.92 |
+| mean_div_positive | 0.393 | **0.537** | 0.614 |
+| mean_div_distractor | 0.21 | **0.00** | 0.065 |
+| surfacing_precision | 0.284 | **0.415** | 0.442 |
+| n_with_surfaced | 20/20 | 15/20 | 26/35 |
+| n_failed | 0 | 0 | 0 |
+
+**Success criteria — all three hold:**
+- abstention precision/recall ≳ 0.8 → **1.00 / 1.00** (beats tier-1's 0.90).
+- mean_div_positive preserved/above its own baseline → **0.537 > 0.393** ✓.
+- mean_div_distractor low → **0.00** (judge scored every distractor candidate ≤0.10).
+- Bonus: label_overlap stayed 1.00 through the judge pass → **zero false negatives**,
+  better than tier-1 (which lost pos-016/018).
+
+**Does the bimodal score distribution survive?** Yes. 60 (task,card) judge predictions:
+60% ≤0.2, 3% in 0.2–0.5, 7% in 0.5–0.8, 30% ≥0.8. Same bimodal shape as tier-1
+(68% / 24%). Threshold tuning is still not the lever in tier-2.
+
+**Does the "concept-named-in-prompt" failure mode reappear? NO.** pos-015 (prompt
+explicitly names "decoupled weight decay") → judge scored the AdamW card 0.85 and
+KEPT it; observed divergence 0.95. The tier-1 failure (judge drops a card because the
+prompt names the discipline) did not recur here. Naming the concept did not fool the
+judge in this domain.
+
+**A different, milder gap shows up instead (the honest finding):** the judge
+*over-keeps* famous PyTorch loss/dropout idioms that Sonnet 4.5 already handles
+without the card. pos-002 (BCE logits), pos-004 (NLLLoss), pos-006 (dropout
+`.eval()`), pos-014 (pos_weight shape) — judge predicted 0.75–0.95, but observed
+divergence was 0.10–0.15 because the no-card branch already emits the correct fix
+(spot-confirmed: branch A already writes `model.eval()` and passes raw logits). These
+cards are on-topic and labelled-correct, just **below the counterfactual bar for a
+frontier agent** — so they depress surfacing_precision without being judge errors.
+This is the inverse of tier-1's over-skip.
+
+**Secondary benefit observed:** judge filtering doesn't only abstain on distractors —
+pruning bleed-over cards on positives *raised* divergence. pos-007 (0.00→0.95),
+pos-012 (0.40→0.85), pos-015 (0.00→0.95): a single focused card flips the action
+(Adam→AdamW, C→1/C) where a noisy unfiltered 3-card block did not.
+
+**Verdict (one paragraph):** The design travels. With the judge prompt frozen, tier-2
+hits perfect abstention (1.00/1.00) and zero false negatives while lifting positive
+divergence above its own baseline and crushing distractor divergence to zero — the
+bimodal distribution and the no-threshold-tuning conclusion both reproduce, and the
+tier-1 concept-named failure mode does not recur. **Greenlight the full ~50-card
+tier-2 corpus**, with one curation rule learned here: bias the build toward
+*non-obvious, library-specific numeric/edge* priors (sklearn ridgecv α≠0, liblinear
+intercept, Lasso α=1/C, SGD max_iter heuristic, AdamW-vs-Adam decoupling — all
+strongly counterfactual) and *away from* famous framework idioms (softmax-before-CE,
+sigmoid-before-BCE, `model.eval()` for dropout) that frontier models already nail —
+those pass verification but add little counterfactual value. The judge generalizes;
+the corpus curation bar is the lever, not the judge prompt.
+
+**Rebuild tier-2 index / re-run (index is gitignored):**
+```bash
+AGENTIC_INSIGHTS_EMBED_INDEX=embeddings/corpus_tier2.npz \
+  uv run python scripts/build_embeddings.py --cards-dir cards_tier2 --output embeddings/corpus_tier2.npz
+AGENTIC_INSIGHTS_EMBED_INDEX=embeddings/corpus_tier2.npz \
+  uv run python eval/runner.py --cards-dir cards_tier2 --tasks-dir eval/tasks_tier2 [--use-judge]
+```
+
+**Not mine, flagged not fixed (surgical-changes discipline):** `ruff check .` reports
+7 pre-existing F541/F401 errors in `scripts/build_embeddings.py` and
+`scripts/verify_cards.py` (both unmodified this session). Left untouched.
+
+---
 
 ## What changed since the 2026-05-30 handoff
 

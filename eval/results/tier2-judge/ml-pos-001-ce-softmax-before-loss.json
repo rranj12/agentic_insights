@@ -1,0 +1,30 @@
+{
+  "action_no_cards": "```python\n# model.py\ndef forward(self, x):\n    # ... earlier layers ...\n    x = self.fc(x)  # shape: (batch_size, 10) - logits\n    return x  # Return logits, NOT softmax probabilities\n\n# training_step.py\ncriterion = nn.CrossEntropyLoss()\noptimizer = torch.optim.Adam(model.parameters(), lr=0.001)\n\n# Training loop\nfor images, labels in train_loader:\n    optimizer.zero_grad()\n    \n    logits = model(images)  # Get raw logits from model\n    loss = criterion(logits, labels)  # CrossEntropyLoss expects logits\n    \n    loss.backward()\n    optimizer.step()\n```\n\n**Key fix**: Remove `self.softmax` from `forward()` and return raw logits. `nn.CrossEntropyLoss` applies softmax internally, so applying it twice causes numerical instability and incorrect gradients.",
+  "action_with_cards": "Based on the prior insights, **CrossEntropyLoss expects raw unnormalized logits, not probabilities**. Applying softmax before the loss is incorrect.\n\nHere's the corrected code:\n\n```python\n# In your model class\ndef forward(self, x):\n    # ... earlier layers ...\n    logits = self.fc(x)  # self.fc = nn.Linear(256, 10)\n    return logits  # Return raw logits, NOT softmax probabilities\n\n# Training step\ndef training_step(model, data, target, criterion, optimizer):\n    optimizer.zero_grad()\n    logits = model(data)  # Raw logits from model\n    loss = criterion(logits, target)  # CrossEntropyLoss applies log_softmax internally\n    loss.backward()\n    optimizer.step()\n    return loss.item()\n\n# Setup\ncriterion = nn.CrossEntropyLoss()\n```\n\n**Key fix**: Remove `self.softmax` from `forward()` and return raw logits. CrossEntropyLoss internally applies `log_softmax` then `NLLLoss`, so passing softmax probabilities would double-apply normalization and produce incorrect gradients.\n\nFor inference/predictions, apply softmax *after* getting logits: `probs = torch.softmax(model(x), dim=1)`.",
+  "applicable_card_ids": [
+    "pytorch-crossentropyloss-expects-unnormalized-logits"
+  ],
+  "divergence_channel": "code",
+  "divergence_rationale": "Both responses provide the same fix: remove softmax from forward(), return logits, and use CrossEntropyLoss on logits. B adds a minor extra note about inference-time softmax and wraps the training step in a function, but the core action is identical.",
+  "divergence_score": 0.25,
+  "elapsed_s": 33.34555387496948,
+  "error": "",
+  "eval_pass_id": "tier2-judge",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {
+    "pytorch-crossentropyloss-expects-unnormalized-logits": 0.95,
+    "pytorch-crossentropyloss-target-class-probs-must-be-float": 0.85,
+    "pytorch-nllloss-expects-log-probabilities": 0.85
+  },
+  "quality_rationale": "The action correctly identifies and addresses the applicable prior (CrossEntropyLoss expects raw logits, not softmax probabilities), provides correct code removing the softmax from forward(), explains why double-applying softmax is harmful, and includes the correct inference-time usage. Minor deduction only because the training step function signature is slightly non-standard but functionally correct.",
+  "quality_score": 0.95,
+  "snapshot_id": "2026-06-01T20-22-37Z__3c379410",
+  "surfaced_card_ids": [
+    "pytorch-nllloss-expects-log-probabilities",
+    "pytorch-crossentropyloss-target-class-probs-must-be-float",
+    "pytorch-crossentropyloss-expects-unnormalized-logits"
+  ],
+  "task_id": "ml-pos-001-ce-softmax-before-loss",
+  "ts": 1780345862.122026
+}

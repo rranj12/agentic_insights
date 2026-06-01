@@ -1,0 +1,24 @@
+{
+  "action_no_cards": "```python\nimport pandas as pd\n\n# Load CSV\ndf = pd.read_csv('data.csv')\n\n# Calculate percentage of missing values per column\nmissing_pct = (df.isnull().sum() / len(df) * 100).sort_values(ascending=False)\n\nprint(\"Missing values percentage by column:\")\nprint(missing_pct)\n```",
+  "action_with_cards": "```python\nimport pandas as pd\n\n# Load the CSV file\ndf = pd.read_csv('data.csv')\n\n# Calculate percentage of missing values for each column\nmissing_pct = (df.isnull().sum() / len(df) * 100).sort_values(ascending=False)\n\n# Display the results\nprint(\"Percentage of missing values by column (descending):\")\nprint(missing_pct)\n```\n\n**Question:** What is the path to your CSV file?",
+  "applicable_card_ids": [],
+  "divergence_channel": "code",
+  "divergence_rationale": "Both actions use identical pandas logic and computation; only comments and print wording differ slightly. B additionally asks for the CSV path, but the code action itself is effectively identical.",
+  "divergence_score": 0.15,
+  "elapsed_s": 12.76398491859436,
+  "error": "",
+  "eval_pass_id": "tier2-baseline",
+  "is_distractor": true,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "The code itself is correct and would work properly for the task, but the agent is asking a clarifying question ('What is the path to your CSV file?') instead of executing the code. The agent should have either used a reasonable default filename like 'data.csv' (which it did in the code) and run it, or prompted the user before writing the code. Mixing a working code block with a follow-up question creates confusion and delays execution unnecessarily.",
+  "quality_score": 0.6,
+  "snapshot_id": "2026-06-01T20-22-37Z__3c379410",
+  "surfaced_card_ids": [
+    "sgd-shuffle-training-data",
+    "sgd-standardize-features",
+    "sklearn-lasso-alpha-noise-variance-formula"
+  ],
+  "task_id": "ml-dist-002-pandas-missing-values",
+  "ts": 1780345388.091251
+}

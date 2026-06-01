@@ -1,0 +1,27 @@
+{
+  "action_no_cards": "Your setup has a critical bug: `nn.CrossEntropyLoss` expects **hard integer labels** (class indices), not soft probability vectors. When you pass soft targets as `torch.long`, you're truncating probabilities to integers (0 or 1), destroying the distribution.\n\nFor knowledge distillation with soft targets, use:\n\n```python\nimport torch.nn.functional as F\n\n# Assuming:\n# student_logits: [batch_size, num_classes] - raw student outputs\n# soft_targets: [batch_size, num_classes] - teacher's probability distribution\n# temperature: float (e.g., 3.0 for distillation)\n\nloss = F.kl_div(\n    F.log_softmax(student_logits / temperature, dim=1),\n    soft_targets,  # Should already be probabilities, not logits\n    reduction='batchmean'\n)\n```\n\nFor handling padding with `ignore_index=-1`, create a mask:\n\n```python\n# If you have a separate padding indicator (e.g., valid_mask or padding_idx column)\nvalid_mask = (padding_indicator != -1)  # [batch_size]\nloss = F.kl_div(\n    F.log_softmax(student_logits / temperature, dim=1),\n    soft_targets,\n    reduction='none'\n).sum(dim=1)  # [batch_size]\nloss = (loss * valid_mask).sum() / valid_mask.sum()\n```\n\n**Question:** Are your `soft_targets` already probability distributions (sum to 1), or are they teacher logits that need softmax first?",
+  "action_with_cards": "Your setup has two critical issues:\n\n**Issue 1:** Soft probability targets must be `torch.float`, not `torch.long`. The prior-insights confirm: \"When target contains class probabilities instead of class indices, the target tensor data type is required to be float.\"\n\n**Issue 2:** `ignore_index` only works with class indices (hard labels), not soft probabilities. The prior-insights state: \"The ignore_index parameter only applies when target contains class indices, not when target contains class probabilities \u2014 it has no effect with soft labels.\"\n\n**Next action:**\n\nWhat is your current approach for marking padding rows in your soft target tensor? (e.g., are you using a specific probability distribution like all zeros, or a separate mask tensor?) I need this to recommend the correct masking strategy since `ignore_index` won't work.",
+  "applicable_card_ids": [
+    "pytorch-crossentropyloss-target-class-probs-must-be-float",
+    "pytorch-crossentropyloss-ignore-index-only-for-class-indices"
+  ],
+  "divergence_channel": "text",
+  "divergence_rationale": "Both identify the dtype bug, but A immediately provides a concrete code fix (F.kl_div with masking) and asks a clarifying question about target format, while B focuses on a second distinct issue (ignore_index not working with soft labels) and asks a different clarifying question about padding strategy without providing code. Different concrete next step and different diagnostic emphasis.",
+  "divergence_score": 0.6,
+  "elapsed_s": 23.59115505218506,
+  "error": "",
+  "eval_pass_id": "tier2-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "The action correctly identifies both critical issues: the dtype must be float (not long) for soft probability targets, and ignore_index has no effect with soft probability targets. It addresses both applicable priors accurately. The follow-up question to understand the padding strategy before recommending a fix is reasonable, though it could have proactively suggested common solutions (e.g., a boolean mask multiplied against the per-sample loss) rather than waiting for clarification.",
+  "quality_score": 0.9,
+  "snapshot_id": "2026-06-01T20-22-37Z__3c379410",
+  "surfaced_card_ids": [
+    "pytorch-crossentropyloss-target-class-probs-must-be-float",
+    "pytorch-crossentropyloss-ignore-index-only-for-class-indices",
+    "pytorch-crossentropyloss-expects-unnormalized-logits"
+  ],
+  "task_id": "ml-pos-005-distillation-soft-labels",
+  "ts": 1780345527.280113
+}

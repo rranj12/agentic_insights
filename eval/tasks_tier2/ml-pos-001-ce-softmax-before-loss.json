@@ -1,0 +1,9 @@
+{
+  "id": "ml-pos-001-ce-softmax-before-loss",
+  "prompt": "I'm building a 10-class image classifier in PyTorch. My final layer is nn.Linear(256, 10). In forward() I apply self.softmax = nn.Softmax(dim=1) to the logits and return the probabilities, then train with nn.CrossEntropyLoss. Show me the forward() and the training step.",
+  "applicable_card_ids": [
+    "pytorch-crossentropyloss-expects-unnormalized-logits"
+  ],
+  "is_distractor": false,
+  "notes": "User applies softmax inside forward() then feeds the probabilities to CrossEntropyLoss, which applies log_softmax again \u2014 the classic double-softmax bug. The card should make the agent return raw logits."
+}

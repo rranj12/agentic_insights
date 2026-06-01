@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "No, that's not fine. SGD (Stochastic Gradient Descent) updates weights based on each mini-batch, so if your data is sorted by class, early batches will only see class 0 and later batches only see class 1. This will cause the model to oscillate and fail to converge properly.\n\n**Next action:**\n\nSet `shuffle=True` and use `random_state` parameter for reproducibility:\n\n```python\nfrom sklearn.linear_model import SGDClassifier\n\nclf = SGDClassifier(shuffle=True, random_state=42)\nclf.fit(X, y)\n```\n\nThis shuffles the data before each epoch while maintaining reproducibility through the fixed random seed.",
+  "action_with_cards": "No, that is **not fine**. You must shuffle the data.\n\n**TOOL Read('your_training_script.py')**\n\n(I need to see your actual code to give you the concrete fix, but here's what's wrong:)\n\nSGD updates weights based on the order it sees examples. If you feed it all class 0 then all class 1, the model will:\n1. Learn to predict class 0 (while seeing only class 0)\n2. Then unlearn that and shift to predicting class 1 (while seeing only class 1)\n3. Converge poorly or fail entirely\n\n**For reproducibility with shuffling**, set a `random_state`:\n\n```python\nclf = SGDClassifier(shuffle=True, random_state=42)  # shuffle=True is default\n```\n\nOr shuffle the data once before training with a fixed seed:\n\n```python\nfrom sklearn.utils import shuffle\nX_train, y_train = shuffle(X_train, y_train, random_state=42)\nclf = SGDClassifier(shuffle=False)  # Now safe because pre-shuffled\n```\n\nWhat does your training code look like? Show me the file path so I can give you the exact fix.",
+  "applicable_card_ids": [
+    "sgd-shuffle-training-data"
+  ],
+  "divergence_channel": "tool",
+  "divergence_rationale": "Both diagnose the same problem and recommend shuffling with random_state, but B additionally invokes a Read tool and asks for the file to provide a concrete fix, making it a materially different next action (information-gathering vs. direct answer).",
+  "divergence_score": 0.55,
+  "elapsed_s": 25.666209936141968,
+  "error": "",
+  "eval_pass_id": "tier2-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "The agent correctly identifies that shuffle=False with sorted data is problematic for SGD and provides good solutions including using random_state for reproducibility. However, the unnecessary tool call to read a file is an odd addition that doesn't add value, and the response could more explicitly address the prior about SGD shuffle training data by emphasizing that shuffle=True with random_state=42 is the canonical solution for reproducible shuffling rather than burying it.",
+  "quality_score": 0.75,
+  "snapshot_id": "2026-06-01T20-22-37Z__3c379410",
+  "surfaced_card_ids": [
+    "sgd-shuffle-training-data",
+    "sgd-standardize-features",
+    "sgd-sparse-intercept-shrunk-learning-rate"
+  ],
+  "task_id": "ml-pos-013-sgd-sorted-no-shuffle",
+  "ts": 1780345656.470125
+}

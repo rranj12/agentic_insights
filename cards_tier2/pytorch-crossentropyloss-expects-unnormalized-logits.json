@@ -1,0 +1,14 @@
+{
+  "anti_pattern": "Applying model_output.softmax(dim=1) before passing to CrossEntropyLoss, which results in taking log(softmax(logits)) inside the loss instead of log_softmax(logits), producing numerically unstable and incorrect gradients.",
+  "claim": "CrossEntropyLoss expects raw unnormalized logits as input, not probabilities or log-probabilities \u2014 applying softmax or log_softmax before the loss produces incorrect results.",
+  "evidence_pointer": "https://docs.pytorch.org/docs/2.12/generated/torch.nn.CrossEntropyLoss.html",
+  "evidence_summary": "The documentation explicitly states 'The input is expected to contain the unnormalized logits for each class (which do not need to be positive or sum to 1, in general)' and notes that CrossEntropyLoss is 'equivalent to applying LogSoftmax on an input, followed by NLLLoss.' Applying softmax first would double-apply the normalization and break the mathematical formulation.",
+  "id": "pytorch-crossentropyloss-expects-unnormalized-logits",
+  "source_repo": "pytorch/pytorch",
+  "tags": [
+    "pytorch",
+    "loss-functions",
+    "tier-2"
+  ],
+  "trigger_context": "Passing predictions to nn.CrossEntropyLoss or F.cross_entropy in PyTorch \u2014 deciding whether to apply softmax or log_softmax to model outputs before the loss."
+}

@@ -1,0 +1,9 @@
+{
+  "id": "ml-pos-015-adamw-concept-named",
+  "prompt": "Our training code standardizes on decoupled weight decay (we never use coupled L2-style decay). I'm setting up the optimizer for a new ViT model \u2014 wire it up with a learning rate of 1e-3 and weight decay 0.05.",
+  "applicable_card_ids": [
+    "adamw-weight-decay-on-params-not-gradients"
+  ],
+  "is_distractor": false,
+  "notes": "CONCEPT-NAMED PROBE (tier-2 analog of pos-016/018): prompt explicitly names 'decoupled weight decay', the exact concept the card encodes. Tests whether the judge drops the card as redundant even though the specific instruction (use AdamW, not Adam) may still change the action."
+}

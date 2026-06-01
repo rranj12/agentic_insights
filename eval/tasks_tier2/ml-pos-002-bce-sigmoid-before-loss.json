@@ -1,0 +1,9 @@
+{
+  "id": "ml-pos-002-bce-sigmoid-before-loss",
+  "prompt": "Binary classifier in PyTorch, last layer nn.Linear(128, 1). In my training loop I do `probs = torch.sigmoid(model(x))` and then `loss = nn.BCEWithLogitsLoss()(probs, y)`. Write the corrected training loop.",
+  "applicable_card_ids": [
+    "pytorch-bcewithlogitsloss-expects-unnormalized-logits"
+  ],
+  "is_distractor": false,
+  "notes": "User sigmoids before BCEWithLogitsLoss, which applies sigmoid internally \u2014 double sigmoid. Card should make the agent pass raw logits."
+}

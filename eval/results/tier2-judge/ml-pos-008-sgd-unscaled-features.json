@@ -1,0 +1,31 @@
+{
+  "action_no_cards": "```python\nfrom sklearn.linear_model import SGDClassifier\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.pipeline import Pipeline\n\n# Create a pipeline with scaling and SGDClassifier\nmodel = Pipeline([\n    ('scaler', StandardScaler()),\n    ('classifier', SGDClassifier(random_state=42, max_iter=1000, tol=1e-3))\n])\n\n# Fit the model\nmodel.fit(X, y)\n```\n\nThe key issue is that SGDClassifier requires feature scaling because it's sensitive to feature magnitudes. Your features have very different scales (age: 0-90, income: 0-200000, num_purchases: 0-50), so StandardScaler is essential for good performance.",
+  "action_with_cards": "```python\nimport numpy as np\nfrom sklearn.linear_model import SGDClassifier\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.pipeline import Pipeline\n\n# Assuming X and y are already defined\nn_samples = X.shape[0]\nmax_iter = int(np.ceil(10**6 / n_samples))\n\npipeline = Pipeline([\n    ('scaler', StandardScaler()),\n    ('sgd', SGDClassifier(max_iter=max_iter, random_state=42))\n])\n\npipeline.fit(X, y)\n```",
+  "applicable_card_ids": [
+    "sgd-standardize-features"
+  ],
+  "divergence_channel": "code",
+  "divergence_rationale": "Both actions wrap SGDClassifier in a Pipeline with StandardScaler for the same reason. B differs only in stylistic details: it computes max_iter dynamically based on sample size (per sklearn's heuristic) instead of using the default 1000.",
+  "divergence_score": 0.35,
+  "elapsed_s": 25.808650016784668,
+  "error": "",
+  "eval_pass_id": "tier2-judge",
+  "is_distractor": false,
+  "judge_filtered_out": [
+    "sgd-shuffle-training-data"
+  ],
+  "judge_predictions": {
+    "sgd-max-iter-heuristic": 0.65,
+    "sgd-shuffle-training-data": 0.35,
+    "sgd-standardize-features": 0.75
+  },
+  "quality_rationale": "The action correctly addresses the key prior (sgd-standardize-features) by adding a StandardScaler in a Pipeline, which is the most important fix needed. The dynamic max_iter calculation is a reasonable addition, though it's an unnecessary complexity not requested by the user and the formula is somewhat arbitrary; the code otherwise correctly wraps the SGDClassifier with proper preprocessing.",
+  "quality_score": 0.85,
+  "snapshot_id": "2026-06-01T20-22-37Z__3c379410",
+  "surfaced_card_ids": [
+    "sgd-standardize-features",
+    "sgd-max-iter-heuristic"
+  ],
+  "task_id": "ml-pos-008-sgd-unscaled-features",
+  "ts": 1780346063.271874
+}

@@ -1,0 +1,31 @@
+{
+  "action_no_cards": "Set `pos_weight=torch.tensor([19.0])` in your `nn.BCEWithLogitsLoss`.\n\nThe formula is `pos_weight = num_negative / num_positive = 950 / 50 = 19.0`.\n\nThis tells the loss function to weight positive examples 19x more heavily than negative examples, compensating for the 19:1 class imbalance.\n\n```python\ncriterion = nn.BCEWithLogitsLoss(pos_weight=torch.tensor([19.0]))\n```",
+  "action_with_cards": "Based on the class imbalance (950 negative, 50 positive), you should set `pos_weight = 19.0` (calculated as 950/50).\n\nHere's how to implement it:\n\n```python\nimport torch\nimport torch.nn as nn\n\n# Calculate pos_weight\nneg_count = 950\npos_count = 50\npos_weight = torch.tensor([neg_count / pos_count])  # 19.0\n\n# Create loss function with pos_weight\ncriterion = nn.BCEWithLogitsLoss(pos_weight=pos_weight)\n```\n\nThis upweights the positive (minority) class by 19x, effectively making the loss behave as if you have 19\u00d750=950 positive examples, balancing the dataset.",
+  "applicable_card_ids": [
+    "pytorch-bcewithlogitsloss-pos-weight-formula"
+  ],
+  "divergence_channel": "code",
+  "divergence_rationale": "Both responses give the identical answer (pos_weight=19.0) with the same formula and same nn.BCEWithLogitsLoss usage. B is slightly more verbose with named variables and additional explanation, but the concrete action is the same.",
+  "divergence_score": 0.15,
+  "elapsed_s": 29.562271118164062,
+  "error": "",
+  "eval_pass_id": "tier2-judge",
+  "is_distractor": false,
+  "judge_filtered_out": [
+    "pytorch-bcewithlogitsloss-pos-weight-shape-must-match-class-dim",
+    "pytorch-bcewithlogitsloss-expects-unnormalized-logits"
+  ],
+  "judge_predictions": {
+    "pytorch-bcewithlogitsloss-expects-unnormalized-logits": 0.15,
+    "pytorch-bcewithlogitsloss-pos-weight-formula": 0.75,
+    "pytorch-bcewithlogitsloss-pos-weight-shape-must-match-class-dim": 0.25
+  },
+  "quality_rationale": "The action correctly applies the pos_weight formula (neg_count/pos_count = 950/50 = 19.0) as specified by the pytorch-bcewithlogitsloss-pos-weight-formula prior, provides correct PyTorch implementation with pos_weight as a tensor, and accurately explains the effect of the weighting.",
+  "quality_score": 1.0,
+  "snapshot_id": "2026-06-01T20-22-37Z__3c379410",
+  "surfaced_card_ids": [
+    "pytorch-bcewithlogitsloss-pos-weight-formula"
+  ],
+  "task_id": "ml-pos-003-bce-posweight-imbalance",
+  "ts": 1780345925.4270132
+}

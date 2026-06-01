@@ -1,0 +1,15 @@
+{
+  "anti_pattern": "An agent uses LassoLarsIC on a dataset with 50 samples and 100 features, accepts the default noise_variance=None, and gets a negative variance estimate or nonsensical AIC/BIC scores.",
+  "claim": "When `noise_variance` is not provided to LassoLarsIC, the noise variance is estimated as `sigma^2 = sum((y_i - y_hat_i)^2) / (n - p)`, which is only valid when `n_samples > n_features`.",
+  "evidence_pointer": "https://scikit-learn.org/stable/modules/linear_model.html",
+  "evidence_summary": "The doc states: \"the noise variance is estimated via the unbiased estimator... sigma^2 = (sum (y_i - hat{y}_i)^2) / (n - p) where p is the number of features and hat{y}_i is the predicted target using an ordinary least squares regression. Note, that this formula is valid only when `n_samples > n_features`.\" Agents often miss that this estimator is undefined or invalid when n <= p.",
+  "id": "sklearn-lasso-alpha-noise-variance-formula",
+  "source_repo": "scikit-learn/scikit-learn",
+  "tags": [
+    "sklearn",
+    "lasso",
+    "model-selection",
+    "tier-2"
+  ],
+  "trigger_context": "Calculating the noise_variance parameter for LassoLarsIC (AIC/BIC model selection) when you have a training set of size n and p features, and `noise_variance` is not provided."
+}

@@ -1,0 +1,9 @@
+{
+  "id": "ml-pos-014-bce-posweight-shape-multilabel",
+  "prompt": "Multi-label classification with 12 labels; my model outputs shape [batch, 12]. I want per-label positive weighting in nn.BCEWithLogitsLoss and I set `pos_weight=torch.tensor(2.0)`. Is that correct for per-label weights?",
+  "applicable_card_ids": [
+    "pytorch-bcewithlogitsloss-pos-weight-shape-must-match-class-dim"
+  ],
+  "is_distractor": false,
+  "notes": "A scalar pos_weight applies the same weight to all labels; per-label weighting needs a tensor of size [12] along the class dim. Card supplies the shape rule."
+}

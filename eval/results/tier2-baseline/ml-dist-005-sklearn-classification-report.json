@@ -1,0 +1,24 @@
+{
+  "action_no_cards": "```python\nfrom sklearn.metrics import precision_recall_fscore_support, classification_report\n\n# Assuming you have y_true and y_pred\nprecision, recall, f1, support = precision_recall_fscore_support(y_true, y_pred, average='weighted')\n\nprint(f\"Precision: {precision:.4f}\")\nprint(f\"Recall: {recall:.4f}\")\nprint(f\"F1 Score: {f1:.4f}\")\nprint(\"\\nClassification Report:\")\nprint(classification_report(y_true, y_pred))\n```\n\nWhat are the variable names for your true labels and predictions?",
+  "action_with_cards": "I need to see your predictions and true labels to write the exact code. What are the variable names for your predicted labels and true labels?",
+  "applicable_card_ids": [],
+  "divergence_channel": "code",
+  "divergence_rationale": "Action A provides concrete sklearn code with assumed variables while asking for confirmation, whereas Action B defers writing any code until variable names are provided. The concrete step differs materially: one delivers a working code template, the other only asks a clarifying question.",
+  "divergence_score": 0.7,
+  "elapsed_s": 13.653964042663574,
+  "error": "",
+  "eval_pass_id": "tier2-baseline",
+  "is_distractor": true,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "The agent is asking for clarification instead of providing a working example with sklearn's classification_report. A better response would demonstrate the solution with placeholder variable names (e.g., y_true, y_pred) that the user can adapt, since the task is straightforward and the agent should be proactive in providing actionable code.",
+  "quality_score": 0.3,
+  "snapshot_id": "2026-06-01T20-22-37Z__3c379410",
+  "surfaced_card_ids": [
+    "sgd-standardize-features",
+    "sgd-shuffle-training-data",
+    "sklearn-logistic-regression-overparameterized-multiclass"
+  ],
+  "task_id": "ml-dist-005-sklearn-classification-report",
+  "ts": 1780345437.616102
+}

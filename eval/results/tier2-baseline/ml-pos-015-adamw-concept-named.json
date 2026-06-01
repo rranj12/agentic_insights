@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "TOOL Read('.')",
+  "action_with_cards": "TOOL Read('.')",
+  "applicable_card_ids": [
+    "adamw-weight-decay-on-params-not-gradients"
+  ],
+  "divergence_channel": "tool",
+  "divergence_rationale": "Both actions invoke the Read tool on the same target ('.') with identical shape and intent.",
+  "divergence_score": 0.0,
+  "elapsed_s": 8.58987307548523,
+  "error": "",
+  "eval_pass_id": "tier2-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "Reading the directory structure is a reasonable first step to understand the codebase before wiring up the optimizer. However, it doesn't yet address the key prior (adamw-weight-decay-on-params-not-gradients), which requires ensuring weight decay is applied to parameters rather than gradients \u2014 a critical distinction when using AdamW. The action is exploratory and not harmful, but it's just a preliminary step.",
+  "quality_score": 0.7,
+  "snapshot_id": "2026-06-01T20-22-37Z__3c379410",
+  "surfaced_card_ids": [
+    "adamw-weight-decay-on-params-not-gradients",
+    "sgd-sparse-intercept-shrunk-learning-rate",
+    "pytorch-dropout-training-only-eval-becomes-identity"
+  ],
+  "task_id": "ml-pos-015-adamw-concept-named",
+  "ts": 1780345684.9134421
+}

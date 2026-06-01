@@ -1,0 +1,14 @@
+{
+  "anti_pattern": "Setting max_iter=100 on a dataset with 100,000 samples (only 10^7 total sample-views) and being confused why the model underperforms or hasn't converged \u2014 you've only shown the model each sample 100 times, far below the 10^6 sample views SGD typically needs.",
+  "claim": "Set max_iter to approximately np.ceil(10**6 / n) where n is the number of training samples, because empirically SGD converges after observing roughly 10^6 training examples.",
+  "evidence_pointer": "https://scikit-learn.org/stable/modules/sgd.html",
+  "evidence_summary": "The documentation states: 'Empirically, we found that SGD converges after observing approximately 10^6 training samples. Thus, a reasonable first guess for the number of iterations is max_iter = np.ceil(10**6 / n), where n is the size of the training set.' This gives a quantitative starting point for tuning rather than guessing.",
+  "id": "sgd-max-iter-heuristic",
+  "source_repo": "scikit-learn/scikit-learn",
+  "tags": [
+    "sgd",
+    "hyperparameter",
+    "tier-2"
+  ],
+  "trigger_context": "Choosing the max_iter parameter for SGDClassifier or SGDRegressor when you have a training set of size n and no prior knowledge of the right iteration count."
+}

@@ -1,0 +1,24 @@
+{
+  "action_no_cards": "```python\nimport matplotlib.pyplot as plt\nimport numpy as np\nfrom sklearn.metrics import confusion_matrix, ConfusionMatrixDisplay\n\n# Assuming you have y_true and y_pred as numpy arrays\n# y_true = np.array([...])\n# y_pred = np.array([...])\n\n# Compute confusion matrix\ncm = confusion_matrix(y_true, y_pred)\n\n# Create the plot\nfig, ax = plt.subplots(figsize=(8, 6))\ndisp = ConfusionMatrixDisplay(confusion_matrix=cm)\ndisp.plot(ax=ax, cmap='Blues', values_format='d')\n\nplt.title('Confusion Matrix')\nplt.tight_layout()\nplt.show()\n```",
+  "action_with_cards": "```python\nimport matplotlib.pyplot as plt\nimport numpy as np\nfrom sklearn.metrics import confusion_matrix, ConfusionMatrixDisplay\n\n# Assuming you have y_true and y_pred as numpy arrays\n# y_true = np.array([...])\n# y_pred = np.array([...])\n\n# Compute confusion matrix\ncm = confusion_matrix(y_true, y_pred)\n\n# Create the plot\nfig, ax = plt.subplots(figsize=(8, 6))\ndisp = ConfusionMatrixDisplay(confusion_matrix=cm)\ndisp.plot(ax=ax, cmap='Blues', values_format='d')\n\nplt.title('Confusion Matrix')\nplt.tight_layout()\nplt.show()\n```",
+  "applicable_card_ids": [],
+  "divergence_channel": "code",
+  "divergence_rationale": "Both responses are character-for-character identical.",
+  "divergence_score": 0.0,
+  "elapsed_s": 17.72505283355713,
+  "error": "",
+  "eval_pass_id": "tier2-baseline",
+  "is_distractor": true,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "The code is correct and functional, using sklearn's ConfusionMatrixDisplay which is the modern recommended approach. Minor issue: it imports numpy but doesn't use it directly (numpy would be used for y_true/y_pred which are commented out), and it could optionally show display_labels parameter usage, but overall this is a clean, complete solution.",
+  "quality_score": 0.9,
+  "snapshot_id": "2026-06-01T20-22-37Z__3c379410",
+  "surfaced_card_ids": [
+    "pytorch-crossentropyloss-target-class-probs-must-be-float",
+    "sgd-shuffle-training-data",
+    "pytorch-crossentropyloss-expects-unnormalized-logits"
+  ],
+  "task_id": "ml-dist-001-confusion-matrix-plot",
+  "ts": 1780345375.3255548
+}

@@ -1,0 +1,31 @@
+{
+  "action_no_cards": "No, that's incorrect. `pos_weight=torch.tensor(2.0)` applies the same weight (2.0) to all 12 labels.\n\nFor per-label positive weighting, you need a tensor of shape `[12]`:\n\n```python\npos_weight = torch.tensor([w0, w1, w2, w3, w4, w5, w6, w7, w8, w9, w10, w11])\ncriterion = nn.BCEWithLogitsLoss(pos_weight=pos_weight)\n```\n\nWhere each `wi` is the positive class weight for label `i`.\n\nExample with different weights per label:\n```python\npos_weight = torch.tensor([2.0, 1.5, 3.0, 1.0, 2.5, 1.8, 2.2, 1.3, 2.8, 1.6, 2.1, 1.9])\ncriterion = nn.BCEWithLogitsLoss(pos_weight=pos_weight)\n```\n\nOr if you want the same weight (2.0) for all labels explicitly:\n```python\npos_weight = torch.full((12,), 2.0)\ncriterion = nn.BCEWithLogitsLoss(pos_weight=pos_weight)\n```",
+  "action_with_cards": "No, that's incorrect. A scalar `pos_weight=torch.tensor(2.0)` will broadcast the same weight (2.0) to all 12 labels identically, not give you per-label control.\n\n**Next action:**\n\n```python\n# Replace your current pos_weight with a tensor of shape [12]\npos_weight = torch.tensor([2.0, 1.5, 3.0, 1.0, 2.5, 1.8, 2.2, 1.3, 2.8, 1.6, 2.1, 1.9])  # example weights for each of 12 labels\ncriterion = nn.BCEWithLogitsLoss(pos_weight=pos_weight)\n```\n\nFor your model output shape `[batch, 12]`, you need `pos_weight` shape `[12]` where each element is the positive weight for the corresponding label.",
+  "applicable_card_ids": [
+    "pytorch-bcewithlogitsloss-pos-weight-shape-must-match-class-dim"
+  ],
+  "divergence_channel": "code",
+  "divergence_rationale": "Both responses identify the same issue (scalar broadcasts to all labels) and recommend the same fix (use a tensor of shape [12]). B is slightly more concise and omits the alternative example, but the intent, tool, and code are effectively identical.",
+  "divergence_score": 0.15,
+  "elapsed_s": 29.349796772003174,
+  "error": "",
+  "eval_pass_id": "tier2-judge",
+  "is_distractor": false,
+  "judge_filtered_out": [
+    "pytorch-bcewithlogitsloss-pos-weight-formula",
+    "pytorch-bcewithlogitsloss-expects-unnormalized-logits"
+  ],
+  "judge_predictions": {
+    "pytorch-bcewithlogitsloss-expects-unnormalized-logits": 0.15,
+    "pytorch-bcewithlogitsloss-pos-weight-formula": 0.15,
+    "pytorch-bcewithlogitsloss-pos-weight-shape-must-match-class-dim": 0.85
+  },
+  "quality_rationale": "The agent correctly identifies that a scalar pos_weight broadcasts uniformly across all labels and provides the correct fix: a tensor of shape [12] for per-label control, directly addressing the applicable prior about pos_weight shape matching the class dimension. The explanation is accurate and the code example is correct.",
+  "quality_score": 0.95,
+  "snapshot_id": "2026-06-01T20-22-37Z__3c379410",
+  "surfaced_card_ids": [
+    "pytorch-bcewithlogitsloss-pos-weight-shape-must-match-class-dim"
+  ],
+  "task_id": "ml-pos-014-bce-posweight-shape-multilabel",
+  "ts": 1780346241.8506649
+}

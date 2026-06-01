@@ -1,0 +1,14 @@
+{
+  "anti_pattern": "User passes pos_weight as a scalar (e.g., torch.tensor(3.0)) for a multi-class target [10, 64] \u2014 broadcasting fails or applies the same weight to all 64 classes identically when different per-class weights were intended.",
+  "claim": "The pos_weight tensor must have size equal to the number of classes along the class dimension and will broadcast along other dimensions \u2014 for a target [B, C, H, W], use [C] for class-wise weights across the batch or [C, 1, 1] to apply the same weight along spatial dimensions.",
+  "evidence_pointer": "https://docs.pytorch.org/docs/2.12/generated/torch.nn.BCEWithLogitsLoss.html",
+  "evidence_summary": "The doc specifies 'Must be a tensor with equal size along the class dimension to the number of classes' and gives explicit examples: for target [B, C, H, W], pos_weight [B, C, H, W] applies different weights per batch element, [C, H, W] applies same weights across batch, and '[C, 1, 1]' applies the same weight along all spatial dimensions. Mismatched shapes cause broadcasting errors or unintended per-pixel weights.",
+  "id": "pytorch-bcewithlogitsloss-pos-weight-shape-must-match-class-dim",
+  "source_repo": "pytorch/pytorch",
+  "tags": [
+    "pytorch",
+    "loss-functions",
+    "tier-2"
+  ],
+  "trigger_context": "Setting pos_weight parameter for nn.BCEWithLogitsLoss in PyTorch to handle class imbalance in a multi-label or single-label binary classification task."
+}

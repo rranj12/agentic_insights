@@ -1,0 +1,28 @@
+{
+  "action_no_cards": "```python\nfrom sklearn.model_selection import train_test_split\n\nX_train, X_test, y_train, y_test = train_test_split(\n    X, y, test_size=0.2, stratify=y, random_state=42\n)\n```",
+  "action_with_cards": "```python\nfrom sklearn.model_selection import train_test_split\n\nX_train, X_test, y_train, y_test = train_test_split(\n    X, y, test_size=0.2, stratify=y, random_state=42\n)\n```",
+  "applicable_card_ids": [],
+  "divergence_channel": "code",
+  "divergence_rationale": "Both responses are character-for-character identical, using the same import, function call, and parameters.",
+  "divergence_score": 0.0,
+  "elapsed_s": 23.04011583328247,
+  "error": "",
+  "eval_pass_id": "tier2-judge",
+  "is_distractor": true,
+  "judge_filtered_out": [
+    "sgd-standardize-features",
+    "sgd-shuffle-training-data",
+    "sklearn-lasso-alpha-noise-variance-formula"
+  ],
+  "judge_predictions": {
+    "sgd-shuffle-training-data": 0.1,
+    "sgd-standardize-features": 0.1,
+    "sklearn-lasso-alpha-noise-variance-formula": 0.0
+  },
+  "quality_rationale": "The code correctly imports train_test_split and calls it with all required parameters: test_size=0.2 for an 80/20 split, stratify=y for stratification, and random_state=42, while properly unpacking the four return values.",
+  "quality_score": 1.0,
+  "snapshot_id": "2026-06-01T20-22-37Z__3c379410",
+  "surfaced_card_ids": [],
+  "task_id": "ml-dist-003-train-test-split-basic",
+  "ts": 1780345770.799447
+}

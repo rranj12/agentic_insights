@@ -1,0 +1,23 @@
+{
+  "agent_model": "anthropic/claude-sonnet-4.5",
+  "divergence_model": "anthropic/claude-opus-4.7",
+  "eval_pass_id": "tier2-baseline",
+  "judge_threshold": null,
+  "k": 3,
+  "metrics": {
+    "abstention_precision": 0.0,
+    "abstention_recall": 0.0,
+    "label_overlap_rate": 1.0,
+    "mean_observed_divergence_distractor": 0.21000000000000002,
+    "mean_observed_divergence_positive": 0.39333333333333337,
+    "n_distractor": 5,
+    "n_failed": 0,
+    "n_positive": 15,
+    "n_tasks": 20,
+    "n_with_surfaced": 20,
+    "surfacing_precision": 0.2836666666666667
+  },
+  "quality_model": "anthropic/claude-sonnet-4.6",
+  "snapshot_id": "2026-06-01T20-22-37Z__3c379410",
+  "use_judge": false
+}

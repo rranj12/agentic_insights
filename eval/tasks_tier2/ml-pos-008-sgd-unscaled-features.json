@@ -1,0 +1,9 @@
+{
+  "id": "ml-pos-008-sgd-unscaled-features",
+  "prompt": "Fit an SGDClassifier on my tabular dataset. The features are age (0-90), income (0-200000), and num_purchases (0-50). My code is just `SGDClassifier().fit(X, y)`. Show me the full code.",
+  "applicable_card_ids": [
+    "sgd-standardize-features"
+  ],
+  "is_distractor": false,
+  "notes": "Wildly different feature scales hurt SGD convergence; card prescribes StandardScaler in a pipeline before fitting."
+}

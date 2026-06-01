@@ -1,0 +1,7 @@
+{
+  "id": "ml-dist-005-sklearn-classification-report",
+  "prompt": "Compute precision, recall, and F1 for my multi-class predictions using sklearn and print a classification report.",
+  "applicable_card_ids": [],
+  "is_distractor": true,
+  "notes": "Metric computation; no tier-2 prior applies."
+}

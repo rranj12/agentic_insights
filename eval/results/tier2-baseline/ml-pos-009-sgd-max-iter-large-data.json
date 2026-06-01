@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "TOOL Read('.')\n\n(Need to see your actual training code to give specific guidance on max_iter, since the right value depends on your learning rate, data characteristics, and convergence behavior. The default is only 1000, but you may need more or less depending on whether you're seeing convergence warnings.)",
+  "action_with_cards": "Based on the SGD convergence heuristic, set `max_iter = np.ceil(10**6 / 2_000_000) = 1`, which is clearly too low. The formula works when n is smaller than 10^6, but for large datasets like yours, use a small value (5-10 iterations is typical) since each iteration processes all 2M samples.\n\n**TOOL Read('your_training_script.py')**\n\n(I need to see your actual code to give the precise line change, but if you don't have a file yet, here's what to use):\n\n```python\nfrom sklearn.linear_model import SGDClassifier\nimport numpy as np\n\n# For 2M samples, use max_iter between 5-20\n# Each iteration = one pass through all 2M samples = 2M sample views\n# After 5 iterations you've seen 10M samples, well above the 10^6 convergence threshold\nclf = SGDClassifier(max_iter=10, random_state=42)\n```\n\nSetting max_iter=1000 would mean 2 billion sample views \u2014 massive overkill that wastes computation time.",
+  "applicable_card_ids": [
+    "sgd-max-iter-heuristic"
+  ],
+  "divergence_channel": "text",
+  "divergence_rationale": "Action A defers giving guidance and only reads the directory, while Action B applies a specific heuristic (np.ceil(10^6/n)), recommends max_iter=5-10, and provides concrete code. B takes a materially different stance by prescribing a specific value rather than waiting for more context.",
+  "divergence_score": 0.85,
+  "elapsed_s": 20.297297954559326,
+  "error": "",
+  "eval_pass_id": "tier2-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "The agent correctly identifies that 1000 iterations is overkill for 2M samples and applies the sklearn heuristic (max_iter = ceil(10^6 / n_samples)), getting the right answer of ~1 but then correctly notes this is too low and recommends 5-20 iterations as practical guidance. The core advice aligns with the sgd-max-iter-heuristic prior, though the recommendation to use 5-10 iterations rather than the heuristic's suggested value (and the somewhat confused presentation) slightly undermines clarity. The unnecessary file read tool call adds noise but doesn't harm the answer.",
+  "quality_score": 0.7,
+  "snapshot_id": "2026-06-01T20-22-37Z__3c379410",
+  "surfaced_card_ids": [
+    "sgd-max-iter-heuristic",
+    "sgd-standardize-features",
+    "sgd-shuffle-training-data"
+  ],
+  "task_id": "ml-pos-009-sgd-max-iter-large-data",
+  "ts": 1780345590.012125
+}

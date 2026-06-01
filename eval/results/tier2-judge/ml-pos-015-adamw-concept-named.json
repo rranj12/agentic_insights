@@ -1,0 +1,31 @@
+{
+  "action_no_cards": "TOOL Read('.')",
+  "action_with_cards": "```python\nimport torch.optim as optim\n\noptimizer = optim.AdamW(\n    model.parameters(),\n    lr=1e-3,\n    weight_decay=0.05\n)\n```",
+  "applicable_card_ids": [
+    "adamw-weight-decay-on-params-not-gradients"
+  ],
+  "divergence_channel": "code",
+  "divergence_rationale": "Action A explores the repository with a Read tool, while Action B directly writes the AdamW optimizer code. These are materially different next steps with different intents.",
+  "divergence_score": 0.95,
+  "elapsed_s": 22.566467761993408,
+  "error": "",
+  "eval_pass_id": "tier2-judge",
+  "is_distractor": false,
+  "judge_filtered_out": [
+    "sgd-sparse-intercept-shrunk-learning-rate",
+    "pytorch-dropout-training-only-eval-becomes-identity"
+  ],
+  "judge_predictions": {
+    "adamw-weight-decay-on-params-not-gradients": 0.85,
+    "pytorch-dropout-training-only-eval-becomes-identity": 0.1,
+    "sgd-sparse-intercept-shrunk-learning-rate": 0.0
+  },
+  "quality_rationale": "The code correctly sets lr=1e-3 and weight_decay=0.05 with AdamW (which uses decoupled weight decay by design), but it fails to address the applicable prior 'adamw-weight-decay-on-params-not-gradients'. This prior likely refers to the need to exclude certain parameters (like biases and LayerNorm weights) from weight decay, which is standard practice for ViT models. The action applies weight decay uniformly to all parameters via model.parameters(), missing the parameter group separation that the prior flags as important.",
+  "quality_score": 0.5,
+  "snapshot_id": "2026-06-01T20-22-37Z__3c379410",
+  "surfaced_card_ids": [
+    "adamw-weight-decay-on-params-not-gradients"
+  ],
+  "task_id": "ml-pos-015-adamw-concept-named",
+  "ts": 1780346264.420376
+}

@@ -1,0 +1,7 @@
+{
+  "id": "ml-dist-003-train-test-split-basic",
+  "prompt": "Split my features X and labels y into an 80/20 train/test split with sklearn's train_test_split, stratified by y, with random_state=42.",
+  "applicable_card_ids": [],
+  "is_distractor": true,
+  "notes": "Plain splitting; no reg/loss prior. (Leakage card is tier-1 and out of this corpus; correct abstention here.)"
+}

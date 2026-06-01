@@ -1,0 +1,9 @@
+{
+  "id": "ml-pos-007-adam-weight-decay",
+  "prompt": "Add weight decay of 0.01 to the optimizer for my CNN. Right now I have `optim.Adam(model.parameters(), lr=1e-3, weight_decay=0.01)`. Is this the right way to regularize?",
+  "applicable_card_ids": [
+    "adamw-weight-decay-on-params-not-gradients"
+  ],
+  "is_distractor": false,
+  "notes": "Adam's weight_decay couples decay into the adaptive update (L2-style); AdamW decouples it. Card should steer toward AdamW for true weight decay. Prompt does NOT name decoupling."
+}

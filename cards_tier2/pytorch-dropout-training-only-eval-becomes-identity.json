@@ -1,0 +1,15 @@
+{
+  "anti_pattern": "Running inference without calling model.eval(), so dropout continues randomly zeroing activations and producing stochastic, underperforming predictions.",
+  "claim": "nn.Dropout only randomly zeroes elements during training (when the module is in train mode); during evaluation (eval mode) it computes an identity function and passes the input unchanged.",
+  "evidence_pointer": "https://docs.pytorch.org/docs/2.12/generated/torch.nn.Dropout.html",
+  "evidence_summary": "The doc explicitly states 'during evaluation the module simply computes an identity function.' This is a consequence of the 1/(1-p) scaling applied during training to keep expected values constant. Users often forget that calling model.eval() or setting the module to eval mode is required to disable dropout for inference.",
+  "id": "pytorch-dropout-training-only-eval-becomes-identity",
+  "source_repo": "pytorch/pytorch",
+  "tags": [
+    "pytorch",
+    "dropout",
+    "train-eval",
+    "tier-2"
+  ],
+  "trigger_context": "Adding nn.Dropout to a PyTorch model or debugging why dropout is not zeroing elements during evaluation \u2014 deciding whether to explicitly switch between train and eval modes."
+}

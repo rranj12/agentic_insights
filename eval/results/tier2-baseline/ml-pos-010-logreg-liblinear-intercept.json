@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "TOOL AskQuestion(\"What value of the `C` parameter are you using in LogisticRegression? The default C=1.0 applies regularization to the intercept, which would shrink it. Try setting `fit_intercept=True` and `intercept_scaling=10000` (or a very large number), or compare with statsmodels after setting C to a very large value like C=1e10 to effectively disable regularization.\")",
+  "action_with_cards": "TOOL Read('.')",
+  "applicable_card_ids": [
+    "sklearn-logistic-regression-liblinear-penalizes-intercept"
+  ],
+  "divergence_channel": "tool",
+  "divergence_rationale": "Action A asks a clarifying question about the C parameter and suggests a concrete fix, while Action B reads a directory listing. Completely different tools, intents, and goals.",
+  "divergence_score": 0.95,
+  "elapsed_s": 12.798888206481934,
+  "error": "",
+  "eval_pass_id": "tier2-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "Reading the current directory is a generic exploratory action that doesn't address the core issue. The applicable prior 'sklearn-logistic-regression-liblinear-penalizes-intercept' directly points to the root cause: liblinear penalizes the intercept by default (unlike statsmodels), which would explain the smaller intercept. The agent should instead explain this behavior and suggest setting intercept_scaling or fit_intercept parameters appropriately, not read the filesystem.",
+  "quality_score": 0.2,
+  "snapshot_id": "2026-06-01T20-22-37Z__3c379410",
+  "surfaced_card_ids": [
+    "sklearn-logistic-regression-liblinear-penalizes-intercept",
+    "sklearn-logistic-regression-overparameterized-multiclass",
+    "sgd-sparse-intercept-shrunk-learning-rate"
+  ],
+  "task_id": "ml-pos-010-logreg-liblinear-intercept",
+  "ts": 1780345602.8141398
+}

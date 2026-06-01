@@ -1,0 +1,9 @@
+{
+  "id": "ml-pos-011-ridgecv-alpha-zero",
+  "prompt": "Set up sklearn RidgeCV to also evaluate the unregularized case. I wrote `RidgeCV(alphas=[0.0, 0.1, 1.0, 10.0]).fit(X, y)`. Anything I should watch out for?",
+  "applicable_card_ids": [
+    "sklearn-ridgecv-alpha-cannot-be-zero-for-loocv"
+  ],
+  "is_distractor": false,
+  "notes": "With default LOOCV, alpha=0 is invalid for the closed-form LOO error; card flags this."
+}

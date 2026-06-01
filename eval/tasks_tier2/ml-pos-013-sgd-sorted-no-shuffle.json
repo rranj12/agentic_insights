@@ -1,0 +1,9 @@
+{
+  "id": "ml-pos-013-sgd-sorted-no-shuffle",
+  "prompt": "I'm fitting an SGDClassifier on a dataset that happens to be sorted by class label (all class 0 rows, then all class 1 rows). I set shuffle=False because I want reproducible ordering. Is that fine?",
+  "applicable_card_ids": [
+    "sgd-shuffle-training-data"
+  ],
+  "is_distractor": false,
+  "notes": "Training SGD on label-sorted data without shuffling biases the model toward the last class seen; card prescribes shuffling."
+}

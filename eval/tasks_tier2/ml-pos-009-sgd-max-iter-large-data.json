@@ -1,0 +1,9 @@
+{
+  "id": "ml-pos-009-sgd-max-iter-large-data",
+  "prompt": "I'm training an SGDClassifier on 2,000,000 samples and I'm not sure what to set max_iter to \u2014 I was going to just use 1000. Any guidance?",
+  "applicable_card_ids": [
+    "sgd-max-iter-heuristic"
+  ],
+  "is_distractor": false,
+  "notes": "Card's heuristic max_iter ~ ceil(1e6 / n); for n=2e6 that's far smaller than a guessed 1000. Card materially changes the chosen value."
+}

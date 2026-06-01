@@ -1,0 +1,14 @@
+{
+  "anti_pattern": "Setting ignore_index=-100 and passing soft-label targets (shape N, C with probabilities) expecting certain samples to be ignored, but all samples contribute to the loss because ignore_index semantics require integer class targets.",
+  "claim": "The ignore_index parameter only applies when target contains class indices, not when target contains class probabilities \u2014 it has no effect with soft labels.",
+  "evidence_pointer": "https://docs.pytorch.org/docs/2.12/generated/torch.nn.CrossEntropyLoss.html",
+  "evidence_summary": "The documentation states 'Note that ignore_index is only applicable when the target contains class indices.' The loss formula with ignore_index shows the indicator function applied to class indices (y_n \u2260 ignore_index), which does not have a meaningful interpretation when y is a probability distribution.",
+  "id": "pytorch-crossentropyloss-ignore-index-only-for-class-indices",
+  "source_repo": "pytorch/pytorch",
+  "tags": [
+    "pytorch",
+    "loss-functions",
+    "tier-2"
+  ],
+  "trigger_context": "Using ignore_index parameter with nn.CrossEntropyLoss in PyTorch to exclude certain samples from loss computation when target contains class probabilities (soft labels)."
+}

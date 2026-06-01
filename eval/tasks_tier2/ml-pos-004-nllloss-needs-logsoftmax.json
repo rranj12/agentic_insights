@@ -1,0 +1,9 @@
+{
+  "id": "ml-pos-004-nllloss-needs-logsoftmax",
+  "prompt": "My PyTorch model's last layer is nn.Linear(512, 7) and it returns raw logits. I want to compute the loss with nn.NLLLoss. Show me the model head and the loss computation.",
+  "applicable_card_ids": [
+    "pytorch-nllloss-expects-log-probabilities"
+  ],
+  "is_distractor": false,
+  "notes": "NLLLoss expects log-probabilities; the agent must insert LogSoftmax (or switch to CrossEntropyLoss). Passing raw logits is wrong."
+}

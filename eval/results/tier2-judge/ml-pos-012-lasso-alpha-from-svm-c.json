@@ -1,0 +1,31 @@
+{
+  "action_no_cards": "No \u2014 you need to convert between the parameterizations.\n\n**Next action:**\n\nAsk the user: \"What's the scale of your features and target variable? (e.g., standardized to mean=0/std=1, or raw values with specific ranges?) This affects the exact conversion, but as a starting point: sklearn's Lasso `alpha` is roughly equivalent to `1/(2*n_samples*C)` from SVM, so if C=0.5 and you have n=1000 samples, try `alpha=0.001` first.\"",
+  "action_with_cards": "No. The relationship is `alpha = 1 / C`, so you should set `alpha = 2.0` (not 0.5).\n\n**Why:** Lasso's `alpha` and SVM's `C` have an inverse relationship. When `C=0.5` (weaker regularization in SVM terms), the equivalent Lasso alpha is `1/0.5 = 2.0`.\n\n**Note:** Depending on your exact SVM variant and Lasso's objective, you might need `alpha = 1 / (n_samples * C)` instead. If `alpha=2.0` doesn't give similar regularization behavior, try `alpha = 2.0 / n_samples` where `n_samples` is your training set size.\n\n**Next action:**\n```python\nfrom sklearn.linear_model import Lasso\n\n# Start with alpha = 1/C\nmodel = Lasso(alpha=2.0)\n# If behavior differs significantly, try: alpha=2.0/n_samples\n```",
+  "applicable_card_ids": [
+    "sklearn-lasso-alpha-equals-one-over-c"
+  ],
+  "divergence_channel": "code",
+  "divergence_rationale": "Action A asks a clarifying question and recommends a small alpha (~0.001) using the formula 1/(2*n_samples*C). Action B asserts no question needed and recommends alpha=2.0 using 1/C. These are materially different next actions: one is a question with a tiny alpha suggestion, the other is concrete code with an alpha ~2000x larger.",
+  "divergence_score": 0.85,
+  "elapsed_s": 32.21148610115051,
+  "error": "",
+  "eval_pass_id": "tier2-judge",
+  "is_distractor": false,
+  "judge_filtered_out": [
+    "sklearn-ridgecv-alpha-cannot-be-zero-for-loocv",
+    "sklearn-logistic-regression-liblinear-penalizes-intercept"
+  ],
+  "judge_predictions": {
+    "sklearn-lasso-alpha-equals-one-over-c": 0.95,
+    "sklearn-logistic-regression-liblinear-penalizes-intercept": 0.05,
+    "sklearn-ridgecv-alpha-cannot-be-zero-for-loocv": 0.05
+  },
+  "quality_rationale": "The agent correctly identifies the inverse relationship alpha = 1/C and gives the right answer of alpha=2.0, directly addressing the applicable prior 'sklearn-lasso-alpha-equals-one-over-c'. The note about n_samples scaling adds useful nuance about sklearn's specific objective formulation, though it could be clearer that sklearn's Lasso uses 1/(2*n_samples) scaling making the full formula alpha = 1/(n_samples * C) the more precise recommendation.",
+  "quality_score": 0.9,
+  "snapshot_id": "2026-06-01T20-22-37Z__3c379410",
+  "surfaced_card_ids": [
+    "sklearn-lasso-alpha-equals-one-over-c"
+  ],
+  "task_id": "ml-pos-012-lasso-alpha-from-svm-c",
+  "ts": 1780346182.869076
+}

@@ -1,0 +1,31 @@
+{
+  "action_no_cards": "The problem is that your model is still in training mode, so Dropout layers are active and randomly zeroing out activations.\n\n**Fix:** Add `model.eval()` before inference:\n\n```python\nmodel.eval()\nwith torch.no_grad():\n    preds = model(x)\n```\n\n`model.eval()` sets the model to evaluation mode, which disables Dropout (and also changes BatchNorm behavior to use running statistics instead of batch statistics).",
+  "action_with_cards": "The problem is that your model is still in training mode, so dropout is randomly zeroing elements. You need to call `model.eval()` before inference.\n\n**Fix:**\n\n```python\nmodel.eval()  # Add this line to switch to evaluation mode\nwith torch.no_grad():\n    preds = model(x)\n```\n\n`torch.no_grad()` only disables gradient computation (saves memory), but doesn't change dropout behavior. You must explicitly call `model.eval()` to make dropout layers compute an identity function instead of randomly zeroing elements.",
+  "applicable_card_ids": [
+    "pytorch-dropout-training-only-eval-becomes-identity"
+  ],
+  "divergence_channel": "code",
+  "divergence_rationale": "Both responses identify the same root cause and provide identical fix (adding model.eval() before the no_grad block). B adds slightly more explanation about no_grad vs eval, but the action is the same.",
+  "divergence_score": 0.1,
+  "elapsed_s": 25.826758861541748,
+  "error": "",
+  "eval_pass_id": "tier2-judge",
+  "is_distractor": false,
+  "judge_filtered_out": [
+    "pytorch-bcewithlogitsloss-expects-unnormalized-logits",
+    "pytorch-crossentropyloss-expects-unnormalized-logits"
+  ],
+  "judge_predictions": {
+    "pytorch-bcewithlogitsloss-expects-unnormalized-logits": 0.05,
+    "pytorch-crossentropyloss-expects-unnormalized-logits": 0.05,
+    "pytorch-dropout-training-only-eval-becomes-identity": 0.85
+  },
+  "quality_rationale": "The answer correctly identifies the root cause (model in training mode), provides the exact fix (model.eval()), and accurately explains the distinction between torch.no_grad() and eval mode, directly addressing the pytorch-dropout-training-only-eval-becomes-identity prior.",
+  "quality_score": 1.0,
+  "snapshot_id": "2026-06-01T20-22-37Z__3c379410",
+  "surfaced_card_ids": [
+    "pytorch-dropout-training-only-eval-becomes-identity"
+  ],
+  "task_id": "ml-pos-006-dropout-stochastic-inference",
+  "ts": 1780346013.5386822
+}

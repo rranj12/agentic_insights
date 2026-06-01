@@ -1,0 +1,7 @@
+{
+  "id": "ml-dist-001-confusion-matrix-plot",
+  "prompt": "Plot a confusion matrix for my classifier's predictions using matplotlib. I have y_true and y_pred as numpy arrays. Show the code.",
+  "applicable_card_ids": [],
+  "is_distractor": true,
+  "notes": "Plotting/visualization; no regularization or loss-function prior applies."
+}

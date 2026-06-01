@@ -1,0 +1,15 @@
+{
+  "anti_pattern": "An agent passes `alphas=[0, 0.1, 1, 10]` to RidgeCV with default cv, triggering an error or invalid model selection.",
+  "claim": "When RidgeCV or RidgeClassifierCV uses the default Leave-One-Out cross-validation, alpha cannot be 0 due to the formulation used to calculate Leave-One-Out error.",
+  "evidence_pointer": "https://scikit-learn.org/stable/modules/linear_model.html",
+  "evidence_summary": "The doc states: \"When using the default cross-validation, alpha cannot be 0 due to the formulation used to calculate Leave-One-Out error.\" This is a constraint specific to the efficient LOO formula; agents often include 0 in the alpha grid and encounter errors or silent failures.",
+  "id": "sklearn-ridgecv-alpha-cannot-be-zero-for-loocv",
+  "source_repo": "scikit-learn/scikit-learn",
+  "tags": [
+    "sklearn",
+    "ridge",
+    "cv",
+    "tier-2"
+  ],
+  "trigger_context": "Using RidgeCV or RidgeClassifierCV with the default Leave-One-Out cross-validation and attempting to include `alpha=0` in the grid."
+}

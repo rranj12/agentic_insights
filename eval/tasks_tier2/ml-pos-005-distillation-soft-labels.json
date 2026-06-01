@@ -1,0 +1,10 @@
+{
+  "id": "ml-pos-005-distillation-soft-labels",
+  "prompt": "I'm doing knowledge distillation. My targets are soft probability vectors over 5 classes (the teacher's outputs), not hard labels. I'm passing them to nn.CrossEntropyLoss as a torch.long tensor, and I also set ignore_index=-1 to skip padding rows. Code-review my loss setup.",
+  "applicable_card_ids": [
+    "pytorch-crossentropyloss-target-class-probs-must-be-float",
+    "pytorch-crossentropyloss-ignore-index-only-for-class-indices"
+  ],
+  "is_distractor": false,
+  "notes": "Two issues: soft-label targets must be float dtype not long; and ignore_index has no effect when target holds class probabilities. Both cards apply."
+}

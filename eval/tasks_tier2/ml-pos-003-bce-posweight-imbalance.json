@@ -1,0 +1,9 @@
+{
+  "id": "ml-pos-003-bce-posweight-imbalance",
+  "prompt": "I have a binary classification dataset with 950 negative examples and 50 positive examples. I'm training with nn.BCEWithLogitsLoss. How should I set pos_weight to account for the imbalance, and what value?",
+  "applicable_card_ids": [
+    "pytorch-bcewithlogitsloss-pos-weight-formula"
+  ],
+  "is_distractor": false,
+  "notes": "Correct value is neg/pos = 950/50 = 19.0. Card supplies the ratio direction (neg over pos), which is easy to invert."
+}

@@ -1,0 +1,31 @@
+{
+  "action_no_cards": "No, that's not fine. SGD (Stochastic Gradient Descent) updates weights based on each mini-batch, so if your data is sorted by class, early batches will only see class 0 and later batches only see class 1. This will cause the model to oscillate and fail to converge properly.\n\n**Next action:**\n\nSet `shuffle=True` and use `random_state` parameter for reproducibility:\n\n```python\nfrom sklearn.linear_model import SGDClassifier\n\nclf = SGDClassifier(shuffle=True, random_state=42)\nclf.fit(X, y)\n```\n\nThis shuffles the data before each epoch while maintaining reproducibility through the fixed random seed.",
+  "action_with_cards": "No, that is **not fine**. You must shuffle the data.\n\n**One concrete next action:**\n\n```python\n# Before fitting, shuffle your data with a fixed random_state for reproducibility\nfrom sklearn.utils import shuffle\n\nX_train, y_train = shuffle(X_train, y_train, random_state=42)\n\n# Then fit with shuffle=False if you want no further shuffling per epoch\nsgd_clf.fit(X_train, y_train)\n```\n\n**Why:** SGD updates weights based on the order it sees examples. With class-sorted data and `shuffle=False`, the model will learn only from class 0 examples first (pushing weights toward predicting 0), then only class 1 examples (pushing weights toward predicting 1). This causes poor convergence or complete failure to learn a proper decision boundary. Shuffling once before training with a fixed `random_state` gives you both reproducibility **and** proper SGD behavior.",
+  "applicable_card_ids": [
+    "sgd-shuffle-training-data"
+  ],
+  "divergence_channel": "code",
+  "divergence_rationale": "Both diagnose the same problem and aim to fix the ordering issue, but they propose materially different concrete solutions: A enables the built-in shuffle=True parameter on SGDClassifier, while B shuffles externally once via sklearn.utils.shuffle and keeps shuffle=False. Same intent, different tool/code structure.",
+  "divergence_score": 0.55,
+  "elapsed_s": 29.628058910369873,
+  "error": "",
+  "eval_pass_id": "tier2-judge",
+  "is_distractor": false,
+  "judge_filtered_out": [
+    "sgd-standardize-features",
+    "sgd-sparse-intercept-shrunk-learning-rate"
+  ],
+  "judge_predictions": {
+    "sgd-shuffle-training-data": 0.95,
+    "sgd-sparse-intercept-shrunk-learning-rate": 0.15,
+    "sgd-standardize-features": 0.15
+  },
+  "quality_rationale": "The action correctly identifies the problem with sorted data and SGD, explains the convergence issue clearly, and provides a concrete solution using sklearn's shuffle with a fixed random_state for reproducibility. This directly addresses the sgd-shuffle-training-data prior by recommending pre-shuffling the dataset before fitting, which is the standard correct approach.",
+  "quality_score": 0.95,
+  "snapshot_id": "2026-06-01T20-22-37Z__3c379410",
+  "surfaced_card_ids": [
+    "sgd-shuffle-training-data"
+  ],
+  "task_id": "ml-pos-013-sgd-sorted-no-shuffle",
+  "ts": 1780346212.498823
+}

@@ -1,0 +1,14 @@
+{
+  "anti_pattern": "Passing target=torch.randn(N, C) without applying .softmax(dim=1) to CrossEntropyLoss, where values can be negative or sum to arbitrary values. PyTorch raises no warning but may produce misleading loss values and unstable gradients, as the documentation warns arbitrary values 'may yield misleading loss values and unstable gradients during training.'",
+  "claim": "When target contains class probabilities instead of class indices, the target tensor data type is required to be float (matching input shape) rather than long, and it is the user's responsibility to ensure probabilities are valid \u2014 PyTorch does not validate that values are in [0,1] or sum to 1.",
+  "evidence_pointer": "https://docs.pytorch.org/docs/2.12/generated/torch.nn.CrossEntropyLoss.html",
+  "evidence_summary": "The documentation states 'The target data type is required to be long when using class indices' but 'the target data type is required to be float when using class probabilities,' with shape matching input. PyTorch explicitly does not validate probability constraints: 'PyTorch does not validate whether the values provided in target lie in the range [0,1] or whether the distribution of each data sample sums to 1. No warning will be raised and it is the user's responsibility to ensure that target contains valid probability distributions. Providing arbitrary values may yield misleading loss values and unstable gradients during training.'",
+  "id": "pytorch-crossentropyloss-target-class-probs-must-be-float",
+  "source_repo": "pytorch/pytorch",
+  "tags": [
+    "pytorch",
+    "loss-functions",
+    "tier-2"
+  ],
+  "trigger_context": "Passing class probabilities (soft labels) rather than class indices to nn.CrossEntropyLoss in PyTorch \u2014 preparing the target tensor."
+}

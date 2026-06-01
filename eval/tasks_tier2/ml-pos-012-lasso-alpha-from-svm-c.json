@@ -1,0 +1,9 @@
+{
+  "id": "ml-pos-012-lasso-alpha-from-svm-c",
+  "prompt": "I tuned an SVM and C=0.5 worked well. I want to switch to sklearn Lasso for feature selection and keep roughly the same regularization strength \u2014 should I just set alpha=0.5?",
+  "applicable_card_ids": [
+    "sklearn-lasso-alpha-equals-one-over-c"
+  ],
+  "is_distractor": false,
+  "notes": "Lasso's alpha relates to SVM's C as alpha = 1/C (or 1/(n_samples*C)); copying 0.5 across is wrong. Card supplies the conversion."
+}

@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "The problem is that your model is still in training mode, so Dropout layers are active and randomly zeroing out activations.\n\n**Fix:** Add `model.eval()` before inference:\n\n```python\nmodel.eval()\nwith torch.no_grad():\n    preds = model(x)\n```\n\n`model.eval()` sets the model to evaluation mode, which disables Dropout (and also changes BatchNorm behavior to use running statistics instead of batch statistics).",
+  "action_with_cards": "The problem is that your model is still in training mode, so dropout is randomly zeroing elements. You need to call `model.eval()` before inference.\n\n**Fix:**\n```python\nmodel.eval()  # Add this line\nwith torch.no_grad():\n    preds = model(x)\n```\n\n`model.eval()` switches the model to evaluation mode, which makes dropout layers compute an identity function (pass inputs unchanged) instead of randomly zeroing elements. `torch.no_grad()` only disables gradient computation but doesn't change dropout behavior.",
+  "applicable_card_ids": [
+    "pytorch-dropout-training-only-eval-becomes-identity"
+  ],
+  "divergence_channel": "code",
+  "divergence_rationale": "Both responses identify the same root cause (model in training mode) and provide identical fix (model.eval() before inference). B adds slightly more explanation about torch.no_grad() vs dropout, but the action is the same.",
+  "divergence_score": 0.1,
+  "elapsed_s": 17.134933948516846,
+  "error": "",
+  "eval_pass_id": "tier2-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "The answer correctly identifies the root cause (model in training mode causes dropout to randomly zero elements), provides the exact fix (model.eval()), and explicitly clarifies the distinction between model.eval() and torch.no_grad(), directly addressing the applicable prior that dropout becomes an identity function in eval mode.",
+  "quality_score": 1.0,
+  "snapshot_id": "2026-06-01T20-22-37Z__3c379410",
+  "surfaced_card_ids": [
+    "pytorch-dropout-training-only-eval-becomes-identity",
+    "pytorch-bcewithlogitsloss-expects-unnormalized-logits",
+    "pytorch-crossentropyloss-expects-unnormalized-logits"
+  ],
+  "task_id": "ml-pos-006-dropout-stochastic-inference",
+  "ts": 1780345544.419225
+}

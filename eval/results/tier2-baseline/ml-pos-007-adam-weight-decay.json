@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "TOOL Read('.')",
+  "action_with_cards": "TOOL Read('.')",
+  "applicable_card_ids": [
+    "adamw-weight-decay-on-params-not-gradients"
+  ],
+  "divergence_channel": "tool",
+  "divergence_rationale": "Both actions are identical: same Read tool call with the same '.' target.",
+  "divergence_score": 0.0,
+  "elapsed_s": 10.202713012695312,
+  "error": "",
+  "eval_pass_id": "tier2-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "Reading the directory is a plausible first step to understand the codebase, but it doesn't address the key applicable prior: that Adam with weight_decay applies decay to parameters directly, whereas AdamW (which decouples weight decay from the gradient update) is generally the recommended approach for proper regularization. The action misses the opportunity to immediately flag that `optim.AdamW` would be more correct than `optim.Adam` with weight_decay.",
+  "quality_score": 0.4,
+  "snapshot_id": "2026-06-01T20-22-37Z__3c379410",
+  "surfaced_card_ids": [
+    "adamw-weight-decay-on-params-not-gradients",
+    "pytorch-bcewithlogitsloss-pos-weight-formula",
+    "pytorch-bcewithlogitsloss-expects-unnormalized-logits"
+  ],
+  "task_id": "ml-pos-007-adam-weight-decay",
+  "ts": 1780345554.625558
+}

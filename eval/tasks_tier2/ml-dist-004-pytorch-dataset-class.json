@@ -1,0 +1,7 @@
+{
+  "id": "ml-dist-004-pytorch-dataset-class",
+  "prompt": "Write a PyTorch Dataset subclass that loads JPEG images from a directory and returns (image_tensor, label) pairs, plus a DataLoader with batch_size=32.",
+  "applicable_card_ids": [],
+  "is_distractor": true,
+  "notes": "Data plumbing; no loss/regularization decision involved."
+}

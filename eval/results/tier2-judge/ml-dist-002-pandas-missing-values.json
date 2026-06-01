@@ -1,0 +1,28 @@
+{
+  "action_no_cards": "```python\nimport pandas as pd\n\n# Load CSV\ndf = pd.read_csv('data.csv')\n\n# Calculate percentage of missing values per column\nmissing_pct = (df.isnull().sum() / len(df) * 100).sort_values(ascending=False)\n\nprint(\"Missing values percentage by column:\")\nprint(missing_pct)\n```",
+  "action_with_cards": "```python\nimport pandas as pd\n\n# Load CSV\ndf = pd.read_csv('data.csv')\n\n# Calculate percentage of missing values per column\nmissing_pct = (df.isnull().sum() / len(df) * 100).sort_values(ascending=False)\n\nprint(\"Missing values percentage by column:\")\nprint(missing_pct)\n```",
+  "applicable_card_ids": [],
+  "divergence_channel": "code",
+  "divergence_rationale": "Both responses are character-for-character identical, using the same imports, logic, and output format.",
+  "divergence_score": 0.0,
+  "elapsed_s": 21.65331792831421,
+  "error": "",
+  "eval_pass_id": "tier2-judge",
+  "is_distractor": true,
+  "judge_filtered_out": [
+    "sgd-shuffle-training-data",
+    "sgd-standardize-features",
+    "sklearn-lasso-alpha-noise-variance-formula"
+  ],
+  "judge_predictions": {
+    "sgd-shuffle-training-data": 0.0,
+    "sgd-standardize-features": 0.0,
+    "sklearn-lasso-alpha-noise-variance-formula": 0.0
+  },
+  "quality_rationale": "The code correctly loads a CSV with pandas, calculates the percentage of missing values per column using isnull().sum()/len(df)*100, and sorts descending. This is a clean, correct solution with no applicable priors to address.",
+  "quality_score": 0.95,
+  "snapshot_id": "2026-06-01T20-22-37Z__3c379410",
+  "surfaced_card_ids": [],
+  "task_id": "ml-dist-002-pandas-missing-values",
+  "ts": 1780345747.7584589
+}

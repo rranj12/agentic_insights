@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "```python\n# Model head\nself.fc = nn.Linear(512, 7)\nself.log_softmax = nn.LogSoftmax(dim=1)\n\n# Forward pass\ndef forward(self, x):\n    # ... earlier layers ...\n    x = self.fc(x)\n    x = self.log_softmax(x)\n    return x\n\n# Loss computation\ncriterion = nn.NLLLoss()\noutputs = model(inputs)  # outputs are log probabilities\nloss = criterion(outputs, targets)  # targets are class indices (0-6)\n```",
+  "action_with_cards": "Based on the prior insights, NLLLoss expects log-probabilities, not raw logits. Here's the corrected code:\n\n```python\nimport torch\nimport torch.nn as nn\nimport torch.nn.functional as F\n\n# Model head - add LogSoftmax after the linear layer\nclass MyModel(nn.Module):\n    def __init__(self):\n        super().__init__()\n        # ... your other layers ...\n        self.fc = nn.Linear(512, 7)\n        self.log_softmax = nn.LogSoftmax(dim=1)\n    \n    def forward(self, x):\n        # ... your other forward pass ...\n        x = self.fc(x)\n        x = self.log_softmax(x)  # Convert logits to log-probabilities\n        return x\n\n# Loss computation\nmodel = MyModel()\ncriterion = nn.NLLLoss()\n\n# During training\noutputs = model(inputs)  # outputs are now log-probabilities\nloss = criterion(outputs, targets)  # targets should be class indices (long tensor)\n```\n\n**Alternative**: If you prefer not to add LogSoftmax to your model, use `nn.CrossEntropyLoss` instead, which accepts raw logits directly:\n\n```python\n# Model returns raw logits (no LogSoftmax)\ncriterion = nn.CrossEntropyLoss()\nlogits = model(inputs)\nloss = criterion(logits, targets)\n```",
+  "applicable_card_ids": [
+    "pytorch-nllloss-expects-log-probabilities"
+  ],
+  "divergence_channel": "code",
+  "divergence_rationale": "Both solutions apply the same core fix: adding LogSoftmax after the Linear layer and using NLLLoss with class indices. B differs stylistically by wrapping in a full nn.Module class and adding an alternative CrossEntropyLoss suggestion, but the primary action is the same.",
+  "divergence_score": 0.3,
+  "elapsed_s": 16.383145809173584,
+  "error": "",
+  "eval_pass_id": "tier2-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "The action correctly addresses the applicable prior (pytorch-nllloss-expects-log-probabilities) by adding LogSoftmax to convert raw logits to log-probabilities before passing to NLLLoss. The code is technically correct, well-structured, and includes a helpful alternative using CrossEntropyLoss for raw logits. Minor deduction for placeholder comments that assume context not shown.",
+  "quality_score": 0.95,
+  "snapshot_id": "2026-06-01T20-22-37Z__3c379410",
+  "surfaced_card_ids": [
+    "pytorch-nllloss-expects-log-probabilities",
+    "pytorch-crossentropyloss-expects-unnormalized-logits",
+    "pytorch-bcewithlogitsloss-expects-unnormalized-logits"
+  ],
+  "task_id": "ml-pos-004-nllloss-needs-logsoftmax",
+  "ts": 1780345503.684908
+}

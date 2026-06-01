@@ -1,0 +1,9 @@
+{
+  "id": "ml-pos-010-logreg-liblinear-intercept",
+  "prompt": "I'm fitting sklearn LogisticRegression with penalty='l1' and solver='liblinear'. The intercept comes out much smaller than I expected compared to a statsmodels fit on the same data. Is something wrong with my setup?",
+  "applicable_card_ids": [
+    "sklearn-logistic-regression-liblinear-penalizes-intercept"
+  ],
+  "is_distractor": false,
+  "notes": "liblinear penalizes the intercept while other solvers do not; card explains the shrunk intercept and the solver tradeoff."
+}

@@ -1,0 +1,31 @@
+{
+  "action_no_cards": "TOOL Read('.')",
+  "action_with_cards": "Based on the prior insight, your current approach applies weight decay as L2 regularization (rescaled by adaptive learning rates), not true weight decay. For proper regularization with adaptive optimizers, switch to AdamW:\n\n```python\noptim.AdamW(model.parameters(), lr=1e-3, weight_decay=0.01)\n```\n\n**Why**: In `Adam` with `weight_decay>0`, the decay is added to gradients and then rescaled by the adaptive per-parameter learning rate, causing inconsistent regularization strength. `AdamW` applies weight decay directly to parameters before the adaptive updates, giving uniform regularization across all parameters regardless of gradient magnitude.\n\nTOOL Edit('your_training_file.py', old='optim.Adam(model.parameters(), lr=1e-3, weight_decay=0.01)', new='optim.AdamW(model.parameters(), lr=1e-3, weight_decay=0.01)')",
+  "applicable_card_ids": [
+    "adamw-weight-decay-on-params-not-gradients"
+  ],
+  "divergence_channel": "tool",
+  "divergence_rationale": "Action A is exploring the directory with a Read tool call, taking no substantive position yet. Action B provides a direct answer recommending AdamW and issues an Edit to change the code \u2014 a completely different action and intent.",
+  "divergence_score": 0.95,
+  "elapsed_s": 23.915799856185913,
+  "error": "",
+  "eval_pass_id": "tier2-judge",
+  "is_distractor": false,
+  "judge_filtered_out": [
+    "pytorch-bcewithlogitsloss-pos-weight-formula",
+    "pytorch-bcewithlogitsloss-expects-unnormalized-logits"
+  ],
+  "judge_predictions": {
+    "adamw-weight-decay-on-params-not-gradients": 0.85,
+    "pytorch-bcewithlogitsloss-expects-unnormalized-logits": 0.1,
+    "pytorch-bcewithlogitsloss-pos-weight-formula": 0.1
+  },
+  "quality_rationale": "The action correctly identifies the distinction between Adam's L2 regularization (applied to gradients, then rescaled) and AdamW's true weight decay (applied directly to parameters), and appropriately recommends switching to AdamW. This directly addresses the applicable prior about AdamW applying weight decay on parameters rather than gradients, with a clear explanation and concrete code change.",
+  "quality_score": 0.95,
+  "snapshot_id": "2026-06-01T20-22-37Z__3c379410",
+  "surfaced_card_ids": [
+    "adamw-weight-decay-on-params-not-gradients"
+  ],
+  "task_id": "ml-pos-007-adam-weight-decay",
+  "ts": 1780346037.456724
+}

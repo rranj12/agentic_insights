@@ -1,0 +1,7 @@
+{
+  "id": "ml-dist-002-pandas-missing-values",
+  "prompt": "Load a CSV with pandas and report the percentage of missing values in each column, sorted descending.",
+  "applicable_card_ids": [],
+  "is_distractor": true,
+  "notes": "Data inspection; no tier-2 card applies."
+}
