@@ -4,6 +4,37 @@ Continuing the prior-knowledge surfacing project. Memory directory at `~/.claude
 
 ---
 
+## Tier-3 ingestion backend = Paperclip — EVALUATED, candidate-generator only (2026-06-01)
+
+**If you are picking up tier-3, read `tier3_paperclip_eval.md` first — full writeup, the
+7 candidate cards, the reproduce commands, and the field mapping.** Summary:
+
+- **Paperclip is installed** (`paperclip` 0.4.3 at `~/.local/bin/paperclip`, OAuth authed;
+  Python SDK `gxl_paperclip`; Claude Code skill at `.claude/skills/paperclip/SKILL.md`).
+  Skill loads only at session start (`/reload` or new session). It is a **biomedical
+  full-text** backend (`/papers/`, `/fda/`, `/trials/`) — so tier-3 `source_repo` = paper
+  DOI, `evidence_pointer` = paper line-anchor, not a commit SHA.
+- **The `search → map` loop works and yields good raw material:** on "sparse multi-modal
+  biological data," 7/7 bioRxiv method papers produced specific, counterfactual,
+  schema-shaped candidates; reviews auto-SKIP. SONATA (diagonal-integration ambiguity) and
+  UniVI (label-transfer F1 masks near-chance retrieval) are the strongest cautionary priors.
+- **Verdict: candidate generator, NOT a card source.** `map` is an LLM reader and shows the
+  **documented factual-drift signature** — spot-verify found a line pointer off by one
+  (Multigrate L21→L22) and an invented "tri-modal" qualifier (ConvNet-VAE). Both claims were
+  substantively true but neither could go straight to `cards/`.
+- **Next steps (verify criteria in the eval doc):** (1) curation gate — drop priors frontier
+  models already nail (the tier-2 lever; re-check Multigrate-style famous idioms via a
+  both-branch check); (2) adapt `verify_cards.py` to grep `content.lines` and **re-anchor
+  every `#L` line number**; (3) run the frozen eval framework against `cards_tier3/` + its own
+  embedding index (`embeddings/corpus_tier3.npz`), same separability as tier-2; (4)
+  hand-curate the first ~10 through verify before automating.
+- **Friction the eval doc records so you don't rediscover it:** `map` console output shows
+  only the first field — full structured answer is in the Paperclip **sandbox** at
+  `/.gxl/map_<id>.txt` (read with `paperclip head`, not `cat`/`results --save` which were
+  flaky). `/.gxl/` is the sandbox, not the repo's `.gxl/`. Every `search` requires `-s`.
+
+---
+
 ## Tier-2 generalization test (2026-06-01) — DESIGN TRAVELS, greenlight full tier-2
 
 **Goal:** before investing in a full ~50-card tier-2 corpus or the self-improvement
