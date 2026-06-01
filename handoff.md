@@ -4,6 +4,73 @@ Continuing the prior-knowledge surfacing project. Memory directory at `~/.claude
 
 ---
 
+## Corpus self-improvement loop — BUILT, propose-only (2026-06-01) — Objective #1 closed
+
+The previously-missing learning loop (promote/demote/merge/rewrite at the n-floor)
+now exists. Built **propose-only** per user decision ("build mechanism, defer live
+actions"): it reads `stats/`, never mutates `cards/`, and emits a lineage-bearing
+proposal report for human review.
+
+**Code:**
+- `src/agentic_insights/loop/curator.py` — pure: `stats/*.jsonl` → per-card metrics
+  (`mean_div_applicable`, `mean_div_distractor`, `mean_quality`, `mean_calib_gap`,
+  partitioned by `extra.labelled_applicable`) → decision rules → `Proposal`s.
+  `proposals_to_dict` / `render_markdown` emit the report.
+- `scripts/run_self_improvement.py` — driver; `--n-floor` (default 10),
+  `--cards-dir` (for merge claim-similarity), `--stats-dir`, `--out-dir`.
+  Writes `loop/proposals/<run_id>.{json,md}`.
+- `tests/test_curator.py` — 10 tests, one per rule branch + the floor gate.
+  **Suite now 69 passing; ruff clean on new files.**
+
+**Decision rules (thresholds user-approved, baked as `Thresholds` dataclass — tune there):**
+
+| Action | Rule | Meaning |
+|---|---|---|
+| DEMOTE | `mean_div_applicable < 0.2` | frontier model already nails it (the tier-2 over-keep mode) |
+| PROMOTE | `div_applicable ≥ 0.6` and `quality ≥ 0.6` | validated load-bearing card |
+| REWRITE | `div_applicable ≥ 0.6` and (`quality < 0.5` or `calib_gap ≥ 0.4`) | strong signal, weak delivery / judge mis-reads it |
+| RETARGET | `mean_div_distractor ≥ 0.4` | trigger too broad — fires on wrong contexts |
+| MERGE | co-surface on ≥3 shared tasks + claim/trigger Jaccard ≥ 0.3 | detect-and-flag only; no merged content drafted |
+
+PROMOTE/DEMOTE/REWRITE are mutually exclusive (divergence-partitioned). RETARGET is
+orthogonal and may accompany any. Below the floor → `insufficient_data`, never acted on.
+
+**The load-bearing data finding (don't let this evaporate):** the n-floor is designed
+for **n≥10**, but the corpus does not support it yet. Per-card `n_applicable` (eval
+events on labelled-positive tasks) distribution across all 59 stats files:
+
+| n_applicable | 0 | 1 | 2 | 3 | 4 | 9 |
+|---|---|---|---|---|---|---|
+| # cards | 19 | 2 | 17 | 19 | 1 | 1 |
+
+Only **one** card (`always-set-http-request-timeout`, n=9) is even close to 10. So:
+- `--n-floor 10` → all 59 `insufficient_data` (the honest current state).
+- `--n-floor 5`  → only 1 card clears (lands in `keep`).
+- `--n-floor 3`  → rules fire cleanly: **promote=8, demote=1, rewrite=1, retarget=5,
+  keep=6, insufficient_data=38**, and the proposals are sensible (demote
+  `lm-eval-yaml-include-resolves-same-dir-only` at div=0.05/calib_gap=0.85 = the tier-2
+  over-keep mode caught automatically; retarget `sklearn-random-state-int-vs-instance`
+  where div_distractor=0.78 > div_applicable=0.23 — it moves the agent more on wrong
+  contexts than right ones).
+
+Each applicable event ≈ one surfacing of a card on its labelled task in one eval pass.
+To reach the designed n≥10 floor, **run more eval passes**; until then n_floor=3 is the
+demo floor and that relaxation must be labelled honestly in the writeup. Sample report:
+`loop/proposals/2026-06-01T21-52-28Z.{json,md}`.
+
+**Run it:**
+```bash
+uv run python scripts/run_self_improvement.py --n-floor 10   # honest default (all insufficient)
+uv run python scripts/run_self_improvement.py --n-floor 3    # demo floor; rules fire
+```
+
+**Still downstream of Objective #1:** applying any rewrite/merge proposal still goes
+through verify-then-stage (the loop only proposes). Remaining roadmap pieces unchanged:
+full ablation table (signature + context-window), 100+ card corpus, calibration plot,
+writeup, and more eval passes to populate the n-floor.
+
+---
+
 ## Tier-3 ingestion backend = Paperclip — EVALUATED, candidate-generator only (2026-06-01)
 
 **If you are picking up tier-3, read `tier3_paperclip_eval.md` first — full writeup, the
