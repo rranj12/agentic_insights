@@ -1,0 +1,14 @@
+{
+  "anti_pattern": "Using a large epsilon for stable convergence and getting diffuse couplings where many cells correspond to many others, washing out the sparse one-to-one matching that FOSCTTM rewards.",
+  "claim": "For GW-OT single-cell alignment, smaller epsilon yields sparser couplings that better recover true one-to-one correspondences (larger epsilon gives diffuse many-to-many couplings) but makes the problem harder and Sinkhorn unstable \u2014 so use log-stabilized Sinkhorn iterations rather than backing off to a large epsilon.",
+  "evidence_pointer": "https://citations.gxl.ai/papers/bio_00f00c576ded#L43",
+  "evidence_summary": "SCOT: 'Smaller values of epsilon lead to sparser solutions ... more likely to find the correct one-to-one correspondences ... However, it also yields a harder (more non-convex) optimization problem'; and 'Sinkhorn iterations can often be unstable for small values of epsilon ... so we use the log stabilized version.'",
+  "id": "gw-ot-small-epsilon-needs-log-sinkhorn",
+  "source_repo": "bioRxiv:10.1101/2020.04.28.066787",
+  "tags": [
+    "tier-3",
+    "optimal-transport",
+    "single-cell-alignment"
+  ],
+  "trigger_context": "Choosing the entropy regularization epsilon for Gromov-Wasserstein optimal-transport single-cell alignment and defaulting to a larger epsilon for numerical stability."
+}

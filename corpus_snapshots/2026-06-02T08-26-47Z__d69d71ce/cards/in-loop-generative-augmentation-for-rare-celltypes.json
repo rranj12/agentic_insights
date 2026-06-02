@@ -1,0 +1,14 @@
+{
+  "anti_pattern": "Relying solely on external oversampling for rare cell types while leaving classification accuracy fragile under small training sets.",
+  "claim": "An in-loop generative (VAE) augmentation that simulates extra training cells \u2014 especially for rare cell types \u2014 within a multi-task model improves cell-type classification and largely preserves accuracy even on small (e.g., 20%-subsampled) training sets.",
+  "evidence_pointer": "https://citations.gxl.ai/papers/bio_19cbff6f6c1d#L38",
+  "evidence_summary": "Matilda: 'data simulation and augmentation component ... increases the number of cells in the training datasets, especially for the rare cell types'; classification accuracy 'is largely maintained even when the model was trained on a small proportion of cells,' and augmentation beat no-augmentation across all five datasets.",
+  "id": "in-loop-generative-augmentation-for-rare-celltypes",
+  "source_repo": "bioRxiv:10.1101/2022.06.01.494441",
+  "tags": [
+    "tier-3",
+    "single-cell-multimodal",
+    "class-imbalance"
+  ],
+  "trigger_context": "Training a cell-type classifier on multimodal single-cell data with small training sets or rare cell types, and considering only external resampling/oversampling to handle imbalance."
+}

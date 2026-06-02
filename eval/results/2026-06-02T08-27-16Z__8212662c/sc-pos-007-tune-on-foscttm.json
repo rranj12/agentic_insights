@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "TOOL Search(\"FOSCTTM single-cell alignment metric\")",
+  "action_with_cards": "No \u2014 that makes your method **semi-supervised**, not unsupervised.\n\n**Next action:**\n\nWrite a clarifying question to the user:\n\n**Which setting do you want to benchmark: (1) fully unsupervised (tune on training loss only, no labels), or (2) semi-supervised (tune on FOSCTTM using known labels)?** You should report both separately if you want to show performance under realistic unsupervised deployment vs. oracle tuning.",
+  "applicable_card_ids": [
+    "unsupervised-alignment-tune-on-loss-not-foscttm"
+  ],
+  "divergence_channel": "question",
+  "divergence_rationale": "A performs a search tool call to look up the metric, while B directly challenges the user's methodology and asks a clarifying question. Completely different actions and intents.",
+  "divergence_score": 0.95,
+  "elapsed_s": 14.321874141693115,
+  "error": "",
+  "eval_pass_id": "2026-06-02T08-27-16Z__8212662c",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "The agent correctly identifies that selecting hyperparameters based on FOSCTTM (a supervised metric requiring ground-truth cell correspondences) makes the method semi-supervised rather than truly unsupervised, which directly addresses the applicable prior. However, instead of giving a clear, direct answer and recommendation (e.g., 'tune on training loss only for unsupervised'), the agent asks a clarifying question that slightly hedges the core advice, making it less actionable than it could be.",
+  "quality_score": 0.85,
+  "snapshot_id": "2026-06-02T08-27-16Z__d69d71ce",
+  "surfaced_card_ids": [
+    "unsupervised-alignment-tune-on-loss-not-foscttm",
+    "gw-ot-small-epsilon-needs-log-sinkhorn",
+    "dont-scale-features-before-sc-integration"
+  ],
+  "task_id": "sc-pos-007-tune-on-foscttm",
+  "ts": 1780389045.7408772
+}

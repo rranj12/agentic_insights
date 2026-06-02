@@ -1,0 +1,14 @@
+{
+  "anti_pattern": "Accepting a diagonal-integration alignment because the joint embedding looks well-mixed, when cells were aligned to geometrically-similar but biologically-incorrect partners.",
+  "claim": "In diagonal single-cell integration, biologically wrong but geometrically valid 'artificial' alignments are widespread across all mainstream methods and are harder to detect than outright failures, so run an ambiguity diagnostic (e.g., SONATA) on top of any alignment before trusting it.",
+  "evidence_pointer": "https://citations.gxl.ai/papers/bio_c562cd797ad7#L20",
+  "evidence_summary": "SONATA reports that artificial integrations from ambiguous mapping 'are widespread yet surprisingly overlooked, occurring across all mainstream diagonal integration methods,' and are 'more harmful than failed integrations because ... artificial integrations are difficult to detect and can mislead users.'",
+  "id": "diagonal-integration-needs-ambiguity-diagnostic",
+  "source_repo": "bioRxiv:10.1101/2023.10.05.561049",
+  "tags": [
+    "tier-3",
+    "single-cell-multimodal",
+    "diagonal-integration"
+  ],
+  "trigger_context": "Performing diagonal integration of multimodal single-cell data (no shared cells or features between modalities) and trusting that a visually clean cross-modality alignment is biologically correct."
+}

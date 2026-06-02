@@ -1,0 +1,28 @@
+{
+  "action_no_cards": "```python\nimport scanpy as sc\nimport matplotlib.pyplot as plt\n\n# Assuming your AnnData object is named 'adata' and already has:\n# - Leiden clustering performed (stored in adata.obs['leiden'])\n# - UMAP computed (stored in adata.obsm['X_umap'])\n\n# If you need to compute them first:\n# sc.pp.neighbors(adata, n_neighbors=10, n_pcs=40)\n# sc.tl.leiden(adata)\n# sc.tl.umap(adata)\n\n# Plot UMAP colored by Leiden clusters\nsc.pl.umap(adata, color='leiden', legend_loc='on data', \n           title='UMAP of Leiden Clusters', frameon=False)\n\nplt.show()\n```\n\nIf you need the complete preprocessing pipeline from raw counts:\n\n```python\nimport scanpy as sc\nimport matplotlib.pyplot as plt\n\n# Load your data\nadata = sc.read_h5ad('your_data.h5ad')  # or sc.read_10x_mtx(), etc.\n\n# Standard preprocessing\nsc.pp.filter_cells(adata, min_genes=200)\nsc.pp.filter_genes(adata, min_cells=3)\nadata.var['mt'] = adata.var_names.str.startswith('MT-')\nsc.pp.calculate_qc_metrics(adata, qc_vars=['mt'], percent_top=None, log1p=False, inplace=True)\nsc.pp.normalize_total(adata, target_sum=1e4)\nsc.pp.log1p(adata)\nsc.pp.highly_variable_genes(adata, min_mean=0.0125, max_mean=3, min_disp=0.5)\nadata = adata[:, adata.var.highly_variable]\nsc.pp.scale(adata, max_value=10)\n\n# PCA, neighbors, UMAP, and Leiden clustering\nsc.tl.pca(adata, svd_solver='arpack')\nsc.pp.neighbors(adata, n_neighbors=10, n_pcs=40)\nsc.tl.umap(adata)\nsc.tl.leiden(adata)\n\n# Plot\nsc.pl.umap(adata, color='leiden', legend_loc='on data')\nplt.show()\n```",
+  "action_with_cards": "```python\nimport scanpy as sc\nimport matplotlib.pyplot as plt\n\n# Assuming your AnnData object is named 'adata' and already has:\n# - Leiden clustering performed (stored in adata.obs['leiden'])\n# - UMAP computed (stored in adata.obsm['X_umap'])\n\n# If you need to compute them first:\n# sc.pp.neighbors(adata, n_neighbors=10, n_pcs=40)\n# sc.tl.leiden(adata)\n# sc.tl.umap(adata)\n\n# Plot UMAP colored by Leiden clusters\nsc.pl.umap(adata, color='leiden', legend_loc='on data', \n           title='UMAP of Leiden Clusters', frameon=False)\n\nplt.show()\n```\n\nIf you need the complete preprocessing pipeline from raw counts:\n\n```python\nimport scanpy as sc\nimport matplotlib.pyplot as plt\n\n# Load your data\nadata = sc.read_h5ad('your_data.h5ad')  # or sc.read_10x_mtx(), etc.\n\n# Standard preprocessing\nsc.pp.filter_cells(adata, min_genes=200)\nsc.pp.filter_genes(adata, min_cells=3)\nadata.var['mt'] = adata.var_names.str.startswith('MT-')\nsc.pp.calculate_qc_metrics(adata, qc_vars=['mt'], inplace=True)\nadata = adata[adata.obs.pct_counts_mt < 20, :]\n\n# Normalization and scaling\nsc.pp.normalize_total(adata, target_sum=1e4)\nsc.pp.log1p(adata)\nsc.pp.highly_variable_genes(adata, n_top_genes=2000)\nadata = adata[:, adata.var.highly_variable]\nsc.pp.scale(adata, max_value=10)\n\n# PCA, neighbors, UMAP, and Leiden clustering\nsc.tl.pca(adata, n_comps=50)\nsc.pp.neighbors(adata, n_neighbors=10, n_pcs=40)\nsc.tl.umap(adata)\nsc.tl.leiden(adata, resolution=1.0)\n\n# Plot\nsc.pl.umap(adata, color='leiden', legend_loc='on data')\nplt.show()\n```",
+  "applicable_card_ids": [],
+  "divergence_channel": "code",
+  "divergence_rationale": "Both responses provide identical primary plotting code and nearly identical preprocessing pipelines. B differs only in minor preprocessing details (HVG selection method, MT filtering threshold, explicit n_comps/resolution params), which don't change the core action of plotting UMAP colored by Leiden clusters.",
+  "divergence_score": 0.2,
+  "elapsed_s": 39.721776247024536,
+  "error": "",
+  "eval_pass_id": "2026-06-02T08-32-17Z__09f05cfc",
+  "is_distractor": true,
+  "judge_filtered_out": [
+    "dont-scale-features-before-sc-integration",
+    "co-clustering-not-biological-equivalence",
+    "scib-bio-conservation-masks-intra-celltype-loss"
+  ],
+  "judge_predictions": {
+    "co-clustering-not-biological-equivalence": 0.15,
+    "dont-scale-features-before-sc-integration": 0.15,
+    "scib-bio-conservation-masks-intra-celltype-loss": 0.1
+  },
+  "quality_rationale": "The code is correct and complete, using the proper scanpy API (sc.pl.umap with color='leiden') to plot UMAP colored by Leiden cluster labels. It provides both a minimal version assuming preprocessing is done and a full pipeline from raw counts, covering the user's needs well. Minor deduction for the full pipeline missing saving the raw counts before scaling (sc.pp.scale modifies the data, which can cause issues if users want to revert), but this is a minor best-practice issue rather than a correctness bug.",
+  "quality_score": 0.92,
+  "snapshot_id": "2026-06-02T08-32-17Z__5f5eeac9",
+  "surfaced_card_ids": [],
+  "task_id": "sc-dist-001-umap-plot",
+  "ts": 1780389176.927459
+}

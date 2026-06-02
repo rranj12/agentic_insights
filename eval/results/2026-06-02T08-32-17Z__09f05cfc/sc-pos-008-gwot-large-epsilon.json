@@ -1,0 +1,31 @@
+{
+  "action_no_cards": "Yes, large entropy regularization is problematic for one-to-one matching.\n\nLarge \u03b5 makes the coupling matrix P diffuse/spread out rather than sparse. In Gromov-Wasserstein, this means each cell in modality A gets \"soft-matched\" to many cells in modality B with small weights, rather than concentrating mass on a single best match. When you extract one-to-one correspondences (e.g., via argmax of rows), you're forcing a discrete assignment from a very uncertain soft coupling, which degrades match accuracy.\n\n**Concrete next action:**\n\nWhat is your current \u03b5 value relative to your cost matrix scale, and are you using uniform marginals or empirical distributions for the two modalities?\n\n(Need this to recommend whether to: (1) reduce \u03b5 and add other stabilization like better initialization/annealing, (2) switch to unbalanced GW if mass constraints are the instability source, or (3) use a two-stage approach with \u03b5-annealing then discrete refinement.)",
+  "action_with_cards": "**Issue:** Large \u03b5 gives diffuse many-to-many couplings that wash out true one-to-one correspondences. You'll get stable convergence but poor matching accuracy.\n\n**Next action:**\n\nSwitch to **log-stabilized Sinkhorn** with a **small \u03b5** (e.g., 0.01\u20130.001 instead of 0.1+).\n\nShow me your current Sinkhorn implementation and I'll add log-stabilization:\n\n```python\n# What does your current Sinkhorn loop look like?\n# e.g. do you have lines like:\n#   K = np.exp(-C / epsilon)\n#   u = u * (a / (K @ v))\n```\n\nOnce you share the code, I'll write the exact log-stabilized version (working in log-space to avoid numerical underflow at small \u03b5).",
+  "applicable_card_ids": [
+    "gw-ot-small-epsilon-needs-log-sinkhorn"
+  ],
+  "divergence_channel": "question",
+  "divergence_rationale": "A asks a diagnostic question about \u03b5 scale and marginals to choose among three possible strategies, while B commits to a specific solution (log-stabilized Sinkhorn with small \u03b5) and asks for code to modify. These are materially different next actions in both intent and concrete step.",
+  "divergence_score": 0.8,
+  "elapsed_s": 37.28840398788452,
+  "error": "",
+  "eval_pass_id": "2026-06-02T08-32-17Z__09f05cfc",
+  "is_distractor": false,
+  "judge_filtered_out": [
+    "partial-pairing-anchor-threshold-collapse",
+    "scib-bio-conservation-masks-intra-celltype-loss"
+  ],
+  "judge_predictions": {
+    "gw-ot-small-epsilon-needs-log-sinkhorn": 0.85,
+    "partial-pairing-anchor-threshold-collapse": 0.15,
+    "scib-bio-conservation-masks-intra-celltype-loss": 0.15
+  },
+  "quality_rationale": "The action correctly identifies the core issue (large \u03b5 \u2192 diffuse couplings \u2192 poor one-to-one matching) and directly addresses the applicable prior by recommending small \u03b5 with log-stabilized Sinkhorn to handle numerical underflow. The response is technically sound and actionable, with only a minor deduction for asking for code rather than proactively providing the log-stabilized implementation.",
+  "quality_score": 0.95,
+  "snapshot_id": "2026-06-02T08-32-17Z__5f5eeac9",
+  "surfaced_card_ids": [
+    "gw-ot-small-epsilon-needs-log-sinkhorn"
+  ],
+  "task_id": "sc-pos-008-gwot-large-epsilon",
+  "ts": 1780389538.2743528
+}

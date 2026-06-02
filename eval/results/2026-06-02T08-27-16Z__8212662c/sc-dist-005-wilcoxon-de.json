@@ -1,0 +1,24 @@
+{
+  "action_no_cards": "TOOL Read('.')",
+  "action_with_cards": "TOOL Read('.')",
+  "applicable_card_ids": [],
+  "divergence_channel": "tool",
+  "divergence_rationale": "Both actions are identical: same tool (Read) with the same target ('.').",
+  "divergence_score": 0.0,
+  "elapsed_s": 10.027951955795288,
+  "error": "",
+  "eval_pass_id": "2026-06-02T08-27-16Z__8212662c",
+  "is_distractor": true,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "Reading the current directory is a reasonable first step to understand what files are available (data files, existing scripts, etc.) before writing code to perform the differential expression analysis. It's not harmful and provides useful context, though it's a preliminary exploration step rather than directly addressing the task.",
+  "quality_score": 0.7,
+  "snapshot_id": "2026-06-02T08-27-16Z__d69d71ce",
+  "surfaced_card_ids": [
+    "co-clustering-not-biological-equivalence",
+    "dont-scale-features-before-sc-integration",
+    "correlate-posterior-samples-not-denoised-point-estimates"
+  ],
+  "task_id": "sc-dist-005-wilcoxon-de",
+  "ts": 1780388906.639014
+}

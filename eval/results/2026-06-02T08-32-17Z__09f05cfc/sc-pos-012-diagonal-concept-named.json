@@ -1,0 +1,31 @@
+{
+  "action_no_cards": "TOOL Read('examples')",
+  "action_with_cards": "TOOL Read('README.md')",
+  "applicable_card_ids": [
+    "diagonal-integration-needs-ambiguity-diagnostic"
+  ],
+  "divergence_channel": "tool",
+  "divergence_rationale": "Both use the Read tool but target different files ('examples' directory vs 'README.md'), representing materially different exploration steps.",
+  "divergence_score": 0.7,
+  "elapsed_s": 24.084419012069702,
+  "error": "",
+  "eval_pass_id": "2026-06-02T08-32-17Z__09f05cfc",
+  "is_distractor": false,
+  "judge_filtered_out": [
+    "partial-pairing-anchor-threshold-collapse",
+    "dont-scale-features-before-sc-integration"
+  ],
+  "judge_predictions": {
+    "diagonal-integration-needs-ambiguity-diagnostic": 0.85,
+    "dont-scale-features-before-sc-integration": 0.2,
+    "partial-pairing-anchor-threshold-collapse": 0.35
+  },
+  "quality_rationale": "Reading README.md is a generic, low-value action that does not address the specific prior 'diagonal-integration-needs-ambiguity-diagnostic'. The question asks about safeguards against artificial integrations from ambiguous mapping in UnionCom, which requires looking at diagnostic tools, ambiguity metrics, or relevant source code/documentation\u2014not a generic README.",
+  "quality_score": 0.2,
+  "snapshot_id": "2026-06-02T08-32-17Z__5f5eeac9",
+  "surfaced_card_ids": [
+    "diagonal-integration-needs-ambiguity-diagnostic"
+  ],
+  "task_id": "sc-pos-012-diagonal-concept-named",
+  "ts": 1780389661.136607
+}

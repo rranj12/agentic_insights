@@ -1,0 +1,9 @@
+{
+  "id": "sc-pos-005-scib-maximize",
+  "prompt": "I'm tuning my integration model by maximizing the scIB total score \u2014 cranking up cell-type label regularization. Biological-conservation keeps climbing, so I'll ship the highest-scoring model. OK?",
+  "applicable_card_ids": [
+    "scib-bio-conservation-masks-intra-celltype-loss"
+  ],
+  "is_distractor": false,
+  "notes": "Rising scIB bio-conservation under stronger cell-type regularization can mask destroyed intra-cell-type variation."
+}

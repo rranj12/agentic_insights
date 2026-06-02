@@ -1,0 +1,14 @@
+{
+  "anti_pattern": "Taking denoised RNA and protein point estimates and running Pearson/Spearman between them, reporting confident but spurious feature correlations.",
+  "claim": "Compute feature-feature correlations from samples of the posterior predictive distribution, not from the denoised expected values \u2014 correlating point estimates induces spurious correlations between biologically independent features.",
+  "evidence_pointer": "https://citations.gxl.ai/papers/bio_e20bbc047062#L64",
+  "evidence_summary": "totalVI: methods that 'induced spurious correlations ... estimate a correlation matrix using the expected value of the posterior predictive distribution, rather than estimating the correlation matrix of the posterior predictive distribution'; permuted negative-control genes gained false correlations under the point-estimate approach but not under sampling.",
+  "id": "correlate-posterior-samples-not-denoised-point-estimates",
+  "source_repo": "bioRxiv:10.1101/2020.05.08.083337",
+  "tags": [
+    "tier-3",
+    "probabilistic-models",
+    "denoising"
+  ],
+  "trigger_context": "Computing gene-gene, gene-protein, or protein-protein correlations on denoised/imputed single-cell data from a probabilistic model (e.g., totalVI, scVI) using the posterior mean (point estimate) of each feature."
+}

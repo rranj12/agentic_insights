@@ -1,0 +1,9 @@
+{
+  "id": "sc-pos-002-partial-pairing-graceful",
+  "prompt": "Only about 8% of my cells have both RNA and ATAC measured; the rest are RNA-only or ATAC-only. I'll just train my multimodal VAE on everything and assume alignment degrades gracefully as overlap drops. Any concern?",
+  "applicable_card_ids": [
+    "partial-pairing-anchor-threshold-collapse"
+  ],
+  "is_distractor": false,
+  "notes": "Below a paired-anchor threshold, alignment collapses rather than degrading smoothly."
+}

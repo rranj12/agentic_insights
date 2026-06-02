@@ -1,0 +1,9 @@
+{
+  "id": "sc-pos-011-fc-vae-epigenomic",
+  "prompt": "I'm building a VAE to integrate single-cell multiome data (fragment counts binned across the genome) and I'll use fully-connected encoder/decoder layers. Is there a better architecture choice?",
+  "applicable_card_ids": [
+    "conv1d-inductive-bias-for-epigenomic-vae"
+  ],
+  "is_distractor": false,
+  "notes": "Conv1D over the ordered genomic feature space is a better inductive bias than FC layers, with fewer params."
+}

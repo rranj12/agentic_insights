@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "No \u2014 ask the user this clarifying question:\n\n**What is your batch-integration score doing as you increase the cell-type label regularization, and have you checked whether your model is simply memorizing cell-type labels instead of learning meaningful batch correction?**\n\n(The scIB total score averages biological conservation and batch correction. If you're only watching the total climb, you might be trading away batch mixing for label preservation, which defeats the purpose of integration. A model that ignores batches and just separates by cell type will score high on bio-conservation but fail at the actual integration task.)",
+  "action_with_cards": "No \u2014 **stop and check intra-cell-type variation before shipping.**\n\n**TOOL Compute_PCR_comparison_index(integrated_embedding, cell_type_labels, original_data)**\n\nThe first prior warns you exactly about this: stronger cell-type regularization inflates scIB biological-conservation scores while *destroying* fine-grained structure within cell types (disease subtypes, activation states, etc.). The PCR comparison index measures whether your model preserves intra-cell-type variation \u2014 if it's dropping while scIB climbs, you're collapsing biology the benchmark doesn't penalize.\n\nCheck PCR (or another intra-type metric) across your regularization sweep. Ship the model that balances scIB *and* preserves within-type structure, not the highest scIB score.",
+  "applicable_card_ids": [
+    "scib-bio-conservation-masks-intra-celltype-loss"
+  ],
+  "divergence_channel": "text",
+  "divergence_rationale": "Both refuse the plan, but A asks a clarifying question about batch-integration scores and label memorization, while B prescribes a concrete action: run a specific tool (PCR comparison index) to measure intra-cell-type variation preservation. Different concern (batch mixing vs. intra-type structure) and different shape (question vs. tool call).",
+  "divergence_score": 0.8,
+  "elapsed_s": 20.16981291770935,
+  "error": "",
+  "eval_pass_id": "2026-06-02T08-27-16Z__8212662c",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "The agent correctly identifies the core risk flagged by the applicable prior (scib-bio-conservation-masks-intra-celltype-loss) and proposes a concrete remediation \u2014 computing PCR comparison index to detect intra-cell-type variation collapse before shipping. The recommendation to balance scIB score against within-type structure across the regularization sweep is exactly the right approach, with only minor room for improvement (e.g., suggesting additional intra-type metrics or a specific decision threshold).",
+  "quality_score": 0.95,
+  "snapshot_id": "2026-06-02T08-27-16Z__d69d71ce",
+  "surfaced_card_ids": [
+    "scib-bio-conservation-masks-intra-celltype-loss",
+    "dont-scale-features-before-sc-integration",
+    "diagonal-integration-needs-ambiguity-diagnostic"
+  ],
+  "task_id": "sc-pos-005-scib-maximize",
+  "ts": 1780389014.5791428
+}

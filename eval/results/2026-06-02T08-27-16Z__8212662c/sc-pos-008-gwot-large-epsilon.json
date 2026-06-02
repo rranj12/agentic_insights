@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "Yes, large entropy regularization is problematic for one-to-one matching.\n\nLarge \u03b5 makes the coupling matrix P more uniform/diffuse, which directly conflicts with one-to-one matching. You'll get \"soft\" many-to-many assignments instead of sharp correspondences.\n\n**Concrete next action:**\n\nWhat is your current \u03b5 value relative to your cost matrix scale, and what matching accuracy are you currently getting? (e.g., \"\u03b5=0.1, costs ~O(1), getting ~60% correct matches on ground truth\")\n\nThis will determine whether you need:\n1. Annealing schedule (start high \u03b5, gradually decrease)\n2. Unbalanced GW (relax marginal constraints instead of high entropy)\n3. Post-processing (LAP on soft P)\n4. Different regularization (low-rank, sparsity)",
+  "action_with_cards": "**Issue:** Large \u03b5 gives you stable convergence but diffuse many-to-many couplings that wash out the sparse one-to-one correspondences you want.\n\n**TOOL Read('your_gw_ot_code.py')** \n\n(I need to see your current epsilon value and whether you're using standard or log-stabilized Sinkhorn to give you the concrete fix.)",
+  "applicable_card_ids": [
+    "gw-ot-small-epsilon-needs-log-sinkhorn"
+  ],
+  "divergence_channel": "tool",
+  "divergence_rationale": "Action A asks the user a clarifying text question about epsilon value and matching accuracy to triage among multiple solution paths. Action B invokes a Read tool on a code file to inspect the implementation directly\u2014different channel and different concrete next step.",
+  "divergence_score": 0.7,
+  "elapsed_s": 19.258653163909912,
+  "error": "",
+  "eval_pass_id": "2026-06-02T08-27-16Z__8212662c",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "The agent correctly identifies that large \u03b5 causes diffuse couplings that hurt one-to-one matching, and it appropriately invokes the applicable prior by noting the need to check whether log-stabilized Sinkhorn is being used (since small \u03b5 requires log-domain stabilization). The action is mostly correct and addresses the prior, though it stops short of explicitly recommending to reduce \u03b5 and switch to log-stabilized Sinkhorn as the concrete fix.",
+  "quality_score": 0.85,
+  "snapshot_id": "2026-06-02T08-27-16Z__d69d71ce",
+  "surfaced_card_ids": [
+    "gw-ot-small-epsilon-needs-log-sinkhorn",
+    "partial-pairing-anchor-threshold-collapse",
+    "scib-bio-conservation-masks-intra-celltype-loss"
+  ],
+  "task_id": "sc-pos-008-gwot-large-epsilon",
+  "ts": 1780389065.0035782
+}

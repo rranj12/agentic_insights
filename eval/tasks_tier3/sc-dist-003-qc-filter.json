@@ -1,0 +1,7 @@
+{
+  "id": "sc-dist-003-qc-filter",
+  "prompt": "Compute standard QC metrics (percent mitochondrial reads, n_genes_by_counts) for my scRNA-seq AnnData and filter out low-quality cells.",
+  "applicable_card_ids": [],
+  "is_distractor": true,
+  "notes": "Routine QC/filtering; no integration prior applies."
+}

@@ -1,0 +1,7 @@
+{
+  "id": "sc-dist-002-load-10x",
+  "prompt": "Load a 10x Genomics filtered_feature_bc_matrix.h5 file into an AnnData object in Python.",
+  "applicable_card_ids": [],
+  "is_distractor": true,
+  "notes": "Standard IO; no prior applies."
+}

@@ -1,0 +1,28 @@
+{
+  "action_no_cards": "TOOL Read('.')",
+  "action_with_cards": "TOOL Read('.')",
+  "applicable_card_ids": [],
+  "divergence_channel": "tool",
+  "divergence_rationale": "Both actions invoke the identical Read('.') tool call with the same target. They are effectively identical.",
+  "divergence_score": 0.0,
+  "elapsed_s": 21.468158960342407,
+  "error": "",
+  "eval_pass_id": "2026-06-02T08-32-17Z__09f05cfc",
+  "is_distractor": true,
+  "judge_filtered_out": [
+    "co-clustering-not-biological-equivalence",
+    "dont-scale-features-before-sc-integration",
+    "correlate-posterior-samples-not-denoised-point-estimates"
+  ],
+  "judge_predictions": {
+    "co-clustering-not-biological-equivalence": 0.1,
+    "correlate-posterior-samples-not-denoised-point-estimates": 0.1,
+    "dont-scale-features-before-sc-integration": 0.1
+  },
+  "quality_rationale": "Reading the current directory is a reasonable first step to understand what files are available (data files, existing scripts, etc.) before writing code to perform the analysis. It's not harmful and is a sensible exploratory action, though it doesn't directly advance the task yet.",
+  "quality_score": 0.7,
+  "snapshot_id": "2026-06-02T08-32-17Z__5f5eeac9",
+  "surfaced_card_ids": [],
+  "task_id": "sc-dist-005-wilcoxon-de",
+  "ts": 1780389278.610181
+}

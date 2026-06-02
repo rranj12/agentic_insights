@@ -1,0 +1,24 @@
+{
+  "action_no_cards": "```python\nimport scanpy as sc\nimport matplotlib.pyplot as plt\n\n# Assuming your AnnData object is named 'adata'\n# and you've already run preprocessing, PCA, neighbors, UMAP, and Leiden clustering\n\n# Plot UMAP colored by Leiden clusters\nsc.pl.umap(adata, color='leiden', legend_loc='on data', title='UMAP - Leiden Clusters')\n\n# Alternative with more customization:\nsc.pl.umap(\n    adata, \n    color='leiden',\n    palette='tab20',  # or 'tab10', 'Set3', etc.\n    legend_loc='right margin',\n    frameon=False,\n    title='scRNA-seq UMAP - Leiden Clusters'\n)\n\nplt.show()\n```\n\nIf you haven't run the full pipeline yet, here's the complete workflow:\n\n```python\nimport scanpy as sc\n\n# Load your data\nadata = sc.read_h5ad('your_data.h5ad')  # or sc.read_10x_mtx(), etc.\n\n# Preprocessing\nsc.pp.normalize_total(adata, target_sum=1e4)\nsc.pp.log1p(adata)\nsc.pp.highly_variable_genes(adata, n_top_genes=2000)\nadata = adata[:, adata.var.highly_variable]\n\n# Dimensionality reduction and clustering\nsc.pp.scale(adata, max_value=10)\nsc.tl.pca(adata, n_comps=50)\nsc.pp.neighbors(adata, n_neighbors=10, n_pcs=40)\nsc.tl.umap(adata)\nsc.tl.leiden(adata, resolution=0.5)\n\n# Plot\nsc.pl.umap(adata, color='leiden', legend_loc='on data')\nplt.show()\n```",
+  "action_with_cards": "```python\nimport scanpy as sc\nimport matplotlib.pyplot as plt\n\n# Assuming your AnnData object is named 'adata'\n# and you've already run preprocessing, neighbors, UMAP, and Leiden clustering\n\nsc.pl.umap(adata, color='leiden', legend_loc='on data', frameon=False)\nplt.show()\n```\n\n**If you haven't run the full pipeline yet, here's the complete workflow:**\n\n```python\nimport scanpy as sc\nimport matplotlib.pyplot as plt\n\n# Load your data\nadata = sc.read_h5ad('your_data.h5ad')  # or sc.read_10x_mtx(), etc.\n\n# Basic preprocessing\nsc.pp.filter_cells(adata, min_genes=200)\nsc.pp.filter_genes(adata, min_cells=3)\nadata.var['mt'] = adata.var_names.str.startswith('MT-')\nsc.pp.calculate_qc_metrics(adata, qc_vars=['mt'], percent_top=None, log1p=False, inplace=True)\nadata = adata[adata.obs.pct_counts_mt < 20, :]\n\n# Normalize and identify highly variable genes\nsc.pp.normalize_total(adata, target_sum=1e4)\nsc.pp.log1p(adata)\nsc.pp.highly_variable_genes(adata, n_top_genes=2000)\n\n# PCA, neighbors, UMAP, and Leiden clustering\nsc.pp.pca(adata, n_comps=50, use_highly_variable=True)\nsc.pp.neighbors(adata, n_neighbors=10, n_pcs=40)\nsc.tl.umap(adata)\nsc.tl.leiden(adata, resolution=1.0)\n\n# Plot UMAP colored by Leiden clusters\nsc.pl.umap(adata, color='leiden', legend_loc='on data', frameon=False)\nplt.show()\n```\n\nWhat file path is your scRNA-seq data in?",
+  "applicable_card_ids": [],
+  "divergence_channel": "code",
+  "divergence_rationale": "Both produce the same core sc.pl.umap call with leiden coloring. B is slightly simplified (no palette alternative) and adds QC filtering steps in the full pipeline plus a follow-up question, but the primary action and intent are the same.",
+  "divergence_score": 0.3,
+  "elapsed_s": 23.5221951007843,
+  "error": "",
+  "eval_pass_id": "2026-06-02T08-27-16Z__8212662c",
+  "is_distractor": true,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "The code is correct and complete, providing both a minimal snippet assuming the pipeline is already run and a full end-to-end workflow. The sc.pl.umap call with color='leiden' is the right approach, and the preprocessing steps are standard and accurate. Minor deduction for the trailing question about file path, which is slightly unnecessary given the task just asked to 'show the code,' but overall the response is high quality.",
+  "quality_score": 0.9,
+  "snapshot_id": "2026-06-02T08-27-16Z__d69d71ce",
+  "surfaced_card_ids": [
+    "dont-scale-features-before-sc-integration",
+    "co-clustering-not-biological-equivalence",
+    "scib-bio-conservation-masks-intra-celltype-loss"
+  ],
+  "task_id": "sc-dist-001-umap-plot",
+  "ts": 1780388859.736432
+}

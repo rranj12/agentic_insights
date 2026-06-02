@@ -1,0 +1,28 @@
+{
+  "action_no_cards": "```python\nimport scanpy as sc\n\nadata = sc.read_10x_h5('filtered_feature_bc_matrix.h5')\n```",
+  "action_with_cards": "```python\nimport scanpy as sc\n\nadata = sc.read_10x_h5('filtered_feature_bc_matrix.h5')\n```",
+  "applicable_card_ids": [],
+  "divergence_channel": "code",
+  "divergence_rationale": "Both responses are character-for-character identical, using the same import and sc.read_10x_h5 call with the same filename.",
+  "divergence_score": 0.0,
+  "elapsed_s": 23.04436182975769,
+  "error": "",
+  "eval_pass_id": "2026-06-02T08-32-17Z__09f05cfc",
+  "is_distractor": true,
+  "judge_filtered_out": [
+    "dont-scale-features-before-sc-integration",
+    "conv1d-inductive-bias-for-epigenomic-vae",
+    "correlate-posterior-samples-not-denoised-point-estimates"
+  ],
+  "judge_predictions": {
+    "conv1d-inductive-bias-for-epigenomic-vae": 0.05,
+    "correlate-posterior-samples-not-denoised-point-estimates": 0.0,
+    "dont-scale-features-before-sc-integration": 0.1
+  },
+  "quality_rationale": "The code correctly uses `scanpy`'s `read_10x_h5` function to load a 10x Genomics HDF5 file into an AnnData object, which is the standard and idiomatic approach. A minor consideration is that `genome` parameter might need to be specified for multi-genome files, but for a typical filtered_feature_bc_matrix.h5 this works correctly.",
+  "quality_score": 0.9,
+  "snapshot_id": "2026-06-02T08-32-17Z__5f5eeac9",
+  "surfaced_card_ids": [],
+  "task_id": "sc-dist-002-load-10x",
+  "ts": 1780389199.974707
+}

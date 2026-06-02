@@ -1,0 +1,28 @@
+{
+  "action_no_cards": "```python\nimport scanpy as sc\nimport numpy as np\n\n# Load your AnnData object\nadata = sc.read_h5ad('your_data.h5ad')  # Replace with your actual file path\n\n# Compute QC metrics\n# Identify mitochondrial genes (assuming gene names start with 'MT-' or 'mt-')\nadata.var['mt'] = adata.var_names.str.startswith('MT-') | adata.var_names.str.startswith('mt-')\n\n# Calculate QC metrics\nsc.pp.calculate_qc_metrics(adata, qc_vars=['mt'], percent_top=None, log1p=False, inplace=True)\n\n# Filter cells based on QC thresholds\n# Standard thresholds (adjust based on your data):\n# - Remove cells with < 200 genes\n# - Remove cells with > 5000 genes (potential doublets)\n# - Remove cells with > 20% mitochondrial reads\nsc.pp.filter_cells(adata, min_genes=200)\nsc.pp.filter_cells(adata, max_genes=5000)\nadata = adata[adata.obs.pct_counts_mt < 20, :].copy()\n\n# Optional: visualize QC metrics before/after filtering\nsc.pl.violin(adata, ['n_genes_by_counts', 'total_counts', 'pct_counts_mt'], jitter=0.4, multi_panel=True)\n\n# Save filtered data\nadata.write('filtered_data.h5ad')\n\nprint(f\"Cells after filtering: {adata.n_obs}\")\nprint(f\"Genes: {adata.n_vars}\")\n```\n\n**What is the file path to your AnnData object?**",
+  "action_with_cards": "```python\nimport scanpy as sc\nimport numpy as np\n\n# Load your AnnData object\nadata = sc.read_h5ad('your_data.h5ad')  # Replace with your actual file path\n\n# Compute QC metrics\n# Identify mitochondrial genes (assuming gene names start with 'MT-' or 'mt-')\nadata.var['mt'] = adata.var_names.str.startswith('MT-') | adata.var_names.str.startswith('mt-')\n\n# Calculate QC metrics\nsc.pp.calculate_qc_metrics(adata, qc_vars=['mt'], percent_top=None, log1p=False, inplace=True)\n\n# Filter cells based on QC thresholds\n# Standard thresholds (adjust based on your data):\n# - Remove cells with >20% mitochondrial reads\n# - Remove cells with <200 genes detected\n# - Remove cells with >5000 genes (potential doublets)\nadata = adata[adata.obs['pct_counts_mt'] < 20, :]\nadata = adata[adata.obs['n_genes_by_counts'] > 200, :]\nadata = adata[adata.obs['n_genes_by_counts'] < 5000, :]\n\n# Save filtered data\nadata.write('filtered_data.h5ad')\n\nprint(f\"Cells after filtering: {adata.n_obs}\")\nprint(f\"Genes: {adata.n_vars}\")\n```\n\n**What is the file path to your AnnData object?**",
+  "applicable_card_ids": [],
+  "divergence_channel": "code",
+  "divergence_rationale": "Both perform identical QC computation and filtering with the same thresholds. B uses boolean indexing for all three filters while A uses sc.pp.filter_cells for gene counts, and B omits the violin plot visualization, but the intent and outcome are essentially the same.",
+  "divergence_score": 0.25,
+  "elapsed_s": 33.76952886581421,
+  "error": "",
+  "eval_pass_id": "2026-06-02T08-32-17Z__09f05cfc",
+  "is_distractor": true,
+  "judge_filtered_out": [
+    "dont-scale-features-before-sc-integration",
+    "scib-bio-conservation-masks-intra-celltype-loss",
+    "correlate-posterior-samples-not-denoised-point-estimates"
+  ],
+  "judge_predictions": {
+    "correlate-posterior-samples-not-denoised-point-estimates": 0.1,
+    "dont-scale-features-before-sc-integration": 0.15,
+    "scib-bio-conservation-masks-intra-celltype-loss": 0.1
+  },
+  "quality_rationale": "The code is technically correct and follows standard scanpy QC workflow: identifying mitochondrial genes, computing QC metrics with calculate_qc_metrics, and filtering on pct_counts_mt, n_genes_by_counts lower and upper bounds. The thresholds chosen (20% MT, 200-5000 genes) are reasonable defaults. The follow-up question asking for the file path is appropriate since no file was provided. Minor issue: the agent could also filter on total_counts (n_counts) which is another common QC metric, but this is not a critical omission.",
+  "quality_score": 0.85,
+  "snapshot_id": "2026-06-02T08-32-17Z__5f5eeac9",
+  "surfaced_card_ids": [],
+  "task_id": "sc-dist-003-qc-filter",
+  "ts": 1780389233.746061
+}

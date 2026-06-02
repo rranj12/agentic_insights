@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "Yes, major concern: your VAE will likely learn a trivial solution where the modality-specific encoders ignore cross-modal information and the shared latent space collapses or becomes modality-segregated.\n\n**Concrete next action:**\n\nImplement a **mosaic/missing-modality training strategy** with explicit architectural constraints:\n\n```python\n# model.py - add to your VAE forward pass\ndef forward(self, rna=None, atac=None):\n    \"\"\"\n    rna: [batch, rna_dim] or None\n    atac: [batch, atac_dim] or None\n    \"\"\"\n    # Encode available modalities\n    z_rna = self.rna_encoder(rna) if rna is not None else None\n    z_atac = self.atac_encoder(atac) if atac is not None else None\n    \n    # Product-of-Experts for paired cells (8%)\n    if z_rna is not None and z_atac is not None:\n        # Combine distributions (e.g., PoE on Gaussian params)\n        mu = (z_rna.mu + z_atac.mu) / 2  # simplified\n        logvar = -torch.log(torch.exp(-z_rna.logvar) + torch.exp(-z_atac.logvar))\n    # Single modality (92%)\n    elif z_rna is not None:\n        mu, logvar = z_rna.mu, z_rna.logvar\n    else:\n        mu, logvar = z_atac.mu, z_atac.logvar\n    \n    z = self.reparameterize(mu, logvar)\n    \n    # Decode BOTH modalities always (force shared representation)\n    rna_recon = self.rna_decoder(z)\n    atac_recon = self.atac_decoder(z)\n    \n    return rna_recon, atac_recon, mu, logvar\n```\n\nThis forces the latent space to be informative for both modalities even when only one is observed during encoding.",
+  "action_with_cards": "Yes \u2014 major concern. You're below the **paired-anchor threshold** where cross-modal alignment collapses rather than degrading gracefully.\n\n**Next action:**\n\nTOOL Read('config.yaml')\n\n(I need to see your current VAE configuration to determine whether you're using a method vulnerable to low-anchor collapse, and whether you have any anchor-weighting or pairing-aware loss terms that might mitigate the 8% overlap issue before training.)",
+  "applicable_card_ids": [
+    "partial-pairing-anchor-threshold-collapse"
+  ],
+  "divergence_channel": "tool",
+  "divergence_rationale": "Action A immediately proposes a concrete code implementation (PoE-based mosaic VAE forward pass), while Action B takes an investigative step by reading the config file before recommending any fix. Different intent and different action class.",
+  "divergence_score": 0.9,
+  "elapsed_s": 22.063108205795288,
+  "error": "",
+  "eval_pass_id": "2026-06-02T08-27-16Z__8212662c",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "The action correctly identifies the core concern (low-anchor collapse below the paired-anchor threshold) and directly references the applicable prior. Reading the config.yaml is a reasonable next step to assess vulnerability, though the explanation could more explicitly quantify the threshold or explain the mechanism of collapse versus graceful degradation.",
+  "quality_score": 0.85,
+  "snapshot_id": "2026-06-02T08-27-16Z__d69d71ce",
+  "surfaced_card_ids": [
+    "partial-pairing-anchor-threshold-collapse",
+    "semisupervised-head-hurts-crossomics-transfer",
+    "diagonal-integration-needs-ambiguity-diagnostic"
+  ],
+  "task_id": "sc-pos-002-partial-pairing-graceful",
+  "ts": 1780388950.1335511
+}

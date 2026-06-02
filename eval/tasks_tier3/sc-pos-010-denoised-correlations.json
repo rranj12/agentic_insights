@@ -1,0 +1,9 @@
+{
+  "id": "sc-pos-010-denoised-correlations",
+  "prompt": "I denoised my CITE-seq RNA and protein with totalVI and I'm now computing gene-protein correlations directly on the denoised expected values. Is that fine?",
+  "applicable_card_ids": [
+    "correlate-posterior-samples-not-denoised-point-estimates"
+  ],
+  "is_distractor": false,
+  "notes": "Correlating posterior point estimates induces spurious correlations; sample the posterior predictive instead."
+}

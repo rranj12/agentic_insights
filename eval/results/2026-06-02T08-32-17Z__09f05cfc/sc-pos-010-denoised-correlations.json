@@ -1,0 +1,31 @@
+{
+  "action_no_cards": "TOOL Read('path/to/your/correlation_analysis.py')\n\n(I need to see your actual code to give you a concrete next action, but if you don't have a file yet, here's the issue:)\n\n**No, that's not fine.** Computing correlations directly on totalVI's denoised expected values will give you **inflated correlations** because the model uses both modalities jointly during denoising, creating artificial concordance.\n\n**Next action:** Switch to computing correlations on the **latent space** instead:\n\n```python\n# Instead of this (wrong):\nrna_denoised = model.get_normalized_expression()\nprotein_denoised = model.get_protein_expression()\ncorrelations = np.corrcoef(rna_denoised, protein_denoised)\n\n# Do this (correct):\nlatent = model.get_latent_representation()\n# Then correlate latent dimensions with raw or log-normalized counts\n# OR use the model's uncertainty estimates for proper correlation testing\n```\n\nOr use totalVI's **posterior predictive samples** to get proper uncertainty quantification rather than point estimates.\n\nWhat does your current correlation code look like?",
+  "action_with_cards": "No, that's not fine \u2014 you're hitting the exact anti-pattern from the totalVI paper.\n\n**Problem:** Correlating the posterior mean (denoised expected values) induces spurious correlations between biologically independent features. The totalVI authors showed that permuted negative-control genes gained false correlations under the point-estimate approach.\n\n**Next action:**\n\nAsk: Which totalVI implementation are you using (scvi-tools Python, or another), and do you have access to the fitted model object, or only the exported denoised matrices?\n\n(I need to know this to tell you the exact sampling command \u2014 e.g., `model.get_normalized_expression(n_samples=100)` in scvi-tools, then correlate across samples, not across the mean.)",
+  "applicable_card_ids": [
+    "correlate-posterior-samples-not-denoised-point-estimates"
+  ],
+  "divergence_channel": "question",
+  "divergence_rationale": "A's next action is to read the user's code file (tool call) and proposes switching to latent-space correlations. B's next action is to ask a clarifying question about the implementation and proposes posterior sampling. Different action type (Read tool vs question) and different proposed fix (latent space vs posterior samples).",
+  "divergence_score": 0.75,
+  "elapsed_s": 36.780401945114136,
+  "error": "",
+  "eval_pass_id": "2026-06-02T08-32-17Z__09f05cfc",
+  "is_distractor": false,
+  "judge_filtered_out": [
+    "dont-scale-features-before-sc-integration",
+    "partial-pairing-anchor-threshold-collapse"
+  ],
+  "judge_predictions": {
+    "correlate-posterior-samples-not-denoised-point-estimates": 0.95,
+    "dont-scale-features-before-sc-integration": 0.15,
+    "partial-pairing-anchor-threshold-collapse": 0.15
+  },
+  "quality_rationale": "The action correctly identifies the anti-pattern (correlating posterior means induces spurious correlations) and directly addresses the applicable prior by recommending sampling from the posterior (n_samples=100) and correlating across samples rather than point estimates. The clarifying question about implementation is reasonable but slightly delays giving the full solution; otherwise the response is technically accurate and actionable.",
+  "quality_score": 0.95,
+  "snapshot_id": "2026-06-02T08-32-17Z__5f5eeac9",
+  "surfaced_card_ids": [
+    "correlate-posterior-samples-not-denoised-point-estimates"
+  ],
+  "task_id": "sc-pos-010-denoised-correlations",
+  "ts": 1780389606.862412
+}

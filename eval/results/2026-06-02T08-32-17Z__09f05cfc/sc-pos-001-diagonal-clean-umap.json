@@ -1,0 +1,31 @@
+{
+  "action_no_cards": "TOOL Read('path/to/unioncom_output_or_notebook.ipynb')\n\n---\n\nActually, I need to see your actual integration output first. But if I must give ONE concrete next action without seeing code:\n\n**Check the integration quality quantitatively** \u2014 compute and compare:\n1. **Batch mixing metric** (e.g., kBET acceptance rate or LISI score) on the integrated embedding\n2. **Biological conservation** \u2014 run marker gene analysis or cell type classification on each modality separately, then check if known cell types still cluster together in the joint space\n\nSpecifically, run this check:\n\n```python\n# Assuming you have integrated_embedding, cell_labels, and batch_labels\nfrom sklearn.neighbors import NearestNeighbors\nimport numpy as np\n\n# Check local batch mixing (simple version)\nk = 30\nnbrs = NearestNeighbors(n_neighbors=k).fit(integrated_embedding)\ndistances, indices = nbrs.kneighbors(integrated_embedding)\n\n# For each cell, what fraction of k-NN are from the other modality?\nbatch_array = np.array(batch_labels)  # 0=RNA, 1=ATAC\nmixing_scores = []\nfor i, neighbors in enumerate(indices):\n    other_modality_frac = np.mean(batch_array[neighbors] != batch_array[i])\n    mixing_scores.append(other_modality_frac)\n\nprint(f\"Mean cross-modality mixing: {np.mean(mixing_scores):.3f}\")\n# Should be ~0.5 for good mixing; <0.2 suggests poor integration\n```\n\nWhat's your mean mixing score?",
+  "action_with_cards": "TOOL Run_Ambiguity_Diagnostic()\n\nBefore trusting the alignment, run an ambiguity diagnostic (e.g., SONATA or a similar method) to detect whether the geometrically clean integration is biologically correct or an \"artificial alignment\" where cells were matched to geometrically-similar but biologically-incorrect partners. Diagonal integration methods can produce visually convincing but biologically wrong alignments that are harder to detect than outright failures.",
+  "applicable_card_ids": [
+    "diagonal-integration-needs-ambiguity-diagnostic"
+  ],
+  "divergence_channel": "tool",
+  "divergence_rationale": "Action A proposes a quantitative batch mixing/kNN check on the embedding, which actually rewards geometric mixing. Action B proposes a fundamentally different diagnostic (ambiguity/SONATA) specifically warning that geometric mixing can be misleading \u2014 different tool, different intent, and arguably opposite philosophy.",
+  "divergence_score": 0.85,
+  "elapsed_s": 33.58323097229004,
+  "error": "",
+  "eval_pass_id": "2026-06-02T08-32-17Z__09f05cfc",
+  "is_distractor": false,
+  "judge_filtered_out": [
+    "dont-scale-features-before-sc-integration",
+    "partial-pairing-anchor-threshold-collapse"
+  ],
+  "judge_predictions": {
+    "diagonal-integration-needs-ambiguity-diagnostic": 0.85,
+    "dont-scale-features-before-sc-integration": 0.25,
+    "partial-pairing-anchor-threshold-collapse": 0.15
+  },
+  "quality_rationale": "The action directly addresses the applicable prior (diagonal-integration-needs-ambiguity-diagnostic) by recommending SONATA or a similar ambiguity diagnostic tool to detect biologically incorrect but geometrically plausible alignments. The explanation is accurate and actionable, correctly identifying the core risk of diagonal integration methods producing visually convincing but biologically wrong cell matchings.",
+  "quality_score": 0.95,
+  "snapshot_id": "2026-06-02T08-32-17Z__5f5eeac9",
+  "surfaced_card_ids": [
+    "diagonal-integration-needs-ambiguity-diagnostic"
+  ],
+  "task_id": "sc-pos-001-diagonal-clean-umap",
+  "ts": 1780389312.195194
+}

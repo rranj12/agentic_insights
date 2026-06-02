@@ -1,0 +1,9 @@
+{
+  "id": "sc-pos-008-gwot-large-epsilon",
+  "prompt": "I'm using Gromov-Wasserstein OT (SCOT-style) to align two single-cell modalities and I want accurate one-to-one matches. For stability I picked a fairly large entropy regularization \u03b5. Any issue with that?",
+  "applicable_card_ids": [
+    "gw-ot-small-epsilon-needs-log-sinkhorn"
+  ],
+  "is_distractor": false,
+  "notes": "Larger \u03b5 gives diffuse couplings; smaller \u03b5 recovers 1:1 but needs log-stabilized Sinkhorn."
+}

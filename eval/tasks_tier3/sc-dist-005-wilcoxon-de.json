@@ -1,0 +1,7 @@
+{
+  "id": "sc-dist-005-wilcoxon-de",
+  "prompt": "I have raw counts and cluster labels. Run Wilcoxon rank-sum differential expression between cluster 3 and cluster 5 using scanpy's rank_genes_groups.",
+  "applicable_card_ids": [],
+  "is_distractor": true,
+  "notes": "Standard DE on raw counts (not denoised); the totalVI correlation prior does not apply."
+}

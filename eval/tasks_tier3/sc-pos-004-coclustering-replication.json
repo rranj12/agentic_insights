@@ -1,0 +1,9 @@
+{
+  "id": "sc-pos-004-coclustering-replication",
+  "prompt": "After Harmony batch correction, cells from my two datasets co-cluster tightly. I'm going to report this overlap as a replicated, shared cell population. Anything to watch out for?",
+  "applicable_card_ids": [
+    "co-clustering-not-biological-equivalence"
+  ],
+  "is_distractor": false,
+  "notes": "Topological co-clustering after correction does not imply biological equivalence; can be a zippering/erasure artifact."
+}

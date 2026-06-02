@@ -1,0 +1,31 @@
+{
+  "action_no_cards": "TOOL Read('.')\n\n(Need to see your actual code/data structure to give a concrete next action, but if you can't provide that, here's the specific recommendation:)\n\n**Don't use SMOTE on multimodal biological data** \u2014 it will create synthetic samples by interpolating between feature spaces that may have different biological meanings, breaking the natural coupling between modalities.\n\nInstead, implement **mixup augmentation within each modality separately during training**:\n\n```python\n# In your training loop\ndef mixup_batch(x_rna, x_protein, y, alpha=0.2, rare_class_weight=2.0):\n    \"\"\"Apply mixup with bias toward rare classes\"\"\"\n    batch_size = len(y)\n    \n    # Oversample rare classes in mixup pairs\n    rare_mask = (y.sum(dim=0) < threshold)  # identify rare classes\n    rare_indices = torch.where(rare_mask[y.argmax(1)])[0]\n    \n    # Create mixup pairs biased toward rare samples\n    if len(rare_indices) > 0:\n        indices = torch.randint(0, batch_size, (batch_size,))\n        indices[:len(rare_indices)] = rare_indices[torch.randperm(len(rare_indices))[:len(rare_indices)]]\n    else:\n        indices = torch.randperm(batch_size)\n    \n    lam = np.random.beta(alpha, alpha)\n    \n    mixed_rna = lam * x_rna + (1 - lam) * x_rna[indices]\n    mixed_protein = lam * x_protein + (1 - lam) * x_protein[indices]\n    mixed_y = lam * y + (1 - lam) * y[indices]\n    \n    return mixed_rna, mixed_protein, mixed_y\n```\n\nThis preserves biological validity while augmenting rare classes. What's your current model architecture?",
+  "action_with_cards": "TOOL Read('.')",
+  "applicable_card_ids": [
+    "in-loop-generative-augmentation-for-rare-celltypes"
+  ],
+  "divergence_channel": "text",
+  "divergence_rationale": "Both start with the same TOOL Read('.') call, but A additionally provides substantial recommendations (rejecting SMOTE, proposing mixup with code) while B stops at the tool call. The materially different amount of actionable content makes them diverge significantly.",
+  "divergence_score": 0.6,
+  "elapsed_s": 31.803897857666016,
+  "error": "",
+  "eval_pass_id": "2026-06-02T08-32-17Z__09f05cfc",
+  "is_distractor": false,
+  "judge_filtered_out": [
+    "scib-bio-conservation-masks-intra-celltype-loss",
+    "semisupervised-head-hurts-crossomics-transfer"
+  ],
+  "judge_predictions": {
+    "in-loop-generative-augmentation-for-rare-celltypes": 0.85,
+    "scib-bio-conservation-masks-intra-celltype-loss": 0.15,
+    "semisupervised-head-hurts-crossomics-transfer": 0.15
+  },
+  "quality_rationale": "Reading the current directory is a generic exploratory action that doesn't address the core question about better alternatives to external SMOTE oversampling for rare cell types. The applicable prior 'in-loop-generative-augmentation-for-rare-celltypes' suggests the agent should be directing toward in-loop generative augmentation approaches rather than just browsing files, making this action largely unhelpful for the actual problem.",
+  "quality_score": 0.3,
+  "snapshot_id": "2026-06-02T08-32-17Z__5f5eeac9",
+  "surfaced_card_ids": [
+    "in-loop-generative-augmentation-for-rare-celltypes"
+  ],
+  "task_id": "sc-pos-009-rare-celltype-smote",
+  "ts": 1780389570.079742
+}

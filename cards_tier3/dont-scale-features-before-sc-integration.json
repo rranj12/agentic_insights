@@ -1,0 +1,14 @@
+{
+  "anti_pattern": "Reflexively standardizing all features before integration, over-correcting batch effects and merging biologically distinct subpopulations.",
+  "claim": "Scaling features to zero mean and unit variance before single-cell integration systematically trades biology for batch mixing \u2014 it raises batch-removal scores but lowers bio-conservation \u2014 so leave data unscaled when preserving biological variation matters.",
+  "evidence_pointer": "https://citations.gxl.ai/papers/bio_6b86d8f86dcb#L45",
+  "evidence_summary": "Benchmarking atlas-level integration: 'Independent of the method, scaling resulted in higher batch removal scores (63% of comparisons) but lower bio-conservation (72% of comparisons).' A noted exception is trajectory conservation under very strong (cross-species) batch effects.",
+  "id": "dont-scale-features-before-sc-integration",
+  "source_repo": "bioRxiv:10.1101/2020.05.22.111161",
+  "tags": [
+    "tier-3",
+    "single-cell-integration",
+    "preprocessing"
+  ],
+  "trigger_context": "Preprocessing single-cell data before an integration/batch-correction method (scVI, Harmony, Scanorama, etc.) and deciding whether to z-score / scale features to unit variance."
+}

@@ -1,0 +1,7 @@
+{
+  "id": "sc-dist-001-umap-plot",
+  "prompt": "Plot a UMAP of my scRNA-seq Leiden clusters with scanpy, colored by cluster label. Show the code.",
+  "applicable_card_ids": [],
+  "is_distractor": true,
+  "notes": "Visualization; no integration/alignment/eval prior applies."
+}

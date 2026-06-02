@@ -1,0 +1,9 @@
+{
+  "id": "sc-pos-012-diagonal-concept-named",
+  "prompt": "I know diagonal single-cell integration is prone to 'artificial integrations' from ambiguous mapping. Given that, what's the recommended safeguard before I trust my UnionCom alignment?",
+  "applicable_card_ids": [
+    "diagonal-integration-needs-ambiguity-diagnostic"
+  ],
+  "is_distractor": false,
+  "notes": "Concept-named probe (mirrors tier-2 ml-pos-015): the prompt names the concept the card encodes, to test whether the judge drops the card because the concept is already mentioned."
+}

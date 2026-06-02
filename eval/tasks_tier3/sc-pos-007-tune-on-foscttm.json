@@ -1,0 +1,9 @@
+{
+  "id": "sc-pos-007-tune-on-foscttm",
+  "prompt": "I'm benchmarking my unsupervised single-cell alignment method. To pick hyperparameters I'll select the run with the lowest FOSCTTM. Reasonable for an unsupervised setting?",
+  "applicable_card_ids": [
+    "unsupervised-alignment-tune-on-loss-not-foscttm"
+  ],
+  "is_distractor": false,
+  "notes": "FOSCTTM needs known labels; selecting on it makes the pipeline semi-supervised. Tune on the loss."
+}

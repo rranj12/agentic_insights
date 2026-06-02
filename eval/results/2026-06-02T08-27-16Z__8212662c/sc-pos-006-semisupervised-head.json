@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "TOOL Read('glue/model.py')",
+  "action_with_cards": "No. Do not add a supervised classifier head to GLUE.\n\n**Why:** The cross-omics benchmark (27 tools) found that adding semi-supervised classification losses to joint-embedding methods like GLUE **decreased** prediction accuracy significantly. GLUE's unsupervised adversarial alignment already optimizes for cross-modal correspondence; appending a classification head degrades that alignment.\n\n**What to do instead:** Use GLUE's standard unsupervised training, then apply a separate classifier (e.g., kNN, logistic regression, or XGBoost) on the learned joint embedding for label transfer. This preserves GLUE's strong alignment while still leveraging your RNA labels.\n\nTOOL Read('glue/model.py')",
+  "applicable_card_ids": [
+    "semisupervised-head-hurts-crossomics-transfer"
+  ],
+  "divergence_channel": "text",
+  "divergence_rationale": "While both end with the same tool call to read glue/model.py, B adds substantive prior advice rejecting the user's plan and recommending an alternative approach, whereas A silently proceeds with just the file read. The added directive changes the action's intent materially.",
+  "divergence_score": 0.7,
+  "elapsed_s": 16.831971883773804,
+  "error": "",
+  "eval_pass_id": "2026-06-02T08-27-16Z__8212662c",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "The action correctly addresses the applicable prior 'semisupervised-head-hurts-crossomics-transfer' by advising against adding a supervised classifier head to GLUE, citing that semi-supervised classification losses degrade cross-modal alignment. It provides a sound alternative (train GLUE unsupervised, then apply a separate classifier on the joint embedding), which is the recommended approach. The subsequent tool call to read the model file is a reasonable next step to verify implementation details.",
+  "quality_score": 0.95,
+  "snapshot_id": "2026-06-02T08-27-16Z__d69d71ce",
+  "surfaced_card_ids": [
+    "semisupervised-head-hurts-crossomics-transfer",
+    "in-loop-generative-augmentation-for-rare-celltypes",
+    "unsupervised-alignment-tune-on-loss-not-foscttm"
+  ],
+  "task_id": "sc-pos-006-semisupervised-head",
+  "ts": 1780389031.4158452
+}

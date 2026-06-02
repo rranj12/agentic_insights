@@ -1,0 +1,9 @@
+{
+  "id": "sc-pos-009-rare-celltype-smote",
+  "prompt": "My multimodal cell-type classifier does poorly on rare cell types and I only have a small training set. I'm planning external SMOTE oversampling on the inputs. Better options?",
+  "applicable_card_ids": [
+    "in-loop-generative-augmentation-for-rare-celltypes"
+  ],
+  "is_distractor": false,
+  "notes": "In-loop VAE-simulated augmentation (esp. for rare types) helps and holds up on small training sets."
+}

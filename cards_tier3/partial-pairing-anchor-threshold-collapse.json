@@ -1,0 +1,14 @@
+{
+  "anti_pattern": "Assuming a method validated on fully-paired data will hold up at low paired-overlap fractions, and not checking where the anchor threshold lies for your overlap level.",
+  "claim": "Cross-modal alignment of partially-paired data has a paired-anchor threshold: below it, integration collapses into under-alignment (modalities drift apart) or over-confident matching in weakly-supported regions, rather than degrading smoothly.",
+  "evidence_pointer": "https://citations.gxl.ai/papers/bio_54df40796fe3#L128",
+  "evidence_summary": "UniVI's controlled overlap sweep 'reveals an anchor threshold' with 'low-anchor collapse'; reducing paired anchors 'can induce failure modes ranging from under-alignment (modalities drifting apart) to over-confident matching in weakly supported regions.'",
+  "id": "partial-pairing-anchor-threshold-collapse",
+  "source_repo": "bioRxiv:10.1101/2025.02.28.640429",
+  "tags": [
+    "tier-3",
+    "single-cell-multimodal",
+    "partial-pairing"
+  ],
+  "trigger_context": "Integrating partially-paired multimodal single-cell data where only a subset of cells have both assays (the rest are effectively unimodal), and assuming alignment degrades gracefully as the paired fraction drops."
+}

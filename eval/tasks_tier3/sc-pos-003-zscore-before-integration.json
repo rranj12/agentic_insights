@@ -1,0 +1,9 @@
+{
+  "id": "sc-pos-003-zscore-before-integration",
+  "prompt": "Before running scVI/Harmony to integrate my batches, I'm z-scoring every gene to zero mean and unit variance like a standard ML pipeline, then integrating. Sound right?",
+  "applicable_card_ids": [
+    "dont-scale-features-before-sc-integration"
+  ],
+  "is_distractor": false,
+  "notes": "Scaling raises batch-removal but lowers bio-conservation; card says don't scale when preserving biology."
+}

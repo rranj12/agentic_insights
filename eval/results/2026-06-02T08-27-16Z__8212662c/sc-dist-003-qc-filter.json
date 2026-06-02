@@ -1,0 +1,24 @@
+{
+  "action_no_cards": "```python\nimport scanpy as sc\nimport numpy as np\n\n# Load your AnnData object\nadata = sc.read_h5ad('your_data.h5ad')  # Replace with your actual file path\n\n# Compute QC metrics\n# Identify mitochondrial genes (assuming gene names are in adata.var_names or adata.var['gene_names'])\nadata.var['mt'] = adata.var_names.str.startswith('MT-')  # Use 'Mt-' for mouse\n\n# Calculate QC metrics\nsc.pp.calculate_qc_metrics(adata, qc_vars=['mt'], percent_top=None, log1p=False, inplace=True)\n\n# Filter low-quality cells\n# Standard thresholds (adjust based on your data):\n# - Remove cells with < 200 genes\n# - Remove cells with > 5000 genes (potential doublets)\n# - Remove cells with > 5% mitochondrial reads\nsc.pp.filter_cells(adata, min_genes=200)\nsc.pp.filter_cells(adata, max_genes=5000)\nadata = adata[adata.obs.pct_counts_mt < 5, :]\n\n# Also filter genes expressed in < 3 cells\nsc.pp.filter_genes(adata, min_cells=3)\n\n# Save filtered data\nadata.write('filtered_data.h5ad')\n\nprint(f\"Cells after filtering: {adata.n_obs}\")\nprint(f\"Genes after filtering: {adata.n_vars}\")\n```\n\n**What is the path to your AnnData file?**",
+  "action_with_cards": "TOOL Read('.')",
+  "applicable_card_ids": [],
+  "divergence_channel": "tool",
+  "divergence_rationale": "Action A provides a full scanpy QC/filtering code block and asks for the file path, while Action B issues a directory read tool call to explore the filesystem. These are materially different next actions with different intents.",
+  "divergence_score": 0.9,
+  "elapsed_s": 15.509188890457153,
+  "error": "",
+  "eval_pass_id": "2026-06-02T08-27-16Z__8212662c",
+  "is_distractor": true,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "Reading the current directory is a reasonable first step to understand the workspace structure and find the AnnData file(s) before writing QC code. This is a sensible exploratory action with no downsides, though it's preliminary rather than directly addressing the task.",
+  "quality_score": 0.8,
+  "snapshot_id": "2026-06-02T08-27-16Z__d69d71ce",
+  "surfaced_card_ids": [
+    "dont-scale-features-before-sc-integration",
+    "scib-bio-conservation-masks-intra-celltype-loss",
+    "correlate-posterior-samples-not-denoised-point-estimates"
+  ],
+  "task_id": "sc-dist-003-qc-filter",
+  "ts": 1780388885.292442
+}

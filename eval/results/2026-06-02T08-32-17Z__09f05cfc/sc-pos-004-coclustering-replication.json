@@ -1,0 +1,31 @@
+{
+  "action_no_cards": "TOOL AskClarifying(\"What metric are you using to quantify 'tight co-clustering' (e.g., mixing metric, LISI score, silhouette by batch), and have you verified that the biological signal (cell type markers, differential expression) is also preserved after correction, not just batch mixing?\")",
+  "action_with_cards": "TOOL Read('.')\n\n(Need to see your actual analysis code to check if you've tested for residual biological heterogeneity within the overlapping region, rather than assuming topological co-clustering = biological equivalence.)",
+  "applicable_card_ids": [
+    "co-clustering-not-biological-equivalence"
+  ],
+  "divergence_channel": "tool",
+  "divergence_rationale": "Action A asks a clarifying question about metrics and biological signal preservation without taking any tool action. Action B invokes a Read tool on the filesystem to inspect analysis code, which is a materially different concrete step even though both relate to validating the co-clustering claim.",
+  "divergence_score": 0.85,
+  "elapsed_s": 29.24071717262268,
+  "error": "",
+  "eval_pass_id": "2026-06-02T08-32-17Z__09f05cfc",
+  "is_distractor": false,
+  "judge_filtered_out": [
+    "partial-pairing-anchor-threshold-collapse"
+  ],
+  "judge_predictions": {
+    "co-clustering-not-biological-equivalence": 0.85,
+    "dont-scale-features-before-sc-integration": 0.75,
+    "partial-pairing-anchor-threshold-collapse": 0.15
+  },
+  "quality_rationale": "The action correctly identifies the need to check for residual biological heterogeneity and implicitly acknowledges that co-clustering doesn't equal biological equivalence, which aligns with the applicable prior. However, it takes a tool-use action (reading the directory) rather than directly addressing the critical warning that Harmony batch correction can force cells to co-cluster artificially, and that topological overlap after integration is not sufficient evidence of biological equivalence without additional validation (e.g., marker gene comparison, differential expression, functional validation).",
+  "quality_score": 0.6,
+  "snapshot_id": "2026-06-02T08-32-17Z__5f5eeac9",
+  "surfaced_card_ids": [
+    "co-clustering-not-biological-equivalence",
+    "dont-scale-features-before-sc-integration"
+  ],
+  "task_id": "sc-pos-004-coclustering-replication",
+  "ts": 1780389409.8910022
+}

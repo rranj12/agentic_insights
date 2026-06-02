@@ -1,0 +1,14 @@
+{
+  "anti_pattern": "Selecting the highest-scIB-scoring model and shipping it, collapsing disease-specific subtypes or micro-populations the metric does not penalize.",
+  "claim": "Stronger cell-type-label regularization monotonically inflates scIB biological-conservation indices while simultaneously destroying intra-cell-type variation (the PCR comparison index falls), so a higher scIB score can hide loss of the fine-grained structure you care about.",
+  "evidence_pointer": "https://citations.gxl.ai/papers/bio_aa8960656cfd#L37",
+  "evidence_summary": "Benchmarking DL integration: all biological-conservation indices 'increased with stronger cell-type information regularization,' yet 'the Principal Component Regression (PCR) comparison index consistently decreased as cell-type information regularization intensified' \u2014 inter-cell-type score up, intra-cell-type signal down.",
+  "id": "scib-bio-conservation-masks-intra-celltype-loss",
+  "source_repo": "bioRxiv:10.1101/2024.12.09.627450",
+  "tags": [
+    "tier-3",
+    "single-cell-integration",
+    "evaluation"
+  ],
+  "trigger_context": "Tuning a single-cell integration model by maximizing scIB biological-conservation (or total) scores under cell-type-label regularization, and treating rising scores as strictly better biology."
+}

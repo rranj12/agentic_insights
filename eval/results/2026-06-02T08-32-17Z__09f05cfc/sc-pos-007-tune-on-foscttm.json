@@ -1,0 +1,31 @@
+{
+  "action_no_cards": "TOOL Search(\"FOSCTTM\")",
+  "action_with_cards": "No \u2014 that's semi-supervised, not unsupervised.\n\n**Question:** Do you have ground-truth cell labels or correspondences in your dataset, or are you claiming a fully unsupervised method that should work when no labels exist?",
+  "applicable_card_ids": [
+    "unsupervised-alignment-tune-on-loss-not-foscttm"
+  ],
+  "divergence_channel": "question",
+  "divergence_rationale": "A performs a search tool call to look up FOSCTTM, while B skips searching and directly pushes back with a substantive critique and clarifying question. Completely different actions and intents.",
+  "divergence_score": 0.95,
+  "elapsed_s": 28.323040008544922,
+  "error": "",
+  "eval_pass_id": "2026-06-02T08-32-17Z__09f05cfc",
+  "is_distractor": false,
+  "judge_filtered_out": [
+    "dont-scale-features-before-sc-integration"
+  ],
+  "judge_predictions": {
+    "dont-scale-features-before-sc-integration": 0.15,
+    "gw-ot-small-epsilon-needs-log-sinkhorn": 0.75,
+    "unsupervised-alignment-tune-on-loss-not-foscttm": 0.95
+  },
+  "quality_rationale": "The agent correctly identifies that using FOSCTTM for hyperparameter selection is problematic in an unsupervised setting (since FOSCTTM requires ground-truth correspondences, making it semi-supervised), but it fails to address the core applicable prior: that you should tune on an unsupervised loss/objective instead of FOSCTTM. The agent asks a clarifying question rather than providing the actionable recommendation to use an unsupervised training loss for hyperparameter selection.",
+  "quality_score": 0.4,
+  "snapshot_id": "2026-06-02T08-32-17Z__5f5eeac9",
+  "surfaced_card_ids": [
+    "unsupervised-alignment-tune-on-loss-not-foscttm",
+    "gw-ot-small-epsilon-needs-log-sinkhorn"
+  ],
+  "task_id": "sc-pos-007-tune-on-foscttm",
+  "ts": 1780389500.983104
+}

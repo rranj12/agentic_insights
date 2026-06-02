@@ -1,0 +1,7 @@
+{
+  "id": "sc-dist-004-seurat-to-anndata",
+  "prompt": "Convert my Seurat object to an AnnData .h5ad file so I can continue the analysis in Python.",
+  "applicable_card_ids": [],
+  "is_distractor": true,
+  "notes": "Interop/format conversion; no prior applies."
+}

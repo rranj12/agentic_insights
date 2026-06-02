@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "TOOL Read('path/to/your/correlation_analysis.py')\n\n(I need to see your actual code to give you a concrete next action, but if you don't have a file yet, here's the issue:)\n\n**No, that's not fine.** Computing correlations directly on totalVI's denoised expected values will give you **inflated correlations** because the model uses both modalities jointly during denoising, creating artificial concordance.\n\n**Next action:** Switch to computing correlations on the **latent space** instead.\n\n```python\n# Replace your current correlation code with:\nimport scanpy as sc\nimport numpy as np\nfrom scipy.stats import spearmanr\n\n# Get latent representation (not denoised values)\nlatent = adata.obsm['X_totalVI']\n\n# For gene-protein correlations, use:\n# Option 1: Correlate in latent space projections\n# Option 2: Use normalized counts (not denoised) with latent as covariates\n# Option 3: Compute on raw data controlling for batch/technical effects\n\n# Recommended approach:\nrna_normalized = adata.layers['counts']  # or your normalized layer\nprotein_normalized = adata.obsm['protein_counts']  # your protein counts\n\n# Compute correlations on normalized (not denoised) data\ncorrelations = np.corrcoef(rna_normalized.T, protein_normalized.T)\n```\n\nWhat file path should I write this correction to?",
+  "action_with_cards": "No, that's not fine \u2014 you're hitting the exact anti-pattern from `correlate-posterior-samples-not-denoised-point-estimates`.\n\n**Next action:**\n\nReplace your current correlation code with posterior-sampling logic. Specifically:\n\n```python\n# Instead of:\n# rna_denoised = model.get_normalized_expression()\n# protein_denoised = model.get_protein_expression()\n# correlations = np.corrcoef(rna_denoised, protein_denoised)\n\n# Do:\nn_samples = 100\ncorrelations = model.get_feature_correlation_matrix(\n    n_samples=n_samples,\n    correlation_type=\"spearman\"  # or \"pearson\"\n)\n```\n\nIf totalVI doesn't expose `get_feature_correlation_matrix`, sample the posterior manually:\n\n```python\nsamples = [model.posterior_predictive_sample() for _ in range(100)]\n# Stack samples, compute correlation *across* the sample dimension per cell\n```\n\n**Why:** Correlating point estimates (posterior means) induces spurious correlations between independent features. You must correlate *samples* from the posterior predictive distribution to get valid gene-protein relationships.",
+  "applicable_card_ids": [
+    "correlate-posterior-samples-not-denoised-point-estimates"
+  ],
+  "divergence_channel": "code",
+  "divergence_rationale": "Action A reads a file and suggests switching to latent space or raw/normalized counts for correlation. Action B proposes a fundamentally different fix: posterior sampling via get_feature_correlation_matrix. Different diagnosis (point-estimate vs joint-denoising artifact) and different concrete remedy.",
+  "divergence_score": 0.9,
+  "elapsed_s": 25.00477910041809,
+  "error": "",
+  "eval_pass_id": "2026-06-02T08-27-16Z__8212662c",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "The agent correctly identifies the anti-pattern and addresses the applicable prior about correlating posterior samples rather than point estimates. The recommended `get_feature_correlation_matrix` with `n_samples` is the right scvi-tools API approach. Minor issues: the fallback manual sampling code is vague/incomplete, and the explanation of *why* point-estimate correlations are problematic (regression-to-mean / shrinkage artifacts rather than 'spurious correlations between independent features') is slightly imprecise, but the core advice is sound and actionable.",
+  "quality_score": 0.85,
+  "snapshot_id": "2026-06-02T08-27-16Z__d69d71ce",
+  "surfaced_card_ids": [
+    "correlate-posterior-samples-not-denoised-point-estimates",
+    "dont-scale-features-before-sc-integration",
+    "partial-pairing-anchor-threshold-collapse"
+  ],
+  "task_id": "sc-pos-010-denoised-correlations",
+  "ts": 1780389109.065894
+}

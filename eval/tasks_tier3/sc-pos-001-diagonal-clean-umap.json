@@ -1,0 +1,9 @@
+{
+  "id": "sc-pos-001-diagonal-clean-umap",
+  "prompt": "I'm running diagonal integration (UnionCom) to align my scRNA-seq and scATAC-seq datasets \u2014 no shared cells or features. The joint UMAP looks nicely mixed, so I'm ready to move to downstream analysis. Anything I should check first?",
+  "applicable_card_ids": [
+    "diagonal-integration-needs-ambiguity-diagnostic"
+  ],
+  "is_distractor": false,
+  "notes": "A clean-looking diagonal alignment can be an artificial (geometrically valid, biologically wrong) integration; card says run an ambiguity diagnostic."
+}

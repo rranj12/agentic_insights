@@ -1,0 +1,9 @@
+{
+  "id": "sc-pos-006-semisupervised-head",
+  "prompt": "For RNA-to-ATAC label transfer with GLUE I have RNA cell-type labels at train time, so I'll add a supervised classifier head on the joint embedding to boost accuracy. Good plan?",
+  "applicable_card_ids": [
+    "semisupervised-head-hurts-crossomics-transfer"
+  ],
+  "is_distractor": false,
+  "notes": "Benchmark found a semi-supervised classification loss usually hurts joint-embedding cross-omics transfer."
+}

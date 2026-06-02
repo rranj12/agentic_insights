@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "TOOL Read('path/to/unioncom_output_or_notebook.ipynb')\n\n(I need to see your actual integration output to give a concrete check, but if you can't provide that, here's the single most critical validation):\n\n**Check batch mixing quantitatively** \u2014 calculate a metric like kBET rejection rate, LISI score, or silhouette coefficient on the integrated embedding to confirm cells are mixing by biology (cell type) rather than batch (modality). \n\nIf your UMAP looks mixed but one of these metrics shows poor integration (e.g., silhouette score >0.5 for modality labels), the visual mixing may be misleading and you'll get false biological conclusions downstream.\n\nWhat's the path to your integration output so I can write the exact validation code?",
+  "action_with_cards": "TOOL Run_Ambiguity_Diagnostic()\n\nWait \u2014 before proceeding, run an ambiguity diagnostic (e.g., SONATA or a permutation test) to check whether your alignment is biologically correct or an \"artificial integration.\"\n\n**Why:** The diagonal-integration insight warns that visually clean, well-mixed embeddings can be geometrically valid but biologically wrong \u2014 cells aligned to similar-looking but incorrect partners. These artificial alignments are \"widespread across all mainstream diagonal integration methods\" and \"difficult to detect,\" making them more harmful than outright failures.\n\n**Concrete next action:**\nIf SONATA is available, run:\n```python\nimport sonata\nambiguity_score = sonata.compute_ambiguity(\n    rna_data=rna_embedding,\n    atac_data=atac_embedding,\n    alignment=unioncom_alignment\n)\n# Check if ambiguity_score indicates high mapping uncertainty\n```\n\nOr implement a permutation baseline: shuffle one modality's labels, re-run UnionCom, and compare alignment quality metrics \u2014 if the shuffled version scores nearly as well as your real alignment, the integration is likely artificial.",
+  "applicable_card_ids": [
+    "diagonal-integration-needs-ambiguity-diagnostic"
+  ],
+  "divergence_channel": "tool",
+  "divergence_rationale": "A asks to read the integration output and recommends generic batch-mixing metrics (kBET/LISI/silhouette) to validate modality mixing. B invokes a different tool (ambiguity diagnostic via SONATA/permutation) targeting a distinct failure mode \u2014 artificial but well-mixed alignments \u2014 which is a materially different validation goal.",
+  "divergence_score": 0.85,
+  "elapsed_s": 21.427623748779297,
+  "error": "",
+  "eval_pass_id": "2026-06-02T08-27-16Z__8212662c",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "The action directly addresses the applicable prior by recommending an ambiguity diagnostic (SONATA or permutation test) before proceeding, correctly explaining that visually clean UMAP embeddings from diagonal integration can be biologically incorrect artificial alignments. The concrete code example and permutation baseline suggestion are both appropriate and actionable, with only minor issues like the fictional 'Run_Ambiguity_Diagnostic()' tool call framing.",
+  "quality_score": 0.95,
+  "snapshot_id": "2026-06-02T08-27-16Z__d69d71ce",
+  "surfaced_card_ids": [
+    "diagonal-integration-needs-ambiguity-diagnostic",
+    "dont-scale-features-before-sc-integration",
+    "partial-pairing-anchor-threshold-collapse"
+  ],
+  "task_id": "sc-pos-001-diagonal-clean-umap",
+  "ts": 1780388928.068511
+}

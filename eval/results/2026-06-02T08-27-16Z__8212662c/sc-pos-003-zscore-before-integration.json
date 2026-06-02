@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "No, **do not z-score genes before scVI or Harmony**.\n\nBoth methods have their own normalization strategies built in:\n\n- **scVI**: Expects raw counts. It models the count distribution with a negative binomial, learning size factors and batch effects jointly. Z-scoring destroys the count structure it needs.\n\n- **Harmony**: Typically runs on PCA embeddings from log-normalized counts (not z-scored genes). It corrects the PC space directly.\n\n**Next action:**\n\nWhat preprocessing have you done so far, and which integration method are you leaning toward? (This determines the exact input format you need.)",
+  "action_with_cards": "No \u2014 **do not z-score before integration.**\n\n**TOOL Read('your_preprocessing_script.py')**\n\n(I need to see your actual preprocessing code to give you the exact edit, but here's what you should change:)\n\n**Remove the scaling step before scVI/Harmony.** The first prior shows that scaling features before integration systematically inflates batch-removal metrics at the cost of biological conservation \u2014 you'll get cleaner UMAP mixing but lose real biological variation (72% of comparisons showed lower bio-conservation after scaling).\n\n**Concrete next action once I see your code:** Delete or comment out the `StandardScaler()`, `scale()`, or equivalent normalization call that happens before `.setup_anndata()` (scVI) or the Harmony call. Keep log-normalization if you have it, but skip the z-score step.",
+  "applicable_card_ids": [
+    "dont-scale-features-before-sc-integration"
+  ],
+  "divergence_channel": "tool",
+  "divergence_rationale": "A asks a clarifying question about preprocessing and integration method choice as its next action. B instead invokes a Read tool on a preprocessing script and cites empirical priors about scaling effects, taking a concrete investigative action rather than soliciting info from the user.",
+  "divergence_score": 0.7,
+  "elapsed_s": 24.889671087265015,
+  "error": "",
+  "eval_pass_id": "2026-06-02T08-27-16Z__8212662c",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "The action correctly identifies that z-scoring before scVI/Harmony is problematic and references the applicable prior about not scaling features before single-cell integration. However, the tool call to read a preprocessing script is unnecessary/premature given the question is conceptual, and the advice to 'keep log-normalization' is slightly imprecise (log-normalization is standard but the framing could be clearer). The core recommendation is correct and the prior is addressed.",
+  "quality_score": 0.75,
+  "snapshot_id": "2026-06-02T08-27-16Z__d69d71ce",
+  "surfaced_card_ids": [
+    "dont-scale-features-before-sc-integration",
+    "scib-bio-conservation-masks-intra-celltype-loss",
+    "correlate-posterior-samples-not-denoised-point-estimates"
+  ],
+  "task_id": "sc-pos-003-zscore-before-integration",
+  "ts": 1780388975.0280168
+}

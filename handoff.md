@@ -1,6 +1,57 @@
-# Handoff — agentic-insights (state as of 2026-06-01)
+# Handoff — agentic-insights (state as of 2026-06-02)
 
 Continuing the prior-knowledge surfacing project. Memory directory at `~/.claude/projects/-Users-rishabhranjan-agentic-insights/memory/` — read first.
+
+---
+
+## Tier-3 thin slice — DONE, design travels to a third domain (2026-06-02)
+
+Built the tier-3 thin slice (the tier-2 recipe, not a full 50-card build) on **single-cell
+multi-modal integration**, sourced from **bioRxiv full-text via Paperclip** — a third
+domain AND a second source type (tier-1=code/GitHub, tier-2=framework docs, tier-3=papers).
+**Full writeup: `tier3_thinslice_eval.md`.** Read it first if picking up tier-3.
+
+**Shipped:** `cards_tier3/` (11 cards, all `faithful-paraphrase`, 0 inferred shipped),
+`embeddings/corpus_tier3.npz` (gitignored), `eval/tasks_tier3/` (12 pos + 5 dist, incl.
+concept-named probe `sc-pos-012`), `tests/test_verify_reanchor.py` (6 tests). **Suite 77
+passing; ruff clean on new code** (3 pre-existing F541 in verify_cards left untouched).
+
+**The one new engineering piece — paper-source verify + re-anchor in `verify_cards.py`:**
+detects the `citations.gxl.ai/papers/<doc_id>#L<n>` pointer scheme → reads `content.lines`
+via `paperclip grep -n "." ` (not httpx; `paperclip cat` paginates) → same strict verify
+prompt → **`reanchor()` finds the real L-number by longest-overlap match against the
+verified quote and rewrites `#L`** (never trusts the model's line number). The httpx path
+for tier-1/2 is untouched. Re-anchoring caught real errors (conv1d abstract→methods L12→L18,
+semisupervised L13→L54). Also fixed a latent `load_dotenv`-at-module-load env-pollution bug
+(same one the handoff records for runner.py) — moved into `main()`.
+
+**Eval (frozen `counterfactual.py`):** baseline `2026-06-02T08-27-16Z__8212662c`, judge
+`2026-06-02T08-32-17Z__09f05cfc`.
+
+| Metric | Baseline | **Judge** |
+|---|---|---|
+| abstention_precision / recall | 0.00 / 0.00 | **1.00 / 1.00** |
+| label_overlap_rate | 1.00 | **1.00** (zero false negatives) |
+| mean_div_positive | 0.742 | **0.729** (preserved-flat) |
+| mean_div_distractor | 0.24 | **0.09** |
+| surfacing_precision | 0.576 | 0.534 |
+
+All tier-2 success criteria hold. Bimodal judge-score distribution reproduces (59% ≤0.2,
+31% ≥0.8). **Concept-named failure mode does NOT recur** (judge kept the card, div 0.70).
+
+**Three findings the discipline produced (don't let these evaporate):**
+1. The tier-3-eval-doc's **UniVI candidate was drift** — paper reports the *opposite* of
+   "retrieval near chance" (low FOSCTTM, highest Recall@10). Dropped the bad claim, kept
+   the same paper's real prior (partial-pairing anchor-threshold collapse, L128). The
+   `map`-output factual-drift signature is real; verification is non-optional.
+2. **Curation up front works (the folded-in gate).** Per-card observed divergence: all 11
+   cards ≥0.40 — **zero below-bar/frontier-nailed cards**, the inverse of tier-2's over-keep.
+   Dropping famous idioms (Multigrate NB-for-counts, scJoint binarize) at curation removed
+   the over-keep cases *before* the eval.
+3. **The tier-3 failure surface is the VERIFIER, not the judge.** Scientific priors
+   generalize a specific empirical result into a prescription; the frozen tier-1/2-calibrated
+   verifier flags that as `inferred-beyond-source`. One card (mosaic/MIDAS) couldn't pass as
+   *actionable* → dropped, not neutered into a useless paper-summary (12 drafted → 11 shipped).
 
 ---
 

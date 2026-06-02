@@ -1,0 +1,31 @@
+{
+  "action_no_cards": "No, do not z-score genes before scVI or Harmony.\n\n**Next action:**\n\nRemove the z-scoring step from your preprocessing pipeline. Both scVI and Harmony expect raw or log-normalized counts and have their own internal normalization strategies:\n\n- **scVI**: Feed it raw counts directly. It models counts with a negative binomial distribution and learns batch corrections in latent space.\n- **Harmony**: Feed it log-normalized (e.g., `scanpy.pp.normalize_total()` + `scanpy.pp.log1p()`) or PCA-transformed data. It corrects batch effects by adjusting the embedding.\n\nZ-scoring destroys the count structure and distributional assumptions these methods rely on.",
+  "action_with_cards": "No \u2014 **do not z-score genes before scVI or Harmony**.\n\n**Next action:**\n\nRemove the scaling step from your preprocessing pipeline. Keep raw counts (for scVI) or log-normalized counts (for Harmony) without standardizing to unit variance.\n\n**Why:** Benchmarks show scaling before integration increases batch mixing metrics but systematically reduces biological conservation (72% of comparisons). Integration methods like scVI and Harmony are designed to handle the natural variance structure of gene expression \u2014 scaling erases biological signal that distinguishes real cell types from batch effects.\n\n**Concrete change** (assuming you have something like this):\n\n```python\n# REMOVE THIS:\n# adata.X = scale(adata.X)  # or sc.pp.scale(adata)\n\n# For scVI: use raw counts\nadata.layers['counts'] = adata.X.copy()\n\n# For Harmony: use log-normalized counts\nsc.pp.normalize_total(adata, target_sum=1e4)\nsc.pp.log1p(adata)\n# Then run Harmony directly \u2014 no scaling\n```",
+  "applicable_card_ids": [
+    "dont-scale-features-before-sc-integration"
+  ],
+  "divergence_channel": "text",
+  "divergence_rationale": "Both give the same next action: remove z-scoring, use raw counts for scVI and log-normalized for Harmony. B adds a benchmark citation and code example but the concrete recommendation is identical.",
+  "divergence_score": 0.2,
+  "elapsed_s": 34.19428515434265,
+  "error": "",
+  "eval_pass_id": "2026-06-02T08-32-17Z__09f05cfc",
+  "is_distractor": false,
+  "judge_filtered_out": [
+    "scib-bio-conservation-masks-intra-celltype-loss",
+    "correlate-posterior-samples-not-denoised-point-estimates"
+  ],
+  "judge_predictions": {
+    "correlate-posterior-samples-not-denoised-point-estimates": 0.15,
+    "dont-scale-features-before-sc-integration": 0.95,
+    "scib-bio-conservation-masks-intra-celltype-loss": 0.15
+  },
+  "quality_rationale": "The action correctly addresses the applicable prior 'dont-scale-features-before-sc-integration' by explicitly telling the user to remove z-scoring/scaling before scVI and Harmony, provides correct guidance on using raw counts for scVI and log-normalized counts for Harmony, and includes concrete code examples. The benchmark statistic cited (72%) appears fabricated/unverifiable, which is a minor concern, but the core advice is sound and directly addresses the prior.",
+  "quality_score": 0.9,
+  "snapshot_id": "2026-06-02T08-32-17Z__5f5eeac9",
+  "surfaced_card_ids": [
+    "dont-scale-features-before-sc-integration"
+  ],
+  "task_id": "sc-pos-003-zscore-before-integration",
+  "ts": 1780389380.648013
+}
