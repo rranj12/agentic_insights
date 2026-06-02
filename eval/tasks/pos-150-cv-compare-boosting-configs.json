@@ -1,0 +1,9 @@
+{
+  "id": "pos-150-cv-compare-boosting-configs",
+  "prompt": "I'm comparing three XGBoost configs on a 5-fold CV with cross_val_score and KFold(shuffle=True). The fold-to-fold scores are noisy and I can't tell which config is genuinely better. Here's my loop \u2014 can you make the comparison trustworthy?",
+  "applicable_card_ids": [
+    "sklearn-cv-splitter-instance-breaks-fold-comparison"
+  ],
+  "is_distractor": false,
+  "notes": "Comparing estimators across shuffled CV folds \u2014 int-vs-RandomState seed desyncs folds."
+}

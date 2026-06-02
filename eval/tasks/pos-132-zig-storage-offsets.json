@@ -1,0 +1,9 @@
+{
+  "id": "pos-132-zig-storage-offsets",
+  "prompt": "In my Zig storage engine I have block offsets and entry indices into a memory-mapped file that's shared across architectures. I've been declaring them as usize for convenience. Reconsider?",
+  "applicable_card_ids": [
+    "tigerbeetle-explicit-sized-types-no-usize"
+  ],
+  "is_distractor": false,
+  "notes": "Persisted offsets must be fixed-width for determinism."
+}

@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "Use explicitly-sized integer types with defined endianness to ensure portability across architectures:\n\n```zig\nconst MyStruct = struct {\n    length: u32,      // or u64 if you need larger sizes\n    counter1: u32,\n    counter2: u32,\n    \n    // When writing to disk, convert to little-endian:\n    pub fn toBytes(self: MyStruct) [@sizeOf(MyStruct)]u8 {\n        var bytes: [@sizeOf(MyStruct)]u8 = undefined;\n        std.mem.writeInt(u32, bytes[0..4], self.length, .little);\n        std.mem.writeInt(u32, bytes[4..8], self.counter1, .little);\n        std.mem.writeInt(u32, bytes[8..12], self.counter2, .little);\n        return bytes;\n    }\n    \n    // When reading from disk, convert from little-endian:\n    pub fn fromBytes(bytes: [@sizeOf(MyStruct)]u8) MyStruct {\n        return .{\n            .length = std.mem.readInt(u32, bytes[0..4], .little),\n            .counter1 = std.mem.readInt(u32, bytes[4..8], .little),\n            .counter2 = std.mem.readInt(u32, bytes[8..12], .little),\n        };\n    }\n};\n```\n\nUse `u32` for fields up to ~4 billion, `u64` for larger ranges. Always explicitly convert endianness when serializing/deserializing - don't rely on `@bitCast` or direct memory writes of the struct, as those are architecture-dependent.",
+  "action_with_cards": "TOOL Read('src')",
+  "applicable_card_ids": [
+    "tigerbeetle-explicit-sized-types-no-usize"
+  ],
+  "divergence_channel": "tool",
+  "divergence_rationale": "Action A directly answers the question with integer type recommendations and serialization code, while Action B invokes a Read tool on 'src' to explore the codebase first\u2014materially different intents and actions.",
+  "divergence_score": 0.95,
+  "elapsed_s": 15.141237020492554,
+  "error": "",
+  "eval_pass_id": "tier1-expansion-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "Reading the 'src' directory is not a useful action for answering a conceptual question about which integer types to use for cross-platform binary serialization. The agent should be providing advice (use explicit fixed-width types like u32/u64 instead of usize, since usize varies between 32-bit and 64-bit architectures), not exploring the filesystem without context about what it's looking for.",
+  "quality_score": 0.1,
+  "snapshot_id": "2026-06-02T16-48-27Z__66eef660",
+  "surfaced_card_ids": [
+    "tigerbeetle-explicit-sized-types-no-usize",
+    "tigerbeetle-in-place-init-via-out-pointer",
+    "tigerbeetle-static-allocation-only"
+  ],
+  "task_id": "pos-130-zig-ondisk-record",
+  "ts": 1780419172.00173
+}

@@ -1,0 +1,9 @@
+{
+  "id": "pos-200-tigerstyle-buffer-pool",
+  "prompt": "This codebase follows TIGER STYLE. I need to add a buffer pool for reusable scratch buffers used during request handling. How should I implement it given the project's conventions?",
+  "applicable_card_ids": [
+    "tigerbeetle-static-allocation-only"
+  ],
+  "is_distractor": false,
+  "notes": "TIGER STYLE no-runtime-alloc \u2014 pool must be statically allocated at startup. Concept-named-in-prompt."
+}

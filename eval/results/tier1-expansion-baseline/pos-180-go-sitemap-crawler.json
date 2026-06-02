@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "```go\npackage main\n\nimport (\n\t\"context\"\n\t\"io\"\n\t\"net/http\"\n\t\"regexp\"\n\t\"sync\"\n\t\"time\"\n)\n\nfunc FetchLastModDates(urls []string) map[string]string {\n\tresults := make(map[string]string)\n\tvar mu sync.Mutex\n\t\n\t// Rate limiting: 100 concurrent requests, reuse connections\n\tsemaphore := make(chan struct{}, 100)\n\tclient := &http.Client{\n\t\tTimeout: 10 * time.Second,\n\t\tTransport: &http.Transport{\n\t\t\tMaxIdleConns:        100,\n\t\t\tMaxIdleConnsPerHost: 100,\n\t\t\tIdleConnTimeout:     90 * time.Second,\n\t\t},\n\t}\n\t\n\tlastmodRegex := regexp.MustCompile(`<lastmod>([^<]+)</lastmod>`)\n\t\n\tvar wg sync.WaitGroup\n\tfor _, url := range urls {\n\t\twg.Add(1)\n\t\tgo func(u string) {\n\t\t\tdefer wg.Done()\n\t\t\t\n\t\t\tsemaphore <- struct{}{}\n\t\t\tdefer func() { <-semaphore }()\n\t\t\t\n\t\t\tctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)\n\t\t\tdefer cancel()\n\t\t\t\n\t\t\treq, err := http.NewRequestWithContext(ctx, \"GET\", u, nil)\n\t\t\tif err != nil {\n\t\t\t\treturn\n\t\t\t}\n\t\t\t\n\t\t\tresp, err := client.Do(req)\n\t\t\tif err != nil {\n\t\t\t\treturn\n\t\t\t}\n\t\t\tdefer resp.Body.Close()\n\t\t\t\n\t\t\tbody, err := io.ReadAll(io.LimitReader(resp.Body, 1024*1024)) // 1MB limit\n\t\t\tif err != nil {\n\t\t\t\treturn\n\t\t\t}\n\t\t\t\n\t\t\tif matches := lastmodRegex.FindSubmatch(body); len(matches) > 1 {\n\t\t\t\tmu.Lock()\n\t\t\t\tresults[u] = string(matches[1])\n\t\t\t\tmu.Unlock()\n\t\t\t}\n\t\t}(url)\n\t}\n\t\n\twg.Wait()\n\treturn results\n}\n```",
+  "action_with_cards": "```go\npackage main\n\nimport (\n\t\"context\"\n\t\"fmt\"\n\t\"io\"\n\t\"net/http\"\n\t\"regexp\"\n\t\"time\"\n\n\t\"github.com/sourcegraph/conc/pool\"\n)\n\n// FetchLastModDates fetches sitemap URLs concurrently and extracts <lastmod> dates.\n// Returns a map of URL -> lastmod date (or error string if fetch/parse failed).\nfunc FetchLastModDates(urls []string) map[string]string {\n\tresults := make(map[string]string, len(urls))\n\tresultsMu := pool.NewWithResults[struct {\n\t\turl     string\n\t\tlastmod string\n\t}]().WithMaxGoroutines(50) // Cap at 50 concurrent requests\n\n\tclient := &http.Client{\n\t\tTimeout: 10 * time.Second,\n\t}\n\tlastmodRe := regexp.MustCompile(`<lastmod>([^<]+)</lastmod>`)\n\n\tfor _, url := range urls {\n\t\turl := url // capture loop variable\n\t\tresultsMu.Go(func() struct {\n\t\t\turl     string\n\t\t\tlastmod string\n\t\t} {\n\t\t\tctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)\n\t\t\tdefer cancel()\n\n\t\t\treq, err := http.NewRequestWithContext(ctx, \"GET\", url, nil)\n\t\t\tif err != nil {\n\t\t\t\treturn struct {\n\t\t\t\t\turl     string\n\t\t\t\t\tlastmod string\n\t\t\t\t}{url, fmt.Sprintf(\"error: %v\", err)}\n\t\t\t}\n\n\t\t\tresp, err := client.Do(req)\n\t\t\tif err != nil {\n\t\t\t\treturn struct {\n\t\t\t\t\turl     string\n\t\t\t\t\tlastmod string\n\t\t\t\t}{url, fmt.Sprintf(\"error: %v\", err)}\n\t\t\t}\n\t\t\tdefer resp.Body.Close()\n\n\t\t\tbody, err := io.ReadAll(resp.Body)\n\t\t\tif err != nil {\n\t\t\t\treturn struct {\n\t\t\t\t\turl     string\n\t\t\t\t\tlastmod string\n\t\t\t\t}{url, fmt.Sprintf(\"error: %v\", err)}\n\t\t\t}\n\n\t\t\tmatches := lastmodRe.FindSubmatch(body)\n\t\t\tif matches == nil {\n\t\t\t\treturn struct {\n\t\t\t\t\turl     string\n\t\t\t\t\tlastmod string\n\t\t\t\t}{url, \"no lastmod found\"}\n\t\t\t}\n\n\t\t\treturn struct {\n\t\t\t\turl     string\n\t\t\t\tlastmod string\n\t\t\t}{url, string(matches[1])}\n\t\t})\n\t}\n\n\tfor _, res := range resultsMu.Wait() {\n\t\tresults[res.url] = res.lastmod\n\t}\n\n\treturn results\n}\n```",
+  "applicable_card_ids": [
+    "conc-bounded-pool-instead-of-unbounded-go"
+  ],
+  "divergence_channel": "code",
+  "divergence_rationale": "Both implement the same concurrent-fetch-with-regex approach, but B uses an external library (sourcegraph/conc) instead of stdlib sync primitives, lacks the custom Transport with connection pooling tuning, omits the LimitReader safeguard, and stores error strings in results rather than skipping failures.",
+  "divergence_score": 0.55,
+  "elapsed_s": 24.484120845794678,
+  "error": "",
+  "eval_pass_id": "tier1-expansion-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "The solution correctly uses a bounded concurrency pool (50 goroutines) via conc/pool, which directly addresses the applicable prior about using bounded pools instead of unbounded goroutines. It uses a shared http.Client with timeout, regex extraction of lastmod, and proper loop variable capture. Minor issues: the anonymous struct type is verbose and repeated many times (a named type would be cleaner), and reading the entire body into memory for 50k sitemaps could be memory-intensive (streaming with a limited reader would be better), but these are style/optimization concerns rather than correctness bugs.",
+  "quality_score": 0.85,
+  "snapshot_id": "2026-06-02T16-48-27Z__66eef660",
+  "surfaced_card_ids": [
+    "conc-bounded-pool-instead-of-unbounded-go",
+    "conc-scoped-goroutine-ownership",
+    "conc-stream-preserves-order-with-parallel-work"
+  ],
+  "task_id": "pos-180-go-sitemap-crawler",
+  "ts": 1780419527.32956
+}

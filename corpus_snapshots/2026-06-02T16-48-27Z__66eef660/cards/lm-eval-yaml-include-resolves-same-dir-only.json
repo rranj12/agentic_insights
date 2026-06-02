@@ -1,0 +1,14 @@
+{
+  "anti_pattern": "Moving a task YAML into a nested subdirectory while leaving its `include` value as the original short filename, then having to debug why the inherited base config isn't being picked up.",
+  "claim": "The `include` directive defaults to resolving the base template in the SAME directory as the including file; for any other location you must specify the full path explicitly.",
+  "evidence_pointer": "https://github.com/EleutherAI/lm-evaluation-harness/blob/main/docs/task_guide.md",
+  "evidence_summary": "Per the task_guide docs: \"This assumes that the base template is in the same directory. Otherwise, You will need to define the full path.\" The doc does not specify what happens with non-same-dir relative paths (whether they resolve against cwd, fail silently, or raise) — verify behavior in your version before relying on it. Safe move: use the full absolute or fully-qualified path whenever the base lives outside the task's own directory.",
+  "id": "lm-eval-yaml-include-resolves-same-dir-only",
+  "source_repo": "EleutherAI/lm-evaluation-harness",
+  "tags": [
+    "lm-eval-harness",
+    "yaml-config",
+    "task-config"
+  ],
+  "trigger_context": "Authoring or reorganizing task YAMLs in lm-evaluation-harness where the `include:` directive references a base template that is NOT in the same directory as the including file."
+}

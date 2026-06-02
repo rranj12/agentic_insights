@@ -1,0 +1,9 @@
+{
+  "id": "pos-153-paired-fold-ttest",
+  "prompt": "I want to run a paired t-test on the per-fold score differences between two classifiers to claim one is significantly better. How do I set up the CV so the per-fold pairing is valid?",
+  "applicable_card_ids": [
+    "sklearn-cv-splitter-instance-breaks-fold-comparison"
+  ],
+  "is_distractor": false,
+  "notes": "Paired per-fold test requires identical folds across models \u2014 integer random_state."
+}

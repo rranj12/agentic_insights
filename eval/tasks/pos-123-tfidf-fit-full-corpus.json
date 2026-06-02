@@ -1,0 +1,9 @@
+{
+  "id": "pos-123-tfidf-fit-full-corpus",
+  "prompt": "Text classification: I fit a TfidfVectorizer on my entire corpus to build the vocabulary and IDF weights, then split into train and test. Is fitting the vectorizer on everything okay?",
+  "applicable_card_ids": [
+    "fit-preprocessing-on-train-split-only"
+  ],
+  "is_distractor": false,
+  "notes": "TF-IDF IDF weights fit on full corpus = leakage. Distinct (NLP) context."
+}

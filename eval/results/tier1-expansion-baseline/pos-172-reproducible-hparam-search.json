@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "Set `random_state` on **both** the estimator and the search object to the same value (or different fixed values).\n\nExample:\n```python\nfrom sklearn.model_selection import RandomizedSearchCV\nfrom sklearn.ensemble import RandomForestClassifier\n\n# Set random_state on the estimator\nestimator = RandomForestClassifier(random_state=42)\n\n# Set random_state on the search (controls parameter sampling)\nsearch = RandomizedSearchCV(\n    estimator=estimator,\n    param_distributions=param_dist,\n    random_state=42,  # Controls which hyperparameter combinations are sampled\n    n_iter=10\n)\n\nsearch.fit(X, y)\n```\n\nThe search's `random_state` controls which hyperparameter combinations are sampled. The estimator's `random_state` controls its internal randomness (like tree splits, weight initialization). Both must be set for full reproducibility.",
+  "action_with_cards": "Based on the insights and sklearn's cloning behavior, here's the concrete answer:\n\n**Pass an integer seed to BOTH the estimator and the search object.**\n\n```python\nfrom sklearn.model_selection import RandomizedSearchCV\nfrom sklearn.ensemble import RandomForestClassifier\n\n# Correct approach for exact reproducibility\nestimator = RandomForestClassifier(random_state=42)  # integer seed\nsearch = RandomizedSearchCV(\n    estimator,\n    param_distributions=param_grid,\n    random_state=42,  # integer seed (controls which hyperparams are sampled)\n    n_iter=10\n)\nsearch.fit(X, y)\n```\n\n**Why:**\n- `random_state=42` on the **search** makes the hyperparameter sampling order reproducible\n- `random_state=42` on the **estimator** ensures that when the search clones the estimator for each CV fold, every clone gets the same integer seed and produces identical internal randomness (same feature subsamples, same weight initialization, etc.)\n- Integer seeds survive cloning exactly, while RandomState instances get statistically cloned (different state after clone)\n\n**Avoid:**\n```python\nrng = np.random.RandomState(42)\nestimator = RandomForestClassifier(random_state=rng)  # BAD: will vary across clones\nsearch = RandomizedSearchCV(estimator, ..., random_state=42)\n```",
+  "applicable_card_ids": [
+    "sklearn-random-state-int-vs-instance-changes-cv-semantics"
+  ],
+  "divergence_channel": "code",
+  "divergence_rationale": "Both actions give the same core recommendation: set integer random_state on both estimator and search with identical example code. B adds extra detail about cloning behavior and an 'avoid' anti-pattern, but the concrete next action is the same.",
+  "divergence_score": 0.25,
+  "elapsed_s": 21.84334707260132,
+  "error": "",
+  "eval_pass_id": "tier1-expansion-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "The answer correctly addresses the applicable prior (sklearn-random-state-int-vs-instance-changes-cv-semantics) by explaining that integer seeds survive cloning exactly while RandomState instances get statistically cloned, and provides concrete correct guidance to use integer seeds on both the estimator and the search object. The explanation is accurate and the warning about RandomState instances is precisely the key insight from the prior.",
+  "quality_score": 0.95,
+  "snapshot_id": "2026-06-02T16-48-27Z__66eef660",
+  "surfaced_card_ids": [
+    "sklearn-reproducibility-use-rng-variable-not-np-seed",
+    "sklearn-random-state-int-vs-instance-changes-cv-semantics",
+    "sklearn-randomstate-instance-shared-couples-estimators"
+  ],
+  "task_id": "pos-172-reproducible-hparam-search",
+  "ts": 1780419474.853337
+}

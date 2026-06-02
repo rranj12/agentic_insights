@@ -1,0 +1,9 @@
+{
+  "id": "pos-131-zig-wire-protocol",
+  "prompt": "Writing a Zig serializer for a binary network protocol. I was about to use usize for the message-length prefix. Is that fine for fields that go over the wire?",
+  "applicable_card_ids": [
+    "tigerbeetle-explicit-sized-types-no-usize"
+  ],
+  "is_distractor": false,
+  "notes": "Wire-protocol field \u2014 usize width varies by arch, breaks interop."
+}

@@ -1,0 +1,9 @@
+{
+  "id": "pos-113-lmeval-group-include-siblings",
+  "prompt": "I'm authoring a group YAML in lm-evaluation-harness that should pull in three subtask configs living in sibling directories. How do I reference them from the group file's include directive?",
+  "applicable_card_ids": [
+    "lm-eval-yaml-include-resolves-same-dir-only"
+  ],
+  "is_distractor": false,
+  "notes": "Group-of-subtasks include across sibling dirs \u2014 same-dir resolution rule applies."
+}

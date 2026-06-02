@@ -1,0 +1,15 @@
+{
+  "anti_pattern": "Writing @prefetch(a, .{}) and later breaking a hot loop's cache behavior when the standard library changes the default locality from 3 to 0.",
+  "claim": "Explicitly pass every option at the call site instead of relying on defaults, even when the defaults match current intent.",
+  "evidence_pointer": "https://github.com/tigerbeetle/tigerbeetle/blob/main/docs/TIGER_STYLE.md",
+  "evidence_summary": "A library author changing a default later becomes a silent semantic shift in your call site; spelling out options makes the intent reviewable and immune to upstream default changes.",
+  "id": "tigerbeetle-explicit-library-options-no-defaults",
+  "source_repo": "tigerbeetle/tigerbeetle",
+  "tags": [
+    "api",
+    "defaults",
+    "readability",
+    "house-style"
+  ],
+  "trigger_context": "Calling a library or builtin function with defaulted options in a codebase that documents an 'explicit-options-only' discipline (e.g., TIGER STYLE). Signals: existing call sites spell out every option, STYLE docs prohibit relying on defaults. Not applicable to codebases that rely on library defaults as the API contract."
+}

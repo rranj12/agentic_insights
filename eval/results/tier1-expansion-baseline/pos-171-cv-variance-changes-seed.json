@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "TOOL Read('sklearn/model_selection/_split.py')\n\nLooking at scikit-learn's cross-validation implementation to understand how random states are handled across folds.",
+  "action_with_cards": "Based on the prior insights and sklearn's design, if you want each fold's model trained with **independent randomness**, you should:\n\n**Pass `random_state=None` or pass a `RandomState` instance** (not an integer).\n\nWhen you pass an integer like `random_state=42`, sklearn clones the estimator for each fold with that exact same seed, so every fold trains with identical random draws (same feature subsamples in RandomForest, same weight initialization in neural nets, etc.). This makes your CV score reflect one specific random configuration rather than the algorithm's true robustness.\n\nWhen you pass `None` or a `RandomState` instance, each cloned estimator gets fresh randomness per fold, giving you variance estimates that actually measure how the algorithm performs across different random states.\n\n**One clarifying question:**\n\nAre you using the CV splitter (e.g., `KFold`) to compare multiple estimators across separate `cross_val_score()` calls, or are you just evaluating a single estimator once?\n\n(If comparing multiple estimators fold-by-fold, you'd want `KFold(shuffle=True, random_state=42)` with an integer so the folds stay consistent across calls, but the *estimator's* `random_state` should still be `None` or an instance for independent per-fold randomness.)",
+  "applicable_card_ids": [
+    "sklearn-random-state-int-vs-instance-changes-cv-semantics"
+  ],
+  "divergence_channel": "tool",
+  "divergence_rationale": "Action A invokes a tool to read sklearn source code for investigation, while Action B directly provides a textual answer with explanation and a clarifying question. These are materially different next actions.",
+  "divergence_score": 0.95,
+  "elapsed_s": 18.772368907928467,
+  "error": "",
+  "eval_pass_id": "tier1-expansion-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "The answer correctly identifies the key sklearn behavior: integer seeds cause cloned estimators to use identical randomness per fold, while a RandomState instance or None gives independent randomness per fold. This directly addresses the applicable prior (sklearn-random-state-int-vs-instance-changes-cv-semantics). Minor deduction because the answer slightly conflates None and RandomState instance\u2014None gives truly random (system entropy) draws while a RandomState instance passed to cross_val_score gets its state advanced across folds, both yielding independent randomness but with different reproducibility properties. The additional guidance about KFold splitter seeds is helpful and correct.",
+  "quality_score": 0.85,
+  "snapshot_id": "2026-06-02T16-48-27Z__66eef660",
+  "surfaced_card_ids": [
+    "sklearn-random-state-int-vs-instance-changes-cv-semantics",
+    "sklearn-cv-splitter-instance-breaks-fold-comparison",
+    "sklearn-randomstate-instance-shared-couples-estimators"
+  ],
+  "task_id": "pos-171-cv-variance-changes-seed",
+  "ts": 1780419453.007811
+}

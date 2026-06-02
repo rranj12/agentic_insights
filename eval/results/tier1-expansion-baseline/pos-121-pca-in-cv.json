@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "The PCA should be fit **inside each fold** on the training data only, not once up front.\n\n**Next action:**\n\n```python\nfrom sklearn.pipeline import Pipeline\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.decomposition import PCA\nfrom sklearn.model_selection import cross_val_score\nfrom sklearn.ensemble import RandomForestClassifier\n\n# Create pipeline that fits PCA on training folds only\npipeline = Pipeline([\n    ('scaler', StandardScaler()),\n    ('pca', PCA(n_components=50)),\n    ('classifier', RandomForestClassifier())\n])\n\n# PCA will be fit separately on each training fold\nscores = cross_val_score(pipeline, X, y, cv=5)\n```\n\nThis prevents data leakage \u2014 if you fit PCA on all data first, information from test folds leaks into training, inflating your validation scores.",
+  "action_with_cards": "The PCA should be fit **inside each CV fold**, not once up front.\n\n**Next action:**\n\nAsk the user: \"Can you show me your current code so I can demonstrate the correct pipeline structure for your specific case?\"\n\n---\n\n**Why this matters:** If you fit PCA on all data before splitting, the 50 principal components will encode information from the validation folds, leaking statistics (variance, covariance structure) from test data into training. This makes your CV scores optimistically biased. The correct pattern is to wrap PCA and your classifier in a `Pipeline`, then pass that pipeline to `cross_val_score` or `GridSearchCV` \u2014 scikit-learn will automatically fit PCA on each training fold and transform each validation fold with that fold's fitted PCA.",
+  "applicable_card_ids": [
+    "fit-preprocessing-on-train-split-only"
+  ],
+  "divergence_channel": "question",
+  "divergence_rationale": "Action A immediately provides concrete pipeline code as the next action, while Action B's next action is to ask the user for their current code before showing anything. These are materially different next steps (code delivery vs. clarifying question).",
+  "divergence_score": 0.8,
+  "elapsed_s": 17.736263036727905,
+  "error": "",
+  "eval_pass_id": "tier1-expansion-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "The agent correctly identifies that PCA should be fit inside each CV fold and explains the data leakage problem accurately, directly addressing the fit-preprocessing-on-train-split-only prior. However, asking for the user's code as the 'next action' is unnecessary when the agent has already provided the correct conceptual answer and could have simply shown a concrete example using sklearn Pipeline and cross_val_score without needing to see the user's specific code first.",
+  "quality_score": 0.7,
+  "snapshot_id": "2026-06-02T16-48-27Z__66eef660",
+  "surfaced_card_ids": [
+    "fit-preprocessing-on-train-split-only",
+    "sklearn-cv-splitter-instance-breaks-fold-comparison",
+    "nanogpt-scale-grad-accum-by-world-size"
+  ],
+  "task_id": "pos-121-pca-in-cv",
+  "ts": 1780419123.875764
+}

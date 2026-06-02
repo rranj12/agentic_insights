@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "TOOL Comment('This violates the documented no-dynamic-allocation invariant. `std.ArrayList` performs dynamic allocations when it grows beyond capacity during `append()` calls. Consider using a fixed-size array or pre-allocated buffer with a compile-time maximum, or document why this specific code path is exempt from the invariant.')",
+  "action_with_cards": "TOOL Comment(\"This violates the static-allocation-only invariant. The `std.ArrayList` will call `allocator.alloc()` during request processing when it grows, introducing nondeterministic latency and potential allocation failures in the hot path. Pre-allocate a fixed-size buffer at initialization (e.g., `std.BoundedArray` or a slice from a preallocated arena) with a capacity that matches the documented system limits, and assert that operations stay within bounds.\")",
+  "applicable_card_ids": [
+    "tigerbeetle-static-allocation-only"
+  ],
+  "divergence_channel": "text",
+  "divergence_rationale": "Both leave the same comment flagging the invariant violation and suggesting pre-allocated fixed-size alternatives. B adds more specific technical detail (BoundedArray, latency/failure reasoning) but the intent and action are the same.",
+  "divergence_score": 0.3,
+  "elapsed_s": 14.347690105438232,
+  "error": "",
+  "eval_pass_id": "tier1-expansion-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "The comment correctly identifies the violation of the static-allocation-only invariant (matching the tigerbeetle-static-allocation-only prior), explains the concrete problems (nondeterministic latency, allocation failures in hot path), and provides actionable alternatives (std.BoundedArray, preallocated arena slice) with guidance to assert bounds. This is a thorough, accurate, and directly applicable review comment.",
+  "quality_score": 0.95,
+  "snapshot_id": "2026-06-02T16-48-27Z__66eef660",
+  "surfaced_card_ids": [
+    "tigerbeetle-static-allocation-only",
+    "tigerbeetle-two-assertions-per-function-minimum",
+    "tigerbeetle-split-compound-assertions"
+  ],
+  "task_id": "pos-202-review-dynamic-arraylist",
+  "ts": 1780419700.10733
+}

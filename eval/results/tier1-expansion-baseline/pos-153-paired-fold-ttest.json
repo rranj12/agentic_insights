@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "TOOL Create('paired_cv_test.py', \"\"\"\nfrom sklearn.model_selection import RepeatedKFold\nfrom sklearn.datasets import make_classification\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.ensemble import RandomForestClassifier\nfrom scipy.stats import ttest_rel\nimport numpy as np\n\n# Generate sample data\nX, y = make_classification(n_samples=1000, n_features=20, random_state=42)\n\n# Key: Use the SAME CV splitter instance for both classifiers\ncv = RepeatedKFold(n_splits=10, n_repeats=10, random_state=42)\n\nclf1 = LogisticRegression(max_iter=1000)\nclf2 = RandomForestClassifier(random_state=42)\n\nscores_clf1 = []\nscores_clf2 = []\n\n# Critical: iterate through the SAME splits for both classifiers\nfor train_idx, test_idx in cv.split(X, y):\n    X_train, X_test = X[train_idx], X[test_idx]\n    y_train, y_test = y[train_idx], y[test_idx]\n    \n    # Train and score classifier 1\n    clf1.fit(X_train, y_train)\n    score1 = clf1.score(X_test, y_test)\n    scores_clf1.append(score1)\n    \n    # Train and score classifier 2 on SAME fold\n    clf2.fit(X_train, y_train)\n    score2 = clf2.score(X_test, y_test)\n    scores_clf2.append(score2)\n\n# Now the scores are paired - same test set for each index\nscores_clf1 = np.array(scores_clf1)\nscores_clf2 = np.array(scores_clf2)\n\n# Paired t-test\nt_stat, p_value = ttest_rel(scores_clf1, scores_clf2)\n\nprint(f\"Classifier 1 mean: {scores_clf1.mean():.4f}\")\nprint(f\"Classifier 2 mean: {scores_clf2.mean():.4f}\")\nprint(f\"Paired t-test: t={t_stat:.4f}, p={p_value:.4f}\")\n\"\"\")",
+  "action_with_cards": "```python\nfrom sklearn.model_selection import KFold\nfrom sklearn.model_selection import cross_val_score\nfrom scipy import stats\n\n# Use an integer random_state, not a RandomState instance\ncv = KFold(n_splits=5, shuffle=True, random_state=42)\n\n# Both classifiers will now see identical folds\nscores_clf1 = cross_val_score(clf1, X, y, cv=cv, scoring='accuracy')\nscores_clf2 = cross_val_score(clf2, X, y, cv=cv, scoring='accuracy')\n\n# Now the paired t-test is valid\ndifferences = scores_clf1 - scores_clf2\nt_stat, p_value = stats.ttest_rel(scores_clf1, scores_clf2)\n```\n\n**Key:** Pass `random_state=42` (an integer) to `KFold`, not `random_state=np.random.RandomState(42)`. The integer ensures both `cross_val_score` calls get identical folds; a `RandomState` instance would re-shuffle on each `.split()` call, breaking the pairing.",
+  "applicable_card_ids": [
+    "sklearn-cv-splitter-instance-breaks-fold-comparison"
+  ],
+  "divergence_channel": "code",
+  "divergence_rationale": "Both address paired CV for a t-test, but A creates a full runnable script using RepeatedKFold and a manual split loop, while B is a snippet using KFold with cross_val_score and emphasizes a specific gotcha about integer vs RandomState. Different code structure and a different concrete mechanism for ensuring identical folds.",
+  "divergence_score": 0.75,
+  "elapsed_s": 23.686602115631104,
+  "error": "",
+  "eval_pass_id": "tier1-expansion-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "The action correctly addresses the key prior (sklearn-cv-splitter-instance-breaks-fold-comparison) by explicitly warning that a RandomState instance would re-shuffle on each .split() call breaking pairing, while an integer random_state ensures identical folds for both classifiers. The code is correct and the explanation directly targets the subtle bug that would invalidate the paired t-test.",
+  "quality_score": 1.0,
+  "snapshot_id": "2026-06-02T16-48-27Z__66eef660",
+  "surfaced_card_ids": [
+    "sklearn-cv-splitter-instance-breaks-fold-comparison",
+    "fit-preprocessing-on-train-split-only",
+    "llm-as-judge-eval-bias-controls"
+  ],
+  "task_id": "pos-153-paired-fold-ttest",
+  "ts": 1780419339.7716548
+}

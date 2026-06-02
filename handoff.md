@@ -86,39 +86,65 @@ proposal report for human review.
 PROMOTE/DEMOTE/REWRITE are mutually exclusive (divergence-partitioned). RETARGET is
 orthogonal and may accompany any. Below the floor → `insufficient_data`, never acted on.
 
-**The load-bearing data finding (don't let this evaporate):** the n-floor is designed
-for **n≥10**, but the corpus does not support it yet. Per-card `n_applicable` (eval
-events on labelled-positive tasks) distribution across all 59 stats files:
+### CORRECTION (2026-06-02): the n-floor must count DISTINCT tasks, not raw events
 
-| n_applicable | 0 | 1 | 2 | 3 | 4 | 9 |
-|---|---|---|---|---|---|---|
-| # cards | 19 | 2 | 17 | 19 | 1 | 1 |
+The 2026-06-01 finding below counted `n_applicable` as raw eval events. That was
+**methodologically wrong** (user caught it): surfacing the same card on the same
+task across N passes is re-measurement, not N independent observations. Per-card
+median was 3 raw events but **1 distinct task** — 38/40 cards had their count
+inflated purely by re-runs.
 
-Only **one** card (`always-set-http-request-timeout`, n=9) is even close to 10. So:
-- `--n-floor 10` → all 59 `insufficient_data` (the honest current state).
-- `--n-floor 5`  → only 1 card clears (lands in `keep`).
-- `--n-floor 3`  → rules fire cleanly: **promote=8, demote=1, rewrite=1, retarget=5,
-  keep=6, insufficient_data=38**, and the proposals are sensible (demote
-  `lm-eval-yaml-include-resolves-same-dir-only` at div=0.05/calib_gap=0.85 = the tier-2
-  over-keep mode caught automatically; retarget `sklearn-random-state-int-vs-instance`
-  where div_distractor=0.78 > div_applicable=0.23 — it moves the agent more on wrong
-  contexts than right ones).
+**Fixed** (commit `3b6a4aa`): `curator.py` now aggregates **two-level** — average
+within a `(card, task)` pair across passes (denoise), then across distinct tasks
+(equal weight) — and the floor counts **distinct applicable tasks**. New
+`CardMetrics` fields: `n_applicable_tasks` (floor unit) + `n_applicable_events`
+(transparency). Under corrected semantics, at `--n-floor 3` only **1** card cleared
+(vs the bogus raw-event "promote=8/retarget=5"). The task set, not the pass count,
+is the binding constraint. The lever is **task-set breadth**, not more passes.
 
-Each applicable event ≈ one surfacing of a card on its labelled task in one eval pass.
-To reach the designed n≥10 floor, **run more eval passes**; until then n_floor=3 is the
-demo floor and that relaxation must be labelled honestly in the writeup. Sample report:
-`loop/proposals/2026-06-01T21-52-28Z.{json,md}`.
+### Task-set expansion + sound-evidence proposals (2026-06-02)
+
+Authored **40 distinct-context positive tasks** (`eval/tasks/pos-110…203`, generator
+`scripts/_author_tier1_tasks.py`) for a 10-card representative subset spanning the
+rule branches, raising each to **5 distinct applicable tasks**. All retrieve their
+target card in top-3; labels spot-read with user (single-label by primary focus —
+keeps the sklearn near-miss discrimination signal). One baseline pass over the 40 new
++ 10 distractors (`pass-id tier1-expansion-baseline`, snapshot
+`2026-06-02T16-48-27Z__66eef660`, mean div_positive 0.656). Report:
+`loop/proposals/2026-06-02T17-02-47Z.{json,md}`.
+
+**At `--n-floor 5` (now achievable): `promote=5, rewrite=1, retarget=6, keep=1,
+demote=0, insufficient_data=65`.** The headline: **breadth overturned BOTH demote
+hypotheses.**
+
+| Card | thin (1 task) | sound (5 tasks) | flip |
+|---|---|---|---|
+| `lm-eval-yaml-include` | div 0.05 → demote | div 0.73 q0.63 → **PROMOTE** | thin evidence would have **wrongly archived a load-bearing card** |
+| `fit-preprocessing` | div 0.22 → demote | div 0.45, distr 0.75 → **RETARGET** | trigger too broad, not frontier-nailed |
+
+So the distinct-task floor isn't pedantry — at last session's raw-event `n_floor=3`
+the loop *demoted* `lm-eval-yaml-include`; on sound evidence it *promotes* it.
+
+Two honest sub-findings:
+- **Judge mis-reads `lm-eval-yaml-include`**: calib_gap 0.85 (predicted low, observed
+  0.73) → in `--use-judge` mode it would filter this card, wrongly. Real calibration gap.
+- **MERGE didn't fire on the sklearn trio**: single-labelling by focus put the three
+  near-duplicate sklearn cards on *disjoint* applicable tasks, so they share none. The
+  redundancy surfaced as their RETARGET signals instead. The merge heuristic keys on
+  co-*applicability*, not co-*retrieval* — a limitation to revisit.
 
 **Run it:**
 ```bash
-uv run python scripts/run_self_improvement.py --n-floor 10   # honest default (all insufficient)
-uv run python scripts/run_self_improvement.py --n-floor 3    # demo floor; rules fire
+uv run python scripts/run_self_improvement.py --n-floor 10   # honest default (most insufficient)
+uv run python scripts/run_self_improvement.py --n-floor 5    # subset cleared; rules fire on sound evidence
 ```
 
-**Still downstream of Objective #1:** applying any rewrite/merge proposal still goes
-through verify-then-stage (the loop only proposes). Remaining roadmap pieces unchanged:
-full ablation table (signature + context-window), 100+ card corpus, calibration plot,
-writeup, and more eval passes to populate the n-floor.
+**Still downstream of Objective #1:** applying any proposal still goes through
+verify-then-stage (the loop only proposes). The 40 new tasks' events are baseline-only
+(no `judge_predicted_divergence`) — a `--use-judge` pass over them would populate
+`calib_gap` on the new contexts. Remaining roadmap: extend breadth beyond the 10-card
+subset, full ablation table (signature + context-window), 100+ card corpus, calibration
+plot, writeup.
 
 ---
 

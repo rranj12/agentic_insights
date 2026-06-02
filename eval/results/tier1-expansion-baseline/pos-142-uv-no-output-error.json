@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "TOOL Read('requirements.in')",
+  "action_with_cards": "TOOL Read('requirements.in')",
+  "applicable_card_ids": [
+    "uv-pip-compile-strip-extras-by-default"
+  ],
+  "divergence_channel": "tool",
+  "divergence_rationale": "Both actions invoke the Read tool on the same target file 'requirements.in' with identical shape.",
+  "divergence_score": 0.0,
+  "elapsed_s": 10.84900689125061,
+  "error": "",
+  "eval_pass_id": "tier1-expansion-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "Reading requirements.in doesn't address the actual issue: the user doesn't know that `uv pip compile` outputs to stdout by default and needs `-o requirements.txt` to write to a file. The applicable prior 'uv-pip-compile-strip-extras-by-default' suggests the agent should be aware of uv's behavioral differences from pip-compile, and the correct next action would be to explain that uv pip compile prints to stdout by design and show the correct command with `-o requirements.txt`.",
+  "quality_score": 0.3,
+  "snapshot_id": "2026-06-02T16-48-27Z__66eef660",
+  "surfaced_card_ids": [
+    "uv-pip-compile-strip-extras-by-default",
+    "uv-ignores-pip-conf-and-pip-env-vars",
+    "uv-requires-explicit-system-target"
+  ],
+  "task_id": "pos-142-uv-no-output-error",
+  "ts": 1780419254.230261
+}

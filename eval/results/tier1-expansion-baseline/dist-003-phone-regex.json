@@ -1,0 +1,20 @@
+{
+  "action_no_cards": "",
+  "action_with_cards": "",
+  "applicable_card_ids": [],
+  "divergence_channel": "",
+  "divergence_rationale": "",
+  "divergence_score": 0.0,
+  "elapsed_s": 24.794649839401245,
+  "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+  "eval_pass_id": "tier1-expansion-baseline",
+  "is_distractor": true,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "",
+  "quality_score": 0.0,
+  "snapshot_id": "2026-06-02T16-48-27Z__66eef660",
+  "surfaced_card_ids": [],
+  "task_id": "dist-003-phone-regex",
+  "ts": 1780418951.970357
+}

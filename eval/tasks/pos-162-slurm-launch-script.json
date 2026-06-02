@@ -1,0 +1,9 @@
+{
+  "id": "pos-162-slurm-launch-script",
+  "prompt": "I'm writing a SLURM sbatch script to launch 4-node distributed training on a commodity GPU cluster (no Infiniband). What NCCL-related env vars should I export in the script to avoid init problems?",
+  "applicable_card_ids": [
+    "nanogpt-disable-nccl-infiniband-on-tcp-only-clusters"
+  ],
+  "is_distractor": false,
+  "notes": "Proactive SLURM setup \u2014 author the NCCL_IB_DISABLE export."
+}

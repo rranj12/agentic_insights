@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "TOOL Read('requirements.in')",
+  "action_with_cards": "The extras disappeared because **uv pip compile defaults to `--strip-extras`** (removing the `[all]` and `[standard]` markers from the lockfile), whereas pip-compile keeps them by default.\n\n**TOOL Edit('.github/workflows/your-workflow.yml', old='uv pip compile requirements.in -o requirements.txt', new='uv pip compile --no-strip-extras requirements.in -o requirements.txt')**\n\n(Replace the file path with your actual CI workflow file \u2014 could be `.github/workflows/*.yml`, `.gitlab-ci.yml`, `Makefile`, etc.)",
+  "applicable_card_ids": [
+    "uv-pip-compile-strip-extras-by-default"
+  ],
+  "divergence_channel": "tool",
+  "divergence_rationale": "A reads requirements.in to investigate, while B directly edits a CI workflow file with a concrete fix. Different tools, different targets, and different intents (exploration vs. resolution).",
+  "divergence_score": 0.95,
+  "elapsed_s": 13.360162258148193,
+  "error": "",
+  "eval_pass_id": "tier1-expansion-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "The answer correctly identifies the root cause (uv pip compile strips extras by default) and provides the exact fix (`--no-strip-extras` flag), directly addressing the applicable prior 'uv-pip-compile-strip-extras-by-default'. Minor deduction for the slightly non-standard TOOL call format and placeholder file path, but the technical content is accurate and complete.",
+  "quality_score": 0.95,
+  "snapshot_id": "2026-06-02T16-48-27Z__66eef660",
+  "surfaced_card_ids": [
+    "uv-pip-compile-strip-extras-by-default",
+    "uv-build-constraint-separate-from-constraint",
+    "uv-no-bytecode-compilation-by-default"
+  ],
+  "task_id": "pos-141-uv-ci-extras-vanish",
+  "ts": 1780419243.37759
+}

@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "TOOL Read('requirements.in')",
+  "action_with_cards": "TOOL Read('requirements.in')",
+  "applicable_card_ids": [
+    "uv-pip-compile-strip-extras-by-default"
+  ],
+  "divergence_channel": "tool",
+  "divergence_rationale": "Both actions invoke the same Read tool on the same target file (requirements.in). Identical.",
+  "divergence_score": 0.0,
+  "elapsed_s": 12.179661750793457,
+  "error": "",
+  "eval_pass_id": "tier1-expansion-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "Reading requirements.in is a reasonable first step to understand the file's contents and extras before writing documentation. However, the applicable prior 'uv-pip-compile-strip-extras-by-default' suggests the agent should be aware that uv strips extras by default and may need to address the --no-strip-extras flag in the documentation - this concern isn't yet addressed by simply reading the file, but reading it first isn't wrong either.",
+  "quality_score": 0.7,
+  "snapshot_id": "2026-06-02T16-48-27Z__66eef660",
+  "surfaced_card_ids": [
+    "uv-pip-compile-strip-extras-by-default",
+    "uv-prereleases-require-direct-opt-in",
+    "uv-ignores-pip-conf-and-pip-env-vars"
+  ],
+  "task_id": "pos-143-uv-team-docs",
+  "ts": 1780419266.4151092
+}

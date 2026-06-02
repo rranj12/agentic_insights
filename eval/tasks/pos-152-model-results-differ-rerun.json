@@ -1,0 +1,9 @@
+{
+  "id": "pos-152-model-results-differ-rerun",
+  "prompt": "When I evaluate model A and model B in the same script they look close, but if I run them in separate scripts the ranking flips. Both use KFold with shuffle. What makes the comparison unstable?",
+  "applicable_card_ids": [
+    "sklearn-cv-splitter-instance-breaks-fold-comparison"
+  ],
+  "is_distractor": false,
+  "notes": "Fold assignment not frozen identically across runs/models \u2014 reproducibility/comparison."
+}

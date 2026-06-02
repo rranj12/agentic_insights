@@ -1,0 +1,9 @@
+{
+  "id": "pos-183-go-ratelimited-api-fanout",
+  "prompt": "I need to call a third-party API for each of ~30k items in Go, but the API allows at most 20 concurrent connections. What's the idiomatic way to fan this out with a concurrency limit?",
+  "applicable_card_ids": [
+    "conc-bounded-pool-instead-of-unbounded-go"
+  ],
+  "is_distractor": false,
+  "notes": "Bounded concurrency to respect an external limit."
+}

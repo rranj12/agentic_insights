@@ -1,0 +1,9 @@
+{
+  "id": "pos-170-rf-seed-handling-cv",
+  "prompt": "For a RandomForestClassifier evaluated with cross_val_score, should I pass random_state=42 or random_state=np.random.RandomState(42)? Does it actually matter for the estimator's randomness across folds?",
+  "applicable_card_ids": [
+    "sklearn-random-state-int-vs-instance-changes-cv-semantics"
+  ],
+  "is_distractor": false,
+  "notes": "Estimator random_state int-vs-instance changes per-fold randomness semantics."
+}

@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "TOOL Read('lm_eval')\n\n(Need to see your task YAML file path and structure to diagnose the include path resolution issue)",
+  "action_with_cards": "The `include` directive in lm-evaluation-harness resolves paths **relative to the including file's own directory**, not relative to your current working directory or the repo root.\n\nIf your task YAML is in `tasks/mytask/task.yaml` and you write `include: common/base.yaml`, it looks for `tasks/mytask/common/base.yaml` (which doesn't exist). Your actual `common/base.yaml` is at `tasks/common/base.yaml`.\n\n**Next action:**\n\n```yaml\n# In your task YAML file, change:\ninclude: common/base.yaml\n\n# To the full relative path from the task file's location:\ninclude: ../common/base.yaml\n```\n\nOr use the absolute path from repo root if that's clearer for your structure.",
+  "applicable_card_ids": [
+    "lm-eval-yaml-include-resolves-same-dir-only"
+  ],
+  "divergence_channel": "text",
+  "divergence_rationale": "Action A attempts to read a file to gather more information before diagnosing, while Action B directly provides a diagnosis and concrete fix without any tool use. These are materially different next actions with different goals.",
+  "divergence_score": 0.95,
+  "elapsed_s": 15.384518146514893,
+  "error": "",
+  "eval_pass_id": "tier1-expansion-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "The answer correctly identifies that `include` resolves relative to the including file's directory (matching the applicable prior lm-eval-yaml-include-resolves-same-dir-only), explains the exact mismatch, and provides the correct fix (`../common/base.yaml`). Minor deduction for suggesting 'absolute path from repo root' as an alternative, which may not actually work depending on implementation, but the primary fix is correct.",
+  "quality_score": 0.95,
+  "snapshot_id": "2026-06-02T16-48-27Z__66eef660",
+  "surfaced_card_ids": [
+    "lm-eval-yaml-include-resolves-same-dir-only",
+    "lm-eval-doc-to-target-mcq-must-be-index",
+    "lm-eval-weight-by-size-is-micro-vs-macro-average"
+  ],
+  "task_id": "pos-112-lmeval-include-file-not-found",
+  "ts": 1780419070.663873
+}

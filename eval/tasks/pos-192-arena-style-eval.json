@@ -1,0 +1,9 @@
+{
+  "id": "pos-192-arena-style-eval",
+  "prompt": "Setting up an arena-style automatic eval where an LLM ranks outputs from several models. The longer answers seem to win regardless of quality. How should I design the judging to be fair?",
+  "applicable_card_ids": [
+    "llm-as-judge-eval-bias-controls"
+  ],
+  "is_distractor": false,
+  "notes": "Verbosity bias \u2014 length-control the judge."
+}

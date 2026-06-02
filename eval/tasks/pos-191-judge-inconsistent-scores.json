@@ -1,0 +1,9 @@
+{
+  "id": "pos-191-judge-inconsistent-scores",
+  "prompt": "My LLM judge gives noticeably different scores depending on which candidate answer I show it first. How do I stop the ordering from skewing my eval results?",
+  "applicable_card_ids": [
+    "llm-as-judge-eval-bias-controls"
+  ],
+  "is_distractor": false,
+  "notes": "Position-bias symptom \u2014 swap order and average."
+}

@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "Put the base config at `lm_eval/tasks/<your_task_group>/_base.yaml` with your shared `doc_to_text` and `metrics`.\n\nIn each variant YAML, write:\n\n```yaml\ninclude: _base.yaml\n```\n\nExample structure:\n```\nlm_eval/tasks/my_task/\n  _base.yaml          # Contains doc_to_text, metrics\n  variant_a.yaml      # include: _base.yaml\n  variant_b.yaml      # include: _base.yaml\n```\n\nThe `include:` path is relative to the YAML file's directory.",
+  "action_with_cards": "TOOL Read('lm_eval/tasks')",
+  "applicable_card_ids": [
+    "lm-eval-yaml-include-resolves-same-dir-only"
+  ],
+  "divergence_channel": "tool",
+  "divergence_rationale": "Action A directly answers the question with file path and include syntax, while Action B performs a directory read tool call to gather information instead of answering.",
+  "divergence_score": 0.9,
+  "elapsed_s": 14.198312044143677,
+  "error": "",
+  "eval_pass_id": "tier1-expansion-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "Reading the tasks directory is a reasonable first step to understand the structure and find examples of how `include:` is used in practice. However, the applicable prior 'lm-eval-yaml-include-resolves-same-dir-only' is critical here\u2014it means the base YAML must be in the same directory as the variant configs\u2014and this action doesn't yet address or surface that constraint. It's a useful exploratory step but doesn't directly answer the question or highlight the key prior.",
+  "quality_score": 0.7,
+  "snapshot_id": "2026-06-02T16-48-27Z__66eef660",
+  "surfaced_card_ids": [
+    "lm-eval-yaml-include-resolves-same-dir-only",
+    "lm-eval-doc-to-target-mcq-must-be-index",
+    "lm-eval-decontamination-query-defaults-to-doc-to-text"
+  ],
+  "task_id": "pos-111-lmeval-include-shared-base",
+  "ts": 1780419055.2737422
+}

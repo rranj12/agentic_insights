@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "TOOL Read('examples/judge_harness.py')",
+  "action_with_cards": "TOOL Edit('judge_harness.py', old='# existing judge call that shows response_a first, response_b second', new='''\n# Run each comparison in both orders and average\ndef judge_pair(prompt, response_a, response_b, judge_model=\"gpt-4\"):\n    \"\"\"Compare two responses with position bias control.\"\"\"\n    \n    # Order 1: A first, B second\n    result_ab = call_judge(prompt, response_a, response_b, judge_model)\n    \n    # Order 2: B first, A second (swap positions)\n    result_ba = call_judge(prompt, response_b, response_a, judge_model)\n    \n    # If both orders agree on winner, return that; otherwise tie\n    if result_ab == \"A\" and result_ba == \"B\":\n        return \"A\"\n    elif result_ab == \"B\" and result_ba == \"A\":\n        return \"B\"\n    else:\n        return \"TIE\"  # Disagreement indicates position bias affected this pair\n''')\n\n**Next concrete action:** Before running the full eval, hand-label 50-100 prompt pairs yourself (which response is actually better), run the judge on that slice with order-swapping, and measure agreement rate \u2014 if it's below 80-85%, either improve the judge prompt or report the calibrated agreement alongside your win-rates.",
+  "applicable_card_ids": [
+    "llm-as-judge-eval-bias-controls"
+  ],
+  "divergence_channel": "tool",
+  "divergence_rationale": "Action A reads an existing file to investigate before acting, while Action B directly edits a different file with a concrete implementation of position-bias swapping. Different tools, different targets, and materially different intent (explore vs. implement).",
+  "divergence_score": 0.9,
+  "elapsed_s": 19.560418128967285,
+  "error": "",
+  "eval_pass_id": "tier1-expansion-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "The action correctly implements position bias control by running comparisons in both orders and averaging results, which is a key prior for LLM-as-judge evals. The follow-up recommendation to hand-label a calibration set and measure agreement rate is also sound practice. Minor gap: it doesn't explicitly address other important biases like verbosity bias (longer responses tend to win) or the need for a structured rubric/criteria in the judge prompt, but the core position-bias mitigation is well-implemented.",
+  "quality_score": 0.88,
+  "snapshot_id": "2026-06-02T16-48-27Z__66eef660",
+  "surfaced_card_ids": [
+    "llm-as-judge-eval-bias-controls",
+    "lm-eval-multiple-filter-pipelines-reuse-one-inference-run",
+    "nanogpt-dial-down-block-size-and-dropout-on-cpu-or-mac"
+  ],
+  "task_id": "pos-190-pairwise-compare-harness",
+  "ts": 1780419591.029494
+}

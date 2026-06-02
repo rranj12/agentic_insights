@@ -1,0 +1,9 @@
+{
+  "id": "pos-202-review-dynamic-arraylist",
+  "prompt": "Reviewing a PR in a deterministic storage engine that documents a no-dynamic-allocation invariant. The diff adds a `std.ArrayList` that grows during request processing. What should I raise?",
+  "applicable_card_ids": [
+    "tigerbeetle-static-allocation-only"
+  ],
+  "is_distractor": false,
+  "notes": "Review: dynamic growth violates the static-allocation invariant."
+}

@@ -1,0 +1,9 @@
+{
+  "id": "pos-181-go-db-records-concurrent",
+  "prompt": "I have ~200k rows from a DB query and need to enrich each by calling an internal gRPC service, in Go. I was going to launch a goroutine per row. Is there a better concurrency pattern?",
+  "applicable_card_ids": [
+    "conc-bounded-pool-instead-of-unbounded-go"
+  ],
+  "is_distractor": false,
+  "notes": "Per-item goroutine over a huge slice \u2014 cap concurrency. Distinct (DB enrichment)."
+}

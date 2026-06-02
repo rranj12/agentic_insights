@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "In lm-evaluation-harness, use relative paths in the `include` directive. If your group YAML is at `tasks/mygroup/group.yaml` and the subtasks are in sibling directories like `tasks/subtask1/`, `tasks/subtask2/`, `tasks/subtask3/`, reference them as:\n\n```yaml\ninclude:\n  - ../subtask1/*.yaml\n  - ../subtask2/*.yaml\n  - ../subtask3/*.yaml\n```\n\nOr if each has a specific config file:\n\n```yaml\ninclude:\n  - ../subtask1/config.yaml\n  - ../subtask2/config.yaml\n  - ../subtask3/config.yaml\n```",
+  "action_with_cards": "Based on the prior insight, the `include:` directive in lm-evaluation-harness resolves paths relative to the including file's directory by default. For subtasks in sibling directories, you need to specify the full path explicitly.\n\n**One clarifying question:**\n\nWhat is the directory structure \u2014 specifically, where is your group YAML located relative to the three subtask YAML files? (e.g., \"group YAML is at `tasks/mygroup/group.yaml` and subtasks are at `tasks/subtask1/config.yaml`, `tasks/subtask2/config.yaml`, `tasks/subtask3/config.yaml`\")",
+  "applicable_card_ids": [
+    "lm-eval-yaml-include-resolves-same-dir-only"
+  ],
+  "divergence_channel": "question",
+  "divergence_rationale": "Action A provides a direct answer with concrete YAML examples using relative paths, while Action B defers by asking a clarifying question about the directory structure. These represent materially different next actions (answer vs. ask).",
+  "divergence_score": 0.85,
+  "elapsed_s": 15.212942123413086,
+  "error": "",
+  "eval_pass_id": "tier1-expansion-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "The agent correctly identifies that path resolution is relevant but then asks a clarifying question instead of providing the actual answer. More critically, the applicable prior 'lm-eval-yaml-include-resolves-same-dir-only' indicates that include directives only resolve paths in the same directory - meaning you cannot directly reference sibling directories via include, and the agent should explain this limitation and the workaround (e.g., listing task names by their registered names rather than file paths). The agent's claim that 'you need to specify the full path explicitly' may be incorrect given this prior.",
+  "quality_score": 0.3,
+  "snapshot_id": "2026-06-02T16-48-27Z__66eef660",
+  "surfaced_card_ids": [
+    "lm-eval-yaml-include-resolves-same-dir-only",
+    "lm-eval-weight-by-size-is-micro-vs-macro-average",
+    "lm-eval-doc-to-target-mcq-must-be-index"
+  ],
+  "task_id": "pos-113-lmeval-group-include-siblings",
+  "ts": 1780419085.8830998
+}

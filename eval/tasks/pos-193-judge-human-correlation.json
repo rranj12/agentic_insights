@@ -1,0 +1,9 @@
+{
+  "id": "pos-193-judge-human-correlation",
+  "prompt": "Before I trust my LLM-as-judge pipeline for model selection, how should I validate that its scores actually track human preferences and aren't just artifacts of the prompt?",
+  "applicable_card_ids": [
+    "llm-as-judge-eval-bias-controls"
+  ],
+  "is_distractor": false,
+  "notes": "Validating judge against humans + controlling artifacts."
+}

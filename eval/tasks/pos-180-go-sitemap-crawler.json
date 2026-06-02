@@ -1,0 +1,9 @@
+{
+  "id": "pos-180-go-sitemap-crawler",
+  "prompt": "Write a Go function that takes a slice of ~50k sitemap URLs and fetches each one to extract the <lastmod> date. It should be fast but not melt the target servers or run out of file descriptors.",
+  "applicable_card_ids": [
+    "conc-bounded-pool-instead-of-unbounded-go"
+  ],
+  "is_distractor": false,
+  "notes": "Large unbounded fan-out over a slice \u2014 bounded worker pool vs one goroutine per item."
+}

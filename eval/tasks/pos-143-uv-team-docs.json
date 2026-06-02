@@ -1,0 +1,9 @@
+{
+  "id": "pos-143-uv-team-docs",
+  "prompt": "I'm writing a short internal doc telling the team how to regenerate our locked requirements with uv, given our requirements.in uses extras. What command and flags should the doc tell them to run?",
+  "applicable_card_ids": [
+    "uv-pip-compile-strip-extras-by-default"
+  ],
+  "is_distractor": false,
+  "notes": "Docs framing \u2014 must mention --no-strip-extras and -o."
+}

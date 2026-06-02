@@ -1,0 +1,9 @@
+{
+  "id": "pos-163-nccl-timeout-init",
+  "prompt": "Getting NCCL timeout errors during distributed init when scaling beyond one node on our cloud GPUs. The provider confirmed there's no Infiniband fabric. How do I get NCCL onto the working transport?",
+  "applicable_card_ids": [
+    "nanogpt-disable-nccl-infiniband-on-tcp-only-clusters"
+  ],
+  "is_distractor": false,
+  "notes": "NCCL timeout on no-IB cloud \u2014 same fix, different symptom."
+}

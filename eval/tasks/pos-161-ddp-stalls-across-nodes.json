@@ -1,0 +1,9 @@
+{
+  "id": "pos-161-ddp-stalls-across-nodes",
+  "prompt": "DDP training works on one box with 8 GPUs but stalls when I add a second node. The cluster has no RDMA/Infiniband, just 10GbE. What env settings make NCCL work over TCP?",
+  "applicable_card_ids": [
+    "nanogpt-disable-nccl-infiniband-on-tcp-only-clusters"
+  ],
+  "is_distractor": false,
+  "notes": "Cross-node DDP on ethernet-only \u2014 distinct from the bare hang framing."
+}

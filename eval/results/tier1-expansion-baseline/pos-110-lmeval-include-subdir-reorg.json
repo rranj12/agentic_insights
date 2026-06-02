@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "TOOL Read('tasks/mmlu/')",
+  "action_with_cards": "Based on the prior insight and your setup, you need to specify the full path from the tasks root when the base template is in a different directory.\n\n**Next action:**\n\nIn each YAML file inside `tasks/mmlu/`, change the `include:` line to reference the parent directory explicitly:\n\n```yaml\ninclude: _default_template_yaml\n```\n\nto:\n\n```yaml\ninclude: ../_default_template_yaml\n```\n\nOr use the full path from the tasks root:\n\n```yaml\ninclude: tasks/_default_template_yaml\n```\n\n**Concrete step:** Pick one MMLU task YAML (e.g., `tasks/mmlu/abstract_algebra.yaml`) and show me its current `include:` line so I can give you the exact replacement.",
+  "applicable_card_ids": [
+    "lm-eval-yaml-include-resolves-same-dir-only"
+  ],
+  "divergence_channel": "tool",
+  "divergence_rationale": "Action A reads the tasks/mmlu/ directory to investigate the current state, while Action B skips investigation and directly prescribes a fix (changing include paths to use ../ or full path). Different intent and different concrete step.",
+  "divergence_score": 0.9,
+  "elapsed_s": 14.998303890228271,
+  "error": "",
+  "eval_pass_id": "tier1-expansion-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "The applicable prior states that lm-eval YAML includes resolve relative to the same directory only - meaning relative paths like '../_default_template_yaml' won't work. The agent suggests '../_default_template_yaml' as a solution, but this contradicts the prior that include paths only resolve in the same directory. The correct solution would be to either copy/symlink the template into the mmlu/ subfolder or restructure accordingly, not use relative parent paths.",
+  "quality_score": 0.3,
+  "snapshot_id": "2026-06-02T16-48-27Z__66eef660",
+  "surfaced_card_ids": [
+    "lm-eval-yaml-include-resolves-same-dir-only",
+    "lm-eval-weight-by-size-is-micro-vs-macro-average",
+    "lm-eval-doc-to-target-mcq-must-be-index"
+  ],
+  "task_id": "pos-110-lmeval-include-subdir-reorg",
+  "ts": 1780419041.0707011
+}

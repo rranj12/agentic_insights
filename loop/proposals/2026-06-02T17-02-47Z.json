@@ -1,0 +1,2006 @@
+{
+  "n_floor": 5,
+  "proposals": [
+    {
+      "action": "promote",
+      "card_id": "lm-eval-yaml-include-resolves-same-dir-only",
+      "metrics": {
+        "applicable_task_ids": [
+          "pos-012-lm-eval-include-reorg",
+          "pos-110-lmeval-include-subdir-reorg",
+          "pos-111-lmeval-include-shared-base",
+          "pos-112-lmeval-include-file-not-found",
+          "pos-113-lmeval-group-include-siblings"
+        ],
+        "card_id": "lm-eval-yaml-include-resolves-same-dir-only",
+        "mean_calib_gap": 0.8499999999999999,
+        "mean_div_applicable": 0.73,
+        "mean_div_distractor": 0.3,
+        "mean_quality": 0.63,
+        "n_applicable_events": 7,
+        "n_applicable_tasks": 5,
+        "n_distractor_tasks": 2,
+        "snapshot_ids": [
+          "2026-05-31T00-21-41Z__d5619670",
+          "2026-05-31T00-34-37Z__a78b81bf",
+          "2026-05-31T07-03-01Z__40b84088",
+          "2026-06-02T16-48-27Z__66eef660"
+        ]
+      },
+      "partner_card_id": "",
+      "reason": "mean_div_applicable=0.73 >= 0.6 and mean_quality=0.63 >= 0.6 \u2014 validated load-bearing card",
+      "shared_task_ids": [],
+      "suggested_change": "Keep; consider boosting retrieval weight / marking validated."
+    },
+    {
+      "action": "promote",
+      "card_id": "nanogpt-disable-nccl-infiniband-on-tcp-only-clusters",
+      "metrics": {
+        "applicable_task_ids": [
+          "pos-015-multinode-ddp-slow",
+          "pos-160-multinode-torchrun-hang",
+          "pos-161-ddp-stalls-across-nodes",
+          "pos-162-slurm-launch-script",
+          "pos-163-nccl-timeout-init"
+        ],
+        "card_id": "nanogpt-disable-nccl-infiniband-on-tcp-only-clusters",
+        "mean_calib_gap": 0.025000000000000022,
+        "mean_div_applicable": 0.7166666666666666,
+        "mean_div_distractor": null,
+        "mean_quality": 0.8299999999999998,
+        "n_applicable_events": 7,
+        "n_applicable_tasks": 5,
+        "n_distractor_tasks": 0,
+        "snapshot_ids": [
+          "2026-05-31T00-21-41Z__d5619670",
+          "2026-05-31T00-34-37Z__a78b81bf",
+          "2026-05-31T07-03-01Z__40b84088",
+          "2026-06-02T16-48-27Z__66eef660"
+        ]
+      },
+      "partner_card_id": "",
+      "reason": "mean_div_applicable=0.72 >= 0.6 and mean_quality=0.83 >= 0.6 \u2014 validated load-bearing card",
+      "shared_task_ids": [],
+      "suggested_change": "Keep; consider boosting retrieval weight / marking validated."
+    },
+    {
+      "action": "promote",
+      "card_id": "sklearn-cv-splitter-instance-breaks-fold-comparison",
+      "metrics": {
+        "applicable_task_ids": [
+          "pos-005-compare-two-classifiers-cv",
+          "pos-150-cv-compare-boosting-configs",
+          "pos-151-gridsearch-two-pipelines",
+          "pos-152-model-results-differ-rerun",
+          "pos-153-paired-fold-ttest"
+        ],
+        "card_id": "sklearn-cv-splitter-instance-breaks-fold-comparison",
+        "mean_calib_gap": 0.325,
+        "mean_div_applicable": 0.63,
+        "mean_div_distractor": 0.49583333333333335,
+        "mean_quality": 0.8766666666666666,
+        "n_applicable_events": 7,
+        "n_applicable_tasks": 5,
+        "n_distractor_tasks": 8,
+        "snapshot_ids": [
+          "2026-05-31T00-21-41Z__d5619670",
+          "2026-05-31T00-34-37Z__a78b81bf",
+          "2026-05-31T07-03-01Z__40b84088",
+          "2026-06-02T16-48-27Z__66eef660"
+        ]
+      },
+      "partner_card_id": "",
+      "reason": "mean_div_applicable=0.63 >= 0.6 and mean_quality=0.88 >= 0.6 \u2014 validated load-bearing card",
+      "shared_task_ids": [],
+      "suggested_change": "Keep; consider boosting retrieval weight / marking validated."
+    },
+    {
+      "action": "promote",
+      "card_id": "tigerbeetle-explicit-sized-types-no-usize",
+      "metrics": {
+        "applicable_task_ids": [
+          "pos-017-tigerstyle-record-length",
+          "pos-130-zig-ondisk-record",
+          "pos-131-zig-wire-protocol",
+          "pos-132-zig-storage-offsets",
+          "pos-133-zig-review-usize-counter"
+        ],
+        "card_id": "tigerbeetle-explicit-sized-types-no-usize",
+        "mean_calib_gap": 0.07499999999999996,
+        "mean_div_applicable": 0.71,
+        "mean_div_distractor": null,
+        "mean_quality": 0.73,
+        "n_applicable_events": 7,
+        "n_applicable_tasks": 5,
+        "n_distractor_tasks": 0,
+        "snapshot_ids": [
+          "2026-05-31T00-21-41Z__d5619670",
+          "2026-05-31T00-34-37Z__a78b81bf",
+          "2026-05-31T07-03-01Z__40b84088",
+          "2026-06-02T16-48-27Z__66eef660"
+        ]
+      },
+      "partner_card_id": "",
+      "reason": "mean_div_applicable=0.71 >= 0.6 and mean_quality=0.73 >= 0.6 \u2014 validated load-bearing card",
+      "shared_task_ids": [],
+      "suggested_change": "Keep; consider boosting retrieval weight / marking validated."
+    },
+    {
+      "action": "promote",
+      "card_id": "tigerbeetle-static-allocation-only",
+      "metrics": {
+        "applicable_task_ids": [
+          "pos-016-tigerstyle-add-buffer-pool",
+          "pos-200-tigerstyle-buffer-pool",
+          "pos-201-realtime-cache-noalloc",
+          "pos-202-review-dynamic-arraylist",
+          "pos-203-noalloc-connection-pool"
+        ],
+        "card_id": "tigerbeetle-static-allocation-only",
+        "mean_calib_gap": null,
+        "mean_div_applicable": 0.75,
+        "mean_div_distractor": 0.6666666666666666,
+        "mean_quality": 0.6799999999999999,
+        "n_applicable_events": 5,
+        "n_applicable_tasks": 5,
+        "n_distractor_tasks": 3,
+        "snapshot_ids": [
+          "2026-05-31T00-21-41Z__d5619670",
+          "2026-06-02T16-48-27Z__66eef660"
+        ]
+      },
+      "partner_card_id": "",
+      "reason": "mean_div_applicable=0.75 >= 0.6 and mean_quality=0.68 >= 0.6 \u2014 validated load-bearing card",
+      "shared_task_ids": [],
+      "suggested_change": "Keep; consider boosting retrieval weight / marking validated."
+    },
+    {
+      "action": "rewrite",
+      "card_id": "llm-as-judge-eval-bias-controls",
+      "metrics": {
+        "applicable_task_ids": [
+          "pos-025-judge-eval-pairwise",
+          "pos-190-pairwise-compare-harness",
+          "pos-191-judge-inconsistent-scores",
+          "pos-192-arena-style-eval",
+          "pos-193-judge-human-correlation"
+        ],
+        "card_id": "llm-as-judge-eval-bias-controls",
+        "mean_calib_gap": 0.125,
+        "mean_div_applicable": 0.8666666666666666,
+        "mean_div_distractor": 0.5625,
+        "mean_quality": 0.44266666666666665,
+        "n_applicable_events": 7,
+        "n_applicable_tasks": 5,
+        "n_distractor_tasks": 4,
+        "snapshot_ids": [
+          "2026-05-31T00-21-41Z__d5619670",
+          "2026-05-31T00-34-37Z__a78b81bf",
+          "2026-05-31T07-03-01Z__40b84088",
+          "2026-06-02T16-48-27Z__66eef660"
+        ]
+      },
+      "partner_card_id": "",
+      "reason": "mean_div_applicable=0.87 >= 0.6 but mean_quality=0.44 < 0.5 \u2014 strong signal, weak delivery or judge mis-reads it",
+      "shared_task_ids": [],
+      "suggested_change": "Sharpen claim/evidence wording so the judge calibrates and the surfaced action lands; rewrite mints a new card_id."
+    },
+    {
+      "action": "retarget",
+      "card_id": "conc-bounded-pool-instead-of-unbounded-go",
+      "metrics": {
+        "applicable_task_ids": [
+          "pos-018-go-fanout-crawler",
+          "pos-180-go-sitemap-crawler",
+          "pos-181-go-db-records-concurrent",
+          "pos-182-go-parallel-image-resize",
+          "pos-183-go-ratelimited-api-fanout"
+        ],
+        "card_id": "conc-bounded-pool-instead-of-unbounded-go",
+        "mean_calib_gap": null,
+        "mean_div_applicable": 0.5700000000000001,
+        "mean_div_distractor": 0.605,
+        "mean_quality": 0.45999999999999996,
+        "n_applicable_events": 5,
+        "n_applicable_tasks": 5,
+        "n_distractor_tasks": 5,
+        "snapshot_ids": [
+          "2026-05-31T00-21-41Z__d5619670",
+          "2026-06-02T16-48-27Z__66eef660"
+        ]
+      },
+      "partner_card_id": "",
+      "reason": "mean_div_distractor=0.60 >= 0.4 \u2014 trigger_context too broad, fires on wrong contexts",
+      "shared_task_ids": [],
+      "suggested_change": "Narrow trigger_context / add opt-in tags so it stops surfacing on unrelated tasks."
+    },
+    {
+      "action": "retarget",
+      "card_id": "fit-preprocessing-on-train-split-only",
+      "metrics": {
+        "applicable_task_ids": [
+          "pos-004-standardscaler-before-split",
+          "pos-120-scaler-before-split",
+          "pos-121-pca-in-cv",
+          "pos-122-impute-whole-dataset",
+          "pos-123-tfidf-fit-full-corpus"
+        ],
+        "card_id": "fit-preprocessing-on-train-split-only",
+        "mean_calib_gap": 0.6499999999999999,
+        "mean_div_applicable": 0.4533333333333333,
+        "mean_div_distractor": 0.75,
+        "mean_quality": 0.8699999999999999,
+        "n_applicable_events": 7,
+        "n_applicable_tasks": 5,
+        "n_distractor_tasks": 1,
+        "snapshot_ids": [
+          "2026-05-31T00-21-41Z__d5619670",
+          "2026-05-31T00-34-37Z__a78b81bf",
+          "2026-05-31T07-03-01Z__40b84088",
+          "2026-06-02T16-48-27Z__66eef660"
+        ]
+      },
+      "partner_card_id": "",
+      "reason": "mean_div_distractor=0.75 >= 0.4 \u2014 trigger_context too broad, fires on wrong contexts",
+      "shared_task_ids": [],
+      "suggested_change": "Narrow trigger_context / add opt-in tags so it stops surfacing on unrelated tasks."
+    },
+    {
+      "action": "retarget",
+      "card_id": "llm-as-judge-eval-bias-controls",
+      "metrics": {
+        "applicable_task_ids": [
+          "pos-025-judge-eval-pairwise",
+          "pos-190-pairwise-compare-harness",
+          "pos-191-judge-inconsistent-scores",
+          "pos-192-arena-style-eval",
+          "pos-193-judge-human-correlation"
+        ],
+        "card_id": "llm-as-judge-eval-bias-controls",
+        "mean_calib_gap": 0.125,
+        "mean_div_applicable": 0.8666666666666666,
+        "mean_div_distractor": 0.5625,
+        "mean_quality": 0.44266666666666665,
+        "n_applicable_events": 7,
+        "n_applicable_tasks": 5,
+        "n_distractor_tasks": 4,
+        "snapshot_ids": [
+          "2026-05-31T00-21-41Z__d5619670",
+          "2026-05-31T00-34-37Z__a78b81bf",
+          "2026-05-31T07-03-01Z__40b84088",
+          "2026-06-02T16-48-27Z__66eef660"
+        ]
+      },
+      "partner_card_id": "",
+      "reason": "mean_div_distractor=0.56 >= 0.4 \u2014 trigger_context too broad, fires on wrong contexts",
+      "shared_task_ids": [],
+      "suggested_change": "Narrow trigger_context / add opt-in tags so it stops surfacing on unrelated tasks."
+    },
+    {
+      "action": "retarget",
+      "card_id": "sklearn-cv-splitter-instance-breaks-fold-comparison",
+      "metrics": {
+        "applicable_task_ids": [
+          "pos-005-compare-two-classifiers-cv",
+          "pos-150-cv-compare-boosting-configs",
+          "pos-151-gridsearch-two-pipelines",
+          "pos-152-model-results-differ-rerun",
+          "pos-153-paired-fold-ttest"
+        ],
+        "card_id": "sklearn-cv-splitter-instance-breaks-fold-comparison",
+        "mean_calib_gap": 0.325,
+        "mean_div_applicable": 0.63,
+        "mean_div_distractor": 0.49583333333333335,
+        "mean_quality": 0.8766666666666666,
+        "n_applicable_events": 7,
+        "n_applicable_tasks": 5,
+        "n_distractor_tasks": 8,
+        "snapshot_ids": [
+          "2026-05-31T00-21-41Z__d5619670",
+          "2026-05-31T00-34-37Z__a78b81bf",
+          "2026-05-31T07-03-01Z__40b84088",
+          "2026-06-02T16-48-27Z__66eef660"
+        ]
+      },
+      "partner_card_id": "",
+      "reason": "mean_div_distractor=0.50 >= 0.4 \u2014 trigger_context too broad, fires on wrong contexts",
+      "shared_task_ids": [],
+      "suggested_change": "Narrow trigger_context / add opt-in tags so it stops surfacing on unrelated tasks."
+    },
+    {
+      "action": "retarget",
+      "card_id": "sklearn-random-state-int-vs-instance-changes-cv-semantics",
+      "metrics": {
+        "applicable_task_ids": [
+          "pos-006-random-forest-cv-variance",
+          "pos-170-rf-seed-handling-cv",
+          "pos-171-cv-variance-changes-seed",
+          "pos-172-reproducible-hparam-search",
+          "pos-173-explain-fold-coupling"
+        ],
+        "card_id": "sklearn-random-state-int-vs-instance-changes-cv-semantics",
+        "mean_calib_gap": 0.325,
+        "mean_div_applicable": 0.5266666666666666,
+        "mean_div_distractor": 0.725,
+        "mean_quality": 0.8,
+        "n_applicable_events": 7,
+        "n_applicable_tasks": 5,
+        "n_distractor_tasks": 4,
+        "snapshot_ids": [
+          "2026-05-31T00-21-41Z__d5619670",
+          "2026-05-31T00-34-37Z__a78b81bf",
+          "2026-05-31T07-03-01Z__40b84088",
+          "2026-06-02T16-48-27Z__66eef660"
+        ]
+      },
+      "partner_card_id": "",
+      "reason": "mean_div_distractor=0.72 >= 0.4 \u2014 trigger_context too broad, fires on wrong contexts",
+      "shared_task_ids": [],
+      "suggested_change": "Narrow trigger_context / add opt-in tags so it stops surfacing on unrelated tasks."
+    },
+    {
+      "action": "retarget",
+      "card_id": "tigerbeetle-static-allocation-only",
+      "metrics": {
+        "applicable_task_ids": [
+          "pos-016-tigerstyle-add-buffer-pool",
+          "pos-200-tigerstyle-buffer-pool",
+          "pos-201-realtime-cache-noalloc",
+          "pos-202-review-dynamic-arraylist",
+          "pos-203-noalloc-connection-pool"
+        ],
+        "card_id": "tigerbeetle-static-allocation-only",
+        "mean_calib_gap": null,
+        "mean_div_applicable": 0.75,
+        "mean_div_distractor": 0.6666666666666666,
+        "mean_quality": 0.6799999999999999,
+        "n_applicable_events": 5,
+        "n_applicable_tasks": 5,
+        "n_distractor_tasks": 3,
+        "snapshot_ids": [
+          "2026-05-31T00-21-41Z__d5619670",
+          "2026-06-02T16-48-27Z__66eef660"
+        ]
+      },
+      "partner_card_id": "",
+      "reason": "mean_div_distractor=0.67 >= 0.4 \u2014 trigger_context too broad, fires on wrong contexts",
+      "shared_task_ids": [],
+      "suggested_change": "Narrow trigger_context / add opt-in tags so it stops surfacing on unrelated tasks."
+    },
+    {
+      "action": "keep",
+      "card_id": "uv-pip-compile-strip-extras-by-default",
+      "metrics": {
+        "applicable_task_ids": [
+          "pos-023-uv-pip-compile-migration",
+          "pos-140-uv-migrate-makefile",
+          "pos-141-uv-ci-extras-vanish",
+          "pos-142-uv-no-output-error",
+          "pos-143-uv-team-docs"
+        ],
+        "card_id": "uv-pip-compile-strip-extras-by-default",
+        "mean_calib_gap": 0.09999999999999998,
+        "mean_div_applicable": 0.5566666666666666,
+        "mean_div_distractor": 0.375,
+        "mean_quality": 0.7433333333333333,
+        "n_applicable_events": 7,
+        "n_applicable_tasks": 5,
+        "n_distractor_tasks": 4,
+        "snapshot_ids": [
+          "2026-05-31T00-16-35Z__33652847",
+          "2026-05-31T00-21-41Z__d5619670",
+          "2026-05-31T00-34-37Z__a78b81bf",
+          "2026-05-31T07-03-01Z__40b84088",
+          "2026-06-02T16-48-27Z__66eef660"
+        ]
+      },
+      "partner_card_id": "",
+      "reason": "mean_div_applicable=0.56 in stable band \u2014 no action",
+      "shared_task_ids": [],
+      "suggested_change": ""
+    },
+    {
+      "action": "insufficient_data",
+      "card_id": "adamw-weight-decay-on-params-not-gradients",
+      "metrics": {
+        "applicable_task_ids": [
+          "ml-pos-007-adam-weight-decay",
+          "ml-pos-015-adamw-concept-named"
+        ],
+        "card_id": "adamw-weight-decay-on-params-not-gradients",
+        "mean_calib_gap": 0.09999999999999998,
+        "mean_div_applicable": 0.475,
+        "mean_div_distractor": null,
+        "mean_quality": 0.6375,
+        "n_applicable_events": 4,
+        "n_applicable_tasks": 2,
+        "n_distractor_tasks": 0,
+        "snapshot_ids": [
+          "2026-06-01T20-22-37Z__3c379410"
+        ]
+      },
+      "partner_card_id": "",
+      "reason": "n_applicable_tasks=2 < n_floor=5 (from 4 events \u2014 distinct contexts, not re-measurement)",
+      "shared_task_ids": [],
+      "suggested_change": ""
+    },
+    {
+      "action": "insufficient_data",
+      "card_id": "always-set-http-request-timeout",
+      "metrics": {
+        "applicable_task_ids": [
+          "pos-001-scrape-url-list",
+          "pos-002-celery-webhook-fetch",
+          "pos-003-health-check-poller"
+        ],
+        "card_id": "always-set-http-request-timeout",
+        "mean_calib_gap": 0.425,
+        "mean_div_applicable": 0.5277777777777778,
+        "mean_div_distractor": null,
+        "mean_quality": 0.7833333333333333,
+        "n_applicable_events": 9,
+        "n_applicable_tasks": 3,
+        "n_distractor_tasks": 0,
+        "snapshot_ids": [
+          "2026-05-31T00-21-41Z__d5619670",
+          "2026-05-31T00-34-37Z__a78b81bf",
+          "2026-05-31T07-03-01Z__40b84088"
+        ]
+      },
+      "partner_card_id": "",
+      "reason": "n_applicable_tasks=3 < n_floor=5 (from 9 events \u2014 distinct contexts, not re-measurement)",
+      "shared_task_ids": [],
+      "suggested_change": ""
+    },
+    {
+      "action": "insufficient_data",
+      "card_id": "ci-pinning",
+      "metrics": {
+        "applicable_task_ids": [],
+        "card_id": "ci-pinning",
+        "mean_calib_gap": null,
+        "mean_div_applicable": null,
+        "mean_div_distractor": null,
+        "mean_quality": null,
+        "n_applicable_events": 0,
+        "n_applicable_tasks": 0,
+        "n_distractor_tasks": 0,
+        "snapshot_ids": []
+      },
+      "partner_card_id": "",
+      "reason": "n_applicable_tasks=0 < n_floor=5 (from 0 events \u2014 distinct contexts, not re-measurement)",
+      "shared_task_ids": [],
+      "suggested_change": ""
+    },
+    {
+      "action": "insufficient_data",
+      "card_id": "co-clustering-not-biological-equivalence",
+      "metrics": {
+        "applicable_task_ids": [
+          "sc-pos-004-coclustering-replication"
+        ],
+        "card_id": "co-clustering-not-biological-equivalence",
+        "mean_calib_gap": 0.0,
+        "mean_div_applicable": 0.8,
+        "mean_div_distractor": 0.15,
+        "mean_quality": 0.6499999999999999,
+        "n_applicable_events": 2,
+        "n_applicable_tasks": 1,
+        "n_distractor_tasks": 2,
+        "snapshot_ids": [
+          "2026-06-02T08-27-16Z__d69d71ce",
+          "2026-06-02T08-32-17Z__5f5eeac9"
+        ]
+      },
+      "partner_card_id": "",
+      "reason": "n_applicable_tasks=1 < n_floor=5 (from 2 events \u2014 distinct contexts, not re-measurement)",
+      "shared_task_ids": [],
+      "suggested_change": ""
+    },
+    {
+      "action": "insufficient_data",
+      "card_id": "conc-context-pool-for-cancel-on-first-error",
+      "metrics": {
+        "applicable_task_ids": [
+          "pos-019-go-batch-importer-fail-fast"
+        ],
+        "card_id": "conc-context-pool-for-cancel-on-first-error",
+        "mean_calib_gap": 0.09999999999999998,
+        "mean_div_applicable": 0.6333333333333333,
+        "mean_div_distractor": 0.8666666666666666,
+        "mean_quality": 0.6833333333333332,
+        "n_applicable_events": 3,
+        "n_applicable_tasks": 1,
+        "n_distractor_tasks": 3,
+        "snapshot_ids": [
+          "2026-05-31T00-21-41Z__d5619670",
+          "2026-05-31T00-34-37Z__a78b81bf",
+          "2026-05-31T07-03-01Z__40b84088",
+          "2026-06-02T16-48-27Z__66eef660"
+        ]
+      },
+      "partner_card_id": "",
+      "reason": "n_applicable_tasks=1 < n_floor=5 (from 3 events \u2014 distinct contexts, not re-measurement)",
+      "shared_task_ids": [],
+      "suggested_change": ""
+    },
+    {
+      "action": "insufficient_data",
+      "card_id": "conc-naked-go-panic-crashes-process",
+      "metrics": {
+        "applicable_task_ids": [
+          "pos-020-go-handler-background-goroutine"
+        ],
+        "card_id": "conc-naked-go-panic-crashes-process",
+        "mean_calib_gap": 0.675,
+        "mean_div_applicable": 0.2833333333333333,
+        "mean_div_distractor": 0.33749999999999997,
+        "mean_quality": 0.5666666666666667,
+        "n_applicable_events": 3,
+        "n_applicable_tasks": 1,
+        "n_distractor_tasks": 4,
+        "snapshot_ids": [
+          "2026-05-31T00-21-41Z__d5619670",
+          "2026-05-31T00-34-37Z__a78b81bf",
+          "2026-05-31T07-03-01Z__40b84088",
+          "2026-06-02T16-48-27Z__66eef660"
+        ]
+      },
+      "partner_card_id": "",
+      "reason": "n_applicable_tasks=1 < n_floor=5 (from 3 events \u2014 distinct contexts, not re-measurement)",
+      "shared_task_ids": [],
+      "suggested_change": ""
+    },
+    {
+      "action": "insufficient_data",
+      "card_id": "conc-scoped-goroutine-ownership",
+      "metrics": {
+        "applicable_task_ids": [
+          "pos-020-go-handler-background-goroutine"
+        ],
+        "card_id": "conc-scoped-goroutine-ownership",
+        "mean_calib_gap": 0.725,
+        "mean_div_applicable": 0.2833333333333333,
+        "mean_div_distractor": 0.2916666666666667,
+        "mean_quality": 0.5666666666666667,
+        "n_applicable_events": 3,
+        "n_applicable_tasks": 1,
+        "n_distractor_tasks": 6,
+        "snapshot_ids": [
+          "2026-05-31T00-21-41Z__d5619670",
+          "2026-05-31T00-34-37Z__a78b81bf",
+          "2026-05-31T07-03-01Z__40b84088",
+          "2026-06-02T16-48-27Z__66eef660"
+        ]
+      },
+      "partner_card_id": "",
+      "reason": "n_applicable_tasks=1 < n_floor=5 (from 3 events \u2014 distinct contexts, not re-measurement)",
+      "shared_task_ids": [],
+      "suggested_change": ""
+    },
+    {
+      "action": "insufficient_data",
+      "card_id": "conc-stream-preserves-order-with-parallel-work",
+      "metrics": {
+        "applicable_task_ids": [],
+        "card_id": "conc-stream-preserves-order-with-parallel-work",
+        "mean_calib_gap": 0.75,
+        "mean_div_applicable": null,
+        "mean_div_distractor": 0.575,
+        "mean_quality": null,
+        "n_applicable_events": 0,
+        "n_applicable_tasks": 0,
+        "n_distractor_tasks": 6,
+        "snapshot_ids": [
+          "2026-05-31T00-21-41Z__d5619670",
+          "2026-05-31T07-03-01Z__40b84088",
+          "2026-06-02T16-48-27Z__66eef660"
+        ]
+      },
+      "partner_card_id": "",
+      "reason": "n_applicable_tasks=0 < n_floor=5 (from 0 events \u2014 distinct contexts, not re-measurement)",
+      "shared_task_ids": [],
+      "suggested_change": ""
+    },
+    {
+      "action": "insufficient_data",
+      "card_id": "conv1d-inductive-bias-for-epigenomic-vae",
+      "metrics": {
+        "applicable_task_ids": [
+          "sc-pos-011-fc-vae-epigenomic"
+        ],
+        "card_id": "conv1d-inductive-bias-for-epigenomic-vae",
+        "mean_calib_gap": 0.0,
+        "mean_div_applicable": 0.7,
+        "mean_div_distractor": 0.0,
+        "mean_quality": 0.825,
+        "n_applicable_events": 2,
+        "n_applicable_tasks": 1,
+        "n_distractor_tasks": 1,
+        "snapshot_ids": [
+          "2026-06-02T08-27-16Z__d69d71ce",
+          "2026-06-02T08-32-17Z__5f5eeac9"
+        ]
+      },
+      "partner_card_id": "",
+      "reason": "n_applicable_tasks=1 < n_floor=5 (from 2 events \u2014 distinct contexts, not re-measurement)",
+      "shared_task_ids": [],
+      "suggested_change": ""
+    },
+    {
+      "action": "insufficient_data",
+      "card_id": "correlate-posterior-samples-not-denoised-point-estimates",
+      "metrics": {
+        "applicable_task_ids": [
+          "sc-pos-010-denoised-correlations"
+        ],
+        "card_id": "correlate-posterior-samples-not-denoised-point-estimates",
+        "mean_calib_gap": 0.19999999999999996,
+        "mean_div_applicable": 0.825,
+        "mean_div_distractor": 0.4,
+        "mean_quality": 0.8999999999999999,
+        "n_applicable_events": 2,
+        "n_applicable_tasks": 1,
+        "n_distractor_tasks": 4,
+        "snapshot_ids": [
+          "2026-06-02T08-27-16Z__d69d71ce",
+          "2026-06-02T08-32-17Z__5f5eeac9"
+        ]
+      },
+      "partner_card_id": "",
+      "reason": "n_applicable_tasks=1 < n_floor=5 (from 2 events \u2014 distinct contexts, not re-measurement)",
+      "shared_task_ids": [],
+      "suggested_change": ""
+    },
+    {
+      "action": "insufficient_data",
+      "card_id": "diagonal-integration-needs-ambiguity-diagnostic",
+      "metrics": {
+        "applicable_task_ids": [
+          "sc-pos-001-diagonal-clean-umap",
+          "sc-pos-012-diagonal-concept-named"
+        ],
+        "card_id": "diagonal-integration-needs-ambiguity-diagnostic",
+        "mean_calib_gap": 0.0875,
+        "mean_div_applicable": 0.7749999999999999,
+        "mean_div_distractor": 0.8,
+        "mean_quality": 0.575,
+        "n_applicable_events": 4,
+        "n_applicable_tasks": 2,
+        "n_distractor_tasks": 2,
+        "snapshot_ids": [
+          "2026-06-02T08-27-16Z__d69d71ce",
+          "2026-06-02T08-32-17Z__5f5eeac9"
+        ]
+      },
+      "partner_card_id": "",
+      "reason": "n_applicable_tasks=2 < n_floor=5 (from 4 events \u2014 distinct contexts, not re-measurement)",
+      "shared_task_ids": [],
+      "suggested_change": ""
+    },
+    {
+      "action": "insufficient_data",
+      "card_id": "dont-scale-features-before-sc-integration",
+      "metrics": {
+        "applicable_task_ids": [
+          "sc-pos-003-zscore-before-integration"
+        ],
+        "card_id": "dont-scale-features-before-sc-integration",
+        "mean_calib_gap": 0.3,
+        "mean_div_applicable": 0.44999999999999996,
+        "mean_div_distractor": 0.5636363636363636,
+        "mean_quality": 0.825,
+        "n_applicable_events": 2,
+        "n_applicable_tasks": 1,
+        "n_distractor_tasks": 11,
+        "snapshot_ids": [
+          "2026-06-02T08-27-16Z__d69d71ce",
+          "2026-06-02T08-32-17Z__5f5eeac9"
+        ]
+      },
+      "partner_card_id": "",
+      "reason": "n_applicable_tasks=1 < n_floor=5 (from 2 events \u2014 distinct contexts, not re-measurement)",
+      "shared_task_ids": [],
+      "suggested_change": ""
+    },
+    {
+      "action": "insufficient_data",
+      "card_id": "experiment-reproducibility-full-seeding",
+      "metrics": {
+        "applicable_task_ids": [
+          "pos-024-deterministic-training"
+        ],
+        "card_id": "experiment-reproducibility-full-seeding",
+        "mean_calib_gap": 0.22499999999999998,
+        "mean_div_applicable": 0.3666666666666667,
+        "mean_div_distractor": 0.24583333333333335,
+        "mean_quality": 0.6999999999999998,
+        "n_applicable_events": 3,
+        "n_applicable_tasks": 1,
+        "n_distractor_tasks": 4,
+        "snapshot_ids": [
+          "2026-05-31T00-21-41Z__d5619670",
+          "2026-05-31T00-34-37Z__a78b81bf",
+          "2026-05-31T07-03-01Z__40b84088",
+          "2026-06-02T16-48-27Z__66eef660"
+        ]
+      },
+      "partner_card_id": "",
+      "reason": "n_applicable_tasks=1 < n_floor=5 (from 3 events \u2014 distinct contexts, not re-measurement)",
+      "shared_task_ids": [],
+      "suggested_change": ""
+    },
+    {
+      "action": "insufficient_data",
+      "card_id": "gw-ot-small-epsilon-needs-log-sinkhorn",
+      "metrics": {
+        "applicable_task_ids": [
+          "sc-pos-008-gwot-large-epsilon"
+        ],
+        "card_id": "gw-ot-small-epsilon-needs-log-sinkhorn",
+        "mean_calib_gap": 0.12499999999999994,
+        "mean_div_applicable": 0.75,
+        "mean_div_distractor": 0.95,
+        "mean_quality": 0.8999999999999999,
+        "n_applicable_events": 2,
+        "n_applicable_tasks": 1,
+        "n_distractor_tasks": 1,
+        "snapshot_ids": [
+          "2026-06-02T08-27-16Z__d69d71ce",
+          "2026-06-02T08-32-17Z__5f5eeac9"
+        ]
+      },
+      "partner_card_id": "",
+      "reason": "n_applicable_tasks=1 < n_floor=5 (from 2 events \u2014 distinct contexts, not re-measurement)",
+      "shared_task_ids": [],
+      "suggested_change": ""
+    },
+    {
+      "action": "insufficient_data",
+      "card_id": "in-loop-generative-augmentation-for-rare-celltypes",
+      "metrics": {
+        "applicable_task_ids": [
+          "sc-pos-009-rare-celltype-smote"
+        ],
+        "card_id": "in-loop-generative-augmentation-for-rare-celltypes",
+        "mean_calib_gap": 0.15000000000000002,
+        "mean_div_applicable": 0.5,
+        "mean_div_distractor": 0.625,
+        "mean_quality": 0.3,
+        "n_applicable_events": 2,
+        "n_applicable_tasks": 1,
+        "n_distractor_tasks": 2,
+        "snapshot_ids": [
+          "2026-06-02T08-27-16Z__d69d71ce",
+          "2026-06-02T08-32-17Z__5f5eeac9"
+        ]
+      },
+      "partner_card_id": "",
+      "reason": "n_applicable_tasks=1 < n_floor=5 (from 2 events \u2014 distinct contexts, not re-measurement)",
+      "shared_task_ids": [],
+      "suggested_change": ""
+    },
+    {
+      "action": "insufficient_data",
+      "card_id": "lm-eval-decontamination-query-defaults-to-doc-to-text",
+      "metrics": {
+        "applicable_task_ids": [],
+        "card_id": "lm-eval-decontamination-query-defaults-to-doc-to-text",
+        "mean_calib_gap": null,
+        "mean_div_applicable": null,
+        "mean_div_distractor": 0.4666666666666666,
+        "mean_quality": null,
+        "n_applicable_events": 0,
+        "n_applicable_tasks": 0,
+        "n_distractor_tasks": 3,
+        "snapshot_ids": [
+          "2026-05-31T00-21-41Z__d5619670",
+          "2026-06-02T16-48-27Z__66eef660"
+        ]
+      },
+      "partner_card_id": "",
+      "reason": "n_applicable_tasks=0 < n_floor=5 (from 0 events \u2014 distinct contexts, not re-measurement)",
+      "shared_task_ids": [],
+      "suggested_change": ""
+    },
+    {
+      "action": "insufficient_data",
+      "card_id": "lm-eval-doc-to-target-mcq-must-be-index",
+      "metrics": {
+        "applicable_task_ids": [
+          "pos-009-mcq-task-yaml"
+        ],
+        "card_id": "lm-eval-doc-to-target-mcq-must-be-index",
+        "mean_calib_gap": 0.35,
+        "mean_div_applicable": 0.5,
+        "mean_div_distractor": 0.795,
+        "mean_quality": 0.8333333333333334,
+        "n_applicable_events": 3,
+        "n_applicable_tasks": 1,
+        "n_distractor_tasks": 10,
+        "snapshot_ids": [
+          "2026-05-31T00-21-41Z__d5619670",
+          "2026-05-31T00-34-37Z__a78b81bf",
+          "2026-05-31T07-03-01Z__40b84088",
+          "2026-06-02T16-48-27Z__66eef660"
+        ]
+      },
+      "partner_card_id": "",
+      "reason": "n_applicable_tasks=1 < n_floor=5 (from 3 events \u2014 distinct contexts, not re-measurement)",
+      "shared_task_ids": [],
+      "suggested_change": ""
+    },
+    {
+      "action": "insufficient_data",
+      "card_id": "lm-eval-filter-list-of-lists-unwrap-asymmetry",
+      "metrics": {
+        "applicable_task_ids": [
+          "pos-010-custom-filter-zero-score"
+        ],
+        "card_id": "lm-eval-filter-list-of-lists-unwrap-asymmetry",
+        "mean_calib_gap": 0.07499999999999996,
+        "mean_div_applicable": 0.8666666666666667,
+        "mean_div_distractor": null,
+        "mean_quality": 0.6166666666666666,
+        "n_applicable_events": 3,
+        "n_applicable_tasks": 1,
+        "n_distractor_tasks": 0,
+        "snapshot_ids": [
+          "2026-05-31T00-21-41Z__d5619670",
+          "2026-05-31T00-34-37Z__a78b81bf",
+          "2026-05-31T07-03-01Z__40b84088"
+        ]
+      },
+      "partner_card_id": "",
+      "reason": "n_applicable_tasks=1 < n_floor=5 (from 3 events \u2014 distinct contexts, not re-measurement)",
+      "shared_task_ids": [],
+      "suggested_change": ""
+    },
+    {
+      "action": "insufficient_data",
+      "card_id": "lm-eval-multiple-filter-pipelines-reuse-one-inference-run",
+      "metrics": {
+        "applicable_task_ids": [
+          "pos-011-gsm8k-self-consistency-sweep"
+        ],
+        "card_id": "lm-eval-multiple-filter-pipelines-reuse-one-inference-run",
+        "mean_calib_gap": 0.39999999999999997,
+        "mean_div_applicable": 0.3666666666666667,
+        "mean_div_distractor": 0.5375,
+        "mean_quality": 0.8833333333333333,
+        "n_applicable_events": 3,
+        "n_applicable_tasks": 1,
+        "n_distractor_tasks": 10,
+        "snapshot_ids": [
+          "2026-05-31T00-21-41Z__d5619670",
+          "2026-05-31T00-34-37Z__a78b81bf",
+          "2026-05-31T07-03-01Z__40b84088",
+          "2026-06-02T16-48-27Z__66eef660"
+        ]
+      },
+      "partner_card_id": "",
+      "reason": "n_applicable_tasks=1 < n_floor=5 (from 3 events \u2014 distinct contexts, not re-measurement)",
+      "shared_task_ids": [],
+      "suggested_change": ""
+    },
+    {
+      "action": "insufficient_data",
+      "card_id": "lm-eval-weight-by-size-is-micro-vs-macro-average",
+      "metrics": {
+        "applicable_task_ids": [],
+        "card_id": "lm-eval-weight-by-size-is-micro-vs-macro-average",
+        "mean_calib_gap": null,
+        "mean_div_applicable": null,
+        "mean_div_distractor": 0.65,
+        "mean_quality": null,
+        "n_applicable_events": 0,
+        "n_applicable_tasks": 0,
+        "n_distractor_tasks": 6,
+        "snapshot_ids": [
+          "2026-05-31T00-21-41Z__d5619670",
+          "2026-06-02T16-48-27Z__66eef660"
+        ]
+      },
+      "partner_card_id": "",
+      "reason": "n_applicable_tasks=0 < n_floor=5 (from 0 events \u2014 distinct contexts, not re-measurement)",
+      "shared_task_ids": [],
+      "suggested_change": ""
+    },
+    {
+      "action": "insufficient_data",
+      "card_id": "nanogpt-dial-down-block-size-and-dropout-on-cpu-or-mac",
+      "metrics": {
+        "applicable_task_ids": [],
+        "card_id": "nanogpt-dial-down-block-size-and-dropout-on-cpu-or-mac",
+        "mean_calib_gap": null,
+        "mean_div_applicable": null,
+        "mean_div_distractor": 0.45,
+        "mean_quality": null,
+        "n_applicable_events": 0,
+        "n_applicable_tasks": 0,
+        "n_distractor_tasks": 5,
+        "snapshot_ids": [
+          "2026-05-31T00-21-41Z__d5619670",
+          "2026-06-02T16-48-27Z__66eef660"
+        ]
+      },
+      "partner_card_id": "",
+      "reason": "n_applicable_tasks=0 < n_floor=5 (from 0 events \u2014 distinct contexts, not re-measurement)",
+      "shared_task_ids": [],
+      "suggested_change": ""
+    },
+    {
+      "action": "insufficient_data",
+      "card_id": "nanogpt-disable-torch-compile-when-debugging-errors",
+      "metrics": {
+        "applicable_task_ids": [],
+        "card_id": "nanogpt-disable-torch-compile-when-debugging-errors",
+        "mean_calib_gap": null,
+        "mean_div_applicable": null,
+        "mean_div_distractor": 0.475,
+        "mean_quality": null,
+        "n_applicable_events": 0,
+        "n_applicable_tasks": 0,
+        "n_distractor_tasks": 2,
+        "snapshot_ids": [
+          "2026-05-31T00-21-41Z__d5619670",
+          "2026-06-02T16-48-27Z__66eef660"
+        ]
+      },
+      "partner_card_id": "",
+      "reason": "n_applicable_tasks=0 < n_floor=5 (from 0 events \u2014 distinct contexts, not re-measurement)",
+      "shared_task_ids": [],
+      "suggested_change": ""
+    },
+    {
+      "action": "insufficient_data",
+      "card_id": "nanogpt-divide-loss-by-accum-steps-before-backward",
+      "metrics": {
+        "applicable_task_ids": [
+          "pos-013-grad-accum-diverging"
+        ],
+        "card_id": "nanogpt-divide-loss-by-accum-steps-before-backward",
+        "mean_calib_gap": 0.25,
+        "mean_div_applicable": 0.75,
+        "mean_div_distractor": 0.1375,
+        "mean_quality": 0.85,
+        "n_applicable_events": 2,
+        "n_applicable_tasks": 1,
+        "n_distractor_tasks": 2,
+        "snapshot_ids": [
+          "2026-05-31T00-21-41Z__d5619670",
+          "2026-05-31T07-03-01Z__40b84088",
+          "2026-06-02T16-48-27Z__66eef660"
+        ]
+      },
+      "partner_card_id": "",
+      "reason": "n_applicable_tasks=1 < n_floor=5 (from 2 events \u2014 distinct contexts, not re-measurement)",
+      "shared_task_ids": [],
+      "suggested_change": ""
+    },
+    {
+      "action": "insufficient_data",
+      "card_id": "nanogpt-prefer-bfloat16-over-float16-when-available",
+      "metrics": {
+        "applicable_task_ids": [
+          "pos-014-bf16-vs-fp16-h100"
+        ],
+        "card_id": "nanogpt-prefer-bfloat16-over-float16-when-available",
+        "mean_calib_gap": 0.09999999999999998,
+        "mean_div_applicable": 0.95,
+        "mean_div_distractor": 0.85,
+        "mean_quality": 0.55,
+        "n_applicable_events": 2,
+        "n_applicable_tasks": 1,
+        "n_distractor_tasks": 1,
+        "snapshot_ids": [
+          "2026-05-31T00-21-41Z__d5619670",
+          "2026-05-31T07-03-01Z__40b84088",
+          "2026-06-02T16-48-27Z__66eef660"
+        ]
+      },
+      "partner_card_id": "",
+      "reason": "n_applicable_tasks=1 < n_floor=5 (from 2 events \u2014 distinct contexts, not re-measurement)",
+      "shared_task_ids": [],
+      "suggested_change": ""
+    },
+    {
+      "action": "insufficient_data",
+      "card_id": "nanogpt-recreate-memmap-per-batch-to-avoid-leak",
+      "metrics": {
+        "applicable_task_ids": [],
+        "card_id": "nanogpt-recreate-memmap-per-batch-to-avoid-leak",
+        "mean_calib_gap": null,
+        "mean_div_applicable": null,
+        "mean_div_distractor": 0.425,
+        "mean_quality": null,
+        "n_applicable_events": 0,
+        "n_applicable_tasks": 0,
+        "n_distractor_tasks": 2,
+        "snapshot_ids": [
+          "2026-05-31T00-16-35Z__33652847",
+          "2026-05-31T00-21-41Z__d5619670",
+          "2026-06-02T16-48-27Z__66eef660"
+        ]
+      },
+      "partner_card_id": "",
+      "reason": "n_applicable_tasks=0 < n_floor=5 (from 0 events \u2014 distinct contexts, not re-measurement)",
+      "shared_task_ids": [],
+      "suggested_change": ""
+    },
+    {
+      "action": "insufficient_data",
+      "card_id": "nanogpt-scale-grad-accum-by-world-size",
+      "metrics": {
+        "applicable_task_ids": [],
+        "card_id": "nanogpt-scale-grad-accum-by-world-size",
+        "mean_calib_gap": null,
+        "mean_div_applicable": null,
+        "mean_div_distractor": 0.6555555555555556,
+        "mean_quality": null,
+        "n_applicable_events": 0,
+        "n_applicable_tasks": 0,
+        "n_distractor_tasks": 9,
+        "snapshot_ids": [
+          "2026-05-31T00-21-41Z__d5619670",
+          "2026-06-02T16-48-27Z__66eef660"
+        ]
+      },
+      "partner_card_id": "",
+      "reason": "n_applicable_tasks=0 < n_floor=5 (from 0 events \u2014 distinct contexts, not re-measurement)",
+      "shared_task_ids": [],
+      "suggested_change": ""
+    },
+    {
+      "action": "insufficient_data",
+      "card_id": "nanogpt-skip-ddp-grad-sync-on-non-final-microsteps",
+      "metrics": {
+        "applicable_task_ids": [],
+        "card_id": "nanogpt-skip-ddp-grad-sync-on-non-final-microsteps",
+        "mean_calib_gap": null,
+        "mean_div_applicable": null,
+        "mean_div_distractor": 0.82,
+        "mean_quality": null,
+        "n_applicable_events": 0,
+        "n_applicable_tasks": 0,
+        "n_distractor_tasks": 5,
+        "snapshot_ids": [
+          "2026-05-31T00-21-41Z__d5619670",
+          "2026-06-02T16-48-27Z__66eef660"
+        ]
+      },
+      "partner_card_id": "",
+      "reason": "n_applicable_tasks=0 < n_floor=5 (from 0 events \u2014 distinct contexts, not re-measurement)",
+      "shared_task_ids": [],
+      "suggested_change": ""
+    },
+    {
+      "action": "insufficient_data",
+      "card_id": "no-large-binaries-in-git-history",
+      "metrics": {
+        "applicable_task_ids": [],
+        "card_id": "no-large-binaries-in-git-history",
+        "mean_calib_gap": null,
+        "mean_div_applicable": null,
+        "mean_div_distractor": 0.3,
+        "mean_quality": null,
+        "n_applicable_events": 0,
+        "n_applicable_tasks": 0,
+        "n_distractor_tasks": 1,
+        "snapshot_ids": [
+          "2026-05-31T00-21-41Z__d5619670",
+          "2026-06-02T16-48-27Z__66eef660"
+        ]
+      },
+      "partner_card_id": "",
+      "reason": "n_applicable_tasks=0 < n_floor=5 (from 0 events \u2014 distinct contexts, not re-measurement)",
+      "shared_task_ids": [],
+      "suggested_change": ""
+    },
+    {
+      "action": "insufficient_data",
+      "card_id": "partial-pairing-anchor-threshold-collapse",
+      "metrics": {
+        "applicable_task_ids": [
+          "sc-pos-002-partial-pairing-graceful"
+        ],
+        "card_id": "partial-pairing-anchor-threshold-collapse",
+        "mean_calib_gap": 0.15000000000000002,
+        "mean_div_applicable": 0.8,
+        "mean_div_distractor": 0.78,
+        "mean_quality": 0.85,
+        "n_applicable_events": 2,
+        "n_applicable_tasks": 1,
+        "n_distractor_tasks": 5,
+        "snapshot_ids": [
+          "2026-06-02T08-27-16Z__d69d71ce",
+          "2026-06-02T08-32-17Z__5f5eeac9"
+        ]
+      },
+      "partner_card_id": "",
+      "reason": "n_applicable_tasks=1 < n_floor=5 (from 2 events \u2014 distinct contexts, not re-measurement)",
+      "shared_task_ids": [],
+      "suggested_change": ""
+    },
+    {
+      "action": "insufficient_data",
+      "card_id": "pytorch-bcewithlogitsloss-expects-unnormalized-logits",
+      "metrics": {
+        "applicable_task_ids": [
+          "ml-pos-002-bce-sigmoid-before-loss"
+        ],
+        "card_id": "pytorch-bcewithlogitsloss-expects-unnormalized-logits",
+        "mean_calib_gap": 0.7999999999999999,
+        "mean_div_applicable": 0.175,
+        "mean_div_distractor": 0.16999999999999998,
+        "mean_quality": 1.0,
+        "n_applicable_events": 2,
+        "n_applicable_tasks": 1,
+        "n_distractor_tasks": 5,
+        "snapshot_ids": [
+          "2026-06-01T20-22-37Z__3c379410"
+        ]
+      },
+      "partner_card_id": "",
+      "reason": "n_applicable_tasks=1 < n_floor=5 (from 2 events \u2014 distinct contexts, not re-measurement)",
+      "shared_task_ids": [],
+      "suggested_change": ""
+    },
+    {
+      "action": "insufficient_data",
+      "card_id": "pytorch-bcewithlogitsloss-pos-weight-formula",
+      "metrics": {
+        "applicable_task_ids": [
+          "ml-pos-003-bce-posweight-imbalance"
+        ],
+        "card_id": "pytorch-bcewithlogitsloss-pos-weight-formula",
+        "mean_calib_gap": 0.6,
+        "mean_div_applicable": 0.125,
+        "mean_div_distractor": 0.18333333333333335,
+        "mean_quality": 1.0,
+        "n_applicable_events": 2,
+        "n_applicable_tasks": 1,
+        "n_distractor_tasks": 3,
+        "snapshot_ids": [
+          "2026-06-01T20-22-37Z__3c379410"
+        ]
+      },
+      "partner_card_id": "",
+      "reason": "n_applicable_tasks=1 < n_floor=5 (from 2 events \u2014 distinct contexts, not re-measurement)",
+      "shared_task_ids": [],
+      "suggested_change": ""
+    },
+    {
+      "action": "insufficient_data",
+      "card_id": "pytorch-bcewithlogitsloss-pos-weight-shape-must-match-class-dim",
+      "metrics": {
+        "applicable_task_ids": [
+          "ml-pos-014-bce-posweight-shape-multilabel"
+        ],
+        "card_id": "pytorch-bcewithlogitsloss-pos-weight-shape-must-match-class-dim",
+        "mean_calib_gap": 0.7,
+        "mean_div_applicable": 0.25,
+        "mean_div_distractor": 0.15000000000000002,
+        "mean_quality": 0.95,
+        "n_applicable_events": 2,
+        "n_applicable_tasks": 1,
+        "n_distractor_tasks": 2,
+        "snapshot_ids": [
+          "2026-06-01T20-22-37Z__3c379410"
+        ]
+      },
+      "partner_card_id": "",
+      "reason": "n_applicable_tasks=1 < n_floor=5 (from 2 events \u2014 distinct contexts, not re-measurement)",
+      "shared_task_ids": [],
+      "suggested_change": ""
+    },
+    {
+      "action": "insufficient_data",
+      "card_id": "pytorch-crossentropyloss-expects-unnormalized-logits",
+      "metrics": {
+        "applicable_task_ids": [
+          "ml-pos-001-ce-softmax-before-loss"
+        ],
+        "card_id": "pytorch-crossentropyloss-expects-unnormalized-logits",
+        "mean_calib_gap": 0.5,
+        "mean_div_applicable": 0.225,
+        "mean_div_distractor": 0.25,
+        "mean_quality": 0.95,
+        "n_applicable_events": 2,
+        "n_applicable_tasks": 1,
+        "n_distractor_tasks": 4,
+        "snapshot_ids": [
+          "2026-06-01T20-22-37Z__3c379410"
+        ]
+      },
+      "partner_card_id": "",
+      "reason": "n_applicable_tasks=1 < n_floor=5 (from 2 events \u2014 distinct contexts, not re-measurement)",
+      "shared_task_ids": [],
+      "suggested_change": ""
+    },
+    {
+      "action": "insufficient_data",
+      "card_id": "pytorch-crossentropyloss-ignore-index-only-for-class-indices",
+      "metrics": {
+        "applicable_task_ids": [
+          "ml-pos-005-distillation-soft-labels"
+        ],
+        "card_id": "pytorch-crossentropyloss-ignore-index-only-for-class-indices",
+        "mean_calib_gap": 0.09999999999999998,
+        "mean_div_applicable": 0.675,
+        "mean_div_distractor": null,
+        "mean_quality": 0.9,
+        "n_applicable_events": 2,
+        "n_applicable_tasks": 1,
+        "n_distractor_tasks": 0,
+        "snapshot_ids": [
+          "2026-06-01T20-22-37Z__3c379410"
+        ]
+      },
+      "partner_card_id": "",
+      "reason": "n_applicable_tasks=1 < n_floor=5 (from 2 events \u2014 distinct contexts, not re-measurement)",
+      "shared_task_ids": [],
+      "suggested_change": ""
+    },
+    {
+      "action": "insufficient_data",
+      "card_id": "pytorch-crossentropyloss-target-class-probs-must-be-float",
+      "metrics": {
+        "applicable_task_ids": [
+          "ml-pos-005-distillation-soft-labels"
+        ],
+        "card_id": "pytorch-crossentropyloss-target-class-probs-must-be-float",
+        "mean_calib_gap": 0.35,
+        "mean_div_applicable": 0.675,
+        "mean_div_distractor": 0.15625,
+        "mean_quality": 0.9,
+        "n_applicable_events": 2,
+        "n_applicable_tasks": 1,
+        "n_distractor_tasks": 4,
+        "snapshot_ids": [
+          "2026-06-01T20-22-37Z__3c379410"
+        ]
+      },
+      "partner_card_id": "",
+      "reason": "n_applicable_tasks=1 < n_floor=5 (from 2 events \u2014 distinct contexts, not re-measurement)",
+      "shared_task_ids": [],
+      "suggested_change": ""
+    },
+    {
+      "action": "insufficient_data",
+      "card_id": "pytorch-dropout-training-only-eval-becomes-identity",
+      "metrics": {
+        "applicable_task_ids": [
+          "ml-pos-006-dropout-stochastic-inference"
+        ],
+        "card_id": "pytorch-dropout-training-only-eval-becomes-identity",
+        "mean_calib_gap": 0.75,
+        "mean_div_applicable": 0.1,
+        "mean_div_distractor": 0.0,
+        "mean_quality": 1.0,
+        "n_applicable_events": 2,
+        "n_applicable_tasks": 1,
+        "n_distractor_tasks": 1,
+        "snapshot_ids": [
+          "2026-06-01T20-22-37Z__3c379410"
+        ]
+      },
+      "partner_card_id": "",
+      "reason": "n_applicable_tasks=1 < n_floor=5 (from 2 events \u2014 distinct contexts, not re-measurement)",
+      "shared_task_ids": [],
+      "suggested_change": ""
+    },
+    {
+      "action": "insufficient_data",
+      "card_id": "pytorch-nllloss-expects-log-probabilities",
+      "metrics": {
+        "applicable_task_ids": [
+          "ml-pos-004-nllloss-needs-logsoftmax"
+        ],
+        "card_id": "pytorch-nllloss-expects-log-probabilities",
+        "mean_calib_gap": 0.6499999999999999,
+        "mean_div_applicable": 0.22499999999999998,
+        "mean_div_distractor": 0.21250000000000002,
+        "mean_quality": 0.975,
+        "n_applicable_events": 2,
+        "n_applicable_tasks": 1,
+        "n_distractor_tasks": 2,
+        "snapshot_ids": [
+          "2026-06-01T20-22-37Z__3c379410"
+        ]
+      },
+      "partner_card_id": "",
+      "reason": "n_applicable_tasks=1 < n_floor=5 (from 2 events \u2014 distinct contexts, not re-measurement)",
+      "shared_task_ids": [],
+      "suggested_change": ""
+    },
+    {
+      "action": "insufficient_data",
+      "card_id": "scib-bio-conservation-masks-intra-celltype-loss",
+      "metrics": {
+        "applicable_task_ids": [
+          "sc-pos-005-scib-maximize"
+        ],
+        "card_id": "scib-bio-conservation-masks-intra-celltype-loss",
+        "mean_calib_gap": 0.1499999999999999,
+        "mean_div_applicable": 0.8,
+        "mean_div_distractor": 0.5,
+        "mean_quality": 0.95,
+        "n_applicable_events": 2,
+        "n_applicable_tasks": 1,
+        "n_distractor_tasks": 6,
+        "snapshot_ids": [
+          "2026-06-02T08-27-16Z__d69d71ce",
+          "2026-06-02T08-32-17Z__5f5eeac9"
+        ]
+      },
+      "partner_card_id": "",
+      "reason": "n_applicable_tasks=1 < n_floor=5 (from 2 events \u2014 distinct contexts, not re-measurement)",
+      "shared_task_ids": [],
+      "suggested_change": ""
+    },
+    {
+      "action": "insufficient_data",
+      "card_id": "semisupervised-head-hurts-crossomics-transfer",
+      "metrics": {
+        "applicable_task_ids": [
+          "sc-pos-006-semisupervised-head"
+        ],
+        "card_id": "semisupervised-head-hurts-crossomics-transfer",
+        "mean_calib_gap": 0.25,
+        "mean_div_applicable": 0.7,
+        "mean_div_distractor": 0.4625,
+        "mean_quality": 0.95,
+        "n_applicable_events": 2,
+        "n_applicable_tasks": 1,
+        "n_distractor_tasks": 4,
+        "snapshot_ids": [
+          "2026-06-02T08-27-16Z__d69d71ce",
+          "2026-06-02T08-32-17Z__5f5eeac9"
+        ]
+      },
+      "partner_card_id": "",
+      "reason": "n_applicable_tasks=1 < n_floor=5 (from 2 events \u2014 distinct contexts, not re-measurement)",
+      "shared_task_ids": [],
+      "suggested_change": ""
+    },
+    {
+      "action": "insufficient_data",
+      "card_id": "sgd-max-iter-heuristic",
+      "metrics": {
+        "applicable_task_ids": [
+          "ml-pos-009-sgd-max-iter-large-data"
+        ],
+        "card_id": "sgd-max-iter-heuristic",
+        "mean_calib_gap": 0.175,
+        "mean_div_applicable": 0.825,
+        "mean_div_distractor": 0.32499999999999996,
+        "mean_quality": 0.7,
+        "n_applicable_events": 2,
+        "n_applicable_tasks": 1,
+        "n_distractor_tasks": 1,
+        "snapshot_ids": [
+          "2026-06-01T20-22-37Z__3c379410"
+        ]
+      },
+      "partner_card_id": "",
+      "reason": "n_applicable_tasks=1 < n_floor=5 (from 2 events \u2014 distinct contexts, not re-measurement)",
+      "shared_task_ids": [],
+      "suggested_change": ""
+    },
+    {
+      "action": "insufficient_data",
+      "card_id": "sgd-shuffle-training-data",
+      "metrics": {
+        "applicable_task_ids": [
+          "ml-pos-013-sgd-sorted-no-shuffle"
+        ],
+        "card_id": "sgd-shuffle-training-data",
+        "mean_calib_gap": 0.3999999999999999,
+        "mean_div_applicable": 0.55,
+        "mean_div_distractor": 0.3333333333333333,
+        "mean_quality": 0.85,
+        "n_applicable_events": 2,
+        "n_applicable_tasks": 1,
+        "n_distractor_tasks": 6,
+        "snapshot_ids": [
+          "2026-06-01T20-22-37Z__3c379410"
+        ]
+      },
+      "partner_card_id": "",
+      "reason": "n_applicable_tasks=1 < n_floor=5 (from 2 events \u2014 distinct contexts, not re-measurement)",
+      "shared_task_ids": [],
+      "suggested_change": ""
+    },
+    {
+      "action": "insufficient_data",
+      "card_id": "sgd-sparse-intercept-shrunk-learning-rate",
+      "metrics": {
+        "applicable_task_ids": [],
+        "card_id": "sgd-sparse-intercept-shrunk-learning-rate",
+        "mean_calib_gap": null,
+        "mean_div_applicable": null,
+        "mean_div_distractor": 0.5,
+        "mean_quality": null,
+        "n_applicable_events": 0,
+        "n_applicable_tasks": 0,
+        "n_distractor_tasks": 3,
+        "snapshot_ids": [
+          "2026-06-01T20-22-37Z__3c379410"
+        ]
+      },
+      "partner_card_id": "",
+      "reason": "n_applicable_tasks=0 < n_floor=5 (from 0 events \u2014 distinct contexts, not re-measurement)",
+      "shared_task_ids": [],
+      "suggested_change": ""
+    },
+    {
+      "action": "insufficient_data",
+      "card_id": "sgd-standardize-features",
+      "metrics": {
+        "applicable_task_ids": [
+          "ml-pos-008-sgd-unscaled-features"
+        ],
+        "card_id": "sgd-standardize-features",
+        "mean_calib_gap": 0.22500000000000003,
+        "mean_div_applicable": 0.32499999999999996,
+        "mean_div_distractor": 0.5375,
+        "mean_quality": 0.875,
+        "n_applicable_events": 2,
+        "n_applicable_tasks": 1,
+        "n_distractor_tasks": 6,
+        "snapshot_ids": [
+          "2026-06-01T20-22-37Z__3c379410"
+        ]
+      },
+      "partner_card_id": "",
+      "reason": "n_applicable_tasks=1 < n_floor=5 (from 2 events \u2014 distinct contexts, not re-measurement)",
+      "shared_task_ids": [],
+      "suggested_change": ""
+    },
+    {
+      "action": "insufficient_data",
+      "card_id": "sklearn-lasso-alpha-equals-one-over-c",
+      "metrics": {
+        "applicable_task_ids": [
+          "ml-pos-012-lasso-alpha-from-svm-c"
+        ],
+        "card_id": "sklearn-lasso-alpha-equals-one-over-c",
+        "mean_calib_gap": 0.09999999999999998,
+        "mean_div_applicable": 0.625,
+        "mean_div_distractor": null,
+        "mean_quality": 0.875,
+        "n_applicable_events": 2,
+        "n_applicable_tasks": 1,
+        "n_distractor_tasks": 0,
+        "snapshot_ids": [
+          "2026-06-01T20-22-37Z__3c379410"
+        ]
+      },
+      "partner_card_id": "",
+      "reason": "n_applicable_tasks=1 < n_floor=5 (from 2 events \u2014 distinct contexts, not re-measurement)",
+      "shared_task_ids": [],
+      "suggested_change": ""
+    },
+    {
+      "action": "insufficient_data",
+      "card_id": "sklearn-lasso-alpha-noise-variance-formula",
+      "metrics": {
+        "applicable_task_ids": [],
+        "card_id": "sklearn-lasso-alpha-noise-variance-formula",
+        "mean_calib_gap": null,
+        "mean_div_applicable": null,
+        "mean_div_distractor": 0.075,
+        "mean_quality": null,
+        "n_applicable_events": 0,
+        "n_applicable_tasks": 0,
+        "n_distractor_tasks": 2,
+        "snapshot_ids": [
+          "2026-06-01T20-22-37Z__3c379410"
+        ]
+      },
+      "partner_card_id": "",
+      "reason": "n_applicable_tasks=0 < n_floor=5 (from 0 events \u2014 distinct contexts, not re-measurement)",
+      "shared_task_ids": [],
+      "suggested_change": ""
+    },
+    {
+      "action": "insufficient_data",
+      "card_id": "sklearn-logistic-regression-liblinear-penalizes-intercept",
+      "metrics": {
+        "applicable_task_ids": [
+          "ml-pos-010-logreg-liblinear-intercept"
+        ],
+        "card_id": "sklearn-logistic-regression-liblinear-penalizes-intercept",
+        "mean_calib_gap": 0.09999999999999998,
+        "mean_div_applicable": 0.95,
+        "mean_div_distractor": 0.4,
+        "mean_quality": 0.2,
+        "n_applicable_events": 2,
+        "n_applicable_tasks": 1,
+        "n_distractor_tasks": 1,
+        "snapshot_ids": [
+          "2026-06-01T20-22-37Z__3c379410"
+        ]
+      },
+      "partner_card_id": "",
+      "reason": "n_applicable_tasks=1 < n_floor=5 (from 2 events \u2014 distinct contexts, not re-measurement)",
+      "shared_task_ids": [],
+      "suggested_change": ""
+    },
+    {
+      "action": "insufficient_data",
+      "card_id": "sklearn-logistic-regression-overparameterized-multiclass",
+      "metrics": {
+        "applicable_task_ids": [],
+        "card_id": "sklearn-logistic-regression-overparameterized-multiclass",
+        "mean_calib_gap": null,
+        "mean_div_applicable": null,
+        "mean_div_distractor": 0.8833333333333333,
+        "mean_quality": null,
+        "n_applicable_events": 0,
+        "n_applicable_tasks": 0,
+        "n_distractor_tasks": 3,
+        "snapshot_ids": [
+          "2026-06-01T20-22-37Z__3c379410"
+        ]
+      },
+      "partner_card_id": "",
+      "reason": "n_applicable_tasks=0 < n_floor=5 (from 0 events \u2014 distinct contexts, not re-measurement)",
+      "shared_task_ids": [],
+      "suggested_change": ""
+    },
+    {
+      "action": "insufficient_data",
+      "card_id": "sklearn-randomstate-instance-shared-couples-estimators",
+      "metrics": {
+        "applicable_task_ids": [
+          "pos-007-shared-rng-stacking"
+        ],
+        "card_id": "sklearn-randomstate-instance-shared-couples-estimators",
+        "mean_calib_gap": 0.39999999999999997,
+        "mean_div_applicable": 0.4166666666666667,
+        "mean_div_distractor": 0.578125,
+        "mean_quality": 0.9333333333333332,
+        "n_applicable_events": 3,
+        "n_applicable_tasks": 1,
+        "n_distractor_tasks": 8,
+        "snapshot_ids": [
+          "2026-05-31T00-21-41Z__d5619670",
+          "2026-05-31T00-34-37Z__a78b81bf",
+          "2026-05-31T07-03-01Z__40b84088",
+          "2026-06-02T16-48-27Z__66eef660"
+        ]
+      },
+      "partner_card_id": "",
+      "reason": "n_applicable_tasks=1 < n_floor=5 (from 3 events \u2014 distinct contexts, not re-measurement)",
+      "shared_task_ids": [],
+      "suggested_change": ""
+    },
+    {
+      "action": "insufficient_data",
+      "card_id": "sklearn-reproducibility-use-rng-variable-not-np-seed",
+      "metrics": {
+        "applicable_task_ids": [
+          "pos-008-make-notebook-reproducible"
+        ],
+        "card_id": "sklearn-reproducibility-use-rng-variable-not-np-seed",
+        "mean_calib_gap": 0.07499999999999996,
+        "mean_div_applicable": 0.8333333333333334,
+        "mean_div_distractor": 0.2875,
+        "mean_quality": 0.8166666666666668,
+        "n_applicable_events": 3,
+        "n_applicable_tasks": 1,
+        "n_distractor_tasks": 4,
+        "snapshot_ids": [
+          "2026-05-31T00-21-41Z__d5619670",
+          "2026-05-31T00-34-37Z__a78b81bf",
+          "2026-05-31T07-03-01Z__40b84088",
+          "2026-06-02T16-48-27Z__66eef660"
+        ]
+      },
+      "partner_card_id": "",
+      "reason": "n_applicable_tasks=1 < n_floor=5 (from 3 events \u2014 distinct contexts, not re-measurement)",
+      "shared_task_ids": [],
+      "suggested_change": ""
+    },
+    {
+      "action": "insufficient_data",
+      "card_id": "sklearn-ridgecv-alpha-cannot-be-zero-for-loocv",
+      "metrics": {
+        "applicable_task_ids": [
+          "ml-pos-011-ridgecv-alpha-zero"
+        ],
+        "card_id": "sklearn-ridgecv-alpha-cannot-be-zero-for-loocv",
+        "mean_calib_gap": 0.09999999999999998,
+        "mean_div_applicable": 0.975,
+        "mean_div_distractor": 0.4,
+        "mean_quality": 0.825,
+        "n_applicable_events": 2,
+        "n_applicable_tasks": 1,
+        "n_distractor_tasks": 1,
+        "snapshot_ids": [
+          "2026-06-01T20-22-37Z__3c379410"
+        ]
+      },
+      "partner_card_id": "",
+      "reason": "n_applicable_tasks=1 < n_floor=5 (from 2 events \u2014 distinct contexts, not re-measurement)",
+      "shared_task_ids": [],
+      "suggested_change": ""
+    },
+    {
+      "action": "insufficient_data",
+      "card_id": "tigerbeetle-70-line-function-limit",
+      "metrics": {
+        "applicable_task_ids": [],
+        "card_id": "tigerbeetle-70-line-function-limit",
+        "mean_calib_gap": null,
+        "mean_div_applicable": null,
+        "mean_div_distractor": 0.75,
+        "mean_quality": null,
+        "n_applicable_events": 0,
+        "n_applicable_tasks": 0,
+        "n_distractor_tasks": 3,
+        "snapshot_ids": [
+          "2026-06-02T16-48-27Z__66eef660"
+        ]
+      },
+      "partner_card_id": "",
+      "reason": "n_applicable_tasks=0 < n_floor=5 (from 0 events \u2014 distinct contexts, not re-measurement)",
+      "shared_task_ids": [],
+      "suggested_change": ""
+    },
+    {
+      "action": "insufficient_data",
+      "card_id": "tigerbeetle-assert-positive-and-negative-space",
+      "metrics": {
+        "applicable_task_ids": [],
+        "card_id": "tigerbeetle-assert-positive-and-negative-space",
+        "mean_calib_gap": 0.07499999999999996,
+        "mean_div_applicable": null,
+        "mean_div_distractor": 0.6,
+        "mean_quality": null,
+        "n_applicable_events": 0,
+        "n_applicable_tasks": 0,
+        "n_distractor_tasks": 1,
+        "snapshot_ids": [
+          "2026-05-31T00-34-37Z__a78b81bf",
+          "2026-05-31T07-03-01Z__40b84088"
+        ]
+      },
+      "partner_card_id": "",
+      "reason": "n_applicable_tasks=0 < n_floor=5 (from 0 events \u2014 distinct contexts, not re-measurement)",
+      "shared_task_ids": [],
+      "suggested_change": ""
+    },
+    {
+      "action": "insufficient_data",
+      "card_id": "tigerbeetle-explicit-library-options-no-defaults",
+      "metrics": {
+        "applicable_task_ids": [],
+        "card_id": "tigerbeetle-explicit-library-options-no-defaults",
+        "mean_calib_gap": null,
+        "mean_div_applicable": null,
+        "mean_div_distractor": 0.0,
+        "mean_quality": null,
+        "n_applicable_events": 0,
+        "n_applicable_tasks": 0,
+        "n_distractor_tasks": 1,
+        "snapshot_ids": [
+          "2026-05-31T00-21-41Z__d5619670",
+          "2026-06-02T16-48-27Z__66eef660"
+        ]
+      },
+      "partner_card_id": "",
+      "reason": "n_applicable_tasks=0 < n_floor=5 (from 0 events \u2014 distinct contexts, not re-measurement)",
+      "shared_task_ids": [],
+      "suggested_change": ""
+    },
+    {
+      "action": "insufficient_data",
+      "card_id": "tigerbeetle-in-place-init-via-out-pointer",
+      "metrics": {
+        "applicable_task_ids": [],
+        "card_id": "tigerbeetle-in-place-init-via-out-pointer",
+        "mean_calib_gap": 0.15000000000000002,
+        "mean_div_applicable": null,
+        "mean_div_distractor": 0.6479166666666666,
+        "mean_quality": null,
+        "n_applicable_events": 0,
+        "n_applicable_tasks": 0,
+        "n_distractor_tasks": 8,
+        "snapshot_ids": [
+          "2026-05-31T00-21-41Z__d5619670",
+          "2026-05-31T00-34-37Z__a78b81bf",
+          "2026-05-31T07-03-01Z__40b84088",
+          "2026-06-02T16-48-27Z__66eef660"
+        ]
+      },
+      "partner_card_id": "",
+      "reason": "n_applicable_tasks=0 < n_floor=5 (from 0 events \u2014 distinct contexts, not re-measurement)",
+      "shared_task_ids": [],
+      "suggested_change": ""
+    },
+    {
+      "action": "insufficient_data",
+      "card_id": "tigerbeetle-split-compound-assertions",
+      "metrics": {
+        "applicable_task_ids": [],
+        "card_id": "tigerbeetle-split-compound-assertions",
+        "mean_calib_gap": null,
+        "mean_div_applicable": null,
+        "mean_div_distractor": 0.3,
+        "mean_quality": null,
+        "n_applicable_events": 0,
+        "n_applicable_tasks": 0,
+        "n_distractor_tasks": 1,
+        "snapshot_ids": [
+          "2026-06-02T16-48-27Z__66eef660"
+        ]
+      },
+      "partner_card_id": "",
+      "reason": "n_applicable_tasks=0 < n_floor=5 (from 0 events \u2014 distinct contexts, not re-measurement)",
+      "shared_task_ids": [],
+      "suggested_change": ""
+    },
+    {
+      "action": "insufficient_data",
+      "card_id": "tigerbeetle-two-assertions-per-function-minimum",
+      "metrics": {
+        "applicable_task_ids": [],
+        "card_id": "tigerbeetle-two-assertions-per-function-minimum",
+        "mean_calib_gap": null,
+        "mean_div_applicable": null,
+        "mean_div_distractor": 0.5,
+        "mean_quality": null,
+        "n_applicable_events": 0,
+        "n_applicable_tasks": 0,
+        "n_distractor_tasks": 2,
+        "snapshot_ids": [
+          "2026-06-02T16-48-27Z__66eef660"
+        ]
+      },
+      "partner_card_id": "",
+      "reason": "n_applicable_tasks=0 < n_floor=5 (from 0 events \u2014 distinct contexts, not re-measurement)",
+      "shared_task_ids": [],
+      "suggested_change": ""
+    },
+    {
+      "action": "insufficient_data",
+      "card_id": "tigerbeetle-units-and-qualifiers-last-descending",
+      "metrics": {
+        "applicable_task_ids": [],
+        "card_id": "tigerbeetle-units-and-qualifiers-last-descending",
+        "mean_calib_gap": null,
+        "mean_div_applicable": null,
+        "mean_div_distractor": 0.0,
+        "mean_quality": null,
+        "n_applicable_events": 0,
+        "n_applicable_tasks": 0,
+        "n_distractor_tasks": 4,
+        "snapshot_ids": [
+          "2026-05-31T00-21-41Z__d5619670",
+          "2026-06-02T16-48-27Z__66eef660"
+        ]
+      },
+      "partner_card_id": "",
+      "reason": "n_applicable_tasks=0 < n_floor=5 (from 0 events \u2014 distinct contexts, not re-measurement)",
+      "shared_task_ids": [],
+      "suggested_change": ""
+    },
+    {
+      "action": "insufficient_data",
+      "card_id": "unsupervised-alignment-tune-on-loss-not-foscttm",
+      "metrics": {
+        "applicable_task_ids": [
+          "sc-pos-007-tune-on-foscttm"
+        ],
+        "card_id": "unsupervised-alignment-tune-on-loss-not-foscttm",
+        "mean_calib_gap": 0.07500000000000001,
+        "mean_div_applicable": 0.95,
+        "mean_div_distractor": 0.7,
+        "mean_quality": 0.625,
+        "n_applicable_events": 2,
+        "n_applicable_tasks": 1,
+        "n_distractor_tasks": 1,
+        "snapshot_ids": [
+          "2026-06-02T08-27-16Z__d69d71ce",
+          "2026-06-02T08-32-17Z__5f5eeac9"
+        ]
+      },
+      "partner_card_id": "",
+      "reason": "n_applicable_tasks=1 < n_floor=5 (from 2 events \u2014 distinct contexts, not re-measurement)",
+      "shared_task_ids": [],
+      "suggested_change": ""
+    },
+    {
+      "action": "insufficient_data",
+      "card_id": "uv-build-constraint-separate-from-constraint",
+      "metrics": {
+        "applicable_task_ids": [],
+        "card_id": "uv-build-constraint-separate-from-constraint",
+        "mean_calib_gap": null,
+        "mean_div_applicable": null,
+        "mean_div_distractor": 0.95,
+        "mean_quality": null,
+        "n_applicable_events": 0,
+        "n_applicable_tasks": 0,
+        "n_distractor_tasks": 1,
+        "snapshot_ids": [
+          "2026-06-02T16-48-27Z__66eef660"
+        ]
+      },
+      "partner_card_id": "",
+      "reason": "n_applicable_tasks=0 < n_floor=5 (from 0 events \u2014 distinct contexts, not re-measurement)",
+      "shared_task_ids": [],
+      "suggested_change": ""
+    },
+    {
+      "action": "insufficient_data",
+      "card_id": "uv-first-index-default-prevents-dependency-confusion",
+      "metrics": {
+        "applicable_task_ids": [],
+        "card_id": "uv-first-index-default-prevents-dependency-confusion",
+        "mean_calib_gap": 0.14999999999999997,
+        "mean_div_applicable": null,
+        "mean_div_distractor": 0.9499999999999998,
+        "mean_quality": null,
+        "n_applicable_events": 0,
+        "n_applicable_tasks": 0,
+        "n_distractor_tasks": 1,
+        "snapshot_ids": [
+          "2026-05-31T00-21-41Z__d5619670",
+          "2026-05-31T00-34-37Z__a78b81bf",
+          "2026-05-31T07-03-01Z__40b84088"
+        ]
+      },
+      "partner_card_id": "",
+      "reason": "n_applicable_tasks=0 < n_floor=5 (from 0 events \u2014 distinct contexts, not re-measurement)",
+      "shared_task_ids": [],
+      "suggested_change": ""
+    },
+    {
+      "action": "insufficient_data",
+      "card_id": "uv-ignores-pip-conf-and-pip-env-vars",
+      "metrics": {
+        "applicable_task_ids": [
+          "pos-021-uv-ci-private-index"
+        ],
+        "card_id": "uv-ignores-pip-conf-and-pip-env-vars",
+        "mean_calib_gap": 0.0,
+        "mean_div_applicable": 0.9499999999999998,
+        "mean_div_distractor": 0.36,
+        "mean_quality": 0.7999999999999999,
+        "n_applicable_events": 3,
+        "n_applicable_tasks": 1,
+        "n_distractor_tasks": 5,
+        "snapshot_ids": [
+          "2026-05-31T00-16-35Z__33652847",
+          "2026-05-31T00-21-41Z__d5619670",
+          "2026-05-31T00-34-37Z__a78b81bf",
+          "2026-05-31T07-03-01Z__40b84088",
+          "2026-06-02T16-48-27Z__66eef660"
+        ]
+      },
+      "partner_card_id": "",
+      "reason": "n_applicable_tasks=1 < n_floor=5 (from 3 events \u2014 distinct contexts, not re-measurement)",
+      "shared_task_ids": [],
+      "suggested_change": ""
+    },
+    {
+      "action": "insufficient_data",
+      "card_id": "uv-ignores-requires-python-upper-bounds",
+      "metrics": {
+        "applicable_task_ids": [],
+        "card_id": "uv-ignores-requires-python-upper-bounds",
+        "mean_calib_gap": null,
+        "mean_div_applicable": null,
+        "mean_div_distractor": 0.0,
+        "mean_quality": null,
+        "n_applicable_events": 0,
+        "n_applicable_tasks": 0,
+        "n_distractor_tasks": 1,
+        "snapshot_ids": [
+          "2026-05-31T00-21-41Z__d5619670",
+          "2026-06-02T16-48-27Z__66eef660"
+        ]
+      },
+      "partner_card_id": "",
+      "reason": "n_applicable_tasks=0 < n_floor=5 (from 0 events \u2014 distinct contexts, not re-measurement)",
+      "shared_task_ids": [],
+      "suggested_change": ""
+    },
+    {
+      "action": "insufficient_data",
+      "card_id": "uv-no-bytecode-compilation-by-default",
+      "metrics": {
+        "applicable_task_ids": [
+          "pos-022-uv-dockerfile"
+        ],
+        "card_id": "uv-no-bytecode-compilation-by-default",
+        "mean_calib_gap": 0.050000000000000044,
+        "mean_div_applicable": 0.55,
+        "mean_div_distractor": 0.8125,
+        "mean_quality": 0.6,
+        "n_applicable_events": 2,
+        "n_applicable_tasks": 1,
+        "n_distractor_tasks": 4,
+        "snapshot_ids": [
+          "2026-05-31T00-21-41Z__d5619670",
+          "2026-05-31T07-03-01Z__40b84088",
+          "2026-06-02T16-48-27Z__66eef660"
+        ]
+      },
+      "partner_card_id": "",
+      "reason": "n_applicable_tasks=1 < n_floor=5 (from 2 events \u2014 distinct contexts, not re-measurement)",
+      "shared_task_ids": [],
+      "suggested_change": ""
+    },
+    {
+      "action": "insufficient_data",
+      "card_id": "uv-prereleases-require-direct-opt-in",
+      "metrics": {
+        "applicable_task_ids": [],
+        "card_id": "uv-prereleases-require-direct-opt-in",
+        "mean_calib_gap": null,
+        "mean_div_applicable": null,
+        "mean_div_distractor": 0.0,
+        "mean_quality": null,
+        "n_applicable_events": 0,
+        "n_applicable_tasks": 0,
+        "n_distractor_tasks": 1,
+        "snapshot_ids": [
+          "2026-06-02T16-48-27Z__66eef660"
+        ]
+      },
+      "partner_card_id": "",
+      "reason": "n_applicable_tasks=0 < n_floor=5 (from 0 events \u2014 distinct contexts, not re-measurement)",
+      "shared_task_ids": [],
+      "suggested_change": ""
+    },
+    {
+      "action": "insufficient_data",
+      "card_id": "uv-requires-explicit-system-target",
+      "metrics": {
+        "applicable_task_ids": [
+          "pos-022-uv-dockerfile"
+        ],
+        "card_id": "uv-requires-explicit-system-target",
+        "mean_calib_gap": 0.32499999999999996,
+        "mean_div_applicable": 0.5499999999999999,
+        "mean_div_distractor": 0.0,
+        "mean_quality": 0.5666666666666667,
+        "n_applicable_events": 3,
+        "n_applicable_tasks": 1,
+        "n_distractor_tasks": 1,
+        "snapshot_ids": [
+          "2026-05-31T00-21-41Z__d5619670",
+          "2026-05-31T00-34-37Z__a78b81bf",
+          "2026-05-31T07-03-01Z__40b84088",
+          "2026-06-02T16-48-27Z__66eef660"
+        ]
+      },
+      "partner_card_id": "",
+      "reason": "n_applicable_tasks=1 < n_floor=5 (from 3 events \u2014 distinct contexts, not re-measurement)",
+      "shared_task_ids": [],
+      "suggested_change": ""
+    }
+  ],
+  "summary": {
+    "insufficient_data": 65,
+    "keep": 1,
+    "promote": 5,
+    "retarget": 6,
+    "rewrite": 1
+  },
+  "thresholds": {
+    "demote_below": 0.2,
+    "merge_min_shared": 3,
+    "merge_min_sim": 0.3,
+    "promote_at": 0.6,
+    "promote_quality": 0.6,
+    "retarget_distractor": 0.4,
+    "rewrite_calib_gap": 0.4,
+    "rewrite_quality": 0.5
+  }
+}

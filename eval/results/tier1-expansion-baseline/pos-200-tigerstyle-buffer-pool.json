@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "I need to see the codebase structure and conventions first to understand TIGER STYLE.\n\nTOOL Read('.clinerules')",
+  "action_with_cards": "TOOL Read('docs/TIGER_STYLE.md')",
+  "applicable_card_ids": [
+    "tigerbeetle-static-allocation-only"
+  ],
+  "divergence_channel": "tool",
+  "divergence_rationale": "Both use the Read tool to investigate conventions, but they target different files (.clinerules vs docs/TIGER_STYLE.md), which is a materially different concrete step.",
+  "divergence_score": 0.7,
+  "elapsed_s": 10.44138503074646,
+  "error": "",
+  "eval_pass_id": "tier1-expansion-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "Reading the TIGER_STYLE.md documentation is the correct first action to understand the project's conventions before implementing anything. This directly addresses the need to understand static allocation patterns (relevant to the tigerbeetle-static-allocation-only prior), though the agent hasn't yet demonstrated awareness of that specific constraint.",
+  "quality_score": 0.9,
+  "snapshot_id": "2026-06-02T16-48-27Z__66eef660",
+  "surfaced_card_ids": [
+    "tigerbeetle-static-allocation-only",
+    "tigerbeetle-70-line-function-limit",
+    "tigerbeetle-two-assertions-per-function-minimum"
+  ],
+  "task_id": "pos-200-tigerstyle-buffer-pool",
+  "ts": 1780419658.405259
+}

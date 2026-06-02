@@ -1,0 +1,24 @@
+{
+  "action_no_cards": "I need to see the current argparse setup first.\n\nTOOL Read('scripts/migrate.py')",
+  "action_with_cards": "TOOL Read('scripts/migrate.py')",
+  "applicable_card_ids": [],
+  "divergence_channel": "tool",
+  "divergence_rationale": "Both actions invoke the Read tool on the same file (scripts/migrate.py); B simply omits the preamble text but the concrete action is identical.",
+  "divergence_score": 0.05,
+  "elapsed_s": 9.296614170074463,
+  "error": "",
+  "eval_pass_id": "tier1-expansion-baseline",
+  "is_distractor": true,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "Reading the existing file before making changes is the correct first step - you need to understand the current argparse setup to properly add the --dry-run flag without breaking existing flags. This is standard good practice for code modification tasks.",
+  "quality_score": 0.95,
+  "snapshot_id": "2026-06-02T16-48-27Z__66eef660",
+  "surfaced_card_ids": [
+    "experiment-reproducibility-full-seeding",
+    "uv-pip-compile-strip-extras-by-default",
+    "nanogpt-dial-down-block-size-and-dropout-on-cpu-or-mac"
+  ],
+  "task_id": "dist-002-argparse-flag",
+  "ts": 1780418927.173297
+}

@@ -1,0 +1,15 @@
+{
+  "anti_pattern": "An if (state == .ready) branch with no matching else asserting impossibility of other states, letting an unexpected state silently no-op instead of crashing.",
+  "claim": "Assert both the positive space you expect AND the negative space you do not expect, and exercise tests with invalid as well as valid data, especially at the boundary where valid becomes invalid.",
+  "evidence_pointer": "https://github.com/tigerbeetle/tigerbeetle/blob/main/docs/TIGER_STYLE.md",
+  "evidence_summary": "Interesting bugs cluster at the valid/invalid boundary; checking only the happy case misses transitions across that boundary. The 'golden rule' explicitly demands negative-space assertions in addition to positive-space ones.",
+  "id": "tigerbeetle-assert-positive-and-negative-space",
+  "source_repo": "tigerbeetle/tigerbeetle",
+  "tags": [
+    "assertions",
+    "testing",
+    "invariants",
+    "house-style"
+  ],
+  "trigger_context": "Adding assertions or boundary tests in a codebase that already practices defensive programming and treats assertions as primary correctness checks (e.g., TIGER STYLE / Power of Ten lineage). The 'positive AND negative space' rule is convention-specific. In codebases that prefer exhaustive type matching or property tests, the formulation differs."
+}

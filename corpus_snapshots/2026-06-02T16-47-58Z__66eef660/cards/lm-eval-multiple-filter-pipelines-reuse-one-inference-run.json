@@ -1,0 +1,14 @@
+{
+  "anti_pattern": "Running the same model on GSM8k three times with different temperatures/aggregations to compare maj@k values, then arguing about which run is 'representative'.",
+  "claim": "Define multiple named filter_list pipelines on a single task to compute all variants from one inference run; do not rerun generation per filter strategy.",
+  "evidence_pointer": "https://github.com/EleutherAI/lm-evaluation-harness",
+  "evidence_summary": "Filters are applied post-hoc to stored generations, so the GSM8k recipe generates 64 samples once and applies score-first, maj@8, and maj@64 pipelines in parallel. Rerunning inference for each strategy wastes 3x+ GPU time and introduces sampling variance between conditions that obscures the comparison.",
+  "id": "lm-eval-multiple-filter-pipelines-reuse-one-inference-run",
+  "source_repo": "EleutherAI/lm-evaluation-harness",
+  "tags": [
+    "lm-eval-harness",
+    "filters",
+    "self-consistency"
+  ],
+  "trigger_context": "Comparing filtering strategies (e.g., score-first vs maj@8 vs maj@64) for a generative lm-evaluation-harness task."
+}

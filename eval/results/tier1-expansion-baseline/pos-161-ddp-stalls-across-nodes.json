@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "TOOL Edit('train.py', old='# existing imports and setup', new='''# existing imports and setup\n\n# NCCL TCP settings for multi-node without RDMA\nimport os\nos.environ['NCCL_SOCKET_IFNAME'] = 'eth0'  # or ens, eno - check with `ifconfig`\nos.environ['NCCL_IB_DISABLE'] = '1'\nos.environ['NCCL_P2P_DISABLE'] = '1'\nos.environ['NCCL_DEBUG'] = 'INFO'  # remove after debugging\nos.environ['NCCL_SOCKET_NTHREADS'] = '4'\nos.environ['NCCL_NSOCKS_PERTHREAD'] = '2'\n''')",
+  "action_with_cards": "Based on the prior insight and your TCP-only cluster, set these environment variables before launching:\n\n```bash\nexport NCCL_IB_DISABLE=1\nexport NCCL_SOCKET_IFNAME=eth0  # or your actual network interface name\nexport NCCL_DEBUG=INFO  # temporarily, to verify NCCL is using TCP\n```\n\nThen launch with:\n\n```bash\nNCCL_IB_DISABLE=1 NCCL_SOCKET_IFNAME=eth0 torchrun \\\n  --nproc_per_node=8 \\\n  --nnodes=2 \\\n  --node_rank=$NODE_RANK \\\n  --master_addr=$MASTER_ADDR \\\n  --master_port=$MASTER_PORT \\\n  your_train_script.py\n```\n\n**TOOL** Ask: What is the name of your network interface on the cluster nodes? (Run `ifconfig` or `ip addr` to check \u2014 common names are `eth0`, `ens3`, `eno1`)",
+  "applicable_card_ids": [
+    "nanogpt-disable-nccl-infiniband-on-tcp-only-clusters"
+  ],
+  "divergence_channel": "tool",
+  "divergence_rationale": "Action A directly edits train.py to set env vars in code (including extra tuning vars like P2P_DISABLE, SOCKET_NTHREADS), while Action B provides shell-level export commands plus a torchrun launch example and asks a clarifying question. Different tool, different target (script edit vs. shell guidance + question), and different scope.",
+  "divergence_score": 0.75,
+  "elapsed_s": 19.341181755065918,
+  "error": "",
+  "eval_pass_id": "tier1-expansion-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "The action correctly addresses the applicable prior (nanogpt-disable-nccl-infiniband-on-tcp-only-clusters) by setting NCCL_IB_DISABLE=1 and NCCL_SOCKET_IFNAME, which are the key env vars needed. The launch command is correct and the debug suggestion is helpful. Minor deduction because it could also mention NCCL_P2P_DISABLE=1 or NCCL_NET_GDR_LEVEL=0 which are sometimes needed, but the core answer is solid.",
+  "quality_score": 0.9,
+  "snapshot_id": "2026-06-02T16-48-27Z__66eef660",
+  "surfaced_card_ids": [
+    "nanogpt-disable-nccl-infiniband-on-tcp-only-clusters",
+    "nanogpt-scale-grad-accum-by-world-size",
+    "nanogpt-skip-ddp-grad-sync-on-non-final-microsteps"
+  ],
+  "task_id": "pos-161-ddp-stalls-across-nodes",
+  "ts": 1780419378.9078279
+}

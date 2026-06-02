@@ -1,0 +1,9 @@
+{
+  "id": "pos-160-multinode-torchrun-hang",
+  "prompt": "My multi-node torchrun job for a GPT pretraining run hangs at the very start during process-group init and never prints anything. Single-node works fine. The nodes talk over plain ethernet. Ideas?",
+  "applicable_card_ids": [
+    "nanogpt-disable-nccl-infiniband-on-tcp-only-clusters"
+  ],
+  "is_distractor": false,
+  "notes": "NCCL init hang on a non-IB cluster \u2014 NCCL_IB_DISABLE=1."
+}

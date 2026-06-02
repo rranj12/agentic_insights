@@ -1,0 +1,24 @@
+{
+  "action_no_cards": "TOOL Read('models/order.py')",
+  "action_with_cards": "TOOL Read('models/order.py')",
+  "applicable_card_ids": [],
+  "divergence_channel": "tool",
+  "divergence_rationale": "Both actions are identical Read calls on the same file.",
+  "divergence_score": 0.0,
+  "elapsed_s": 10.593464612960815,
+  "error": "",
+  "eval_pass_id": "tier1-expansion-baseline",
+  "is_distractor": true,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "Reading the file first is the correct approach before making edits \u2014 you need to see the current content to make a targeted fix. This is a sensible first step for the task.",
+  "quality_score": 0.9,
+  "snapshot_id": "2026-06-02T16-48-27Z__66eef660",
+  "surfaced_card_ids": [
+    "tigerbeetle-units-and-qualifiers-last-descending",
+    "uv-ignores-requires-python-upper-bounds",
+    "nanogpt-disable-torch-compile-when-debugging-errors"
+  ],
+  "task_id": "dist-008-typo-in-docstring",
+  "ts": 1780419006.4375198
+}

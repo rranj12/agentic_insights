@@ -1,0 +1,9 @@
+{
+  "id": "pos-142-uv-no-output-error",
+  "prompt": "`uv pip compile requirements.in` just prints to the terminal and exits without writing requirements.txt like pip-compile did. Is uv broken?",
+  "applicable_card_ids": [
+    "uv-pip-compile-strip-extras-by-default"
+  ],
+  "is_distractor": false,
+  "notes": "uv refuses to write unless -o/--output-file given \u2014 behavioral difference from pip-compile."
+}

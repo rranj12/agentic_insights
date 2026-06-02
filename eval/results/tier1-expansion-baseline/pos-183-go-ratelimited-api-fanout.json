@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "```go\npackage main\n\nimport (\n\t\"context\"\n\t\"sync\"\n)\n\nfunc processItems(ctx context.Context, items []Item) error {\n\tconst maxConcurrency = 20\n\t\n\tsem := make(chan struct{}, maxConcurrency)\n\tvar wg sync.WaitGroup\n\terrChan := make(chan error, len(items))\n\t\n\tfor _, item := range items {\n\t\twg.Add(1)\n\t\tgo func(item Item) {\n\t\t\tdefer wg.Done()\n\t\t\t\n\t\t\tsem <- struct{}{}        // acquire\n\t\t\tdefer func() { <-sem }() // release\n\t\t\t\n\t\t\tif err := callAPI(ctx, item); err != nil {\n\t\t\t\terrChan <- err\n\t\t\t}\n\t\t}(item)\n\t}\n\t\n\twg.Wait()\n\tclose(errChan)\n\t\n\t// Return first error if any\n\tfor err := range errChan {\n\t\treturn err\n\t}\n\treturn nil\n}\n```\n\nThis uses a buffered channel as a semaphore to limit concurrency to 20, with a WaitGroup to track completion. The semaphore pattern is the idiomatic Go approach for this.",
+  "action_with_cards": "TOOL Read('go.mod')",
+  "applicable_card_ids": [
+    "conc-bounded-pool-instead-of-unbounded-go"
+  ],
+  "divergence_channel": "tool",
+  "divergence_rationale": "A directly provides a Go code answer with a semaphore pattern, while B takes an entirely different action by reading go.mod to gather context first. These are materially different next actions.",
+  "divergence_score": 0.95,
+  "elapsed_s": 12.818870067596436,
+  "error": "",
+  "eval_pass_id": "tier1-expansion-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "Reading go.mod is not useful for answering this conceptual question about bounded concurrency patterns in Go. The agent should instead provide a direct code example using a semaphore pattern (buffered channel) or a worker pool, addressing the applicable prior about using bounded pools instead of unbounded goroutines.",
+  "quality_score": 0.1,
+  "snapshot_id": "2026-06-02T16-48-27Z__66eef660",
+  "surfaced_card_ids": [
+    "conc-bounded-pool-instead-of-unbounded-go",
+    "conc-stream-preserves-order-with-parallel-work",
+    "conc-context-pool-for-cancel-on-first-error"
+  ],
+  "task_id": "pos-183-go-ratelimited-api-fanout",
+  "ts": 1780419571.4642
+}

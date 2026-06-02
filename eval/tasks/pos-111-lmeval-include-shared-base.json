@@ -1,0 +1,9 @@
+{
+  "id": "pos-111-lmeval-include-shared-base",
+  "prompt": "In lm-eval-harness I want several task variants to share one base config that lists doc_to_text and metrics. Where do I put the base YAML and what do I write in `include:` so each variant picks it up?",
+  "applicable_card_ids": [
+    "lm-eval-yaml-include-resolves-same-dir-only"
+  ],
+  "is_distractor": false,
+  "notes": "Designing a shared base + include layout. The same-dir default governs the path."
+}

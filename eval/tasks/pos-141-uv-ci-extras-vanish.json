@@ -1,0 +1,9 @@
+{
+  "id": "pos-141-uv-ci-extras-vanish",
+  "prompt": "Our CI generates a lockfile from requirements.in that pins `fastapi[all]` and `uvicorn[standard]`. After switching the step to `uv pip compile`, the extras disappeared from the output. Why and how do I keep them?",
+  "applicable_card_ids": [
+    "uv-pip-compile-strip-extras-by-default"
+  ],
+  "is_distractor": false,
+  "notes": "Extras stripped by default \u2014 pass --no-strip-extras. CI context."
+}

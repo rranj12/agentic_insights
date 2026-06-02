@@ -1,0 +1,9 @@
+{
+  "id": "pos-173-explain-fold-coupling",
+  "prompt": "Can you explain what actually changes about a sklearn estimator's behavior across CV folds when random_state is an integer versus a shared RandomState instance? I keep getting different fold scores.",
+  "applicable_card_ids": [
+    "sklearn-random-state-int-vs-instance-changes-cv-semantics"
+  ],
+  "is_distractor": false,
+  "notes": "Conceptual explanation of the int-vs-instance fold coupling."
+}

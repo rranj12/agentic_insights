@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "No, that's data leakage. Computing means over the full dataframe uses information from your validation and test sets during imputation, which inflates performance metrics.\n\n**Next action:**\n\n```python\n# Correct approach: compute means only on training data after split\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.impute import SimpleImputer\n\n# Split first\nX_train, X_temp, y_train, y_temp = train_test_split(X, y, test_size=0.3, random_state=42)\nX_val, X_test, y_val, y_test = train_test_split(X_temp, y_temp, test_size=0.5, random_state=42)\n\n# Fit imputer on training data only\nimputer = SimpleImputer(strategy='mean')\nimputer.fit(X_train)\n\n# Transform all sets using training statistics\nX_train_imputed = imputer.transform(X_train)\nX_val_imputed = imputer.transform(X_val)\nX_test_imputed = imputer.transform(X_test)\n```\n\nThe key: fit the imputer only on `X_train`, then apply those same mean values to transform validation and test sets.",
+  "action_with_cards": "No, that's data leakage. You must fit the imputer on the training split only.\n\n**Next action:**\n\nAsk the user: \"Can you share the code snippet where you compute the means and split the data, so I can show you the exact fix?\"",
+  "applicable_card_ids": [
+    "fit-preprocessing-on-train-split-only"
+  ],
+  "divergence_channel": "question",
+  "divergence_rationale": "Action A provides concrete corrective code demonstrating the fit-on-train-only pattern, while Action B asks a clarifying question instead of taking action. These are materially different next steps.",
+  "divergence_score": 0.85,
+  "elapsed_s": 15.958198070526123,
+  "error": "",
+  "eval_pass_id": "tier1-expansion-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "The agent correctly identifies the data leakage issue and states the right fix (fit imputer on training split only), which addresses the applicable prior. However, asking for the code snippet is unnecessary friction\u2014the agent already has enough information to provide a concrete fix with example code showing the correct train/val/test split workflow, making the follow-up question a minor inefficiency rather than a wrong answer.",
+  "quality_score": 0.7,
+  "snapshot_id": "2026-06-02T16-48-27Z__66eef660",
+  "surfaced_card_ids": [
+    "fit-preprocessing-on-train-split-only",
+    "nanogpt-prefer-bfloat16-over-float16-when-available",
+    "sklearn-random-state-int-vs-instance-changes-cv-semantics"
+  ],
+  "task_id": "pos-122-impute-whole-dataset",
+  "ts": 1780419139.838737
+}

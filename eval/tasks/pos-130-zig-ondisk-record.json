@@ -1,0 +1,9 @@
+{
+  "id": "pos-130-zig-ondisk-record",
+  "prompt": "I'm defining a Zig struct that gets written directly to disk and read back on different machines (some ARM, some x86). It has a length field and a couple of counters. What integer types should those fields be?",
+  "applicable_card_ids": [
+    "tigerbeetle-explicit-sized-types-no-usize"
+  ],
+  "is_distractor": false,
+  "notes": "On-disk record needing cross-arch determinism \u2014 explicit u32/u64, not usize."
+}

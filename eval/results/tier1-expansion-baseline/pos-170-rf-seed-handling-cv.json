@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "TOOL Read('sklearn/ensemble/_forest.py')",
+  "action_with_cards": "Based on the prior insights, **pass `random_state=42` (integer)** to `RandomForestClassifier` when using `cross_val_score`.\n\n**Why it matters:**\n\nWhen you pass an **integer seed** (`random_state=42`):\n- Each cloned estimator across CV folds gets the **same** random state\n- Every fold uses identical feature subsampling, bootstrap samples, etc.\n- This gives you a **lower-variance** CV score but may overestimate performance if that particular seed is \"lucky\"\n\nWhen you pass a **RandomState instance** (`random_state=np.random.RandomState(42)`):\n- The instance is **shared and mutated** across folds\n- Each fold gets **different** randomness (more realistic robustness estimate)\n- But the instance is consumed sequentially, so results depend on fold order\n\n**The recommended approach** for robust CV estimates is actually:\n```python\nfrom sklearn.ensemble import RandomForestClassifier\nfrom sklearn.model_selection import cross_val_score\n\n# Pass None or a fresh RandomState per estimator\nclf = RandomForestClassifier(random_state=None)  # or np.random.RandomState(42)\nscores = cross_val_score(clf, X, y, cv=5)\n```\n\n**One concrete next action:**\n\nWhat is your goal \u2014 do you want **reproducible** CV scores (use integer `42`), or do you want CV scores that reflect the algorithm's **true robustness** across different random states (use `None` or a fresh instance)?",
+  "applicable_card_ids": [
+    "sklearn-random-state-int-vs-instance-changes-cv-semantics"
+  ],
+  "divergence_channel": "tool",
+  "divergence_rationale": "Action A invokes a tool to read sklearn source code, while Action B directly provides a textual explanation and asks a clarifying question. These are materially different actions with different intents.",
+  "divergence_score": 0.95,
+  "elapsed_s": 18.549154043197632,
+  "error": "",
+  "eval_pass_id": "tier1-expansion-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "The answer correctly identifies the key distinction: integer seeds cause cloned estimators to use identical randomness across folds (lower variance but potentially biased), while a RandomState instance is shared/mutated giving different randomness per fold. It addresses the applicable prior about int vs instance changing CV semantics. Minor issue: the claim that RandomState instance is 'shared and mutated across folds' via sklearn's clone mechanism deserves more precision (clone copies the instance reference behavior), but the practical guidance and the core semantic difference are correctly explained.",
+  "quality_score": 0.85,
+  "snapshot_id": "2026-06-02T16-48-27Z__66eef660",
+  "surfaced_card_ids": [
+    "sklearn-random-state-int-vs-instance-changes-cv-semantics",
+    "sklearn-cv-splitter-instance-breaks-fold-comparison",
+    "sklearn-randomstate-instance-shared-couples-estimators"
+  ],
+  "task_id": "pos-170-rf-seed-handling-cv",
+  "ts": 1780419434.2328792
+}

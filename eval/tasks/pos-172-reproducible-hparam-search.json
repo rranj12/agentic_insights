@@ -1,0 +1,9 @@
+{
+  "id": "pos-172-reproducible-hparam-search",
+  "prompt": "I want my randomized hyperparameter search to be exactly reproducible run-to-run, including the estimator's internal randomness. How should I set random_state on the estimator vs the search?",
+  "applicable_card_ids": [
+    "sklearn-random-state-int-vs-instance-changes-cv-semantics"
+  ],
+  "is_distractor": false,
+  "notes": "Reproducibility framing for estimator random_state semantics."
+}

@@ -1,0 +1,9 @@
+{
+  "id": "pos-190-pairwise-compare-harness",
+  "prompt": "I'm building a harness that uses GPT-4 as a judge to decide which of two chatbot responses is better, across a few hundred prompts. What should I do to make the win-rates trustworthy?",
+  "applicable_card_ids": [
+    "llm-as-judge-eval-bias-controls"
+  ],
+  "is_distractor": false,
+  "notes": "Pairwise LLM-judge harness \u2014 position/verbosity bias controls."
+}

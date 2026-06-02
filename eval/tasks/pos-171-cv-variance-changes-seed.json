@@ -1,0 +1,9 @@
+{
+  "id": "pos-171-cv-variance-changes-seed",
+  "prompt": "I noticed my cross-validation score variance changes depending on whether I seed my estimator with an int or a RandomState object. Which one should I use if I want each fold's model trained with independent randomness?",
+  "applicable_card_ids": [
+    "sklearn-random-state-int-vs-instance-changes-cv-semantics"
+  ],
+  "is_distractor": false,
+  "notes": "Int freezes randomness identically per fold; instance advances it \u2014 variance differs."
+}

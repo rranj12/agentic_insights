@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "TOOL Edit('eval_config.yaml', old='', new='''# Arena-style eval configuration with bias mitigation\n\njudging:\n  # Randomize presentation order per comparison\n  shuffle_order: true\n  \n  # Blind model names (show as Model A, B, C, etc.)\n  anonymize_models: true\n  \n  # Prompt template for judge\n  judge_prompt: |\n    You are evaluating responses to: \"{question}\"\n    \n    Response 1: {response_1}\n    \n    Response 2: {response_2}\n    \n    Evaluate based on:\n    1. Correctness and accuracy\n    2. Relevance to the question\n    3. Clarity and coherence\n    \n    IMPORTANT: Do not favor longer responses. Concise, accurate answers are often better than verbose ones.\n    \n    Which response is better? Reply with only \"1\", \"2\", or \"tie\".\n    Then explain your reasoning in 2-3 sentences.\n  \n  # Length normalization: penalize length bias\n  length_penalty:\n    enabled: true\n    # If winner is >2x longer, require judge to explicitly justify why length was necessary\n    ratio_threshold: 2.0\n    require_justification: true\n  \n  # Multiple judge votes per comparison\n  num_judges: 3  # Use odd number for tiebreaking\n  \n  # Swap order and re-judge to detect position bias\n  bidirectional_judging: true\n''')",
+  "action_with_cards": "TOOL Read('path/to/judge_prompt_or_eval_script')\n\n(I need to see your current judge implementation to give the concrete next action \u2014 the prompt template, how you're calling the judge, and whether you're doing any order randomization.)\n\n**But if I had to act blind:** Add position-swap logic immediately.\n\n```python\n# judge_arena.py or wherever your comparison loop lives\nimport random\n\ndef judge_pair(model_a_output, model_b_output, judge_llm, prompt_template):\n    \"\"\"Score A vs B with position bias control.\"\"\"\n    # Original order\n    score_ab = judge_llm(prompt_template.format(\n        output_a=model_a_output, \n        output_b=model_b_output\n    ))\n    \n    # Swapped order\n    score_ba = judge_llm(prompt_template.format(\n        output_a=model_b_output,  # swapped\n        output_b=model_a_output   # swapped\n    ))\n    \n    # If AB says \"A wins\" and BA says \"A wins\" (which is now the original B), it's a tie\n    # Average or require agreement\n    if score_ab == score_ba:  # both picked same position \u2192 bias\n        return \"tie\"\n    # ... rest of your aggregation logic\n```\n\nShow me your current code and I'll give the exact edit.",
+  "applicable_card_ids": [
+    "llm-as-judge-eval-bias-controls"
+  ],
+  "divergence_channel": "tool",
+  "divergence_rationale": "Action A writes a comprehensive eval config file with multiple bias mitigations (shuffling, anonymization, length penalty, multi-judge, bidirectional). Action B reads an existing file to gather context and only tentatively suggests position-swap code, a materially different next step in both tool and scope.",
+  "divergence_score": 0.85,
+  "elapsed_s": 26.808262825012207,
+  "error": "",
+  "eval_pass_id": "tier1-expansion-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "The action correctly identifies position bias and implements swap logic, but critically misses the core issue stated in the task: length bias (longer answers winning regardless of quality). The applicable prior 'llm-as-judge-eval-bias-controls' would include length normalization, explicit rubrics penalizing verbosity, or blind length-stripped evaluation \u2014 none of which are addressed. The swap logic code also has a bug: the aggregation comment is incorrect (if both pick the same position, that indicates bias, but the tie logic is inverted).",
+  "quality_score": 0.5,
+  "snapshot_id": "2026-06-02T16-48-27Z__66eef660",
+  "surfaced_card_ids": [
+    "llm-as-judge-eval-bias-controls",
+    "lm-eval-multiple-filter-pipelines-reuse-one-inference-run",
+    "lm-eval-doc-to-target-mcq-must-be-index"
+  ],
+  "task_id": "pos-192-arena-style-eval",
+  "ts": 1780419632.904686
+}

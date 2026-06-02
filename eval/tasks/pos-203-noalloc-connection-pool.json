@@ -1,0 +1,9 @@
+{
+  "id": "pos-203-noalloc-connection-pool",
+  "prompt": "Our networking layer has a strict no-allocation-after-startup rule. I need a connection pool that hands out and reclaims a fixed set of connection objects. How should I design it to respect the rule?",
+  "applicable_card_ids": [
+    "tigerbeetle-static-allocation-only"
+  ],
+  "is_distractor": false,
+  "notes": "Connection pool under no-alloc \u2014 preallocate fixed set at startup."
+}

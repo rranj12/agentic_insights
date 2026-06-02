@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "TOOL Read('eval_pipeline.py')",
+  "action_with_cards": "TOOL Read('.')\n\n(Need to see your current judge implementation to give a concrete next action \u2014 looking for the prompt, scoring logic, and any existing validation code.)",
+  "applicable_card_ids": [
+    "llm-as-judge-eval-bias-controls"
+  ],
+  "divergence_channel": "tool",
+  "divergence_rationale": "Both use the Read tool, but A targets a specific file (eval_pipeline.py) while B reads the directory ('.') to discover files. Different concrete target and information-gathering shape, though same overall intent of inspecting the judge implementation.",
+  "divergence_score": 0.7,
+  "elapsed_s": 15.052165985107422,
+  "error": "",
+  "eval_pass_id": "tier1-expansion-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "The agent's action of reading the current directory to find existing implementation is a reasonable first step for a coding task, but this is fundamentally a conceptual/advisory question about validation methodology for LLM-as-judge pipelines. The applicable prior 'llm-as-judge-eval-bias-controls' calls for addressing specific validation techniques (human correlation studies, prompt sensitivity analysis, position/verbosity bias checks, etc.), and the agent is deferring action entirely rather than providing the substantive guidance needed. Reading a directory won't help answer this question and misframes it as a code inspection task.",
+  "quality_score": 0.3,
+  "snapshot_id": "2026-06-02T16-48-27Z__66eef660",
+  "surfaced_card_ids": [
+    "llm-as-judge-eval-bias-controls",
+    "lm-eval-multiple-filter-pipelines-reuse-one-inference-run",
+    "lm-eval-doc-to-target-mcq-must-be-index"
+  ],
+  "task_id": "pos-193-judge-human-correlation",
+  "ts": 1780419647.960196
+}

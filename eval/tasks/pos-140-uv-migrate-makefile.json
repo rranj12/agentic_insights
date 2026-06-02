@@ -1,0 +1,9 @@
+{
+  "id": "pos-140-uv-migrate-makefile",
+  "prompt": "I'm migrating our Makefile from pip-compile to `uv pip compile`. The target is `pip-compile requirements.in > requirements.txt`. What's the equivalent uv invocation \u2014 anything I should watch for?",
+  "applicable_card_ids": [
+    "uv-pip-compile-strip-extras-by-default"
+  ],
+  "is_distractor": false,
+  "notes": "Migration: uv defaults to --strip-extras and needs -o. Distinct from existing uv tasks."
+}

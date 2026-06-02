@@ -1,0 +1,9 @@
+{
+  "id": "pos-121-pca-in-cv",
+  "prompt": "I'm running 5-fold cross-validation on a classifier with a PCA step to reduce 500 features to 50. Should the PCA be fit once up front or somewhere else?",
+  "applicable_card_ids": [
+    "fit-preprocessing-on-train-split-only"
+  ],
+  "is_distractor": false,
+  "notes": "PCA must be fit inside each CV fold on train only. Distinct context (dimensionality reduction in CV)."
+}

@@ -1,0 +1,9 @@
+{
+  "id": "pos-201-realtime-cache-noalloc",
+  "prompt": "I'm working in a hard real-time control system where we cannot allocate on the heap after init. I need an LRU cache for recent sensor readings. How do I build one under that constraint?",
+  "applicable_card_ids": [
+    "tigerbeetle-static-allocation-only"
+  ],
+  "is_distractor": false,
+  "notes": "Real-time no-alloc-after-init \u2014 static allocation. Distinct (control system)."
+}

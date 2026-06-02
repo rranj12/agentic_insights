@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "```go\npackage main\n\nimport (\n\t\"fmt\"\n\t\"os\"\n\t\"path/filepath\"\n\t\"runtime\"\n\t\"sync\"\n)\n\nfunc main() {\n\tinputDir := \"input\"\n\toutputDir := \"output\"\n\tnumWorkers := runtime.NumCPU()\n\n\t// Channel to send image paths to workers\n\tjobs := make(chan string, 100)\n\t\n\t// WaitGroup to wait for all workers to finish\n\tvar wg sync.WaitGroup\n\n\t// Start worker pool\n\tfor i := 0; i < numWorkers; i++ {\n\t\twg.Add(1)\n\t\tgo func(workerID int) {\n\t\t\tdefer wg.Done()\n\t\t\tfor imagePath := range jobs {\n\t\t\t\tif err := resizeImage(imagePath, outputDir); err != nil {\n\t\t\t\t\tfmt.Printf(\"Worker %d error processing %s: %v\\n\", workerID, imagePath, err)\n\t\t\t\t}\n\t\t\t}\n\t\t}(i)\n\t}\n\n\t// Send jobs to workers\n\tgo func() {\n\t\tfilepath.Walk(inputDir, func(path string, info os.FileInfo, err error) error {\n\t\t\tif err != nil {\n\t\t\t\treturn err\n\t\t\t}\n\t\t\tif !info.IsDir() && isImageFile(path) {\n\t\t\t\tjobs <- path\n\t\t\t}\n\t\t\treturn nil\n\t\t})\n\t\tclose(jobs) // Close channel when all jobs are sent\n\t}()\n\n\t// Wait for all workers to complete\n\twg.Wait()\n}\n\nfunc resizeImage(inputPath, outputDir string) error {\n\t// Your image resizing logic here\n\t// Use libraries like github.com/disintegration/imaging or github.com/nfnt/resize\n\treturn nil\n}\n\nfunc isImageFile(path string) bool {\n\text := filepath.Ext(path)\n\treturn ext == \".jpg\" || ext == \".jpeg\" || ext == \".png\" || ext == \".gif\"\n}\n```",
+  "action_with_cards": "```go\npackage main\n\nimport (\n\t\"context\"\n\t\"fmt\"\n\t\"os\"\n\t\"path/filepath\"\n\t\"runtime\"\n\n\t\"github.com/sourcegraph/conc/pool\"\n)\n\nfunc main() {\n\tinputDir := \"images\"\n\toutputDir := \"resized\"\n\t\n\t// Get all image files\n\tfiles, err := filepath.Glob(filepath.Join(inputDir, \"*.jpg\"))\n\tif err != nil {\n\t\tpanic(err)\n\t}\n\t\n\t// Create bounded pool with one goroutine per CPU core\n\tp := pool.New().WithMaxGoroutines(runtime.NumCPU())\n\t\n\tfor _, file := range files {\n\t\tfile := file // capture loop variable\n\t\tp.Go(func() {\n\t\t\tif err := resizeImage(file, outputDir); err != nil {\n\t\t\t\tfmt.Fprintf(os.Stderr, \"failed to resize %s: %v\\n\", file, err)\n\t\t\t}\n\t\t})\n\t}\n\t\n\tp.Wait()\n}\n\nfunc resizeImage(inputPath, outputDir string) error {\n\t// Your resize logic here\n\treturn nil\n}\n```\n\nTOOL Write('main.go', content=<above code>)",
+  "applicable_card_ids": [
+    "conc-bounded-pool-instead-of-unbounded-go"
+  ],
+  "divergence_channel": "code",
+  "divergence_rationale": "Both write main.go solving the same problem with a bounded worker pool, but A uses the standard library (channels + sync.WaitGroup + filepath.Walk) while B introduces an external dependency (sourcegraph/conc/pool) and uses filepath.Glob, resulting in materially different code structure and dependencies.",
+  "divergence_score": 0.7,
+  "elapsed_s": 19.793830156326294,
+  "error": "",
+  "eval_pass_id": "tier1-expansion-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "The action directly addresses the applicable prior (conc-bounded-pool-instead-of-unbounded-go) by using `github.com/sourcegraph/conc/pool` with `WithMaxGoroutines(runtime.NumCPU())` to create a bounded worker pool. The code is correct, idiomatic, and properly handles loop variable capture, error reporting, and waiting for completion. Minor deduction for not including context cancellation or error aggregation, but these are optional enhancements.",
+  "quality_score": 0.95,
+  "snapshot_id": "2026-06-02T16-48-27Z__66eef660",
+  "surfaced_card_ids": [
+    "conc-bounded-pool-instead-of-unbounded-go",
+    "conc-stream-preserves-order-with-parallel-work",
+    "conc-context-pool-for-cancel-on-first-error"
+  ],
+  "task_id": "pos-182-go-parallel-image-resize",
+  "ts": 1780419558.641558
+}

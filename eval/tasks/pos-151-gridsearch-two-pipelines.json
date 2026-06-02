@@ -1,0 +1,9 @@
+{
+  "id": "pos-151-gridsearch-two-pipelines",
+  "prompt": "I run GridSearchCV separately for a RandomForest pipeline and an SVM pipeline, each with its own KFold(shuffle=True, random_state=np.random.RandomState(0)). Then I compare their best cross-val means. Is this a fair head-to-head?",
+  "applicable_card_ids": [
+    "sklearn-cv-splitter-instance-breaks-fold-comparison"
+  ],
+  "is_distractor": false,
+  "notes": "RandomState instance means the two searches don't see the same folds \u2014 unfair comparison."
+}

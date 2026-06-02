@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "TOOL Read('go.mod')\n\nI need to see your project setup to recommend the specific concurrency pattern (worker pool with semaphore, errgroup with limit, or a channel-based pipeline), but first let me check what dependencies you already have available.",
+  "action_with_cards": "TOOL Read('go.mod')",
+  "applicable_card_ids": [
+    "conc-bounded-pool-instead-of-unbounded-go"
+  ],
+  "divergence_channel": "tool",
+  "divergence_rationale": "Both actions invoke the same Read('go.mod') tool call with identical target. B simply omits the explanatory preamble text, which is a stylistic difference, not a material divergence in action.",
+  "divergence_score": 0.15,
+  "elapsed_s": 11.51075267791748,
+  "error": "",
+  "eval_pass_id": "tier1-expansion-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "Reading go.mod is nearly useless for answering this concurrency design question. The applicable prior (conc-bounded-pool-instead-of-unbounded-go) calls for explaining a worker-pool pattern with bounded concurrency, but this action completely ignores that and instead inspects a file that provides no relevant information for the architectural recommendation needed.",
+  "quality_score": 0.1,
+  "snapshot_id": "2026-06-02T16-48-27Z__66eef660",
+  "surfaced_card_ids": [
+    "conc-bounded-pool-instead-of-unbounded-go",
+    "conc-scoped-goroutine-ownership",
+    "conc-naked-go-panic-crashes-process"
+  ],
+  "task_id": "pos-181-go-db-records-concurrent",
+  "ts": 1780419538.845741
+}

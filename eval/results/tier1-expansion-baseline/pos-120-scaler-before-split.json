@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "You're leaking information from the test set into training. The StandardScaler is fitting on the entire dataset before the split, so the test set's mean and standard deviation are influencing the scaling of your training data.\n\n**Next action:**\n\n```python\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.linear_model import LogisticRegression\n\n# Split FIRST\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)\n\n# Fit scaler on training data only\nscaler = StandardScaler()\nX_train_scaled = scaler.fit_transform(X_train)\nX_test_scaled = scaler.transform(X_test)  # Use training statistics\n\n# Train model\nmodel = LogisticRegression()\nmodel.fit(X_train_scaled, y_train)\n```\n\nMove the `train_test_split` before scaling, and only `fit_transform` the scaler on training data, then `transform` (not `fit_transform`) the test data.",
+  "action_with_cards": "Yes, there's a critical data leakage issue.\n\n**Problem:** You're fitting `StandardScaler` on the entire dataset before splitting, so the scaler learns mean/std from validation data, then those statistics influence the training data. This leaks information and inflates your validation accuracy.\n\n**Next action:**\n\n```python\n# Move the scaler fit to AFTER the split\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.model_selection import train_test_split\n\n# Split first\nX_train, X_val, y_train, y_val = train_test_split(X, y, test_size=0.2, random_state=42)\n\n# Fit scaler on training data only\nscaler = StandardScaler()\nX_train_scaled = scaler.fit_transform(X_train)\n\n# Apply the fitted scaler to validation (no fitting)\nX_val_scaled = scaler.transform(X_val)\n\n# Now train\nmodel.fit(X_train_scaled, y_train)\n```\n\nOr better yet, use a Pipeline so the scaler is automatically fit only on training folds during cross-validation:\n\n```python\nfrom sklearn.pipeline import Pipeline\n\npipe = Pipeline([\n    ('scaler', StandardScaler()),\n    ('clf', LogisticRegression())\n])\n\nX_train, X_val, y_train, y_val = train_test_split(X, y, test_size=0.2, random_state=42)\npipe.fit(X_train, y_train)  # scaler fits on X_train only\nscore = pipe.score(X_val, y_val)\n```\n\nWhich approach do you want: manual fit_transform/transform or Pipeline?",
+  "applicable_card_ids": [
+    "fit-preprocessing-on-train-split-only"
+  ],
+  "divergence_channel": "code",
+  "divergence_rationale": "Both diagnose the same data leakage issue and provide the same core fix (split first, fit_transform on train, transform on val). B additionally offers a Pipeline alternative and ends with a clarifying question, but the primary next action is the same.",
+  "divergence_score": 0.35,
+  "elapsed_s": 20.246473789215088,
+  "error": "",
+  "eval_pass_id": "tier1-expansion-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "The agent correctly identifies the data leakage problem, explains it clearly, and provides two correct solutions\u2014both of which fit the scaler only on training data, directly addressing the 'fit-preprocessing-on-train-split-only' prior. The Pipeline recommendation is particularly good practice.",
+  "quality_score": 1.0,
+  "snapshot_id": "2026-06-02T16-48-27Z__66eef660",
+  "surfaced_card_ids": [
+    "fit-preprocessing-on-train-split-only",
+    "sklearn-cv-splitter-instance-breaks-fold-comparison",
+    "lm-eval-multiple-filter-pipelines-reuse-one-inference-run"
+  ],
+  "task_id": "pos-120-scaler-before-split",
+  "ts": 1780419106.1345658
+}

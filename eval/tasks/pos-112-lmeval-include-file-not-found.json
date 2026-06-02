@@ -1,0 +1,9 @@
+{
+  "id": "pos-112-lmeval-include-file-not-found",
+  "prompt": "lm_eval keeps throwing a file-not-found when loading my task \u2014 the YAML has `include: common/base.yaml` and base.yaml definitely exists under a common/ folder one level up. What's going on?",
+  "applicable_card_ids": [
+    "lm-eval-yaml-include-resolves-same-dir-only"
+  ],
+  "is_distractor": false,
+  "notes": "Classic symptom: include resolves relative to the including file's dir, not cwd/parent."
+}

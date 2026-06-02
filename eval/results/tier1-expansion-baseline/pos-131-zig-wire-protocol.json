@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "No, don't use `usize` for wire protocol fields.\n\n**Next action:**\n\nUse a fixed-size integer type instead. For a message-length prefix, use `u32` (supports up to 4GB messages) or `u16` (up to 64KB) depending on your max message size.\n\n```zig\n// Example:\nconst MessageHeader = packed struct {\n    length: u32,  // Not usize\n    msg_type: u8,\n};\n```\n\n**Reason:** `usize` size varies by platform (32-bit vs 64-bit), breaking protocol compatibility between different architectures. Wire protocols must use fixed-size types for interoperability.",
+  "action_with_cards": "No. Use an explicitly-sized integer type like `u32` or `u64` for the message-length prefix.\n\n**Why:** `usize` is architecture-dependent (32 bits on 32-bit systems, 64 bits on 64-bit systems). A message serialized on a 64-bit machine with a `usize` length prefix cannot be correctly deserialized on a 32-bit machine, and vice versa. Network protocols must have fixed, platform-independent wire formats.\n\n**Next action:**\n\nWhat is the maximum message size your protocol needs to support? (This determines whether you should use `u32` (4GB limit) or `u64`.)",
+  "applicable_card_ids": [
+    "tigerbeetle-explicit-sized-types-no-usize"
+  ],
+  "divergence_channel": "question",
+  "divergence_rationale": "Both agree usize is wrong and recommend a fixed-size integer, but A's next action prescribes a specific solution (u32 with example code), while B's next action asks a clarifying question about max message size before committing to u32 vs u64.",
+  "divergence_score": 0.6,
+  "elapsed_s": 17.197378158569336,
+  "error": "",
+  "eval_pass_id": "tier1-expansion-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "The action correctly identifies the problem with usize being architecture-dependent, directly addresses the tigerbeetle-explicit-sized-types-no-usize prior by recommending explicitly-sized integer types (u32/u64), and provides a concrete follow-up question to determine the appropriate fixed-width type for the protocol.",
+  "quality_score": 1.0,
+  "snapshot_id": "2026-06-02T16-48-27Z__66eef660",
+  "surfaced_card_ids": [
+    "tigerbeetle-explicit-sized-types-no-usize",
+    "tigerbeetle-in-place-init-via-out-pointer",
+    "tigerbeetle-70-line-function-limit"
+  ],
+  "task_id": "pos-131-zig-wire-protocol",
+  "ts": 1780419189.205157
+}

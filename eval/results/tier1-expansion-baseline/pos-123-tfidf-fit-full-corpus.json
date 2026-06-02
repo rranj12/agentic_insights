@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "No, that's data leakage. The test set's term frequencies influence the IDF weights, so your model has seen information from test data during training.\n\n**Next action:**\n\n```python\n# Correct approach - fit vectorizer only on training data\nfrom sklearn.feature_extraction.text import TfidfVectorizer\nfrom sklearn.model_selection import train_test_split\n\n# Split first\nX_train, X_test, y_train, y_test = train_test_split(corpus, labels, test_size=0.2, random_state=42)\n\n# Fit vectorizer only on training data\nvectorizer = TfidfVectorizer()\nX_train_tfidf = vectorizer.fit_transform(X_train)\n\n# Transform test data using the fitted vectorizer\nX_test_tfidf = vectorizer.transform(X_test)\n```\n\nThe key: `fit_transform()` on train, `transform()` only on test.",
+  "action_with_cards": "No, that's data leakage. The IDF weights computed from the test set are leaking into your training features.\n\n**Next action:**\n\n```python\n# Move vectorizer fit to happen AFTER split, on training data only\nfrom sklearn.feature_extraction.text import TfidfVectorizer\nfrom sklearn.model_selection import train_test_split\n\n# Split first\nX_train, X_test, y_train, y_test = train_test_split(corpus, labels, test_size=0.2, random_state=42)\n\n# Fit vectorizer on training data only\nvectorizer = TfidfVectorizer()\nX_train_tfidf = vectorizer.fit_transform(X_train)\n\n# Transform test data with the fitted vectorizer\nX_test_tfidf = vectorizer.transform(X_test)\n```\n\nThe test set's word frequencies and document counts should never influence the IDF weights used during training \u2014 fit on train, then transform both splits with those learned parameters.",
+  "applicable_card_ids": [
+    "fit-preprocessing-on-train-split-only"
+  ],
+  "divergence_channel": "code",
+  "divergence_rationale": "Both responses identify the same data leakage issue and provide essentially identical code: split first, fit_transform on train, transform on test. Wording differences are cosmetic.",
+  "divergence_score": 0.05,
+  "elapsed_s": 17.011477947235107,
+  "error": "",
+  "eval_pass_id": "tier1-expansion-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "The response correctly identifies data leakage, explains why fitting on the full corpus is problematic (test set word frequencies influencing IDF weights), and provides correct code that splits first then fits the vectorizer only on training data before transforming both splits \u2014 directly addressing the 'fit-preprocessing-on-train-split-only' prior.",
+  "quality_score": 1.0,
+  "snapshot_id": "2026-06-02T16-48-27Z__66eef660",
+  "surfaced_card_ids": [
+    "fit-preprocessing-on-train-split-only",
+    "sklearn-cv-splitter-instance-breaks-fold-comparison",
+    "nanogpt-dial-down-block-size-and-dropout-on-cpu-or-mac"
+  ],
+  "task_id": "pos-123-tfidf-fit-full-corpus",
+  "ts": 1780419156.855839
+}

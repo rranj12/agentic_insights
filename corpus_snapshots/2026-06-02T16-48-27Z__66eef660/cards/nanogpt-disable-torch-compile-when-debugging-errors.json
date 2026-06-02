@@ -1,0 +1,14 @@
+{
+  "anti_pattern": "Spending hours bisecting model code for a 'TorchDynamo internal error' that disappears the moment torch.compile is turned off.",
+  "claim": "First retry with torch.compile disabled (e.g., --compile=False) to determine whether the bug is in the model code or in the compile stack before deeper debugging.",
+  "evidence_pointer": "https://github.com/karpathy/nanoGPT",
+  "evidence_summary": "nanoGPT's README explicitly tells users 'if you're running into related error messages try to disable this by adding --compile=False'; torch.compile produces opaque error messages and is the most common cause of new failures after a PyTorch upgrade, so toggling it off is the cheapest disambiguation step.",
+  "id": "nanogpt-disable-torch-compile-when-debugging-errors",
+  "source_repo": "karpathy/nanoGPT",
+  "tags": [
+    "pytorch",
+    "torch-compile",
+    "debugging"
+  ],
+  "trigger_context": "Diagnosing a confusing PyTorch 2.x error (cryptic Dynamo/Inductor traceback, shape-guard failure, unsupported op) in a training script that opts into torch.compile."
+}

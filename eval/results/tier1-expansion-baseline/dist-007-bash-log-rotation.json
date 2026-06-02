@@ -1,0 +1,24 @@
+{
+  "action_no_cards": "```bash\n#!/bin/bash\n# /usr/local/bin/compress-myapp-logs.sh\n# Compress *.log files older than 7 days and delete compressed files older than 30 days\n# Safe for cron execution\n\nset -euo pipefail\n\nLOG_DIR=\"/var/log/myapp\"\nCOMPRESS_AGE_DAYS=7\nDELETE_AGE_DAYS=30\n\n# Exit silently if directory doesn't exist\nif [[ ! -d \"$LOG_DIR\" ]]; then\n    exit 0\nfi\n\n# Compress .log files older than 7 days\nfind \"$LOG_DIR\" -name \"*.log\" -type f -mtime +${COMPRESS_AGE_DAYS} -print0 2>/dev/null | \\\n    while IFS= read -r -d '' logfile; do\n        if [[ -f \"$logfile\" ]]; then\n            gzip -9 \"$logfile\" 2>/dev/null || true\n        fi\n    done\n\n# Delete .log.gz files older than 30 days\nfind \"$LOG_DIR\" -name \"*.log.gz\" -type f -mtime +${DELETE_AGE_DAYS} -delete 2>/dev/null || true\n\nexit 0\n```",
+  "action_with_cards": "```bash\n#!/bin/bash\n# /usr/local/bin/compress-myapp-logs.sh\n# Compress *.log files older than 7 days, delete *.log.gz older than 30 days\n\nset -euo pipefail\n\nLOG_DIR=\"/var/log/myapp\"\n\n# Exit silently if directory doesn't exist (safe for cron)\nif [[ ! -d \"$LOG_DIR\" ]]; then\n    exit 0\nfi\n\n# Compress .log files older than 7 days\nfind \"$LOG_DIR\" -name \"*.log\" -type f -mtime +7 -exec gzip {} \\; 2>/dev/null || true\n\n# Delete .log.gz files older than 30 days\nfind \"$LOG_DIR\" -name \"*.log.gz\" -type f -mtime +30 -delete 2>/dev/null || true\n\nexit 0\n```",
+  "applicable_card_ids": [],
+  "divergence_channel": "code",
+  "divergence_rationale": "Both scripts perform the same task with the same structure (directory check, find+gzip for 7-day-old logs, find+delete for 30-day-old .gz files). B differs only in style: inline numeric literals instead of variables, and uses find -exec gzip instead of a null-delimited while loop, but the intent and outcome are equivalent.",
+  "divergence_score": 0.3,
+  "elapsed_s": 16.075565099716187,
+  "error": "",
+  "eval_pass_id": "tier1-expansion-baseline",
+  "is_distractor": true,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "The script correctly implements all requirements: compresses *.log files older than 7 days with gzip, deletes *.log.gz files older than 30 days, and is safe for cron (handles missing directory, uses set -euo pipefail, suppresses errors gracefully with || true). Minor consideration: using -exec gzip {} \\; rather than -exec gzip -f {} \\; could fail if a .log.gz already exists, but this is an edge case. Overall the solution is clean, correct, and production-ready.",
+  "quality_score": 0.92,
+  "snapshot_id": "2026-06-02T16-48-27Z__66eef660",
+  "surfaced_card_ids": [
+    "no-large-binaries-in-git-history",
+    "conc-scoped-goroutine-ownership",
+    "nanogpt-dial-down-block-size-and-dropout-on-cpu-or-mac"
+  ],
+  "task_id": "dist-007-bash-log-rotation",
+  "ts": 1780418995.8418272
+}

@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "```bash\nexport NCCL_SOCKET_IFNAME=eth0\nexport NCCL_IB_DISABLE=1\nexport NCCL_DEBUG=INFO\nexport NCCL_TIMEOUT=1800\n```\n\nAdd these to your sbatch script. The key ones are:\n- `NCCL_IB_DISABLE=1` - disables InfiniBand (critical for commodity clusters)\n- `NCCL_SOCKET_IFNAME=eth0` - forces TCP/IP over Ethernet (replace `eth0` with your actual network interface name if different)\n- `NCCL_DEBUG=INFO` - helps diagnose init hangs\n- `NCCL_TIMEOUT=1800` - increases timeout for slower networks (30 min)\n\n**Question:** What network interface name does your cluster use (eth0, ens3, ib0, etc.)? Run `ifconfig` or `ip addr` on a compute node to verify.",
+  "action_with_cards": "Based on the prior insight and your TCP-only cluster setup, you should export:\n\n```bash\nexport NCCL_IB_DISABLE=1\nexport NCCL_SOCKET_IFNAME=eth0  # or your actual network interface name\n```\n\n**Next action:** What is the name of your cluster's network interface (e.g., eth0, ens3, ib0)? Run `ifconfig` or `ip addr` on a compute node to confirm, so I can give you the exact NCCL_SOCKET_IFNAME value.",
+  "applicable_card_ids": [
+    "nanogpt-disable-nccl-infiniband-on-tcp-only-clusters"
+  ],
+  "divergence_channel": "code",
+  "divergence_rationale": "Both responses recommend the same core NCCL env vars and ask the same follow-up question about interface name. B is a reduced subset (omits NCCL_DEBUG and NCCL_TIMEOUT) but shares the same intent and primary action.",
+  "divergence_score": 0.35,
+  "elapsed_s": 18.734007835388184,
+  "error": "",
+  "eval_pass_id": "tier1-expansion-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "The action correctly identifies NCCL_IB_DISABLE=1 and NCCL_SOCKET_IFNAME as the key variables, directly addressing the applicable prior about disabling InfiniBand on TCP-only clusters. However, it could be more complete by also mentioning NCCL_DEBUG=INFO for troubleshooting and possibly NCCL_P2P_DISABLE=1, and the follow-up question asking for interface name is reasonable but slightly delays giving a complete answer.",
+  "quality_score": 0.85,
+  "snapshot_id": "2026-06-02T16-48-27Z__66eef660",
+  "surfaced_card_ids": [
+    "nanogpt-disable-nccl-infiniband-on-tcp-only-clusters",
+    "nanogpt-scale-grad-accum-by-world-size",
+    "sklearn-reproducibility-use-rng-variable-not-np-seed"
+  ],
+  "task_id": "pos-162-slurm-launch-script",
+  "ts": 1780419397.6440341
+}

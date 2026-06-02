@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "The key difference is **when** the random state gets consumed:\n\n**With `random_state=42` (integer):**\n- Each fold creates a **new** RandomState(42) instance\n- Every fold starts from the same seed\n- Every fold generates the **identical** random sequence\n- Result: Same random decisions across all folds\n\n**With `random_state=np.random.RandomState(42)` (shared instance):**\n- All folds share the **same** RandomState object\n- Each fold **advances** the random state\n- Fold 1 gets random numbers 1-N, Fold 2 gets N+1-M, etc.\n- Result: Different random decisions per fold\n\nExample showing the difference:\n\n```python\nfrom sklearn.ensemble import RandomForestClassifier\nfrom sklearn.model_selection import cross_val_score\nfrom sklearn.datasets import make_classification\nimport numpy as np\n\nX, y = make_classification(n_samples=100, random_state=0)\n\n# Integer: same randomness each fold\nrf1 = RandomForestClassifier(n_estimators=10, random_state=42)\nscores1 = cross_val_score(rf1, X, y, cv=3)\nprint(\"Integer random_state:\", scores1)\n\n# Shared instance: different randomness each fold  \nshared_rs = np.random.RandomState(42)\nrf2 = RandomForestClassifier(n_estimators=10, random_state=shared_rs)\nscores2 = cross_val_score(rf2, X, y, cv=3)\nprint(\"Shared RandomState:\", scores2)\n```\n\n**Which fold scores are you seeing differ** - across multiple CV runs with the same setup, or between folds within a single CV run?",
+  "action_with_cards": "The key difference is **when** the random seed gets consumed:\n\n**Integer `random_state=42`:**\n- Each cloned estimator in each CV fold creates a **fresh** `RandomState(42)` from scratch\n- Every fold uses **identical** random draws (same feature subsets, same bootstrap samples, same weight init)\n- All fold scores reflect the **same** random configuration \u2014 low variance but potentially misleading if that seed happens to be lucky/unlucky\n\n**Shared `RandomState` instance `random_state=rng`:**\n- The `RandomState` object is **mutable state** that gets advanced with every random draw\n- When sklearn clones the estimator for fold 1, it copies the reference to `rng` (not a new RNG)\n- Fold 1's `.fit()` consumes random numbers from `rng`, advancing its internal counter\n- Fold 2's clone gets the **same** `rng` object but now in a **different state**\n- Each fold sees **different** random draws \u2014 higher variance but more realistic robustness estimate\n\n**Your different fold scores are likely because:**\n- You're passing a shared `rng = np.random.RandomState(42)` to the estimator\n- Each fold is fitting with different random subsamples/features/inits\n- This is actually **correct behavior** for CV \u2014 you want to measure variance across random choices\n\n**One clarifying question:**\n\nAre you seeing different scores when you re-run the **same** `cross_val_score` call multiple times, or are the fold scores within a **single** `cross_val_score` call varying more than expected?",
+  "applicable_card_ids": [
+    "sklearn-random-state-int-vs-instance-changes-cv-semantics"
+  ],
+  "divergence_channel": "text",
+  "divergence_rationale": "Both responses explain the same core concept (integer creates fresh RNG per fold, shared instance advances state across folds) and end with essentially the same clarifying question. B adds more interpretive framing about variance/robustness and omits the code example, but the intent, target, and shape are the same.",
+  "divergence_score": 0.25,
+  "elapsed_s": 27.98160982131958,
+  "error": "",
+  "eval_pass_id": "tier1-expansion-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "The explanation is mostly correct about integer vs RandomState instance behavior, but contains a subtle inaccuracy: sklearn's clone() actually does copy the RandomState object by value (deep copy), not by reference. The real mechanism is that when you pass a RandomState instance, sklearn stores it and the same mutable object is shared across folds without cloning creating independent copies - but the explanation of 'copies the reference' oversimplifies the actual clone behavior. The prior 'sklearn-random-state-int-vs-instance-changes-cv-semantics' is addressed in spirit but the mechanistic explanation of how cloning interacts with RandomState instances has inaccuracies that could mislead.",
+  "quality_score": 0.7,
+  "snapshot_id": "2026-06-02T16-48-27Z__66eef660",
+  "surfaced_card_ids": [
+    "sklearn-random-state-int-vs-instance-changes-cv-semantics",
+    "sklearn-cv-splitter-instance-breaks-fold-comparison",
+    "sklearn-randomstate-instance-shared-couples-estimators"
+  ],
+  "task_id": "pos-173-explain-fold-coupling",
+  "ts": 1780419502.841213
+}

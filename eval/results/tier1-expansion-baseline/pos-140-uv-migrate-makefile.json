@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "TOOL Read('Makefile')",
+  "action_with_cards": "```makefile\nuv pip compile requirements.in -o requirements.txt --no-strip-extras\n```\n\n**Watch for:**\n- `--no-strip-extras` is critical if your requirements.in uses extras like `fastapi[all]` \u2014 uv strips them by default (unlike pip-compile today)\n- `-o requirements.txt` is required; uv refuses to write to stdout\n- If you have `pip.conf` or `PIP_INDEX_URL` env vars, they won't work \u2014 migrate to `UV_INDEX_URL` or `[tool.uv.pip]` in pyproject.toml",
+  "applicable_card_ids": [
+    "uv-pip-compile-strip-extras-by-default"
+  ],
+  "divergence_channel": "tool",
+  "divergence_rationale": "Action A reads the Makefile to investigate before answering, while Action B directly provides the uv command and migration caveats. These are materially different next actions \u2014 exploration vs. direct answer.",
+  "divergence_score": 0.9,
+  "elapsed_s": 10.44770884513855,
+  "error": "",
+  "eval_pass_id": "tier1-expansion-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "The action correctly addresses the applicable prior about strip-extras and mentions --no-strip-extras. However, the claim that 'uv refuses to write to stdout' is incorrect \u2014 uv pip compile does support stdout output (it writes to stdout by default when no -o is specified), making this a minor factual error that could mislead users.",
+  "quality_score": 0.85,
+  "snapshot_id": "2026-06-02T16-48-27Z__66eef660",
+  "surfaced_card_ids": [
+    "uv-pip-compile-strip-extras-by-default",
+    "uv-ignores-pip-conf-and-pip-env-vars",
+    "uv-no-bytecode-compilation-by-default"
+  ],
+  "task_id": "pos-140-uv-migrate-makefile",
+  "ts": 1780419230.01408
+}

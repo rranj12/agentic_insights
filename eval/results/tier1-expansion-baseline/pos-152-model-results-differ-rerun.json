@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "TOOL Read('.')",
+  "action_with_cards": "The instability comes from passing a `RandomState` **instance** to `KFold`'s `random_state` parameter instead of an integer seed.\n\nWhen you do:\n```python\nrng = np.random.RandomState(42)\ncv = KFold(n_splits=5, shuffle=True, random_state=rng)\n```\n\nEach call to `cross_val_score(modelA, X, y, cv=cv)` then `cross_val_score(modelB, X, y, cv=cv)` internally calls `cv.split()`, which **mutates** the shared `rng` object. So modelA and modelB are evaluated on *different* folds, making the comparison meaningless.\n\n**One concrete next action:**\n\nShow me the exact lines where you create your `KFold` object and call `cross_val_score` (or similar) for both models \u2014 I need to confirm whether you're passing `random_state=<RandomState instance>` vs `random_state=<int>`.",
+  "applicable_card_ids": [
+    "sklearn-cv-splitter-instance-breaks-fold-comparison"
+  ],
+  "divergence_channel": "text",
+  "divergence_rationale": "Action A is a generic directory read with no diagnosis, while Action B provides a specific hypothesis about RandomState instance mutation and asks a targeted follow-up question. These are materially different next actions with different intents.",
+  "divergence_score": 0.95,
+  "elapsed_s": 15.282087087631226,
+  "error": "",
+  "eval_pass_id": "tier1-expansion-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "The agent correctly identifies the core issue from the applicable prior (sklearn-cv-splitter-instance-breaks-fold-comparison) \u2014 that a mutable RandomState instance causes fold inconsistency between models. However, the agent focuses on the within-script problem (different folds for A vs B) but doesn't fully address the cross-script instability mentioned in the prompt, which is the separate but related issue of using a cv splitter instance vs integer seed causing different fold sequences across runs. The ask for more code is reasonable but the explanation could be more complete about why separate scripts also flip rankings (different random states initialized differently).",
+  "quality_score": 0.85,
+  "snapshot_id": "2026-06-02T16-48-27Z__66eef660",
+  "surfaced_card_ids": [
+    "sklearn-cv-splitter-instance-breaks-fold-comparison",
+    "llm-as-judge-eval-bias-controls",
+    "sklearn-randomstate-instance-shared-couples-estimators"
+  ],
+  "task_id": "pos-152-model-results-differ-rerun",
+  "ts": 1780419316.080019
+}

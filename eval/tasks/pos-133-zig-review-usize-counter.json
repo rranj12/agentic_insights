@@ -1,0 +1,9 @@
+{
+  "id": "pos-133-zig-review-usize-counter",
+  "prompt": "Code review for a Zig project that persists state to disk: a teammate declared a persisted sequence counter as `usize`. Flag anything that matters for a format that must be identical across platforms.",
+  "applicable_card_ids": [
+    "tigerbeetle-explicit-sized-types-no-usize"
+  ],
+  "is_distractor": false,
+  "notes": "Review framing \u2014 catch the usize in a persisted field."
+}

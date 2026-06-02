@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "TOOL Write('run_eval_with_swap.py', content='''import random\nfrom typing import List, Dict, Any\n\ndef evaluate_pair_bidirectional(judge_fn, question: str, answer_a: str, answer_b: str) -> Dict[str, Any]:\n    \"\"\"\n    Evaluate a pair of answers in both orders and aggregate results.\n    \n    Args:\n        judge_fn: Function that takes (question, answer1, answer2) and returns scores/preference\n        question: The question being answered\n        answer_a: First candidate answer\n        answer_b: Second candidate answer\n    \n    Returns:\n        Dict with aggregated scores accounting for position bias\n    \"\"\"\n    # Evaluate A first, B second\n    result_ab = judge_fn(question, answer_a, answer_b)\n    \n    # Evaluate B first, A second (swap positions)\n    result_ba = judge_fn(question, answer_b, answer_a)\n    \n    # Aggregate: average the scores, inverting the swapped result\n    # Assumes result has 'score_1' and 'score_2' keys\n    avg_score_a = (result_ab['score_1'] + result_ba['score_2']) / 2\n    avg_score_b = (result_ab['score_2'] + result_ba['score_1']) / 2\n    \n    return {\n        'score_a': avg_score_a,\n        'score_b': avg_score_b,\n        'winner': 'a' if avg_score_a > avg_score_b else 'b' if avg_score_b > avg_score_a else 'tie'\n    }\n\n# Example usage:\n# result = evaluate_pair_bidirectional(my_judge_function, q, ans1, ans2)\n''')",
+  "action_with_cards": "TOOL Read('.')",
+  "applicable_card_ids": [
+    "llm-as-judge-eval-bias-controls"
+  ],
+  "divergence_channel": "tool",
+  "divergence_rationale": "Action A writes a Python script implementing bidirectional swap evaluation to mitigate position bias, while Action B merely reads the current directory. These are entirely different actions with different tools and intents.",
+  "divergence_score": 0.95,
+  "elapsed_s": 15.05344820022583,
+  "error": "",
+  "eval_pass_id": "tier1-expansion-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "Reading the current directory is not a meaningful action for addressing LLM judge ordering bias. The task requires explaining techniques like randomizing presentation order, averaging scores across multiple orderings, or using position-debiased evaluation methods - none of which involve reading a filesystem directory.",
+  "quality_score": 0.1,
+  "snapshot_id": "2026-06-02T16-48-27Z__66eef660",
+  "surfaced_card_ids": [
+    "llm-as-judge-eval-bias-controls",
+    "lm-eval-doc-to-target-mcq-must-be-index",
+    "lm-eval-weight-by-size-is-micro-vs-macro-average"
+  ],
+  "task_id": "pos-191-judge-inconsistent-scores",
+  "ts": 1780419606.089366
+}

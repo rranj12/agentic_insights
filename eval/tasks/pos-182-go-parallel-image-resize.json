@@ -1,0 +1,9 @@
+{
+  "id": "pos-182-go-parallel-image-resize",
+  "prompt": "In Go, I want to resize thousands of images from a directory in parallel to use all CPU cores without spawning an unbounded number of goroutines. How should I structure the workers?",
+  "applicable_card_ids": [
+    "conc-bounded-pool-instead-of-unbounded-go"
+  ],
+  "is_distractor": false,
+  "notes": "CPU-bound parallelism with a worker cap."
+}

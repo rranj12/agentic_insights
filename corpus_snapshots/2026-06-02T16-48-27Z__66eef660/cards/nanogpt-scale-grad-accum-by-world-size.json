@@ -1,0 +1,15 @@
+{
+  "anti_pattern": "Keeping gradient_accumulation_steps=40 when going from 1 GPU to 8 GPUs, training at 8x the intended global batch, and then being confused why loss curves and LR warmup no longer match the reference.",
+  "claim": "Divide gradient_accumulation_steps by DDP world_size so the effective global batch (micro_batch * grad_accum * world_size) stays fixed when adding GPUs.",
+  "evidence_pointer": "https://github.com/karpathy/nanoGPT/blob/master/train.py",
+  "evidence_summary": "nanoGPT explicitly scales 'gradient_accumulation_steps //= world_size' because each rank contributes one micro-batch per accumulation step; failing to scale doubles the effective batch every time you double GPUs, silently changing the optimization recipe and learning-rate schedule that was tuned for the original token budget.",
+  "id": "nanogpt-scale-grad-accum-by-world-size",
+  "source_repo": "karpathy/nanoGPT",
+  "tags": [
+    "ddp",
+    "gradient-accumulation",
+    "batch-size",
+    "pytorch"
+  ],
+  "trigger_context": "Porting a single-GPU training script with gradient_accumulation_steps to multi-GPU DDP, or choosing grad-accum on a new world size."
+}

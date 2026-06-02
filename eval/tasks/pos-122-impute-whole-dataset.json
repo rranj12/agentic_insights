@@ -1,0 +1,9 @@
+{
+  "id": "pos-122-impute-whole-dataset",
+  "prompt": "My dataset has missing values so I fill them with the column means computed over the full dataframe, then split into train/val/test. Is computing the means up front fine since it's just imputation?",
+  "applicable_card_ids": [
+    "fit-preprocessing-on-train-split-only"
+  ],
+  "is_distractor": false,
+  "notes": "Imputation statistics derived from full data leak into val/test."
+}

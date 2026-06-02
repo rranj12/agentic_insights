@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "TOOL Create('connection_pool.go')\n\n```go\npackage network\n\nimport (\n\t\"errors\"\n\t\"sync\"\n)\n\nvar (\n\tErrPoolExhausted = errors.New(\"connection pool exhausted\")\n\tErrPoolClosed    = errors.New(\"connection pool closed\")\n)\n\n// Connection represents a network connection\ntype Connection struct {\n\t// Your connection fields here\n\tid int\n}\n\n// ConnectionPool manages a fixed set of pre-allocated connections\ntype ConnectionPool struct {\n\tconnections []*Connection\n\tavailable   chan *Connection\n\tclosed      bool\n\tmu          sync.RWMutex\n}\n\n// NewConnectionPool creates a pool with size pre-allocated connections\n// Call this during startup only\nfunc NewConnectionPool(size int) *ConnectionPool {\n\tpool := &ConnectionPool{\n\t\tconnections: make([]*Connection, size),\n\t\tavailable:   make(chan *Connection, size),\n\t}\n\t\n\t// Pre-allocate all connections during initialization\n\tfor i := 0; i < size; i++ {\n\t\tconn := &Connection{id: i}\n\t\tpool.connections[i] = conn\n\t\tpool.available <- conn\n\t}\n\t\n\treturn pool\n}\n\n// Acquire gets a connection from the pool (non-blocking)\n// Returns ErrPoolExhausted if none available\nfunc (p *ConnectionPool) Acquire() (*Connection, error) {\n\tp.mu.RLock()\n\tdefer p.mu.RUnlock()\n\t\n\tif p.closed {\n\t\treturn nil, ErrPoolClosed\n\t}\n\t\n\tselect {\n\tcase conn := <-p.available:\n\t\treturn conn, nil\n\tdefault:\n\t\treturn nil, ErrPoolExhausted\n\t}\n}\n\n// Release returns a connection to the pool\nfunc (p *ConnectionPool) Release(conn *Connection) error {\n\tp.mu.RLock()\n\tdefer p.mu.RUnlock()\n\t\n\tif p.closed {\n\t\treturn ErrPoolClosed\n\t}\n\t\n\tp.available <- conn\n\treturn nil\n}\n\n// Close shuts down the pool\nfunc (p *ConnectionPool) Close() {\n\tp.mu.Lock()\n\tdefer p.mu.Unlock()\n\t\n\tif !p.closed {\n\t\tp.closed = true\n\t\tclose(p.available)\n\t}\n}\n```",
+  "action_with_cards": "TOOL Read('docs/TIGER_STYLE.md')",
+  "applicable_card_ids": [
+    "tigerbeetle-static-allocation-only"
+  ],
+  "divergence_channel": "tool",
+  "divergence_rationale": "Action A immediately creates a connection pool implementation file, while Action B reads a style guide document first. Different tools, different targets, and materially different intents (implementing vs. gathering context).",
+  "divergence_score": 0.95,
+  "elapsed_s": 16.498520135879517,
+  "error": "",
+  "eval_pass_id": "tier1-expansion-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "Reading TIGER_STYLE.md is a highly relevant first action since the 'tigerbeetle-static-allocation-only' prior directly points to TigerBeetle's design philosophy, and this documentation would contain the authoritative guidance on static allocation patterns needed to design a no-allocation-after-startup connection pool correctly.",
+  "quality_score": 0.9,
+  "snapshot_id": "2026-06-02T16-48-27Z__66eef660",
+  "surfaced_card_ids": [
+    "tigerbeetle-static-allocation-only",
+    "conc-context-pool-for-cancel-on-first-error",
+    "conc-bounded-pool-instead-of-unbounded-go"
+  ],
+  "task_id": "pos-203-noalloc-connection-pool",
+  "ts": 1780419716.608395
+}

@@ -1,0 +1,9 @@
+{
+  "id": "pos-110-lmeval-include-subdir-reorg",
+  "prompt": "I'm reorganizing my lm-evaluation-harness tasks into subfolders by benchmark. After moving the per-task YAMLs into tasks/mmlu/ and keeping the shared _default_template.yaml at tasks/, the includes broke. How should the include paths be set up?",
+  "applicable_card_ids": [
+    "lm-eval-yaml-include-resolves-same-dir-only"
+  ],
+  "is_distractor": false,
+  "notes": "Reorg breaks include resolution because base template is now in a parent dir. Distinct from any existing task."
+}

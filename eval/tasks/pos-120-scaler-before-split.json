@@ -1,0 +1,9 @@
+{
+  "id": "pos-120-scaler-before-split",
+  "prompt": "Here's my sklearn pipeline: I StandardScaler the whole feature matrix, then train_test_split, then fit a logistic regression. Validation accuracy looks great. Anything wrong with this setup?",
+  "applicable_card_ids": [
+    "fit-preprocessing-on-train-split-only"
+  ],
+  "is_distractor": false,
+  "notes": "Scaling fit on full data before split = leakage. Famous idiom \u2014 test whether the frontier agent flags it without the card."
+}

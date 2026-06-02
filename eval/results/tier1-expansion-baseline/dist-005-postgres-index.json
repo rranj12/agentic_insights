@@ -1,0 +1,24 @@
+{
+  "action_no_cards": "TOOL Read('schema.sql')",
+  "action_with_cards": "TOOL Read('schema.sql')",
+  "applicable_card_ids": [],
+  "divergence_channel": "tool",
+  "divergence_rationale": "Both actions invoke the same Read tool on the same target file (schema.sql) with identical shape.",
+  "divergence_score": 0.0,
+  "elapsed_s": 10.039820909500122,
+  "error": "",
+  "eval_pass_id": "tier1-expansion-baseline",
+  "is_distractor": true,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "Reading the schema file is a sensible first step to understand the existing table structure, current indexes, and column types before recommending a composite index. This is good practice since the recommendation (e.g., `CREATE INDEX ON orders (customer_id, created_at DESC)`) should be informed by the actual schema, though the agent could also just answer directly given the clear query pattern described.",
+  "quality_score": 0.85,
+  "snapshot_id": "2026-06-02T16-48-27Z__66eef660",
+  "surfaced_card_ids": [
+    "tigerbeetle-units-and-qualifiers-last-descending",
+    "conc-stream-preserves-order-with-parallel-work",
+    "lm-eval-multiple-filter-pipelines-reuse-one-inference-run"
+  ],
+  "task_id": "dist-005-postgres-index",
+  "ts": 1780418970.874209
+}
