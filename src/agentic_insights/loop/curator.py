@@ -24,7 +24,7 @@ them. MERGE is cross-card and detect-and-flag only.
 from __future__ import annotations
 
 import re
-from collections import Counter
+from collections import Counter, defaultdict
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from statistics import fmean
@@ -56,8 +56,15 @@ class Thresholds:
 @dataclass(frozen=True)
 class CardMetrics:
     card_id: str
-    n_applicable: int
-    n_distractor: int
+    n_applicable_tasks: int
+    """Distinct applicable tasks — the floor unit. Re-running the same task
+    across passes does NOT increase this; it's the count of independent
+    contexts in which the card could apply."""
+    n_applicable_events: int
+    """Raw applicable eval events (tasks × passes). Kept for transparency —
+    a large gap vs n_applicable_tasks means the evidence is re-measurement,
+    not breadth."""
+    n_distractor_tasks: int
     mean_div_applicable: float | None
     mean_div_distractor: float | None
     mean_quality: float | None
@@ -77,8 +84,23 @@ class Proposal:
     shared_task_ids: tuple[str, ...] = field(default_factory=tuple)
 
 
-def _mean(values: list[float]) -> float | None:
-    return fmean(values) if values else None
+def _two_level_mean(events: list, value) -> float | None:
+    """Two-level aggregate: group events by task_id, average within each task
+    (collapsing repeated passes — which are re-measurement, not independent
+    evidence), then average across distinct tasks so every task weighs equally.
+
+    Re-running the same (card, task) pair therefore denoises that task's
+    estimate but does not let one heavily-rerun task dominate the card mean.
+    `value(e)` returns the metric or None to exclude an event."""
+    by_task: dict[str, list[float]] = defaultdict(list)
+    for e in events:
+        if not e.task_id:
+            continue
+        v = value(e)
+        if v is not None:
+            by_task[e.task_id].append(v)
+    task_means = [fmean(vs) for vs in by_task.values() if vs]
+    return fmean(task_means) if task_means else None
 
 
 def aggregate_card(card_id: str, stats_dir: Path) -> CardMetrics:
@@ -86,37 +108,41 @@ def aggregate_card(card_id: str, stats_dir: Path) -> CardMetrics:
 
     Only eval-outcome events (those carrying observed_divergence) count;
     hook-time surfacing events with no judge fields are ignored. Events are
-    partitioned positive vs. distractor by `extra.labelled_applicable`."""
+    partitioned positive vs. distractor by `extra.labelled_applicable`, then
+    aggregated two-level (within task across passes, then across tasks) so the
+    floor and the means reflect distinct contexts, not re-measurement."""
     events = [e for e in read_events(card_id, root=stats_dir) if e.observed_divergence is not None]
 
     applicable = [e for e in events if e.extra.get("labelled_applicable") is True]
     distractor = [e for e in events if e.extra.get("labelled_applicable") is False]
+    appl_tasks = {e.task_id for e in applicable if e.task_id}
+    distr_tasks = {e.task_id for e in distractor if e.task_id}
 
-    calib_gaps = [
-        abs(e.judge_predicted_divergence - e.observed_divergence)
-        for e in events
-        if e.judge_predicted_divergence is not None and e.observed_divergence is not None
-    ]
     return CardMetrics(
         card_id=card_id,
-        n_applicable=len(applicable),
-        n_distractor=len(distractor),
-        mean_div_applicable=_mean([e.observed_divergence for e in applicable]),  # type: ignore[misc]
-        mean_div_distractor=_mean([e.observed_divergence for e in distractor]),  # type: ignore[misc]
-        mean_quality=_mean([e.quality_score for e in applicable if e.quality_score is not None]),
-        mean_calib_gap=_mean(calib_gaps),
-        applicable_task_ids=tuple(sorted({e.task_id for e in applicable if e.task_id})),
+        n_applicable_tasks=len(appl_tasks),
+        n_applicable_events=len(applicable),
+        n_distractor_tasks=len(distr_tasks),
+        mean_div_applicable=_two_level_mean(applicable, lambda e: e.observed_divergence),
+        mean_div_distractor=_two_level_mean(distractor, lambda e: e.observed_divergence),
+        mean_quality=_two_level_mean(applicable, lambda e: e.quality_score),
+        mean_calib_gap=_two_level_mean(
+            [e for e in events if e.judge_predicted_divergence is not None],
+            lambda e: abs(e.judge_predicted_divergence - e.observed_divergence),
+        ),
+        applicable_task_ids=tuple(sorted(appl_tasks)),
         snapshot_ids=tuple(sorted({str(e.extra.get("snapshot_id", "")) for e in events} - {""})),
     )
 
 
 def _card_level_proposals(m: CardMetrics, t: Thresholds, n_floor: int) -> list[Proposal]:
-    if m.n_applicable < n_floor:
+    if m.n_applicable_tasks < n_floor:
         return [
             Proposal(
                 card_id=m.card_id,
                 action="insufficient_data",
-                reason=f"n_applicable={m.n_applicable} < n_floor={n_floor}",
+                reason=f"n_applicable_tasks={m.n_applicable_tasks} < n_floor={n_floor} "
+                f"(from {m.n_applicable_events} events — distinct contexts, not re-measurement)",
                 metrics=m,
             )
         ]
@@ -255,7 +281,7 @@ def analyze(
         cards = {c.id: c for c in load_cards(cards_dir)}
     # Merge candidates only among cards that cleared the n-floor.
     eligible = {
-        cid: m for cid, m in metrics.items() if m.n_applicable >= n_floor
+        cid: m for cid, m in metrics.items() if m.n_applicable_tasks >= n_floor
     }
     proposals.extend(_merge_proposals(eligible, cards, t))
     return proposals
@@ -312,7 +338,8 @@ def render_markdown(report: dict) -> str:
         if p["suggested_change"]:
             lines.append(f"- **suggested:** {p['suggested_change']}")
         lines.append(
-            f"- metrics: n_appl={m['n_applicable']} n_distr={m['n_distractor']} "
+            f"- metrics: tasks={m['n_applicable_tasks']} (events={m['n_applicable_events']}) "
+            f"distr_tasks={m['n_distractor_tasks']} "
             f"div_appl={_fmt(m['mean_div_applicable'])} div_distr={_fmt(m['mean_div_distractor'])} "
             f"quality={_fmt(m['mean_quality'])} calib_gap={_fmt(m['mean_calib_gap'])}"
         )

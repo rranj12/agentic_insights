@@ -48,7 +48,46 @@ def test_below_floor_is_insufficient_data(tmp_path: Path) -> None:
     _events(tmp_path, "card-thin", n=2, div=0.9)
     [p] = analyze(stats_dir=tmp_path, n_floor=3)
     assert p.action == "insufficient_data"
-    assert p.metrics.n_applicable == 2
+    assert p.metrics.n_applicable_tasks == 2
+
+
+def test_floor_counts_distinct_tasks_not_reruns(tmp_path: Path) -> None:
+    # Same task re-measured across 10 passes is NOT 10 independent observations.
+    for _ in range(10):
+        record_eval_outcome(
+            "card-rerun",
+            session_id="s",
+            task_id="only-one-task",
+            eval_pass_id="p",  # eval_pass_id irrelevant; task_id is the unit
+            judge_predicted_divergence=None,
+            observed_divergence=0.9,
+            quality_score=0.9,
+            extra={"labelled_applicable": True, "is_distractor": False},
+            root=tmp_path,
+        )
+    [p] = analyze(stats_dir=tmp_path, n_floor=3)
+    assert p.action == "insufficient_data"
+    assert p.metrics.n_applicable_tasks == 1
+    assert p.metrics.n_applicable_events == 10
+
+
+def test_reruns_denoise_but_dont_let_one_task_dominate(tmp_path: Path) -> None:
+    # Task A re-run 5× at 0.9, task B once at 0.3. Flat mean would be ~0.80
+    # (5*0.9+0.3)/6; two-level weights tasks equally -> (0.9+0.3)/2 = 0.60.
+    for _ in range(5):
+        record_eval_outcome(
+            "card-2", session_id="s", task_id="A", eval_pass_id="p",
+            judge_predicted_divergence=None, observed_divergence=0.9, quality_score=0.8,
+            extra={"labelled_applicable": True}, root=tmp_path,
+        )
+    record_eval_outcome(
+        "card-2", session_id="s", task_id="B", eval_pass_id="p",
+        judge_predicted_divergence=None, observed_divergence=0.3, quality_score=0.8,
+        extra={"labelled_applicable": True}, root=tmp_path,
+    )
+    [p] = analyze(stats_dir=tmp_path, n_floor=2)
+    assert p.metrics.n_applicable_tasks == 2
+    assert p.metrics.mean_div_applicable == 0.6
 
 
 def test_demote_low_divergence(tmp_path: Path) -> None:
