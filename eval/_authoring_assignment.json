@@ -1,0 +1,652 @@
+{
+  "conc-context-pool-for-cancel-on-first-error": {
+    "tier": "tier1",
+    "card_file": "cards/conc-context-pool-for-cancel-on-first-error.json",
+    "out_dir": "eval/tasks",
+    "have": 1,
+    "need": 4,
+    "task_ids": [
+      "pos-210",
+      "pos-211",
+      "pos-212",
+      "pos-213"
+    ]
+  },
+  "conc-itermap-uses-pointer-callback": {
+    "tier": "tier1",
+    "card_file": "cards/conc-itermap-uses-pointer-callback.json",
+    "out_dir": "eval/tasks",
+    "have": 0,
+    "need": 5,
+    "task_ids": [
+      "pos-215",
+      "pos-216",
+      "pos-217",
+      "pos-218",
+      "pos-219"
+    ]
+  },
+  "conc-loopvar-capture-in-go-closure": {
+    "tier": "tier1",
+    "card_file": "cards/conc-loopvar-capture-in-go-closure.json",
+    "out_dir": "eval/tasks",
+    "have": 0,
+    "need": 5,
+    "task_ids": [
+      "pos-220",
+      "pos-221",
+      "pos-222",
+      "pos-223",
+      "pos-224"
+    ]
+  },
+  "conc-stream-preserves-order-with-parallel-work": {
+    "tier": "tier1",
+    "card_file": "cards/conc-stream-preserves-order-with-parallel-work.json",
+    "out_dir": "eval/tasks",
+    "have": 0,
+    "need": 5,
+    "task_ids": [
+      "pos-225",
+      "pos-226",
+      "pos-227",
+      "pos-228",
+      "pos-229"
+    ]
+  },
+  "lm-eval-decontamination-query-defaults-to-doc-to-text": {
+    "tier": "tier1",
+    "card_file": "cards/lm-eval-decontamination-query-defaults-to-doc-to-text.json",
+    "out_dir": "eval/tasks",
+    "have": 0,
+    "need": 5,
+    "task_ids": [
+      "pos-230",
+      "pos-231",
+      "pos-232",
+      "pos-233",
+      "pos-234"
+    ]
+  },
+  "lm-eval-filter-list-of-lists-unwrap-asymmetry": {
+    "tier": "tier1",
+    "card_file": "cards/lm-eval-filter-list-of-lists-unwrap-asymmetry.json",
+    "out_dir": "eval/tasks",
+    "have": 1,
+    "need": 4,
+    "task_ids": [
+      "pos-235",
+      "pos-236",
+      "pos-237",
+      "pos-238"
+    ]
+  },
+  "lm-eval-generation-kwargs-silently-dropped-on-non-hf-backends": {
+    "tier": "tier1",
+    "card_file": "cards/lm-eval-generation-kwargs-silently-dropped-on-non-hf-backends.json",
+    "out_dir": "eval/tasks",
+    "have": 0,
+    "need": 5,
+    "task_ids": [
+      "pos-240",
+      "pos-241",
+      "pos-242",
+      "pos-243",
+      "pos-244"
+    ]
+  },
+  "lm-eval-repeats-decouples-from-batch-size-and-multiplies-memory": {
+    "tier": "tier1",
+    "card_file": "cards/lm-eval-repeats-decouples-from-batch-size-and-multiplies-memory.json",
+    "out_dir": "eval/tasks",
+    "have": 0,
+    "need": 5,
+    "task_ids": [
+      "pos-245",
+      "pos-246",
+      "pos-247",
+      "pos-248",
+      "pos-249"
+    ]
+  },
+  "lm-eval-weight-by-size-is-micro-vs-macro-average": {
+    "tier": "tier1",
+    "card_file": "cards/lm-eval-weight-by-size-is-micro-vs-macro-average.json",
+    "out_dir": "eval/tasks",
+    "have": 0,
+    "need": 5,
+    "task_ids": [
+      "pos-250",
+      "pos-251",
+      "pos-252",
+      "pos-253",
+      "pos-254"
+    ]
+  },
+  "nanogpt-dial-down-block-size-and-dropout-on-cpu-or-mac": {
+    "tier": "tier1",
+    "card_file": "cards/nanogpt-dial-down-block-size-and-dropout-on-cpu-or-mac.json",
+    "out_dir": "eval/tasks",
+    "have": 0,
+    "need": 5,
+    "task_ids": [
+      "pos-255",
+      "pos-256",
+      "pos-257",
+      "pos-258",
+      "pos-259"
+    ]
+  },
+  "nanogpt-disable-torch-compile-when-debugging-errors": {
+    "tier": "tier1",
+    "card_file": "cards/nanogpt-disable-torch-compile-when-debugging-errors.json",
+    "out_dir": "eval/tasks",
+    "have": 0,
+    "need": 5,
+    "task_ids": [
+      "pos-260",
+      "pos-261",
+      "pos-262",
+      "pos-263",
+      "pos-264"
+    ]
+  },
+  "nanogpt-divide-loss-by-accum-steps-before-backward": {
+    "tier": "tier1",
+    "card_file": "cards/nanogpt-divide-loss-by-accum-steps-before-backward.json",
+    "out_dir": "eval/tasks",
+    "have": 1,
+    "need": 4,
+    "task_ids": [
+      "pos-265",
+      "pos-266",
+      "pos-267",
+      "pos-268"
+    ]
+  },
+  "nanogpt-prefer-bfloat16-over-float16-when-available": {
+    "tier": "tier1",
+    "card_file": "cards/nanogpt-prefer-bfloat16-over-float16-when-available.json",
+    "out_dir": "eval/tasks",
+    "have": 1,
+    "need": 4,
+    "task_ids": [
+      "pos-270",
+      "pos-271",
+      "pos-272",
+      "pos-273"
+    ]
+  },
+  "nanogpt-recreate-memmap-per-batch-to-avoid-leak": {
+    "tier": "tier1",
+    "card_file": "cards/nanogpt-recreate-memmap-per-batch-to-avoid-leak.json",
+    "out_dir": "eval/tasks",
+    "have": 0,
+    "need": 5,
+    "task_ids": [
+      "pos-275",
+      "pos-276",
+      "pos-277",
+      "pos-278",
+      "pos-279"
+    ]
+  },
+  "nanogpt-scale-grad-accum-by-world-size": {
+    "tier": "tier1",
+    "card_file": "cards/nanogpt-scale-grad-accum-by-world-size.json",
+    "out_dir": "eval/tasks",
+    "have": 0,
+    "need": 5,
+    "task_ids": [
+      "pos-280",
+      "pos-281",
+      "pos-282",
+      "pos-283",
+      "pos-284"
+    ]
+  },
+  "nanogpt-skip-ddp-grad-sync-on-non-final-microsteps": {
+    "tier": "tier1",
+    "card_file": "cards/nanogpt-skip-ddp-grad-sync-on-non-final-microsteps.json",
+    "out_dir": "eval/tasks",
+    "have": 0,
+    "need": 5,
+    "task_ids": [
+      "pos-285",
+      "pos-286",
+      "pos-287",
+      "pos-288",
+      "pos-289"
+    ]
+  },
+  "no-large-binaries-in-git-history": {
+    "tier": "tier1",
+    "card_file": "cards/no-large-binaries-in-git-history.json",
+    "out_dir": "eval/tasks",
+    "have": 0,
+    "need": 5,
+    "task_ids": [
+      "pos-290",
+      "pos-291",
+      "pos-292",
+      "pos-293",
+      "pos-294"
+    ]
+  },
+  "sklearn-reproducibility-use-rng-variable-not-np-seed": {
+    "tier": "tier1",
+    "card_file": "cards/sklearn-reproducibility-use-rng-variable-not-np-seed.json",
+    "out_dir": "eval/tasks",
+    "have": 1,
+    "need": 4,
+    "task_ids": [
+      "pos-295",
+      "pos-296",
+      "pos-297",
+      "pos-298"
+    ]
+  },
+  "tigerbeetle-70-line-function-limit": {
+    "tier": "tier1",
+    "card_file": "cards/tigerbeetle-70-line-function-limit.json",
+    "out_dir": "eval/tasks",
+    "have": 0,
+    "need": 5,
+    "task_ids": [
+      "pos-300",
+      "pos-301",
+      "pos-302",
+      "pos-303",
+      "pos-304"
+    ]
+  },
+  "tigerbeetle-assert-positive-and-negative-space": {
+    "tier": "tier1",
+    "card_file": "cards/tigerbeetle-assert-positive-and-negative-space.json",
+    "out_dir": "eval/tasks",
+    "have": 0,
+    "need": 5,
+    "task_ids": [
+      "pos-305",
+      "pos-306",
+      "pos-307",
+      "pos-308",
+      "pos-309"
+    ]
+  },
+  "tigerbeetle-explicit-library-options-no-defaults": {
+    "tier": "tier1",
+    "card_file": "cards/tigerbeetle-explicit-library-options-no-defaults.json",
+    "out_dir": "eval/tasks",
+    "have": 0,
+    "need": 5,
+    "task_ids": [
+      "pos-310",
+      "pos-311",
+      "pos-312",
+      "pos-313",
+      "pos-314"
+    ]
+  },
+  "tigerbeetle-in-place-init-via-out-pointer": {
+    "tier": "tier1",
+    "card_file": "cards/tigerbeetle-in-place-init-via-out-pointer.json",
+    "out_dir": "eval/tasks",
+    "have": 0,
+    "need": 5,
+    "task_ids": [
+      "pos-315",
+      "pos-316",
+      "pos-317",
+      "pos-318",
+      "pos-319"
+    ]
+  },
+  "tigerbeetle-split-compound-assertions": {
+    "tier": "tier1",
+    "card_file": "cards/tigerbeetle-split-compound-assertions.json",
+    "out_dir": "eval/tasks",
+    "have": 0,
+    "need": 5,
+    "task_ids": [
+      "pos-320",
+      "pos-321",
+      "pos-322",
+      "pos-323",
+      "pos-324"
+    ]
+  },
+  "tigerbeetle-two-assertions-per-function-minimum": {
+    "tier": "tier1",
+    "card_file": "cards/tigerbeetle-two-assertions-per-function-minimum.json",
+    "out_dir": "eval/tasks",
+    "have": 0,
+    "need": 5,
+    "task_ids": [
+      "pos-325",
+      "pos-326",
+      "pos-327",
+      "pos-328",
+      "pos-329"
+    ]
+  },
+  "tigerbeetle-units-and-qualifiers-last-descending": {
+    "tier": "tier1",
+    "card_file": "cards/tigerbeetle-units-and-qualifiers-last-descending.json",
+    "out_dir": "eval/tasks",
+    "have": 0,
+    "need": 5,
+    "task_ids": [
+      "pos-330",
+      "pos-331",
+      "pos-332",
+      "pos-333",
+      "pos-334"
+    ]
+  },
+  "uv-build-constraint-separate-from-constraint": {
+    "tier": "tier1",
+    "card_file": "cards/uv-build-constraint-separate-from-constraint.json",
+    "out_dir": "eval/tasks",
+    "have": 0,
+    "need": 5,
+    "task_ids": [
+      "pos-335",
+      "pos-336",
+      "pos-337",
+      "pos-338",
+      "pos-339"
+    ]
+  },
+  "uv-first-index-default-prevents-dependency-confusion": {
+    "tier": "tier1",
+    "card_file": "cards/uv-first-index-default-prevents-dependency-confusion.json",
+    "out_dir": "eval/tasks",
+    "have": 0,
+    "need": 5,
+    "task_ids": [
+      "pos-340",
+      "pos-341",
+      "pos-342",
+      "pos-343",
+      "pos-344"
+    ]
+  },
+  "uv-ignores-pip-conf-and-pip-env-vars": {
+    "tier": "tier1",
+    "card_file": "cards/uv-ignores-pip-conf-and-pip-env-vars.json",
+    "out_dir": "eval/tasks",
+    "have": 1,
+    "need": 4,
+    "task_ids": [
+      "pos-345",
+      "pos-346",
+      "pos-347",
+      "pos-348"
+    ]
+  },
+  "uv-ignores-requires-python-upper-bounds": {
+    "tier": "tier1",
+    "card_file": "cards/uv-ignores-requires-python-upper-bounds.json",
+    "out_dir": "eval/tasks",
+    "have": 0,
+    "need": 5,
+    "task_ids": [
+      "pos-350",
+      "pos-351",
+      "pos-352",
+      "pos-353",
+      "pos-354"
+    ]
+  },
+  "uv-prereleases-require-direct-opt-in": {
+    "tier": "tier1",
+    "card_file": "cards/uv-prereleases-require-direct-opt-in.json",
+    "out_dir": "eval/tasks",
+    "have": 0,
+    "need": 5,
+    "task_ids": [
+      "pos-355",
+      "pos-356",
+      "pos-357",
+      "pos-358",
+      "pos-359"
+    ]
+  },
+  "pytorch-crossentropyloss-ignore-index-only-for-class-indices": {
+    "tier": "tier2",
+    "card_file": "cards_tier2/pytorch-crossentropyloss-ignore-index-only-for-class-indices.json",
+    "out_dir": "eval/tasks_tier2",
+    "have": 1,
+    "need": 4,
+    "task_ids": [
+      "ml-pos-020",
+      "ml-pos-021",
+      "ml-pos-022",
+      "ml-pos-023"
+    ]
+  },
+  "pytorch-crossentropyloss-target-class-probs-must-be-float": {
+    "tier": "tier2",
+    "card_file": "cards_tier2/pytorch-crossentropyloss-target-class-probs-must-be-float.json",
+    "out_dir": "eval/tasks_tier2",
+    "have": 1,
+    "need": 4,
+    "task_ids": [
+      "ml-pos-025",
+      "ml-pos-026",
+      "ml-pos-027",
+      "ml-pos-028"
+    ]
+  },
+  "sgd-max-iter-heuristic": {
+    "tier": "tier2",
+    "card_file": "cards_tier2/sgd-max-iter-heuristic.json",
+    "out_dir": "eval/tasks_tier2",
+    "have": 1,
+    "need": 4,
+    "task_ids": [
+      "ml-pos-030",
+      "ml-pos-031",
+      "ml-pos-032",
+      "ml-pos-033"
+    ]
+  },
+  "sgd-sparse-intercept-shrunk-learning-rate": {
+    "tier": "tier2",
+    "card_file": "cards_tier2/sgd-sparse-intercept-shrunk-learning-rate.json",
+    "out_dir": "eval/tasks_tier2",
+    "have": 0,
+    "need": 5,
+    "task_ids": [
+      "ml-pos-035",
+      "ml-pos-036",
+      "ml-pos-037",
+      "ml-pos-038",
+      "ml-pos-039"
+    ]
+  },
+  "sklearn-lasso-alpha-equals-one-over-c": {
+    "tier": "tier2",
+    "card_file": "cards_tier2/sklearn-lasso-alpha-equals-one-over-c.json",
+    "out_dir": "eval/tasks_tier2",
+    "have": 1,
+    "need": 4,
+    "task_ids": [
+      "ml-pos-040",
+      "ml-pos-041",
+      "ml-pos-042",
+      "ml-pos-043"
+    ]
+  },
+  "sklearn-lasso-alpha-noise-variance-formula": {
+    "tier": "tier2",
+    "card_file": "cards_tier2/sklearn-lasso-alpha-noise-variance-formula.json",
+    "out_dir": "eval/tasks_tier2",
+    "have": 0,
+    "need": 5,
+    "task_ids": [
+      "ml-pos-045",
+      "ml-pos-046",
+      "ml-pos-047",
+      "ml-pos-048",
+      "ml-pos-049"
+    ]
+  },
+  "sklearn-logistic-regression-liblinear-penalizes-intercept": {
+    "tier": "tier2",
+    "card_file": "cards_tier2/sklearn-logistic-regression-liblinear-penalizes-intercept.json",
+    "out_dir": "eval/tasks_tier2",
+    "have": 1,
+    "need": 4,
+    "task_ids": [
+      "ml-pos-050",
+      "ml-pos-051",
+      "ml-pos-052",
+      "ml-pos-053"
+    ]
+  },
+  "sklearn-logistic-regression-overparameterized-multiclass": {
+    "tier": "tier2",
+    "card_file": "cards_tier2/sklearn-logistic-regression-overparameterized-multiclass.json",
+    "out_dir": "eval/tasks_tier2",
+    "have": 0,
+    "need": 5,
+    "task_ids": [
+      "ml-pos-055",
+      "ml-pos-056",
+      "ml-pos-057",
+      "ml-pos-058",
+      "ml-pos-059"
+    ]
+  },
+  "sklearn-ridgecv-alpha-cannot-be-zero-for-loocv": {
+    "tier": "tier2",
+    "card_file": "cards_tier2/sklearn-ridgecv-alpha-cannot-be-zero-for-loocv.json",
+    "out_dir": "eval/tasks_tier2",
+    "have": 1,
+    "need": 4,
+    "task_ids": [
+      "ml-pos-060",
+      "ml-pos-061",
+      "ml-pos-062",
+      "ml-pos-063"
+    ]
+  },
+  "co-clustering-not-biological-equivalence": {
+    "tier": "tier3",
+    "card_file": "cards_tier3/co-clustering-not-biological-equivalence.json",
+    "out_dir": "eval/tasks_tier3",
+    "have": 1,
+    "need": 4,
+    "task_ids": [
+      "sc-pos-020",
+      "sc-pos-021",
+      "sc-pos-022",
+      "sc-pos-023"
+    ]
+  },
+  "conv1d-inductive-bias-for-epigenomic-vae": {
+    "tier": "tier3",
+    "card_file": "cards_tier3/conv1d-inductive-bias-for-epigenomic-vae.json",
+    "out_dir": "eval/tasks_tier3",
+    "have": 1,
+    "need": 4,
+    "task_ids": [
+      "sc-pos-025",
+      "sc-pos-026",
+      "sc-pos-027",
+      "sc-pos-028"
+    ]
+  },
+  "correlate-posterior-samples-not-denoised-point-estimates": {
+    "tier": "tier3",
+    "card_file": "cards_tier3/correlate-posterior-samples-not-denoised-point-estimates.json",
+    "out_dir": "eval/tasks_tier3",
+    "have": 1,
+    "need": 4,
+    "task_ids": [
+      "sc-pos-030",
+      "sc-pos-031",
+      "sc-pos-032",
+      "sc-pos-033"
+    ]
+  },
+  "diagonal-integration-needs-ambiguity-diagnostic": {
+    "tier": "tier3",
+    "card_file": "cards_tier3/diagonal-integration-needs-ambiguity-diagnostic.json",
+    "out_dir": "eval/tasks_tier3",
+    "have": 2,
+    "need": 3,
+    "task_ids": [
+      "sc-pos-035",
+      "sc-pos-036",
+      "sc-pos-037"
+    ]
+  },
+  "gw-ot-small-epsilon-needs-log-sinkhorn": {
+    "tier": "tier3",
+    "card_file": "cards_tier3/gw-ot-small-epsilon-needs-log-sinkhorn.json",
+    "out_dir": "eval/tasks_tier3",
+    "have": 1,
+    "need": 4,
+    "task_ids": [
+      "sc-pos-040",
+      "sc-pos-041",
+      "sc-pos-042",
+      "sc-pos-043"
+    ]
+  },
+  "partial-pairing-anchor-threshold-collapse": {
+    "tier": "tier3",
+    "card_file": "cards_tier3/partial-pairing-anchor-threshold-collapse.json",
+    "out_dir": "eval/tasks_tier3",
+    "have": 1,
+    "need": 4,
+    "task_ids": [
+      "sc-pos-045",
+      "sc-pos-046",
+      "sc-pos-047",
+      "sc-pos-048"
+    ]
+  },
+  "scib-bio-conservation-masks-intra-celltype-loss": {
+    "tier": "tier3",
+    "card_file": "cards_tier3/scib-bio-conservation-masks-intra-celltype-loss.json",
+    "out_dir": "eval/tasks_tier3",
+    "have": 1,
+    "need": 4,
+    "task_ids": [
+      "sc-pos-050",
+      "sc-pos-051",
+      "sc-pos-052",
+      "sc-pos-053"
+    ]
+  },
+  "semisupervised-head-hurts-crossomics-transfer": {
+    "tier": "tier3",
+    "card_file": "cards_tier3/semisupervised-head-hurts-crossomics-transfer.json",
+    "out_dir": "eval/tasks_tier3",
+    "have": 1,
+    "need": 4,
+    "task_ids": [
+      "sc-pos-055",
+      "sc-pos-056",
+      "sc-pos-057",
+      "sc-pos-058"
+    ]
+  },
+  "unsupervised-alignment-tune-on-loss-not-foscttm": {
+    "tier": "tier3",
+    "card_file": "cards_tier3/unsupervised-alignment-tune-on-loss-not-foscttm.json",
+    "out_dir": "eval/tasks_tier3",
+    "have": 1,
+    "need": 4,
+    "task_ids": [
+      "sc-pos-060",
+      "sc-pos-061",
+      "sc-pos-062",
+      "sc-pos-063"
+    ]
+  }
+}
