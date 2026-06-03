@@ -1,0 +1,15 @@
+{
+  "anti_pattern": "An agent sets `C=np.inf` (no penalty) and observes that the solution differs across runs or that coefficient magnitudes are unexpectedly large, not realizing the model is overparameterized and the solution is non-unique.",
+  "claim": "Scikit-learn's LogisticRegression uses K weight vectors (overparameterized) for K-class problems rather than K-1, to preserve symmetry and for regularization benefits, but this choice can cause non-unique solutions in unpenalized models.",
+  "evidence_pointer": "https://scikit-learn.org/stable/modules/linear_model.html",
+  "evidence_summary": "The doc states in a Note: \"It is possible to parameterize a K-class classification model using only K-1 weight vectors... We deliberately choose to overparameterize the model using K weight vectors for ease of implementation and to preserve the symmetrical inductive bias regarding ordering of classes... This effect becomes especially important when using regularization. The choice of overparameterization can be detrimental for unpenalized models since then the solution may not be unique.\" This is a design decision agents won't know unless they read this note.",
+  "id": "sklearn-logistic-regression-overparameterized-multiclass",
+  "source_repo": "scikit-learn/scikit-learn",
+  "tags": [
+    "sklearn",
+    "logistic-regression",
+    "multiclass",
+    "tier-2"
+  ],
+  "trigger_context": "Implementing or debugging multinomial logistic regression in scikit-learn and reasoning about the number of coefficient vectors or comparing to references that use K-1 parameterization."
+}

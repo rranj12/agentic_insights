@@ -1,0 +1,15 @@
+{
+  "anti_pattern": "A batch importer uses pool.New().WithErrors() over 1,000 tasks; task #3 fails immediately but the other 997 keep running for minutes against the now-invalidated DB transaction before Wait() finally returns the error.",
+  "claim": "Use pool.NewWithResults[T]().WithErrors().WithContext(ctx) (a ContextPool) so the first error cancels the derived context and aborts in-flight siblings; a plain ErrorPool collects errors but does NOT cancel peers.",
+  "evidence_pointer": "https://github.com/sourcegraph/conc",
+  "evidence_summary": "The README's pool taxonomy distinguishes ErrorPool (aggregates errors, lets all tasks run to completion) from ContextPool (WithContext(ctx) \u2014 cancels on first error). Picking the wrong one wastes work and delays the failure signal: with ErrorPool you pay the full latency of the slowest sibling even when an early task has already doomed the batch. WithFirstError() further narrows to keeping only the first error rather than an aggregated multierror.",
+  "id": "conc-context-pool-for-cancel-on-first-error",
+  "source_repo": "sourcegraph/conc",
+  "tags": [
+    "go",
+    "context-cancellation",
+    "error-propagation",
+    "pool"
+  ],
+  "trigger_context": "Running a batch of fallible concurrent tasks in Go where remaining work should stop as soon as one task fails."
+}

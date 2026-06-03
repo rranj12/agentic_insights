@@ -1,0 +1,14 @@
+{
+  "anti_pattern": "User applies sigmoid to model outputs before passing to BCEWithLogitsLoss \u2014 this results in double sigmoid application (sigmoid of sigmoid) and loses the numerical stability benefits of the log-sum-exp trick, potentially causing gradient issues with saturated values.",
+  "claim": "BCEWithLogitsLoss internally applies sigmoid to the input logits \u2014 for optimal numerical stability, pass raw unnormalized logits rather than pre-applying sigmoid yourself.",
+  "evidence_pointer": "https://docs.pytorch.org/docs/2.12/generated/torch.nn.BCEWithLogitsLoss.html",
+  "evidence_summary": "The doc states 'This loss combines a Sigmoid layer and the BCELoss in one single class. This version is more numerically stable than using a plain Sigmoid followed by a BCELoss as, by combining the operations into one layer, we take advantage of the log-sum-exp trick for numerical stability.' The formula shows \u03c3(x_n) is applied internally.",
+  "id": "pytorch-bcewithlogitsloss-expects-unnormalized-logits",
+  "source_repo": "pytorch/pytorch",
+  "tags": [
+    "pytorch",
+    "loss-functions",
+    "tier-2"
+  ],
+  "trigger_context": "Passing predictions to nn.BCEWithLogitsLoss or F.binary_cross_entropy_with_logits in PyTorch \u2014 deciding whether to apply sigmoid to model outputs before the loss."
+}

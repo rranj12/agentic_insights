@@ -1,0 +1,14 @@
+{
+  "anti_pattern": "Adding a top-level foo requirement expecting uv to pull in bar==2.0.0rc1 because foo transitively requires it; uv fails resolution until the user lists bar>=2.0.0rc1 as a direct dependency or passes --prerelease allow.",
+  "claim": "uv only accepts pre-releases when the package is a direct dependency with a pre-release marker, or when all published versions are pre-releases; transitive pre-releases require either --prerelease allow or adding the package as a direct dependency with the pre-release specifier.",
+  "evidence_pointer": "https://github.com/astral-sh/uv",
+  "evidence_summary": "Pre-release resolution is a known source of bugs in solvers and the existing PEPs do not cover multi-version dependency resolution; uv requires upfront opt-in to keep resolution correct, while pip silently includes transitive pre-releases when no stable version matches.",
+  "id": "uv-prereleases-require-direct-opt-in",
+  "source_repo": "astral-sh/uv",
+  "tags": [
+    "uv",
+    "resolver",
+    "prereleases"
+  ],
+  "trigger_context": "Resolving dependencies where a needed package version is only available as a pre-release (rc, beta, alpha) reachable transitively rather than as a direct dependency."
+}

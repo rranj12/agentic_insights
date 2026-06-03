@@ -1,0 +1,14 @@
+{
+  "anti_pattern": "Debugging why two RandomForestClassifier(random_state=rng) instances give different coefficients on identical data, not realizing that the first .fit() advanced the shared RNG used by the second.",
+  "claim": "Estimators that share a single RandomState instance mutate each other's RNG on every fit call, and clone() of such an estimator produces a statistical clone (not an exact clone) that will fit to different parameters than the original.",
+  "evidence_pointer": "https://scikit-learn.org/stable/common_pitfalls.html",
+  "evidence_summary": "A RandomState instance is consumed (mutated) when fit() is called. Two estimators initialized with the same rng object share that mutable state, so calling a.fit() advances b's RNG too — meta-estimators like GridSearchCV, StackingClassifier, and CalibratedClassifierCV that clone internally will therefore exhibit order-dependent behavior. Only integer seeds yield true exact clones.",
+  "id": "sklearn-randomstate-instance-shared-couples-estimators",
+  "source_repo": "scikit-learn/scikit-learn",
+  "tags": [
+    "random-state",
+    "cloning",
+    "reproducibility"
+  ],
+  "trigger_context": "When constructing multiple sklearn estimators in the same script that all receive the same shared np.random.RandomState object via random_state=rng, or when relying on sklearn.base.clone to produce independent copies."
+}

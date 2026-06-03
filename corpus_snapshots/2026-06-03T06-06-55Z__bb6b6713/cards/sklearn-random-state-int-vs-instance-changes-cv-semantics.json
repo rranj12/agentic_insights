@@ -1,0 +1,14 @@
+{
+  "anti_pattern": "Reporting a strong cross_val_score for RandomForestClassifier(random_state=42), then discovering the algorithm is not actually that robust because every fold happened to use the same lucky feature subsample.",
+  "claim": "Passing an integer to an estimator's random_state freezes the estimator's internal randomness identically across every CV fold, while passing a RandomState instance lets it vary per fold — and the latter is what you usually want for robust CV estimates.",
+  "evidence_pointer": "https://scikit-learn.org/stable/common_pitfalls.html",
+  "evidence_summary": "When sklearn meta-estimators clone an estimator across folds, integer seeds make every fold use the exact same random subset of features / weight init, so a 'good' CV score may just reflect a lucky seed. Instance/None lets each fold draw fresh randomness, giving variance estimates that actually reflect the algorithm's robustness rather than a fixed RNG state.",
+  "id": "sklearn-random-state-int-vs-instance-changes-cv-semantics",
+  "source_repo": "scikit-learn/scikit-learn",
+  "tags": [
+    "random-state",
+    "cross-validation",
+    "reproducibility"
+  ],
+  "trigger_context": "When choosing whether to pass an integer seed or a numpy RandomState instance to the random_state argument of a randomized estimator (RandomForest, SGDClassifier, etc.) that will be evaluated under cross_val_score, GridSearchCV, or any meta-estimator that clones."
+}

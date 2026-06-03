@@ -1,0 +1,14 @@
+{
+  "anti_pattern": "Passing unnormalized logits or probabilities directly to NLLLoss instead of log-probabilities, when the loss expects the output of LogSoftmax. Users should either apply LogSoftmax before NLLLoss or use CrossEntropyLoss which combines both operations.",
+  "claim": "NLLLoss expects log-probabilities as input, which can be obtained by adding a LogSoftmax layer to the network output",
+  "evidence_pointer": "https://docs.pytorch.org/docs/2.12/generated/torch.nn.NLLLoss.html",
+  "evidence_summary": "The documentation explicitly states 'The input given through a forward call is expected to contain log-probabilities of each class' and recommends 'Obtaining log-probabilities in a neural network is easily achieved by adding a LogSoftmax layer in the last layer of your network.' The doc notes CrossEntropyLoss can be used as an alternative if you prefer not to add this extra layer.",
+  "id": "pytorch-nllloss-expects-log-probabilities",
+  "source_repo": "pytorch/pytorch",
+  "tags": [
+    "pytorch",
+    "loss-functions",
+    "tier-2"
+  ],
+  "trigger_context": "Passing predictions to nn.NLLLoss or F.nll_loss in PyTorch \u2014 deciding whether to apply log_softmax to model outputs before the loss."
+}

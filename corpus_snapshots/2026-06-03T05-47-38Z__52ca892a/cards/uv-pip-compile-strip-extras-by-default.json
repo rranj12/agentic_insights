@@ -1,0 +1,14 @@
+{
+  "anti_pattern": "Running uv pip compile requirements.in -o requirements.txt to replace pip-compile, then deploying with missing optional sub-dependencies because the [all] extras were stripped from the lockfile.",
+  "claim": "uv pip compile defaults to --strip-extras and refuses to write output unless -o/--output-file is specified; pass --no-strip-extras to retain extras like pip-compile currently does.",
+  "evidence_pointer": "https://github.com/astral-sh/uv",
+  "evidence_summary": "uv adopts the direction pip-compile is heading (v8.0.0 will also default to --strip-extras) and forces explicit output paths to avoid clobbering files, but this silently changes lockfile contents during migration.",
+  "id": "uv-pip-compile-strip-extras-by-default",
+  "source_repo": "astral-sh/uv",
+  "tags": [
+    "uv",
+    "lockfile",
+    "pip-compile"
+  ],
+  "trigger_context": "Replacing pip-compile with uv pip compile to generate a requirements.txt lockfile from a requirements.in that uses extras (e.g., fastapi[all])."
+}

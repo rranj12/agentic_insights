@@ -1,0 +1,15 @@
+{
+  "anti_pattern": "Storing one np.memmap as a module-level handle and indexing into it every step \u2014 RSS grows unbounded during multi-day training and the job is killed by OOM well before max_iters.",
+  "claim": "Re-open np.memmap inside the batch-sampling function on every call rather than holding one memmap handle for the lifetime of training.",
+  "evidence_pointer": "https://github.com/karpathy/nanoGPT/blob/master/train.py",
+  "evidence_summary": "nanoGPT's get_batch recreates np.memmap each call with the comment 'to avoid a memory leak'; a persistent memmap accumulates page-cache references over long runs and can OOM the host across hundreds of thousands of iterations even though each batch reads only a few MB.",
+  "id": "nanogpt-recreate-memmap-per-batch-to-avoid-leak",
+  "source_repo": "karpathy/nanoGPT",
+  "tags": [
+    "pytorch",
+    "dataloading",
+    "memmap",
+    "memory-leak"
+  ],
+  "trigger_context": "Sampling batches from a large np.memmap-backed dataset inside a training loop (e.g., binary token files for LM training)."
+}

@@ -1,0 +1,14 @@
+{
+  "anti_pattern": "Reflexively adding a cross-entropy head to a VAE/adversarial integration latent space expecting supervision to improve alignment, and degrading the strongest performers.",
+  "claim": "Appending a semi-supervised classification loss to a joint-embedding cross-omics integrator usually hurts label-transfer accuracy rather than helping; treat it as method-specific, not a default.",
+  "evidence_pointer": "https://citations.gxl.ai/papers/bio_e8e2e8b66f2d#L54",
+  "evidence_summary": "A 27-tool cross-omics benchmark found 'the introduction of semi-supervised strategy usually had negative impacts on model performance'; only the clustering-based scDML benefited, while GLUE and StabMap prediction accuracy decreased significantly.",
+  "id": "semisupervised-head-hurts-crossomics-transfer",
+  "source_repo": "bioRxiv:10.1101/2024.02.01.578507",
+  "tags": [
+    "tier-3",
+    "cross-omics-label-transfer",
+    "training"
+  ],
+  "trigger_context": "Adding a supervised cell-type classification head/loss on top of a joint-embedding cross-omics method (e.g., GLUE, StabMap, scVI-based) for RNA-to-ATAC label transfer because RNA labels are available at train time."
+}

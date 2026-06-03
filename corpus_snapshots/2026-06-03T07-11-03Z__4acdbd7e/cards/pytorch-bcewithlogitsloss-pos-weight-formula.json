@@ -1,0 +1,14 @@
+{
+  "anti_pattern": "User sets pos_weight = pos_count / neg_count (inverted ratio) \u2014 the loss underweights the minority class, making the model biased toward the majority class and degrading recall on the positive class.",
+  "claim": "Set pos_weight for a class to the ratio of negative examples to positive examples (neg_count / pos_count) \u2014 for example, 300 negatives and 100 positives means pos_weight = 3.0.",
+  "evidence_pointer": "https://docs.pytorch.org/docs/2.12/generated/torch.nn.BCEWithLogitsLoss.html",
+  "evidence_summary": "The doc states 'if a dataset contains 100 positive and 300 negative examples of a single class, then pos_weight for the class should be equal to 300/100 = 3. The loss would act as if the dataset contains 3\u00d7100=300 positive examples.' This upweights the minority class to balance recall vs precision.",
+  "id": "pytorch-bcewithlogitsloss-pos-weight-formula",
+  "source_repo": "pytorch/pytorch",
+  "tags": [
+    "pytorch",
+    "loss-functions",
+    "tier-2"
+  ],
+  "trigger_context": "Calculating the pos_weight parameter for nn.BCEWithLogitsLoss in PyTorch when the dataset has class imbalance between positive and negative examples."
+}

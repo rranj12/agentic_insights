@@ -1,0 +1,15 @@
+{
+  "anti_pattern": "Comparing SGD convergence or final intercept values between dense and sparse representations of the same dataset and being confused why they differ \u2014 the shrunk learning rate on sparse data causes the intercept to take longer to converge or settle at a slightly different value.",
+  "claim": "On sparse input, SGD updates the intercept with a smaller learning rate (multiplied by 0.01) because the intercept is updated more frequently than weights, which can change convergence dynamics compared to dense input.",
+  "evidence_pointer": "https://scikit-learn.org/stable/modules/sgd.html",
+  "evidence_summary": "The documentation states under Implementation details: 'In the case of sparse input X, the intercept is updated with a smaller learning rate (multiplied by 0.01) to account for the fact that it is updated more frequently.' This is a non-obvious implementation detail that causes the intercept to converge differently on sparse vs. dense data even when the underlying dataset is the same.",
+  "id": "sgd-sparse-intercept-shrunk-learning-rate",
+  "source_repo": "scikit-learn/scikit-learn",
+  "tags": [
+    "sgd",
+    "sparse",
+    "implementation",
+    "tier-2"
+  ],
+  "trigger_context": "Using SGDClassifier or SGDRegressor on sparse input data (e.g., scipy.sparse matrices) and interpreting intercept values or convergence behavior."
+}

@@ -1,0 +1,14 @@
+{
+  "anti_pattern": "Assuming repeats and batch_size compose into a single 'effective batch' setting and reusing a previously-tuned batch_size when adding repeats for maj@k.",
+  "claim": "The repeats parameter runs the model multiple times per sample (e.g., for self-consistency) and is independent of batch_size; tune batch_size accordingly when increasing repeats.",
+  "evidence_pointer": "https://github.com/EleutherAI/lm-evaluation-harness",
+  "evidence_summary": "task_guide.md defines repeats as 'Number of repeated runs through model for each sample. Can be used for cases such as self-consistency.' It is a separate field from batch_size, so increasing repeats does not change batch size but does multiply total generations per sample.",
+  "id": "lm-eval-repeats-decouples-from-batch-size-and-multiplies-memory",
+  "source_repo": "EleutherAI/lm-evaluation-harness",
+  "tags": [
+    "lm-eval-harness",
+    "self-consistency",
+    "memory"
+  ],
+  "trigger_context": "Setting repeats > 1 (e.g., for self-consistency / maj@k) on an lm-evaluation-harness task and choosing batch_size."
+}

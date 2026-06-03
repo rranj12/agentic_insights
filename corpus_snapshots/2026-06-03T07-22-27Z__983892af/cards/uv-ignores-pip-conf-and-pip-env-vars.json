@@ -1,0 +1,14 @@
+{
+  "anti_pattern": "Setting PIP_INDEX_URL=https://internal.example.com/simple in CI and assuming uv pip install will use the internal index; uv will silently fall back to PyPI and either fail to find the private package or pull the wrong one.",
+  "claim": "uv deliberately ignores pip-specific configuration like pip.conf and PIP_INDEX_URL; configure uv via UV_* environment variables, uv.toml, or [tool.uv.pip] in pyproject.toml instead.",
+  "evidence_pointer": "https://github.com/astral-sh/uv",
+  "evidence_summary": "uv refuses bug-for-bug compatibility with pip's config parser to avoid being locked into pip's format evolution and to allow uv-only settings; reading pip's config would also silently mislead users when uv-specific settings have no pip equivalent.",
+  "id": "uv-ignores-pip-conf-and-pip-env-vars",
+  "source_repo": "astral-sh/uv",
+  "tags": [
+    "uv",
+    "configuration",
+    "migration"
+  ],
+  "trigger_context": "Migrating a project from pip to uv, or troubleshooting why uv is not picking up index URLs, trusted hosts, or other settings that worked under pip."
+}

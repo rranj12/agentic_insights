@@ -1,0 +1,14 @@
+{
+  "anti_pattern": "Publishing a library with requires-python = \">=3.9,<3.13\" expecting uv consumers on Python 3.13 to fall back to an older version; uv installs the current version anyway and the import-time check fails at runtime.",
+  "claim": "uv ignores upper bounds in requires-python entirely, treating >=3.8,<4 as >=3.8; do not rely on a requires-python upper bound to gate version selection in uv.",
+  "evidence_pointer": "https://github.com/astral-sh/uv",
+  "evidence_summary": "Honoring requires-python upper bounds typically causes resolvers to backtrack to ancient versions that predate the upper bound \u2014 formally correct but practically broken; the Python packaging community has flagged this as a recurring resolution anti-pattern.",
+  "id": "uv-ignores-requires-python-upper-bounds",
+  "source_repo": "astral-sh/uv",
+  "tags": [
+    "uv",
+    "resolver",
+    "requires-python"
+  ],
+  "trigger_context": "Diagnosing why uv selects a newer version of a dependency than expected when that dependency's requires-python declares an upper bound (e.g., >=3.8,<4)."
+}

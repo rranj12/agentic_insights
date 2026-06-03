@@ -1,0 +1,15 @@
+{
+  "anti_pattern": "A video pipeline parallelizes frame transcoding with a pool and writes results to out from each worker; frames arrive out of order downstream and the muxer produces a scrambled file.",
+  "claim": "Use stream.New().WithMaxGoroutines(n) and return a stream.Callback from each task so the heavy work runs concurrently while the callbacks (which emit results) fire serially in input order.",
+  "evidence_pointer": "https://github.com/sourcegraph/conc",
+  "evidence_summary": "Naively go-ing each item and writing to an out channel loses ordering; rebuilding ordering by hand requires per-task result channels, a separate reader goroutine, and careful close ordering of tasks/taskResults (the README's stdlib example is ~30 lines and easy to deadlock). stream.Stream encodes the split between parallel f(elem) and serial out <- res callback so order is preserved with one bounded knob (WithMaxGoroutines).",
+  "id": "conc-stream-preserves-order-with-parallel-work",
+  "source_repo": "sourcegraph/conc",
+  "tags": [
+    "go",
+    "ordering",
+    "stream-processing",
+    "pipeline"
+  ],
+  "trigger_context": "Processing an ordered input channel/slice in Go where work can be parallelized but downstream consumers require results in input order."
+}

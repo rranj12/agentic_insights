@@ -1,0 +1,14 @@
+{
+  "anti_pattern": "Using Adam with weight_decay > 0 and expecting uniform regularization strength across all parameters \u2014 parameters with small gradients receive weaker effective regularization because the decay term is rescaled by the adaptive per-parameter learning rate, while AdamW applies decay uniformly.",
+  "claim": "In AdamW, weight decay is applied directly to the parameters (\u03b8_t \u2190 \u03b8_{t-1} - \u03b3\u03bb\u03b8_{t-1}) BEFORE the adaptive moment updates, not added to the gradient \u2014 this decouples weight decay from the adaptive learning rate, unlike Adam where weight_decay acts as L2 regularization.",
+  "evidence_pointer": "https://docs.pytorch.org/docs/2.12/generated/torch.optim.AdamW.html",
+  "evidence_summary": "The algorithm pseudocode shows weight decay applied as \u03b8_t \u2190 \u03b8_{t-1} - \u03b3\u03bb\u03b8_{t-1} immediately after computing the gradient and before updating the moments. The paper reference 'Decoupled Weight Decay Regularization' is the defining characteristic: weight decay does not accumulate in the momentum (m_t) or variance (v_t) terms. In standard Adam with weight_decay > 0, the decay effectively becomes L2 regularization added to the gradient, which then gets rescaled by the adaptive learning rate \u2014 producing different effective decay rates per parameter. AdamW's approach maintains consistent decay regardless of gradient magnitude.",
+  "id": "adamw-weight-decay-on-params-not-gradients",
+  "source_repo": "pytorch/pytorch",
+  "tags": [
+    "optimization",
+    "weight-decay",
+    "tier-2"
+  ],
+  "trigger_context": "Choosing between Adam and AdamW optimizers in PyTorch, or understanding the difference between L2 regularization and weight decay when using adaptive optimizers like Adam."
+}

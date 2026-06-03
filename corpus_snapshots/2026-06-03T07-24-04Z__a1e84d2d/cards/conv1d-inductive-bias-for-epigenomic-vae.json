@@ -1,0 +1,14 @@
+{
+  "anti_pattern": "Using a fully-connected VAE that ignores the genomic ordering of binned epigenomic features, spending more parameters for weaker embeddings.",
+  "claim": "For single-cell multimodal epigenomic data binned along the genome, modeling each cell as a multi-channel ordered 1D signal with Conv1D layers is a better inductive bias than fully-connected VAE layers \u2014 it improves embedding quality with more economical parameter usage.",
+  "evidence_pointer": "https://citations.gxl.ai/papers/bio_e680c3dd7495#L18",
+  "evidence_summary": "ConvNet-VAE: convolution 'over ordered feature space ... adopts a more appropriate inference bias than VAEs with only the fully-connected layers,' and the models 'maintain their edge over FC-VAEs' while (Group 1) requiring fewer parameters.",
+  "id": "conv1d-inductive-bias-for-epigenomic-vae",
+  "source_repo": "bioRxiv:10.1101/2024.02.16.580655",
+  "tags": [
+    "tier-3",
+    "epigenomics",
+    "vae-architecture"
+  ],
+  "trigger_context": "Building a VAE to integrate single-cell multimodal epigenomic data (e.g., multiome peaks/bins) and defaulting to fully-connected encoder/decoder layers."
+}

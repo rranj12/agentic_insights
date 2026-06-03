@@ -1,0 +1,14 @@
+{
+  "anti_pattern": "Author adds a custom filter that returns List[List[str]] (mirroring input shape), runs the task, sees suspiciously low accuracy, and assumes the model is bad rather than the filter is misshaped.",
+  "claim": "Filters in lm-evaluation-harness receive List[List[str]] (one inner list per doc) but must return List[str] \u2014 unwrapped \u2014 so chained filters like majority_vote must be followed by take_first to expose a scalar for scoring.",
+  "evidence_pointer": "https://github.com/EleutherAI/lm-evaluation-harness",
+  "evidence_summary": "The harness wraps responses per-instance on input but expects a flat list on output. Forgetting to unwrap (e.g., leaving majority_vote's length-1 list result) silently breaks downstream metric computation because the scorer compares a list against a gold scalar, producing a 0 score with no error.",
+  "id": "lm-eval-filter-list-of-lists-unwrap-asymmetry",
+  "source_repo": "EleutherAI/lm-evaluation-harness",
+  "tags": [
+    "lm-eval-harness",
+    "filters",
+    "evaluation"
+  ],
+  "trigger_context": "Writing or composing a custom filter for an lm-evaluation-harness task; chaining filters that process model responses per document."
+}

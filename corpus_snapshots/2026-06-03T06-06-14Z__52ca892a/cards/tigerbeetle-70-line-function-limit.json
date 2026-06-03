@@ -1,0 +1,15 @@
+{
+  "anti_pattern": "A 200-line function with interleaved branching and state mutation that nobody can hold in their head, hiding a missing else branch on the third nested switch.",
+  "claim": "Enforce a hard 70-line-per-function limit; centralize control flow in the parent function (push ifs up, fors down) and move non-branchy logic into pure helpers.",
+  "evidence_pointer": "https://github.com/tigerbeetle/tigerbeetle/blob/main/docs/TIGER_STYLE.md",
+  "evidence_summary": "The cutoff is physical: scrolling breaks the reader's mental model. Keeping branches in one function and pushing computation down to leaf helpers concentrates control flow where it can be audited and keeps helpers easy to test.",
+  "id": "tigerbeetle-70-line-function-limit",
+  "source_repo": "tigerbeetle/tigerbeetle",
+  "tags": [
+    "function-size",
+    "control-flow",
+    "style",
+    "house-style"
+  ],
+  "trigger_context": "Writing or extending a function in a codebase that documents a strict per-function line budget (e.g., TIGER STYLE's 70-line rule). Signals: STYLE/CONTRIBUTING enforces a numeric function-length limit, existing functions are visibly short and pure. Not a universal rule \u2014 most codebases do not enforce this, and surfacing it elsewhere is noise."
+}

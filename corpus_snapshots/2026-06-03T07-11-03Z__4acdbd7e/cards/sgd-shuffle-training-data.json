@@ -1,0 +1,14 @@
+{
+  "anti_pattern": "Training an SGD classifier on a dataset sorted by label (e.g., all negatives then all positives) without shuffling \u2014 the model learns only the last class and fails to generalize.",
+  "claim": "Shuffle (permute) your training data before fitting SGDClassifier or SGDRegressor, or use shuffle=True (the default), because SGD updates parameters based on the order it sees examples.",
+  "evidence_pointer": "https://scikit-learn.org/stable/modules/sgd.html",
+  "evidence_summary": "The documentation warns: 'Make sure you permute (shuffle) your training data before fitting the model or use shuffle=True to shuffle after each iteration (used by default).' SGD is an online algorithm that updates weights per-example; if data is ordered (e.g., all class 0 then all class 1), early updates will be biased and convergence will be poor or fail entirely.",
+  "id": "sgd-shuffle-training-data",
+  "source_repo": "scikit-learn/scikit-learn",
+  "tags": [
+    "sgd",
+    "preprocessing",
+    "tier-2"
+  ],
+  "trigger_context": "Fitting an SGDClassifier or SGDRegressor in scikit-learn \u2014 preparing to call .fit() or choosing whether to set shuffle=True."
+}

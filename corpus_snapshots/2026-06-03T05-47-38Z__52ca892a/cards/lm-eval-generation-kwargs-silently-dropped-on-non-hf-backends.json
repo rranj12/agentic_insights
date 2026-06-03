@@ -1,0 +1,14 @@
+{
+  "anti_pattern": "Configuring generation_kwargs tuned on HF and comparing scores across HF and a non-HF backend (vLLM, OpenAI, etc.) without first confirming the kwargs are honored on the non-HF backend.",
+  "claim": "Advanced generation_kwargs may not be supported by non-HuggingFace LM classes; verify each kwarg is honored by the target backend before comparing results across backends.",
+  "evidence_pointer": "https://github.com/EleutherAI/lm-evaluation-harness",
+  "evidence_summary": "task_guide.md states: 'Advanced keyword arguments may not be supported for non-HF LM classes.' The doc does not specify the failure mode (warn vs ignore vs raise), so behavior should be empirically verified for the specific backend in use.",
+  "id": "lm-eval-generation-kwargs-silently-dropped-on-non-hf-backends",
+  "source_repo": "EleutherAI/lm-evaluation-harness",
+  "tags": [
+    "lm-eval-harness",
+    "generation",
+    "backends"
+  ],
+  "trigger_context": "Setting generation_kwargs (top_k, repetition_penalty, constrained decoding, etc.) on an lm-evaluation-harness task that will be evaluated against vLLM, OpenAI, or other non-HF LM backends."
+}

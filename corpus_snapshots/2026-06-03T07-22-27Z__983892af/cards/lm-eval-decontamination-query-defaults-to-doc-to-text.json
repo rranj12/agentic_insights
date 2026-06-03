@@ -1,0 +1,14 @@
+{
+  "anti_pattern": "Enabling decontamination on a task where doc_to_text contains more than the bare test instance and accepting the default query, then trusting the resulting overlap report.",
+  "claim": "When should_decontaminate is true and doc_to_decontamination_query is unset, the harness falls back to doc_to_text as the decontamination query; set the query explicitly if doc_to_text is not exactly the test input.",
+  "evidence_pointer": "https://github.com/EleutherAI/lm-evaluation-harness",
+  "evidence_summary": "Per task_guide.md: 'If should_decontaminate is True but doc_to_decontamination_query is None, doc_to_decontamination_query will follow doc_to_text.' This default is only correct when doc_to_text is exactly the test instance; if doc_to_text contains additional formatting (description, few-shot exemplars in some task setups), the query will include that boilerplate.",
+  "id": "lm-eval-decontamination-query-defaults-to-doc-to-text",
+  "source_repo": "EleutherAI/lm-evaluation-harness",
+  "tags": [
+    "lm-eval-harness",
+    "decontamination",
+    "evaluation"
+  ],
+  "trigger_context": "Enabling should_decontaminate on an lm-evaluation-harness task config where doc_to_text contains few-shot examples or task descriptions."
+}

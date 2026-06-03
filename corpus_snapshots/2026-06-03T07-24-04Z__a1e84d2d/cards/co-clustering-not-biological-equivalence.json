@@ -1,0 +1,14 @@
+{
+  "anti_pattern": "Treating cross-batch co-clustering as a validated biological discovery (e.g., a novel shared cell population) when it reflects correction artifacts or signal erasure.",
+  "claim": "Topological co-clustering after batch correction does not imply biological equivalence \u2014 correction can 'zipper' together non-overlapping populations or erase real signal \u2014 so explicitly test for residual biological heterogeneity within overlapping regions before claiming concordance.",
+  "evidence_pointer": "https://citations.gxl.ai/papers/bio_6ffb76676c15#L37",
+  "evidence_summary": "'Topologically overlapping regions are often interpreted as containing biologically similar cells,' but correction may place distinct objects adjacent; the authors built TOWCAB to detect this and found erased immunologic pathways within overlapping regions (Harmony reduced PMD from 0.99 to 0.20).",
+  "id": "co-clustering-not-biological-equivalence",
+  "source_repo": "bioRxiv:10.1101/2021.11.15.468733",
+  "tags": [
+    "tier-3",
+    "batch-correction",
+    "evaluation"
+  ],
+  "trigger_context": "Interpreting clusters that overlap across batches after unsupervised batch correction (Harmony, Seurat CCA, LIGER, scVI) as evidence that those cells are biologically equivalent or that a finding replicated."
+}

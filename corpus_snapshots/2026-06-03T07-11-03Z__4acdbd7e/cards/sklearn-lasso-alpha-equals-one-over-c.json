@@ -1,0 +1,15 @@
+{
+  "anti_pattern": "An agent ports a tuned `C=0.1` from SVM to Lasso by setting `alpha=0.1`, producing a very different regularization strength and poor performance.",
+  "claim": "The equivalence between Lasso's `alpha` and SVM's `C` is `alpha = 1 / C` or `alpha = 1 / (n_samples * C)`, depending on the estimator and the exact objective function optimized.",
+  "evidence_pointer": "https://scikit-learn.org/stable/modules/linear_model.html",
+  "evidence_summary": "The doc states: \"The equivalence between `alpha` and the regularization parameter of SVM, `C` is given by `alpha = 1 / C` or `alpha = 1 / (n_samples * C)`, depending on the estimator and the exact objective function optimized by the model.\" This is a non-obvious mapping because the denominator may include `n_samples`, which agents often miss when porting hyperparameters between models.",
+  "id": "sklearn-lasso-alpha-equals-one-over-c",
+  "source_repo": "scikit-learn/scikit-learn",
+  "tags": [
+    "sklearn",
+    "hyperparameter",
+    "lasso",
+    "tier-2"
+  ],
+  "trigger_context": "Converting between Lasso regularization parameter `alpha` and SVM regularization parameter `C`, or comparing Lasso with SVM-based models \u2014 choosing hyperparameters when switching estimators."
+}

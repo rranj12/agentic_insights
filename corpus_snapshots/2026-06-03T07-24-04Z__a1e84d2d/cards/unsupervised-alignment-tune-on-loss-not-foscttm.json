@@ -1,0 +1,14 @@
+{
+  "anti_pattern": "Using label-dependent metrics like FOSCTTM or label transfer accuracy for hyperparameter selection in methods claimed to be unsupervised, without clearly distinguishing this as a semi-supervised setting.",
+  "claim": "When tuning an unsupervised single-cell alignment method with no ground-truth labels, select hyperparameters by the training loss — not FOSCTTM or label-transfer accuracy, which require known labels and therefore make the procedure semi-supervised rather than unsupervised.",
+  "evidence_pointer": "https://citations.gxl.ai/papers/bio_5fb1a7d37bc6#L51",
+  "evidence_summary": "The paper states: 'even when authors do not utilize a one-to-one correspondence between cells, hyperparameters are determined by metrics such as label accuracy or FOSCTTM. However, evaluating these metrics necessitates known true labels. Therefore, our experiments use two distinct hyperparameter tuning strategies across all methods. The first experiment employed a fully unsupervised approach, selecting hyperparameters based on the loss function. The second experiment employed a semi-supervised approach, using the hyperparameters with the lowest FOSCTTM scores.'",
+  "id": "unsupervised-alignment-tune-on-loss-not-foscttm",
+  "source_repo": "bioRxiv:10.1101/2024.10.30.621072",
+  "tags": [
+    "tier-3",
+    "single-cell-alignment",
+    "hyperparameter-selection"
+  ],
+  "trigger_context": "Selecting hyperparameters for an unsupervised single-cell multi-omics alignment method (OT-based, MMD-MA, UnionCom, etc.) when no ground-truth cell labels or correspondences are available."
+}

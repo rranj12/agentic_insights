@@ -1,0 +1,15 @@
+{
+  "anti_pattern": "Fitting SGDClassifier on raw features where one feature ranges [0, 1000] and another [0, 1] \u2014 the model takes thousands of iterations to converge or converges to a suboptimal solution dominated by the large-scale feature.",
+  "claim": "Standardize features (e.g., via StandardScaler in a pipeline) before fitting SGD estimators because SGD is sensitive to feature scaling and unscaled features cause poor convergence.",
+  "evidence_pointer": "https://scikit-learn.org/stable/modules/sgd.html",
+  "evidence_summary": "The documentation warns: 'Stochastic Gradient Descent is sensitive to feature scaling, so it is highly recommended to scale your data. For example, scale each attribute on the input vector X to [0,1] or [-1,1], or standardize it to have mean 0 and variance 1.' Unscaled features with different magnitudes cause the gradient descent to oscillate and converge slowly or not at all.",
+  "id": "sgd-standardize-features",
+  "source_repo": "scikit-learn/scikit-learn",
+  "tags": [
+    "sgd",
+    "preprocessing",
+    "scaling",
+    "tier-2"
+  ],
+  "trigger_context": "Fitting an SGDClassifier or SGDRegressor in scikit-learn on raw feature data \u2014 deciding whether to scale inputs before training."
+}

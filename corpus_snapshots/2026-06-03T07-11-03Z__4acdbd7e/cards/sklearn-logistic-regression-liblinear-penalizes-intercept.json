@@ -1,0 +1,15 @@
+{
+  "anti_pattern": "An agent chooses liblinear for L1 penalty and is surprised that the intercept is small and classification performance is worse than expected, not realizing the intercept was penalized.",
+  "claim": "The 'liblinear' solver penalizes the intercept term (which is generally undesirable), while all other solvers ('lbfgs', 'newton-cg', 'newton-cholesky', 'sag', 'saga') do not.",
+  "evidence_pointer": "https://scikit-learn.org/stable/modules/linear_model.html",
+  "evidence_summary": "The doc's solver comparison table lists \"Penalize the intercept (bad)\" as \"yes\" for liblinear and \"no\" for all other solvers. Penalizing the intercept breaks the usual invariance to shifting the target and can degrade model quality, but this is not surfaced in the liblinear API and agents often miss it.",
+  "id": "sklearn-logistic-regression-liblinear-penalizes-intercept",
+  "source_repo": "scikit-learn/scikit-learn",
+  "tags": [
+    "sklearn",
+    "logistic-regression",
+    "solver",
+    "tier-2"
+  ],
+  "trigger_context": "Fitting LogisticRegression with `solver='liblinear'` and observing different coefficients or scores compared to other solvers, especially on datasets where the intercept magnitude matters."
+}

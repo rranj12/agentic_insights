@@ -1,0 +1,15 @@
+{
+  "anti_pattern": "Code writes for _, elem := range in { s.Go(func() stream.Callback { return f(elem) }) } on Go 1.21; under load every callback processes the same last element and earlier inputs are silently dropped.",
+  "claim": "Rebind the loop variable (elem := elem) before passing it to p.Go(func() { ... elem ... }), otherwise every goroutine sees the final iteration's value.",
+  "evidence_pointer": "https://github.com/sourcegraph/conc",
+  "evidence_summary": "Both the pool and stream examples in the conc README explicitly shadow the loop variable (elem := elem) before the closure \u2014 the library cannot fix this for you because the capture happens at the caller. Without rebinding, the classic Go bug returns: all goroutines observe whatever value elem holds when they actually run, typically the last element, silently corrupting results regardless of which conc primitive is used.",
+  "id": "conc-loopvar-capture-in-go-closure",
+  "source_repo": "sourcegraph/conc",
+  "tags": [
+    "go",
+    "closure-capture",
+    "loop-variable",
+    "pitfall"
+  ],
+  "trigger_context": "Spawning goroutines inside a for ... range loop in Go (pre-1.22 loopvar semantics) where the closure references the loop variable."
+}

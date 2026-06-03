@@ -1,0 +1,15 @@
+{
+  "anti_pattern": "Using usize for a serialized record length, so a file written on a 64-bit machine cannot be read on a 32-bit machine and simulation seeds become unreproducible across hosts.",
+  "claim": "Use explicitly-sized integer types like u32 or u64 everywhere; avoid the architecture-dependent usize.",
+  "evidence_pointer": "https://github.com/tigerbeetle/tigerbeetle/blob/main/docs/TIGER_STYLE.md",
+  "evidence_summary": "Architecture-specific widths produce nondeterministic behavior across platforms, which breaks TigerBeetle's determinism guarantees needed for simulation testing and storage formats.",
+  "id": "tigerbeetle-explicit-sized-types-no-usize",
+  "source_repo": "tigerbeetle/tigerbeetle",
+  "tags": [
+    "types",
+    "determinism",
+    "zig",
+    "house-style"
+  ],
+  "trigger_context": "Declaring integer types in Zig code in a codebase that requires bit-for-bit cross-architecture determinism (storage formats persisted across machines, deterministic simulation replay, fixed-width network protocols). Signals: TIGER STYLE conventions, explicit determinism guarantees, simulation/VOPR-style testing. Not applicable to general Zig where usize is idiomatic."
+}
