@@ -12,3 +12,4 @@ logs/
 verification_reports/
 .verify_cache/
 embeddings/
+.gxl/
