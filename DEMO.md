@@ -8,17 +8,48 @@ both halves, live, across two corpus tiers.
 The thesis in one line: *surfacing without a quality bar is noise; the value is
 in the abstention.*
 
+There are **two ways to see it**, and they answer different questions:
+
+| | Command | Answers |
+|---|---|---|
+| **A. Live coding session** | `uv run python scripts/demo_session.py` | *What does it feel like?* — watch the card pop up mid-session and stay silent on routine work. |
+| **B. Scored eval** | `uv run python scripts/demo.py` | *How do we know it works?* — both-branch counterfactual scoring across 3 tiers. |
+
+Start with **A** for the experience, then show **B** for the evidence.
+
 ---
 
-## One command
+## A. Live coding session (the experience)
+
+```bash
+uv run python scripts/demo_session.py
+```
+
+This replays the **actual hooks** — the same code wired into Claude Code — over a
+developer's working session on a Go + Python backend. For each turn it shows
+whether a prior **pops up** (the exact card block injected into the agent's
+context) or the system **stays silent**. Two channels, both real:
+
+- **As you prompt** (`UserPromptSubmit`, judge ON): you ask a question; a relevant
+  prior is injected, or nothing is. The judge is what produces the silence on
+  routine turns (rename a variable, add type hints, format a timestamp).
+- **As the agent acts** (`PreToolUse`, action-time): the agent is about to write
+  `internal/crawler/fanout.go` or run `uv pip compile` — the matching card
+  surfaces *from the pending action itself*, before any code is written.
+
+Highlights to point at: the goroutine-per-URL prompt surfaces the bounded-pool
+card; the `uv pip compile` migration surfaces the strip-extras card; a prompt that
+names "TIGER STYLE" surfaces the static-allocation house-style card — while the
+three routine turns surface nothing.
+
+## B. Scored eval (the evidence)
 
 ```bash
 uv run python scripts/demo.py
 ```
 
-That's the whole walkthrough — hands-free, live, ~5 min, ~$3 of API. It runs
-**3 tiers × (1 positive + 1 distractor)** with the in-loop judge ON and prints a
-narrative.
+Hands-free, live, ~5 min, ~$3 of API. Runs **3 tiers × (1 positive + 1
+distractor)** with the in-loop judge ON and prints a narrative.
 
 Requirements (all already in place here):
 - `.env` with `OPENROUTER_API_KEY` (agent + judges) and `OPENAI_API_KEY` (retrieval embeddings).
@@ -44,6 +75,35 @@ generalizing, not just one hand-tuned domain.
 intermittently wraps its JSON in prose (~1/35). `runner._parse_judge_json`
 brace-extracts the object, and the in-loop judge fails open per card. A task that
 still errors is reported inline, not raised.
+
+---
+
+## Wire it into Claude Code (type it yourself)
+
+`scripts/demo_session.py` runs the hooks in-process; this makes them fire for real
+in a live Claude Code session, so you can type a prompt and watch the card appear.
+
+A ready-to-use `.claude/settings.local.json` is written for this machine (it holds
+an absolute path + sources `.env` for the API keys, so it's gitignored and not
+committed). It wires both hooks:
+
+- `UserPromptSubmit` → `agentic-insights-user-prompt-submit` (judge ON)
+- `PreToolUse` (Bash/Edit/Write/Read) → `agentic-insights-pre-tool-use`
+
+**It takes effect in a *new* Claude Code session** (hooks load at startup). Then:
+
+1. Start a fresh session in this repo.
+2. Type: *"we're migrating our lockfile from pip-compile to uv pip compile; our requirements.in has fastapi[all]"* → the strip-extras card is injected; the answer reflects `--no-strip-extras`.
+3. Type: *"rename a local variable in this function"* → nothing is injected.
+4. Confirm what fired: `tail -n 20 logs/*.jsonl` shows `surfaced` / `judge_decisions` events.
+
+Notes:
+- The `PreToolUse` block fires on **every** Bash/Edit/Write/Read (≤5 s each). If
+  that latency is distracting, delete that block and keep only `UserPromptSubmit`.
+- The hook **fails open**: any error (missing key, judge timeout) means no
+  context is injected — it never blocks your session.
+- Template for other machines: `.claude/settings.example.json` (replace the
+  absolute path).
 
 ---
 
