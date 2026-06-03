@@ -1,0 +1,12 @@
+{
+  "card_id": "mouse-native-foundation-model-cross-species-transfer",
+  "verdict": "faithful-paraphrase",
+  "doc_quote": "This paper aims to construct a mouse version of Geneformer, a deep learning model trained on mouse scRNA-seq data. We then evaluate the usefulness of mouse-Geneformer for various downstream analyses such as cell type classification and in silico perturbation experiments. We also explore the potential for cross-species application of the mouse-Geneformer. If successful, mouse-Geneformer could be used for human studies, where some samples are inaccessible due to ethical and technical constraints, and for non-model organisms, where large-scale scRNA-seq data are not available.",
+  "issues": [],
+  "suggested_fix": null,
+  "reanchor": {
+    "old_line": 17,
+    "new_line": 17,
+    "matched": true
+  }
+}

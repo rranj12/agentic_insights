@@ -1,0 +1,14 @@
+{
+  "anti_pattern": "Restricting cross-species atlas alignment to 1:1 orthologs, which fails for distant relatives with complex gene histories.",
+  "claim": "To align cell atlases across distant species, relax strict sequence orthology: use a gene-homology graph and let expression similarity between mapped cells iteratively reweight homologous-gene contributions (mutually reinforcing cell- and gene-level mapping), as in SAMap.",
+  "evidence_pointer": "https://citations.gxl.ai/papers/PMC8139856#L19",
+  "evidence_summary": "SAMap 'relaxes the constraints imposed by sequence orthology, using expression similarity between mapped cells to infer the relative contributions of homologous genes,' enabling mapping 'between phylogenetically remote species.'",
+  "id": "samap-relax-orthology-with-homology-graph",
+  "source_repo": "PMC:PMC8139856",
+  "tags": [
+    "tier-3",
+    "cross-species",
+    "atlas-alignment"
+  ],
+  "trigger_context": "Aligning single-cell atlases between phylogenetically distant species to find homologous cell types using only one-to-one orthologs."
+}

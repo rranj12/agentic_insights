@@ -1,0 +1,12 @@
+{
+  "card_id": "partial-pairing-anchor-threshold-collapse",
+  "verdict": "faithful-paraphrase",
+  "doc_quote": "L127: Many multimodal studies deviate from fully paired designs: only a subset of cells may have both assays, while the remainder are effectively unimodal due to capture failures, assay-specific filtering, or cohort-specific missingness. These conditions reduce the number of paired anchors that directly constrain cross-modality geometry and can induce failure modes ranging from under-alignment (modalities drifting apart) to over-confident matching in weakly supported regions. ... L130: Strict correspondence degrades nonlinearly as overlap decreases (Fig. 9a\u2013c). At extremely low overlap, correspondence collapses: FOSCTTM increases sharply and paired retrieval drops toward chance, consistent with an under-constrained geometry when too few paired cells exist to reliably link modalities.",
+  "issues": [],
+  "suggested_fix": null,
+  "reanchor": {
+    "old_line": 128,
+    "new_line": 128,
+    "matched": true
+  }
+}

@@ -176,6 +176,26 @@ def _agent_call(client: anthropic.Anthropic, model: str, system: str, user: str)
     return "".join(b.text for b in msg.content if b.type == "text").strip()
 
 
+def _parse_judge_json(text: str) -> dict[str, Any]:
+    """Parse a judge's JSON reply, tolerating the occasional prose wrapper.
+
+    The Opus 4.7 divergence judge intermittently emits a sentence around the
+    JSON object (observed 1/35: dist-003-phone-regex). Strip code fences, try a
+    direct parse, then fall back to extracting the outermost {...} span before
+    giving up. Keeps a single stray-prose response from failing a task."""
+    text = text.strip()
+    if text.startswith("```"):
+        text = re.sub(r"^```(?:json)?\s*", "", text)
+        text = re.sub(r"\s*```$", "", text)
+    try:
+        return json.loads(text)
+    except json.JSONDecodeError:
+        start, end = text.find("{"), text.rfind("}")
+        if start != -1 and end > start:
+            return json.loads(text[start : end + 1])
+        raise
+
+
 def _judge_call(client: anthropic.Anthropic, model: str, prompt: str) -> dict[str, Any]:
     msg = client.messages.create(
         model=model,
@@ -184,10 +204,7 @@ def _judge_call(client: anthropic.Anthropic, model: str, prompt: str) -> dict[st
         messages=[{"role": "user", "content": prompt}],
     )
     text = "".join(b.text for b in msg.content if b.type == "text").strip()
-    if text.startswith("```"):
-        text = re.sub(r"^```(?:json)?\s*", "", text)
-        text = re.sub(r"\s*```$", "", text)
-    return json.loads(text)
+    return _parse_judge_json(text)
 
 
 def run_one_task(

@@ -1,0 +1,12 @@
+{
+  "card_id": "samap-relax-orthology-with-homology-graph",
+  "verdict": "faithful-paraphrase",
+  "doc_quote": "Here, we present the Self-Assembling Manifold mapping (SAMap) algorithm to enable mapping single-cell transcriptomes between phylogenetically remote species. SAMap relaxes the constraints imposed by sequence orthology, using expression similarity between mapped cells to infer the relative contributions of homologous genes, which in turn refines the cell type mapping... SAMap iterates between two modules. The first module constructs a gene-gene bipartite graph with cross-species edges connecting homologous gene pairs, initially weighted by protein sequence similarity... Then, using the joint manifold, the expression correlations between homologous genes are computed and used to reweight the edges in the gene-gene homology graph in order to relax SAMap's initial dependence on sequence similarity. The new homology graph is used as input to the subsequent iteration of SAMap, and the algorithm continues until convergence",
+  "issues": [],
+  "suggested_fix": null,
+  "reanchor": {
+    "old_line": 19,
+    "new_line": 24,
+    "matched": true
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "card_id": "conv1d-inductive-bias-for-epigenomic-vae",
+  "verdict": "faithful-paraphrase",
+  "doc_quote": "Our key insight is to model single-cell multimodal epigenome data as a multi-channel sequential signal... A key innovation of our method is that, by performing convolution over ordered feature space, it adopts a more appropriate inference bias than VAEs with only the fully-connected layers that are suitable for unordered features... ConvNet-VAEs can leverage the strengths of both VAEs and convolution. They effectively reduce data dimensionality and extract local genomic features with a more economical parameter usage compared to that of FC-VAEs... ConvNet-VAE (K51, S51) only uses 20% of the parameters that are needed for FC-VAEs, while ConvNet-VAE (K31, S31) uses 33%... ConvNet-VAEs from varying K, S, and the number of layers results in qualitatively similar embeddings compared to the FC-VAE... ConvNet-VAE (K51, S51) achieved the same highest ARI of 0.83 (average over 5 random runs of the Louvain clustering) as single-layer FC-VAE did on the training sets, and beat FC-VAEs with ARI of 0.82(\u00b1 0.01).",
+  "issues": [],
+  "suggested_fix": null,
+  "reanchor": {
+    "old_line": 18,
+    "new_line": 12,
+    "matched": true
+  }
+}

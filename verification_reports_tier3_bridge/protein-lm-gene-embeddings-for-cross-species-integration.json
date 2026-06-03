@@ -1,0 +1,12 @@
+{
+  "card_id": "protein-lm-gene-embeddings-for-cross-species-integration",
+  "verdict": "faithful-paraphrase",
+  "doc_quote": "SATURN integrates scRNA-seq datasets generated from different species with different genes by mapping them to a joint low-dimensional embedding space using gene expression and protein representations... SATURN overcomes this problem by using large protein language models to learn cell embeddings that encode the biological meaning of genes. SATURN maps cross-species datasets in the space of functionally related genes determined by protein embeddings... We refer to this space as a macrogene space and it represents a joint space composed of genes inferred to be functionally related based on the similarity of their protein embeddings.",
+  "issues": [],
+  "suggested_fix": null,
+  "reanchor": {
+    "old_line": 14,
+    "new_line": 21,
+    "matched": true
+  }
+}

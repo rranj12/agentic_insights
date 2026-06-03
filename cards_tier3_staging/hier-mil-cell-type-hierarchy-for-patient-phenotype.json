@@ -1,0 +1,14 @@
+{
+  "anti_pattern": "Pooling all of a patient's cells with one flat attention layer, discarding cell-type structure and the per-cell-type attribution it would provide.",
+  "claim": "For patient-phenotype prediction from scRNA-seq with MIL, apply attention-based aggregation hierarchically \u2014 over cells within a cell type, then over cell types \u2014 rather than flat pooling over all cells; the cell-type hierarchy is signal that flat MIL overlooks.",
+  "evidence_pointer": "https://citations.gxl.ai/papers/PMC12261414#L9",
+  "evidence_summary": "The paper notes 'existing MIL methods tend to overlook the hierarchical structure inherent in scRNA-seq data, especially the biological groupings of cells or cell types,' and presents a model that 'applies the attention-based aggregation mechanism over both cells and cell types, thus enforcing a hierarchical structure.'",
+  "id": "hier-mil-cell-type-hierarchy-for-patient-phenotype",
+  "source_repo": "PMC:PMC12261414",
+  "tags": [
+    "tier-3",
+    "multiple-instance-learning",
+    "patient-phenotype"
+  ],
+  "trigger_context": "Building a multiple-instance-learning (MIL) model over a patient's scRNA-seq cells to predict a patient-level phenotype, using flat attention pooling over all cells."
+}

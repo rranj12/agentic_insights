@@ -1,0 +1,12 @@
+{
+  "card_id": "scib-bio-conservation-masks-intra-celltype-loss",
+  "verdict": "faithful-paraphrase",
+  "doc_quote": "For biological conservation metrics, all indices increased with stronger cell-type information regularization (Fig. 3c, Supplementary Table 5), suggesting that stronger cell-type regularization enhances biological conservation. In the batch correction category, we observed increases in Graph Connectivity and partial improvements in iLISI and kBET scores. However, the Principal Component Regression (PCR) comparison index consistently decreased as cell-type information regularization intensified (Fig. 3d).",
+  "issues": [],
+  "suggested_fix": null,
+  "reanchor": {
+    "old_line": 37,
+    "new_line": 37,
+    "matched": true
+  }
+}

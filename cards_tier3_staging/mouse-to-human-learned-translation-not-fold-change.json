@@ -1,0 +1,14 @@
+{
+  "anti_pattern": "Carrying mouse DE hits straight into human hypotheses by fold-change rank, ignoring systematic mouse-human biological differences.",
+  "claim": "Do not treat the highest-fold-change mouse genes as the human-relevant ones; a learned mouse-to-human translation model trained on paired human/mouse expression datasets gives more informative cross-species inference than mouse effect-sizes used directly.",
+  "evidence_pointer": "https://citations.gxl.ai/papers/PMC12396630#L13",
+  "evidence_summary": "FIT challenges the 'basic assumption... that the genes with the highest absolute fold-change and low significance values are the most relevant to the condition,' instead developing a method that 'incorporates mouse-human biological differences' to translate mouse expression to human.",
+  "id": "mouse-to-human-learned-translation-not-fold-change",
+  "source_repo": "PMC:PMC12396630",
+  "tags": [
+    "tier-3",
+    "cross-species",
+    "translation"
+  ],
+  "trigger_context": "Using a mouse disease model's differential-expression results to nominate human-relevant genes by ranking on the largest mouse fold-changes."
+}

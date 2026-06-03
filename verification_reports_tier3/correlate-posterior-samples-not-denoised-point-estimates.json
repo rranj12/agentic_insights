@@ -1,0 +1,12 @@
+{
+  "card_id": "correlate-posterior-samples-not-denoised-point-estimates",
+  "verdict": "faithful-paraphrase",
+  "doc_quote": "Statistics computed on the expectation of denoised values may be biased due to spurious relationships between features that arise in the denoising process [ 37 ]. ... For other analyses focused on the relationships between features, we developed a novel sampling method for denoised data that controls for nuisance variation while avoiding denoising-induced artifacts ( Methods 4.3 ). We applied this method to construct feature-feature correlation matrices and found that totalVI preserved the independence of negative control genes, while the naive calculation of correlations on expected denoised values generated false positive correlations ( Methods 4.9 , Supplementary Figure S6a, b, d, e ). ... The distinction between this procedure and those that induced spurious correlations is that the latter effectively estimates a correlation matrix using the expected value of the posterior predictive distribution, rather than estimating the correlation matrix of the posterior predictive distribution.",
+  "issues": [],
+  "suggested_fix": null,
+  "reanchor": {
+    "old_line": 165,
+    "new_line": 64,
+    "matched": true
+  }
+}

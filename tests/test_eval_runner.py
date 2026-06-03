@@ -6,6 +6,7 @@ the end-to-end smoke pass."""
 from __future__ import annotations
 
 import importlib.util
+import json
 import sys
 from pathlib import Path
 from typing import Any
@@ -35,6 +36,33 @@ def _card(cid: str, trigger: str = "test trigger") -> Card:
         source_repo="test",
         tags=(),
     )
+
+
+def test_parse_judge_json_plain_and_fenced() -> None:
+    assert runner._parse_judge_json('{"score": 0.7}') == {"score": 0.7}
+    assert runner._parse_judge_json('```json\n{"score": 0.2}\n```') == {"score": 0.2}
+
+
+def test_parse_judge_json_tolerates_prose_wrapper() -> None:
+    """The Opus 4.7 divergence judge's documented 1/35 flake: a sentence wraps
+    the JSON object. Brace-extraction must recover it instead of crashing."""
+    wrapped = (
+        'Here is my assessment of the divergence:\n'
+        '{"score": 0.0, "channel": "text", "rationale": "identical"}\n'
+        'Both actions are the same.'
+    )
+    assert runner._parse_judge_json(wrapped) == {
+        "score": 0.0,
+        "channel": "text",
+        "rationale": "identical",
+    }
+
+
+def test_parse_judge_json_raises_when_no_object() -> None:
+    import pytest as _pytest
+
+    with _pytest.raises(json.JSONDecodeError):
+        runner._parse_judge_json("no json at all here")
 
 
 def test_run_one_task_returns_scored_result_with_mocked_callables(monkeypatch) -> None:

@@ -1,0 +1,12 @@
+{
+  "card_id": "hier-mil-cell-type-hierarchy-for-patient-phenotype",
+  "verdict": "faithful-paraphrase",
+  "doc_quote": "However, existing MIL models do not account for the hierarchical structure of scRNA-seq data, especially the biological groupings of cells (i.e. cell types). This possibly leads to suboptimal performance, as these models might fail to capture the similarities of cells within a cell type in predicting the phenotype... In this work, we introduce an approach to incorporate hierarchical information into the attention-based MIL framework. Our approach employs existing cell type annotations to perform a step-by-step aggregation procedure, first over cells and subsequently over cell types, enforcing a hierarchical structure on the flow of information throughout the model... our model applies the attention-based aggregation mechanism over both cells and cell types, thus enforcing a hierarchical structure on the flow of information throughout the model.",
+  "issues": [],
+  "suggested_fix": null,
+  "reanchor": {
+    "old_line": 9,
+    "new_line": 17,
+    "matched": true
+  }
+}

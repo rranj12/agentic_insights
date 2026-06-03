@@ -1,0 +1,14 @@
+{
+  "anti_pattern": "Defaulting to a human-pretrained foundation model for mouse data, leaving mouse-specific structure and cross-species transfer unused.",
+  "claim": "Train a mouse-native single-cell foundation model rather than reusing a human-pretrained one for mouse scRNA-seq tasks; a mouse-trained model also transfers cross-species, enabling mouse-to-human analyses such as cell-type classification and in silico perturbation.",
+  "evidence_pointer": "https://citations.gxl.ai/papers/PMC11964219#L17",
+  "evidence_summary": "Mouse-Geneformer constructs 'a mouse version of Geneformer, a deep learning model trained on mouse scRNA-seq data,' and evaluates 'the usefulness of mouse-Geneformer for various downstream analyses such as cell type classification and in silico perturbation experiments' and its cross-species utility.",
+  "id": "mouse-native-foundation-model-cross-species-transfer",
+  "source_repo": "PMC:PMC11964219",
+  "tags": [
+    "tier-3",
+    "cross-species",
+    "foundation-model"
+  ],
+  "trigger_context": "Applying a single-cell transcriptome foundation model to mouse scRNA-seq by reusing a model pretrained on human data."
+}

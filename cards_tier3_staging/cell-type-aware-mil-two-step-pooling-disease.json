@@ -1,0 +1,14 @@
+{
+  "anti_pattern": "Selecting a patient-level AD classifier from snRNA-seq without trying cell-type-attention MIL, which on ROSMAP was the top performer among the four models compared and additionally yields cell-type attribution.",
+  "claim": "On the ROSMAP snRNA-seq cohort, among four models compared, the Cell Type Attention (CTA) MIL model achieved superior AD-vs-control predictive performance (higher AUC) and enables attribution of prediction importance to cell types.",
+  "evidence_pointer": "https://citations.gxl.ai/papers/PMC12726160#L11",
+  "evidence_summary": "'Among four models, Cell Type Attention (CTA) achieved superior predictive performance on the ROSMAP dataset, improving the area under the ROC curve (AUC) for AD vs. control classification. Moreover, CTA offers improved interpretability by enabling attribution of prediction importance.'",
+  "id": "cell-type-aware-mil-two-step-pooling-disease",
+  "source_repo": "PMC:PMC12726160",
+  "tags": [
+    "tier-3",
+    "multiple-instance-learning",
+    "disease-prediction"
+  ],
+  "trigger_context": "Predicting Alzheimer's disease status at the patient level from snRNA-seq with multiple-instance learning, and pooling cells without regard to cell type."
+}

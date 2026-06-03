@@ -1,0 +1,12 @@
+{
+  "card_id": "co-clustering-not-biological-equivalence",
+  "verdict": "faithful-paraphrase",
+  "doc_quote": "Many scRNAseq analyses build on clustering results... topologically overlapping regions are often interpreted as containing biologically similar cells. This is in contrast to another possibility in which two topological locations are 'zippered' together or placed adjacent by a batch-correction algorithm in a manner that creates an apparently contiguous object in similarity space, but where the objects are better described as two conjoined, but non-overlapping objects... Our results demonstrate that either biological effects, if known, must be balanced between batches (like bulk-techniques), or technical effects that vary between batches must be explicitly modeled to prevent erasure of biological variation by unsupervised batch correction approaches... Topological concordance as an indication of similarity has has become increasingly common practice... exercising further caution against interpreting topological concordance as an indication of similarity after Class-2 batch-correction... These included immunologic pathways related to antigen presentation, response to pathogens, reactive oxygen species, and other processes that would be expected to be biologically important during irradiation mediated disruption of the intestinal barrier... Results ranged from PMD values of 0.99 with no-correction, to PMD values of 0.20 (Harmony)",
+  "issues": [],
+  "suggested_fix": null,
+  "reanchor": {
+    "old_line": 37,
+    "new_line": 37,
+    "matched": true
+  }
+}

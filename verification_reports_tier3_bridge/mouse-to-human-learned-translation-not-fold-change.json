@@ -1,0 +1,12 @@
+{
+  "card_id": "mouse-to-human-learned-translation-not-fold-change",
+  "verdict": "faithful-paraphrase",
+  "doc_quote": "A basic assumption when analyzing mouse gene expression data is that the genes with the highest absolute fold-change and low significance values are the most relevant to the condition being tested. We sought to develop a method that incorporates mouse-human biological differences when prioritizing genes, rather than solely base on the mouse data and ortholog gene information.",
+  "issues": [],
+  "suggested_fix": null,
+  "reanchor": {
+    "old_line": 13,
+    "new_line": 13,
+    "matched": true
+  }
+}

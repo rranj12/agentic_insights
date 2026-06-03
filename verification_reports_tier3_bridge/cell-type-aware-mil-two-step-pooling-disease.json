@@ -1,0 +1,20 @@
+{
+  "card_id": "cell-type-aware-mil-two-step-pooling-disease",
+  "verdict": "inferred-beyond-source",
+  "doc_quote": "Among four models, Cell Type Attention (CTA) achieved superior predictive performance on the ROSMAP dataset, improving the area under the ROC curve (AUC) for AD vs. control classification. Moreover, CTA offers improved interpretability by enabling attribution of prediction importance at cell\u2010type levels.",
+  "issues": [
+    "Card states CTA was 'the top performer among the four models compared' - the doc says 'superior' but doesn't explicitly confirm it was the absolute top/best among all four",
+    "Card claims CTA 'enables attribution of prediction importance to cell types' - doc says 'at cell\u2010type levels' which is supported, but the card's phrasing could be more precise",
+    "The anti_pattern describes CTA as 'the top performer' which slightly overstates 'superior predictive performance' - superior doesn't necessarily mean it was ranked #1 among all four"
+  ],
+  "suggested_fix": {
+    "claim": "On the ROSMAP snRNA-seq cohort, among four models compared, the Cell Type Attention (CTA) MIL model achieved superior AD-vs-control predictive performance (improved AUC) and enables attribution of prediction importance at cell-type levels.",
+    "evidence_summary": "Among four models, Cell Type Attention (CTA) achieved superior predictive performance on the ROSMAP dataset, improving the area under the ROC curve (AUC) for AD vs. control classification. Moreover, CTA offers improved interpretability by enabling attribution of prediction importance at cell\u2010type levels.",
+    "anti_pattern": "Selecting a patient-level AD classifier from snRNA-seq without trying cell-type-attention MIL, which on ROSMAP showed superior predictive performance among the models compared and additionally yields cell-type-level attribution."
+  },
+  "reanchor": {
+    "old_line": 11,
+    "new_line": 11,
+    "matched": true
+  }
+}

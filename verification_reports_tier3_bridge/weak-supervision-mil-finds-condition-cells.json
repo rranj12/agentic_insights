@@ -1,0 +1,12 @@
+{
+  "card_id": "weak-supervision-mil-finds-condition-cells",
+  "verdict": "faithful-paraphrase",
+  "doc_quote": "scMILD, a weakly supervised multiple instance learning framework that robustly identifies condition-associated cells using only sample-level labels... The scMILD framework is designed to address the 'needle in a haystack' challenge inherent in single-cell analysis... This approach addresses a key limitation of standard MIL frameworks such as attention-based MIL model (ABMIL), whose training objective is solely focused on sample-level classification... scMILD introduces a dual-branch architecture centered around a shared Encoder... This architecture synergistically pursues the macroscopic goal of sample classification and the microscopic goal of refining cellular embeddings.",
+  "issues": [],
+  "suggested_fix": null,
+  "reanchor": {
+    "old_line": 1,
+    "new_line": 8,
+    "matched": true
+  }
+}

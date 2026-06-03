@@ -1,0 +1,12 @@
+{
+  "card_id": "diagonal-integration-needs-ambiguity-diagnostic",
+  "verdict": "faithful-paraphrase",
+  "doc_quote": "We demonstrate that artificial integrations resulting from ambiguous mapping in diagonal data integration are widespread yet surprisingly overlooked, occurring across all mainstream diagonal integration methods. Note that artificial integrations are more harmful than failed integrations because, while failed integrations can be qualitatively recognized, artificial integrations are difficult to detect and can mislead users into pursuing hypotheses based on erroneous results.",
+  "issues": [],
+  "suggested_fix": null,
+  "reanchor": {
+    "old_line": 20,
+    "new_line": 20,
+    "matched": true
+  }
+}

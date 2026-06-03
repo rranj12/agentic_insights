@@ -1,0 +1,14 @@
+{
+  "anti_pattern": "Assuming per-cell labels are required to identify condition-associated cells, or treating the sample classifier as an uninterpretable black box.",
+  "claim": "Weakly-supervised MIL trained only on sample-level labels can both classify samples and surface the condition-associated cell subpopulations \u2014 per-cell annotations are not required to localize the driving cells.",
+  "evidence_pointer": "https://citations.gxl.ai/papers/PMC13019583#L1",
+  "evidence_summary": "scMILD is 'a weakly supervised multiple instance learning framework that robustly identifies condition-associated' subpopulations, via a dual-branch architecture pursuing 'the macroscopic goal of sample classification and the microscopic goal of refining cellular embeddings.'",
+  "id": "weak-supervision-mil-finds-condition-cells",
+  "source_repo": "PMC:PMC13019583",
+  "tags": [
+    "tier-3",
+    "multiple-instance-learning",
+    "weak-supervision"
+  ],
+  "trigger_context": "Wanting to find which cells or subpopulations drive a sample-level condition (e.g., disease vs control) but having only sample-level labels, not per-cell labels."
+}

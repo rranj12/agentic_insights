@@ -1,0 +1,14 @@
+{
+  "anti_pattern": "Picking a mouse model of a disease by convention/availability and assuming it transfers to human without checking which model best predicts human expression.",
+  "claim": "Use computational translation of mouse-model expression to rank which mouse model best predicts the human disease, rather than assuming any single model recapitulates it.",
+  "evidence_pointer": "https://citations.gxl.ai/papers/PMC11888325#L1",
+  "evidence_summary": "Drafted from the paper title/synthesis only \u2014 Paperclip could not read PMC11888325 content.lines at run time (slab service unavailable), so this claim is UNVERIFIED.",
+  "id": "computational-translation-ranks-best-mouse-model",
+  "source_repo": "PMC:PMC11888325",
+  "tags": [
+    "tier-3",
+    "cross-species",
+    "model-selection"
+  ],
+  "trigger_context": "Choosing which mouse model of a disease (e.g., osteoarthritis) best represents the human condition for translational work."
+}

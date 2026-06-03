@@ -1,0 +1,21 @@
+{
+  "card_id": "mosaic-integration-needs-explicit-alignment",
+  "verdict": "inferred-beyond-source",
+  "doc_quote": "Most recently, scVAEIT [ 25 ], scMoMaT [ 26 ], and StabMap [ 27 ] have been proposed to tackle this problem. However, these methods are not capable of aligning modalities or correcting batches, which results in limited functions and performances. Therefore, flexible and general multimodal mosaic integration remains challenging [ 28 ,  29 ].",
+  "issues": [
+    "The claim states these methods are 'not capable' as if this is an architectural limitation, but the doc simply says they don't perform these functions, not that they cannot.",
+    "The anti_pattern prescriptively recommends preferring one method over another based on MIDAS's own assessment, which is advocacy rather than objective fact from the source.",
+    "The phrase 'load-bearing capabilities' is interpretive language not present in the source.",
+    "The claim extrapolates that one should 'prefer a method that does both' - this is a recommendation going beyond what the paper states."
+  ],
+  "suggested_fix": {
+    "claim": "MIDAS identifies modality alignment and batch correction as key limitations of earlier mosaic integration methods: the authors state that scVAEIT, scMoMaT, and StabMap 'are not capable of aligning modalities or correcting batches, which results in limited functions and performances.'",
+    "evidence_summary": "The paper explicitly states that scVAEIT, scMoMaT, and StabMap 'are not capable of aligning modalities or correcting batches, which results in limited functions and performances.' MIDAS addresses this by employing self-supervised learning for modality alignment and information-theoretic approaches to disentangle biological state from technical noise for batch correction.",
+    "anti_pattern": "Assuming that mosaic integration methods without explicit modality alignment and batch correction mechanisms will perform as well as methods that include these functionalities."
+  },
+  "reanchor": {
+    "old_line": 18,
+    "new_line": 18,
+    "matched": true
+  }
+}

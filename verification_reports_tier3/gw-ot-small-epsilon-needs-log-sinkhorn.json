@@ -1,0 +1,12 @@
+{
+  "card_id": "gw-ot-small-epsilon-needs-log-sinkhorn",
+  "verdict": "faithful-paraphrase",
+  "doc_quote": "Larger values of \u03f5 lead to an easier optimization problem but also lead to a denser coupling matrix, meaning that more data points exhibit significant correspondences with one another. Smaller values of \u03f5 lead to sparser solutions, meaning that the coupling matrix is more likely to find the correct one-to-one correspondences for datasets where there are one-to-one correspondences. However, it also yields a harder (more non-convex) optimization problem [10]. ... The Sinkhorn iterations can often be unstable for small values of \u03f5 due to division by K, so we use the log stabilized version of the Sinkhorn iterations as proposed by [20, 21].",
+  "issues": [],
+  "suggested_fix": null,
+  "reanchor": {
+    "old_line": 43,
+    "new_line": 43,
+    "matched": true
+  }
+}

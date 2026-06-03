@@ -1,0 +1,12 @@
+{
+  "card_id": "unsupervised-alignment-tune-on-loss-not-foscttm",
+  "verdict": "faithful-paraphrase",
+  "doc_quote": "Commonly in the literature, even when authors do not utilize a one-to-one correspondence between cells, hyperparameters are determined by metrics such as label accuracy or FOSCTTM. However, evaluating these metrics necessitates known true labels. Therefore, our experiments use two distinct hyperparameter tuning strategies across all methods. The first experiment employed a fully unsupervised approach, selecting hyperparameters based on the loss function. The FOSCTTM and LTA are reported. The second experiment employed a semi-supervised approach, using the hyperparameters with the lowest FOSCTTM scores.",
+  "issues": [],
+  "suggested_fix": null,
+  "reanchor": {
+    "old_line": 51,
+    "new_line": 51,
+    "matched": true
+  }
+}

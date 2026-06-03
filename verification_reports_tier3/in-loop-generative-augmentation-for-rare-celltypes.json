@@ -1,0 +1,12 @@
+{
+  "card_id": "in-loop-generative-augmentation-for-rare-celltypes",
+  "verdict": "faithful-paraphrase",
+  "doc_quote": "the data simulation and augmentation component implemented in Matilda which increases the number of cells in the training datasets, especially for the rare cell types... Matilda's performance in cell type classification is largely maintained even with a relatively small number of cells in the training datasets... We found that the performance of Matilda is largely maintained even when the model was trained on a small proportion of cells from the original datasets (Supplementary Fig. 5)... data augmentation resulted in better performance than those without (Supplementary Fig. 7b)",
+  "issues": [],
+  "suggested_fix": null,
+  "reanchor": {
+    "old_line": 38,
+    "new_line": 38,
+    "matched": true
+  }
+}

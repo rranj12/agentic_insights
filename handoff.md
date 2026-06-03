@@ -1,6 +1,56 @@
-# Handoff — agentic-insights (state as of 2026-06-02)
+# Handoff — agentic-insights (state as of 2026-06-03)
 
 Continuing the prior-knowledge surfacing project. Memory directory at `~/.claude/projects/-Users-rishabhranjan-agentic-insights/memory/` — read first.
+
+---
+
+## Demo packaging — DONE (2026-06-03)
+
+Packaged the existing system into a hands-free demo. **No new research** — this
+was polish + packaging of what already existed. **Read `DEMO.md` first** for the
+run command, what each segment proves, and the Q1–Q4 talking points.
+
+**One command:** `uv run python scripts/demo.py` — live, ~3 min, ~$2. Runs
+**2 tiers × (1 positive + 1 distractor)** with the in-loop judge ON and prints a
+narrative showing both halves: (a) a card surfaced and **changed the action**
+(tier-1 `pos-023` and tier-2 `ml-pos-011`, both ≈0.95 observed divergence), and
+(b) the judge **abstained** on a distractor (tier-1 `dist-001`, tier-2
+`ml-dist-003`). Verified live this session — reproduced both behaviours cleanly.
+
+**Design notes:**
+- `scripts/demo.py` self-spawns one child process per tier (retrieval binds its
+  embedding index at import, so the index env must be set before import). It drives
+  `run_one_task` directly, NOT the runner's stats-recording loop — so the demo
+  **never mutates `stats/` or `cards/`**.
+- The 1/35 JSON-parse flake is now guarded: new `runner._parse_judge_json`
+  brace-extracts prose-wrapped JSON (the documented Opus-4.7 `dist-003` flake);
+  the in-loop judge already fails open per card. 3 new tests in
+  `test_eval_runner.py`. **Suite 80 passing** (was 77 + 3). Ruff clean on all
+  files I touched.
+- Results artifact: `eval/results/abstention_summary.md` — per-tier abstention
+  precision/recall + divergence separation, baseline vs judge, pulled verbatim
+  from committed `summary.json` blocks (not a re-run).
+- Curator captured: `loop/proposals/2026-06-03T07-30-06Z.{json,md}` (floor 5,
+  rich proposals) and `…07-30-18Z` (floor 10, all insufficient_data — honest
+  default). Propose-only; `cards/` untouched.
+
+### Demo blockers / known-incomplete
+
+- **`git status` is not literally empty.** ~200 untracked files predate this
+  session (pos-2xx tier-1 task drafts, `eval/tasks_tier3/sc-pos-0xx`,
+  `corpus_snapshots/`, `.gxl/` paperclip sandbox, `.claude/skills/`,
+  `eval/results/*-coverage-baseline/`, `_authoring_assignment.json`,
+  `_new_tasks_review.md`). These are out of this goal's scope (task-set expansion
+  is explicitly out of scope) and were **deliberately left untracked** per
+  surgical-changes discipline — I did not author or review them this session.
+  This session's commit covers only: the demo (`scripts/demo.py`, `DEMO.md`), the
+  JSON-guard (`eval/runner.py` + tests), the results artifact, the curator
+  proposals, the named hygiene items (`cards_tier3_staging/`,
+  `verification_reports_tier3{,_bridge}/`), and `handoff.md`. The remaining
+  untracked debris is a separate cleanup decision for the user.
+- 7 pre-existing ruff F541/F401 errors remain in `scripts/build_embeddings.py`,
+  `scripts/verify_cards.py`, and three test files — all untouched this session
+  (documented in prior handoff sections). Left as-is.
 
 ---
 
@@ -52,6 +102,24 @@ All tier-2 success criteria hold. Bimodal judge-score distribution reproduces (5
    generalize a specific empirical result into a prescription; the frozen tier-1/2-calibrated
    verifier flags that as `inferred-beyond-source`. One card (mosaic/MIDAS) couldn't pass as
    *actionable* → dropped, not neutered into a useless paper-summary (12 drafted → 11 shipped).
+
+### Bridge-candidate screen (2026-06-02) — 2nd tier-3 sub-area, candidate-only
+
+Screened 8 PMC-anchored claims (MIL cell→patient + cross-species mouse→human, from a
+synthesis doc) through `verify_cards.py` paper-source mode. **Not shipped** — staged in
+`cards_tier3_staging/`, reports in `verification_reports_tier3_bridge/`. Split: **6
+faithful, 1 inferred ([3] cell-type-aware MIL/AD), 1 unverifiable ([5] OA — Paperclip
+"slab service unavailable" on 3 retries, one flaky paper not a PMC-vs-bioRxiv mismatch;
+the other 7 PMC papers read fine)**. 0 unsupported. Dup-check of the 6 survivors vs shipped
+`cards_tier3/`: **max cosine 0.578 → no duplicates** (genuinely new sub-area). Provenance
+discipline held: kept the synthesis's unverified "+20–50%" FIT figure OUT of card [4] (it
+passed clean). Re-anchoring moved 4 of 7 readable cards abstract→methods/results.
+
+**This produced the [[project_tier3_method_vs_application]] working hypothesis** (method
+papers cardable, application/result papers flag inferred). The [1]/[3] same-technique pair
+is the controlled evidence; [3] stayed inferred across general + ROSMAP-scoped +
+near-verbatim rewrites, so the scope-rewrite rescue did NOT work — the application framing
+itself resists. Hypothesis, not law: confirm with 3–4 more same-technique pairs.
 
 ---
 

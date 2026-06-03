@@ -1,0 +1,12 @@
+{
+  "card_id": "semisupervised-head-hurts-crossomics-transfer",
+  "verdict": "faithful-paraphrase",
+  "doc_quote": "Furthermore, we found that data imbalance, cross-omics dissimilarity on common cell types, data binarization, and the introduction of semi-supervised strategy usually had negative impacts on model performance... we observed that for metrics assessed on common cells, scDML was the only method that benefitted largely and significantly from semi-supervised training, while for methods including GLUE (multi), StabMap (multi) and GLUE, their prediction accuracy decreased significantly after using semi-supervised training.",
+  "issues": [],
+  "suggested_fix": null,
+  "reanchor": {
+    "old_line": 13,
+    "new_line": 13,
+    "matched": true
+  }
+}

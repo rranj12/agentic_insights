@@ -1,0 +1,12 @@
+{
+  "card_id": "dont-scale-features-before-sc-integration",
+  "verdict": "faithful-paraphrase",
+  "doc_quote": "Independent of the method, scaling resulted in higher batch removal scores (63% of comparisons) but lower bio-conservation (72% of comparisons). This observation is consistent with unscaled data performing better in our label-free conservation metrics. A notable exception is the trajectory conservation metric in the presence of strong batch effects (i.e., between species in the human/mouse task); such trajectories are better captured with removal of the strong batch effect (i.e., with scaling).",
+  "issues": [],
+  "suggested_fix": null,
+  "reanchor": {
+    "old_line": 45,
+    "new_line": 45,
+    "matched": true
+  }
+}
