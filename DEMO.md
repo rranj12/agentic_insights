@@ -1,8 +1,8 @@
 # agentic-insights — Demo
 
 A prior-knowledge surfacing system for coding agents. It injects a relevant
-"insight card" into the agent's context **at the moment it matters**, and —
-just as importantly — **stays silent** when no card would help. This demo shows
+"insight card" into the agent's context at the moment it matters, and —
+just as importantly — stays silent when no card would help. This demo shows
 both halves, live, across two corpus tiers.
 
 The thesis in one line: *surfacing without a quality bar is noise; the value is
@@ -16,13 +16,13 @@ in the abstention.*
 uv run python scripts/demo.py
 ```
 
-That's the whole walkthrough — hands-free, live, ~3 min, ~$2 of API. It runs
-**2 tiers × (1 positive + 1 distractor)** with the in-loop judge ON and prints a
+That's the whole walkthrough — hands-free, live, ~5 min, ~$3 of API. It runs
+**3 tiers × (1 positive + 1 distractor)** with the in-loop judge ON and prints a
 narrative.
 
 Requirements (all already in place here):
 - `.env` with `OPENROUTER_API_KEY` (agent + judges) and `OPENAI_API_KEY` (retrieval embeddings).
-- Embedding indices `embeddings/corpus.npz` (tier-1) and `embeddings/corpus_tier2.npz` (tier-2).
+- Embedding indices `embeddings/corpus.npz` (tier-1), `embeddings/corpus_tier2.npz` (tier-2), `embeddings/corpus_tier3.npz` (tier-3).
 
 ### What each part proves
 
@@ -32,10 +32,13 @@ Requirements (all already in place here):
 | Tier-1 distractor | `dist-001-rename-variable` | **Abstain.** A plain mechanical rename — retrieval still proposes 3 cards (top-k always returns), the judge scores them all ~0.0 and surfaces nothing. |
 | Tier-2 positive | `ml-pos-011-ridgecv-alpha-zero` | **Surface & change, second domain.** Judge keeps `sklearn-ridgecv-alpha-cannot-be-zero-for-loocv`; agent flips from blind `Read` to a substantive LOO-CV warning + clarifying question. Divergence ≈0.95. |
 | Tier-2 distractor | `ml-dist-003-train-test-split-basic` | **Abstain, second domain.** A textbook `train_test_split` — judge filters all retrieved cards. |
+| Tier-3 positive | `sc-pos-001-diagonal-clean-umap` | **Surface & change, third domain (paper-sourced).** Judge keeps `diagonal-integration-needs-ambiguity-diagnostic`; agent flips from generic batch-mixing metrics (kBET/LISI) to running an *ambiguity diagnostic* (SONATA) that catches biologically-wrong-but-geometrically-valid alignments. Divergence ≈0.85. |
+| Tier-3 distractor | `sc-dist-001-umap-plot` | **Abstain, third domain.** A routine "plot a UMAP" request — judge filters all retrieved cards. |
 
-The two tiers come from **different source types** (tier-1 = code/GitHub priors,
-tier-2 = ML-framework-doc priors), with the **judge prompt frozen** between them —
-so the demo also shows the design generalizing, not just one hand-tuned domain.
+The three tiers come from **different source types** (tier-1 = code/GitHub priors,
+tier-2 = ML-framework-doc priors, tier-3 = full-text papers via Paperclip), with
+the **judge prompt frozen** across all three — so the demo also shows the design
+generalizing, not just one hand-tuned domain.
 
 **Why the demo can't crash on the known flake:** the Opus 4.7 divergence judge
 intermittently wraps its JSON in prose (~1/35). `runner._parse_judge_json`

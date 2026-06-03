@@ -4,8 +4,9 @@ One command runs the whole thing:
 
     uv run python scripts/demo.py
 
-It shows BOTH halves of the value proposition, across TWO tiers (tier-1 code/
-GitHub priors, tier-2 ML-practice priors):
+It shows BOTH halves of the value proposition, across THREE tiers (tier-1 code/
+GitHub priors, tier-2 ML-practice priors, tier-3 single-cell-biology priors from
+full-text papers):
 
   (a) SURFACE & CHANGE — on a positive task, the in-loop judge keeps the right
       card and the agent's next action materially changes versus the no-card
@@ -52,6 +53,13 @@ TIERS = {
         "index": "embeddings/corpus_tier2.npz",
         "positive": "eval/tasks_tier2/ml-pos-011-ridgecv-alpha-zero.json",
         "distractor": "eval/tasks_tier2/ml-dist-003-train-test-split-basic.json",
+    },
+    "tier3": {
+        "label": "Tier 3 — single-cell-biology priors (paper-sourced via Paperclip)",
+        "cards_dir": "cards_tier3",
+        "index": "embeddings/corpus_tier3.npz",
+        "positive": "eval/tasks_tier3/sc-pos-001-diagonal-clean-umap.json",
+        "distractor": "eval/tasks_tier3/sc-dist-001-umap-plot.json",
     },
 }
 
@@ -199,7 +207,7 @@ def _print_distractor(rec: dict) -> None:
 def run_parent() -> int:
     print("=" * 94)
     print("  agentic-insights demo — surface the right card, stay silent otherwise")
-    print("  Live: 2 tiers × (1 positive + 1 distractor), in-loop judge ON.")
+    print(f"  Live: {len(TIERS)} tiers × (1 positive + 1 distractor), in-loop judge ON.")
     print("=" * 94)
 
     env = dict(os.environ)
@@ -230,7 +238,7 @@ def run_parent() -> int:
         _print_distractor(by_kind["distractor"])
 
     print("=" * 94)
-    print("  Both halves shown across both tiers:")
+    print(f"  Both halves shown across all {len(TIERS)} tiers:")
     print("   • a card surfaced and changed the action (precision)")
     print("   • the judge abstained on a distractor (no-noise)")
     print("=" * 94)
