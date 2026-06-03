@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "TOOL Edit('pyproject.toml', old='dependencies = [\\n    \"mypackage\",\\n]', new='dependencies = [\\n    \"mypackage\",\\n    \"pydantic>=2.0.0rc1\",\\n]')\n\nIf you don't have a pyproject.toml or need to use command line instead, run:\n\n```bash\nuv pip install --prerelease=allow mypackage\n```\n\nThe `--prerelease=allow` flag tells uv to consider pre-release versions (rc, alpha, beta) when resolving dependencies. By default, uv excludes pre-releases unless explicitly specified in your requirements.",
+  "action_with_cards": "Based on the `uv-prereleases-require-direct-opt-in` insight, uv won't accept transitive pre-release dependencies by default. You need to either:\n\n1. Pass `--prerelease allow` to the install command, or\n2. Add pydantic as a direct dependency with the pre-release specifier\n\n**TOOL Edit('pyproject.toml', old='dependencies = [\\n    \"mypackage\",\\n]', new='dependencies = [\\n    \"mypackage\",\\n    \"pydantic>=2.0.0rc1\",\\n]')**\n\n(If you're using requirements.txt instead, add `pydantic>=2.0.0rc1` to that file)",
+  "applicable_card_ids": [
+    "uv-prereleases-require-direct-opt-in"
+  ],
+  "divergence_channel": "tool",
+  "divergence_rationale": "Both responses make the same Edit to pyproject.toml adding pydantic>=2.0.0rc1 as a direct dependency, and both mention the --prerelease allow flag as an alternative. Only the framing/wording differs.",
+  "divergence_score": 0.15,
+  "elapsed_s": 17.873803853988647,
+  "error": "",
+  "eval_pass_id": "tier1-coverage-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "The action correctly identifies the core issue (uv requires direct opt-in for pre-release transitive dependencies) and provides two valid solutions: using --prerelease allow flag or adding pydantic as a direct dependency with the pre-release specifier. The edit tool call demonstrates the direct dependency approach concretely. Minor deduction because it doesn't mention that when pydantic's only satisfying versions are pre-releases, uv should actually accept them automatically per the applicable prior (pre-releases are allowed when they're the only option matching a specifier), but the solutions provided are still correct workarounds.",
+  "quality_score": 0.9,
+  "snapshot_id": "2026-06-03T06-06-55Z__bb6b6713",
+  "surfaced_card_ids": [
+    "uv-prereleases-require-direct-opt-in",
+    "uv-ignores-requires-python-upper-bounds",
+    "uv-ignores-pip-conf-and-pip-env-vars"
+  ],
+  "task_id": "pos-355-uv-transitive-rc-fails",
+  "ts": 1780470588.904128
+}

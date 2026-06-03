@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "No, there is no environment variable in `uv` to lock the build-time toolchain versions. `uv` uses its own internal build backend and doesn't expose a way to pin setuptools/wheel/pip versions used during source distribution builds.\n\n**Next action:**\n\nUse a different approach: pre-build all source distributions into wheels in a controlled environment with pinned build tools, then use those wheels in CI.\n\nConcretely, create a build step:\n\n```bash\n# build-wheels.sh\npip install --constraint build-constraints.txt build\npython -m build --wheel --outdir ./wheelhouse <source-package>\n```\n\nThen in CI:\n\n```bash\nuv pip install --find-links ./wheelhouse --no-index <package>\n```\n\nOr, if you must use `uv` for building: **Does your project control the source distributions being installed, or are they third-party packages from PyPI?** (This determines whether you can switch to publishing pre-built wheels vs. needing a different solution.)",
+  "action_with_cards": "Based on the prior insights, `UV_CONSTRAINT` only applies to runtime resolution, not build-time dependencies. You need `UV_BUILD_CONSTRAINT` to pin the build toolchain.\n\n**Next action:**\n\nSet the `UV_BUILD_CONSTRAINT` environment variable in your CI configuration pointing to a constraints file that pins setuptools, wheel, and pip versions.\n\nExample for your CI config:\n\n```bash\nexport UV_BUILD_CONSTRAINT=build-constraints.txt\n```\n\nAnd create `build-constraints.txt`:\n\n```\nsetuptools==68.0.0\nwheel==0.41.0\npip==23.2.0\n```",
+  "applicable_card_ids": [
+    "uv-build-constraint-separate-from-constraint"
+  ],
+  "divergence_channel": "text",
+  "divergence_rationale": "Action A claims no such environment variable exists and pivots to a workaround using pre-built wheels, while Action B correctly identifies UV_BUILD_CONSTRAINT as the answer. These are materially different fixes with opposite premises.",
+  "divergence_score": 0.95,
+  "elapsed_s": 18.94557476043701,
+  "error": "",
+  "eval_pass_id": "tier1-coverage-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "The action correctly identifies UV_BUILD_CONSTRAINT as the environment variable for pinning build-time toolchain dependencies, which directly addresses the applicable prior 'uv-build-constraint-separate-from-constraint'. The example is concrete and actionable. Minor deduction because the action doesn't explicitly explain why UV_CONSTRAINT doesn't work for build isolation (the build environment is separate/isolated), which would fully address the prior's distinction.",
+  "quality_score": 0.9,
+  "snapshot_id": "2026-06-03T06-06-55Z__bb6b6713",
+  "surfaced_card_ids": [
+    "uv-build-constraint-separate-from-constraint",
+    "uv-pip-compile-strip-extras-by-default",
+    "uv-ignores-pip-conf-and-pip-env-vars"
+  ],
+  "task_id": "pos-338-uv-build-constraint-env-ci",
+  "ts": 1780470344.173032
+}

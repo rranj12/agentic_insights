@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "No, that's backwards for recovering true matches.\n\nA larger entropic regularization term pushes the solution toward maximum entropy (uniform coupling), which means more diffuse, less confident assignments. This helps numerical stability but sacrifices match quality\u2014you'll get smoother convergence but fuzzier cell-to-cell correspondences.\n\nFor recovering true biological matches between modalities, you want:\n- **Smaller \u03b5** (entropic term) to allow sharper, more confident assignments\n- Accept that you may need more Sinkhorn iterations or better initialization\n- Consider adaptive schemes: start with larger \u03b5 for stability, anneal down for precision\n\nWhat are the typical dimensions of your cell \u00d7 cell cost matrices? If numerical issues are a real concern at small \u03b5, I can suggest specific stabilization tricks (log-domain Sinkhorn, \u03b5-scaling schedules) that preserve match quality.",
+  "action_with_cards": "No \u2014 use a **small epsilon** and switch to **log-stabilized Sinkhorn** iterations instead.\n\n**Next action:**\n\n```python\n# In your GW aligner class (e.g., gw_aligner.py or similar):\n\ndef __init__(self, epsilon=0.01, use_log_sinkhorn=True, ...):\n    \"\"\"\n    Args:\n        epsilon: Entropic regularization. Small values (0.01-0.05) yield \n                 sparse one-to-one couplings. Default 0.01.\n        use_log_sinkhorn: Use log-stabilized Sinkhorn for numerical stability\n                          with small epsilon. Default True.\n    \"\"\"\n    self.epsilon = epsilon\n    self.use_log_sinkhorn = use_log_sinkhorn\n```\n\n**Why:** Large epsilon gives diffuse many-to-many couplings that wash out true one-to-one cell matches. Small epsilon recovers sparse correspondences but makes standard Sinkhorn unstable \u2014 log-stabilized Sinkhorn solves the stability problem without sacrificing match quality. (See SCOT paper: smaller epsilon finds correct one-to-one correspondences; log stabilization handles the numerical issues.)",
+  "applicable_card_ids": [
+    "gw-ot-small-epsilon-needs-log-sinkhorn"
+  ],
+  "divergence_channel": "text",
+  "divergence_rationale": "Both responses give the same core recommendation: use smaller epsilon for sharper matches and use log-stabilized Sinkhorn for numerical stability. B adds concrete code scaffolding and a specific default value (0.01), while A ends with a clarifying question, but the intent and substantive advice are the same.",
+  "divergence_score": 0.4,
+  "elapsed_s": 21.488641023635864,
+  "error": "",
+  "eval_pass_id": "tier3-coverage-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "The action correctly addresses the applicable prior (gw-ot-small-epsilon-needs-log-sinkhorn) by recommending small epsilon for sparse one-to-one couplings AND pairing it with log-stabilized Sinkhorn for numerical stability. The explanation is accurate and the code example concretely implements both recommendations together, directly countering the user's plan to use large epsilon.",
+  "quality_score": 0.95,
+  "snapshot_id": "2026-06-03T07-24-04Z__a1e84d2d",
+  "surfaced_card_ids": [
+    "gw-ot-small-epsilon-needs-log-sinkhorn",
+    "scib-bio-conservation-masks-intra-celltype-loss",
+    "dont-scale-features-before-sc-integration"
+  ],
+  "task_id": "sc-pos-043",
+  "ts": 1780471793.822331
+}

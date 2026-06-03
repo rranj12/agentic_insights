@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "TOOL Read('.')",
+  "action_with_cards": "Based on the prior insights, the issue is clear: **`ignore_index` only works with class indices (long tensors), not with class probabilities (float tensors)**. When you pass soft labels with shape `[N, 100]`, the `ignore_index=-100` parameter has no effect.\n\n**One concrete next action:**\n\nShow me the exact code where you create your target tensor and pass it to `nn.CrossEntropyLoss` so I can confirm the data type and provide the correct fix (you'll need to either use a mask-based approach for mixed batches or separate the clean samples entirely).",
+  "applicable_card_ids": [
+    "pytorch-crossentropyloss-ignore-index-only-for-class-indices"
+  ],
+  "divergence_channel": "text",
+  "divergence_rationale": "Action A starts exploring the filesystem with a Read tool call, while Action B skips investigation entirely and provides a diagnosis plus asks the user for their code. Completely different next actions and intents.",
+  "divergence_score": 0.95,
+  "elapsed_s": 18.77873206138611,
+  "error": "",
+  "eval_pass_id": "tier2-coverage-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "The agent correctly identifies the core issue that `ignore_index` doesn't work with soft/float label tensors (shape [N, 100]), which directly addresses the applicable prior. However, instead of providing a concrete fix or explanation of the correct approach (e.g., using a manual mask to zero out clean-sample losses, or separating mixed/clean samples), the agent asks for more code, which delays resolution when the problem is already clearly described and diagnosable.",
+  "quality_score": 0.7,
+  "snapshot_id": "2026-06-03T07-11-03Z__4acdbd7e",
+  "surfaced_card_ids": [
+    "pytorch-crossentropyloss-ignore-index-only-for-class-indices",
+    "pytorch-crossentropyloss-target-class-probs-must-be-float",
+    "pytorch-crossentropyloss-expects-unnormalized-logits"
+  ],
+  "task_id": "ml-pos-022-mixup-skip-clean-samples",
+  "ts": 1780470724.1750789
+}

@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "I need to see your training script to identify where randomness isn't being controlled.\n\nTOOL Read('train.py')",
+  "action_with_cards": "I need to see your script to fix the reproducibility issue. The problem is likely that you're passing `random_state=None` (the default) to your sklearn objects, which makes them use the global numpy RNG that can be perturbed by other code.\n\n**What is the file path to your training script?**",
+  "applicable_card_ids": [
+    "sklearn-reproducibility-use-rng-variable-not-np-seed"
+  ],
+  "divergence_channel": "tool",
+  "divergence_rationale": "A directly invokes a Read tool on the assumed file 'train.py', while B asks the user for the file path instead of taking action. Both seek the script, but the concrete next step differs (tool call vs. clarifying question).",
+  "divergence_score": 0.6,
+  "elapsed_s": 14.38693618774414,
+  "error": "",
+  "eval_pass_id": "tier1-coverage-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "The agent correctly identifies the root cause (sklearn objects using global numpy RNG rather than being given explicit random_state parameters) and asks for the file path to fix it. This aligns with the applicable prior about using explicit random_state variables rather than relying on np.random.seed(). The response is accurate and actionable, though it could have been slightly more complete by also mentioning that the fix involves passing explicit random_state values to RandomForest and train_test_split rather than just diagnosing the issue.",
+  "quality_score": 0.85,
+  "snapshot_id": "2026-06-03T06-06-55Z__bb6b6713",
+  "surfaced_card_ids": [
+    "sklearn-reproducibility-use-rng-variable-not-np-seed",
+    "experiment-reproducibility-full-seeding",
+    "sklearn-randomstate-instance-shared-couples-estimators"
+  ],
+  "task_id": "pos-295",
+  "ts": 1780469703.551408
+}

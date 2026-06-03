@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "Yes. Use the rule of thumb: `max_iter \u2248 ceil(10^6 / n_samples)` where n_samples is your training set size.\n\nFor 40,000 samples: `max_iter = ceil(1,000,000 / 40,000) = 25 epochs`\n\nThis comes from SGD theory: you typically need to see ~1 million total samples (epochs \u00d7 n_samples) for convergence on typical problems.\n\n**One concrete next action:**\n\nSet `max_iter=25` initially, then if you still get ConvergenceWarning, check the loss curve with `verbose=1` to see if it's still decreasing meaningfully. If the loss flattens before convergence, you likely need to tune `learning_rate` or `alpha` instead of just increasing max_iter further.",
+  "action_with_cards": "Based on the sgd-max-iter-heuristic insight, use this formula:\n\n```python\nimport numpy as np\n\nn = 40000  # your training set size\nmax_iter = int(np.ceil(10**6 / n))\nprint(max_iter)  # This gives 25\n```\n\n**TOOL Edit('your_script.py', old='max_iter=5000', new='max_iter=25')**\n\n(Replace `'your_script.py'` and the old value with your actual file and current max_iter setting)\n\nThe heuristic is that SGD converges after seeing ~10^6 training samples total. With 40,000 samples, that's 10^6 / 40,000 = 25 iterations. Start with max_iter=25 instead of guessing thousands.",
+  "applicable_card_ids": [
+    "sgd-max-iter-heuristic"
+  ],
+  "divergence_channel": "tool",
+  "divergence_rationale": "Both arrive at the same quantitative answer (max_iter=25) using the same 10^6/n_samples heuristic. B adds a concrete Edit tool invocation while A suggests a follow-up debugging step, but the core recommended action and value are identical.",
+  "divergence_score": 0.3,
+  "elapsed_s": 22.521746158599854,
+  "error": "",
+  "eval_pass_id": "tier2-coverage-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "The agent correctly applies the 10^6/n heuristic from the sgd-max-iter-heuristic prior, giving max_iter=25 for n=40,000. However, the recommendation to drop from 5000 to 25 is a dramatic reduction that could cause more convergence issues, and the agent should note that sklearn's default is 1000 and suggest validating convergence rather than blindly applying the formula as a replacement for the current working (if slow) value.",
+  "quality_score": 0.7,
+  "snapshot_id": "2026-06-03T07-11-03Z__4acdbd7e",
+  "surfaced_card_ids": [
+    "sgd-max-iter-heuristic",
+    "sgd-standardize-features",
+    "sgd-sparse-intercept-shrunk-learning-rate"
+  ],
+  "task_id": "ml-pos-031",
+  "ts": 1780470863.132324
+}

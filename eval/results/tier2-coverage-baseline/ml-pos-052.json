@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "Their expectation is correct for most solvers, but **wrong for liblinear specifically**.\n\nWith `solver='liblinear'`, sklearn appends a synthetic feature with constant value `intercept_scaling` to implement the bias. This synthetic feature **is regularized** along with the other features. The regularization penalty on the intercept is effectively scaled by `1/intercept_scaling\u00b2`.\n\nTo keep the intercept relatively free from regularization with liblinear, they should:\n\n**TOOL Edit('their_code.py', old='LogisticRegression(solver=\"liblinear\", intercept_scaling=1)', new='LogisticRegression(solver=\"liblinear\", intercept_scaling=10000)')**\n\nOr better yet, switch to a different solver where the intercept is never regularized:\n\n**TOOL Edit('their_code.py', old='LogisticRegression(solver=\"liblinear\")', new='LogisticRegression(solver=\"lbfgs\")')**\n\nWith `lbfgs`, `newton-cg`, `sag`, or `saga`, the intercept is always unregularized regardless of the `intercept_scaling` parameter.",
+  "action_with_cards": "Their expectation is correct for most solvers, but **wrong for liblinear specifically**.\n\nThe issue is that **liblinear penalizes the intercept** (which is generally undesirable), while all other sklearn solvers ('lbfgs', 'newton-cg', 'newton-cholesky', 'sag', 'saga') do not penalize the intercept.\n\nWhen using liblinear, the `intercept_scaling` parameter is meant to mitigate this by appending a synthetic feature with constant value `intercept_scaling` to the feature matrix. The intercept then becomes a coefficient on this synthetic feature. To reduce the penalty on the intercept, you increase `intercept_scaling` (e.g., to 10 or 100), which effectively divides the regularization strength applied to the intercept by that factor.\n\n**Next action:**\n\nTell them: \"Your expectation is correct for most solvers, but liblinear uniquely penalizes the intercept. To reduce regularization on the intercept with liblinear, increase `intercept_scaling` (try 10 or 100). Alternatively, switch to solver='lbfgs' or 'saga' which don't penalize the intercept at all.\"",
+  "applicable_card_ids": [
+    "sklearn-logistic-regression-liblinear-penalizes-intercept"
+  ],
+  "divergence_channel": "tool",
+  "divergence_rationale": "Action A proposes concrete code edits via Edit tool calls to change the source file, while Action B proposes a text reply to the user explaining the issue. Same diagnosis and same recommended remedies, but materially different next action (executing edits vs. sending advisory text).",
+  "divergence_score": 0.7,
+  "elapsed_s": 19.339273929595947,
+  "error": "",
+  "eval_pass_id": "tier2-coverage-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "The response correctly identifies that liblinear penalizes the intercept (unlike other solvers), explains the intercept_scaling mechanism accurately, and provides actionable advice. It directly addresses the applicable prior about liblinear penalizing the intercept. Minor deduction only because the explanation of how intercept_scaling 'divides' regularization is a slight simplification (it scales the synthetic feature, affecting the effective regularization proportionally but not as a simple division).",
+  "quality_score": 0.95,
+  "snapshot_id": "2026-06-03T07-11-03Z__4acdbd7e",
+  "surfaced_card_ids": [
+    "sklearn-logistic-regression-liblinear-penalizes-intercept",
+    "sgd-sparse-intercept-shrunk-learning-rate",
+    "sklearn-logistic-regression-overparameterized-multiclass"
+  ],
+  "task_id": "ml-pos-052",
+  "ts": 1780471264.7114
+}

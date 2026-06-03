@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "In TIGER STYLE, split compound assertions into separate checks with descriptive messages:\n\n```python\nassert header.checksum == computed, f\"Checksum mismatch: header={header.checksum:#x} computed={computed:#x}\"\nassert header.size == payload.len, f\"Size mismatch: header.size={header.size} payload.len={payload.len}\"\n```\n\nThis way each assertion failure shows exactly which condition failed and the actual values that didn't match, eliminating ambiguity without needing a re-run.",
+  "action_with_cards": "TOOL Edit('src/header_validation.zig', old='assert(header.checksum == computed and header.size == payload.len);', new='assert(header.checksum == computed);\nassert(header.size == payload.len);')",
+  "applicable_card_ids": [
+    "tigerbeetle-split-compound-assertions"
+  ],
+  "divergence_channel": "tool",
+  "divergence_rationale": "Both split the compound assertion into two separate checks with the same intent. However, B directly executes an Edit tool on a specific Zig file with bare assertions, while A provides Python-style example code with descriptive failure messages \u2014 different execution mode (tool call vs advice) and different language/details.",
+  "divergence_score": 0.6,
+  "elapsed_s": 13.524684190750122,
+  "error": "",
+  "eval_pass_id": "tier1-coverage-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "The action correctly applies the Tiger Style principle of splitting compound assertions into separate assertions, which directly addresses the applicable prior (tigerbeetle-split-compound-assertions). Each condition now fails independently with its own line number, solving the diagnostic problem. Minor deduction because the newline formatting in the edit string looks slightly off syntactically, but the intent and approach are correct.",
+  "quality_score": 0.9,
+  "snapshot_id": "2026-06-03T06-06-55Z__bb6b6713",
+  "surfaced_card_ids": [
+    "tigerbeetle-split-compound-assertions",
+    "tigerbeetle-two-assertions-per-function-minimum",
+    "tigerbeetle-assert-positive-and-negative-space"
+  ],
+  "task_id": "pos-321-tigerstyle-vopr-crash-pinpoint",
+  "ts": 1780470062.665846
+}

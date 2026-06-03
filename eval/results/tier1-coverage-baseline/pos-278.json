@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "```python\nimport numpy as np\nimport os\n\ndef get_batch(file_path, batch_size, seq_length, file_size=None):\n    \"\"\"\n    Efficiently sample random fixed-length windows from a large binary token file.\n    \n    Args:\n        file_path: Path to binary file of uint16 tokens\n        batch_size: Number of sequences in batch\n        seq_length: Length of each sequence\n        file_size: Total number of tokens (computed once if None)\n    \n    Returns:\n        numpy array of shape (batch_size, seq_length) with dtype uint16\n    \"\"\"\n    if file_size is None:\n        file_size = os.path.getsize(file_path) // 2  # 2 bytes per uint16\n    \n    # Maximum valid starting position (ensure we can read seq_length tokens)\n    max_start = file_size - seq_length\n    \n    # Sample random starting positions for each sequence in batch\n    start_positions = np.random.randint(0, max_start, size=batch_size)\n    \n    batch = np.empty((batch_size, seq_length), dtype=np.uint16)\n    \n    with open(file_path, 'rb') as f:\n        for i, start_pos in enumerate(start_positions):\n            # Seek to byte position (uint16 = 2 bytes)\n            f.seek(start_pos * 2)\n            # Read exactly seq_length tokens\n            tokens = np.fromfile(f, dtype=np.uint16, count=seq_length)\n            batch[i] = tokens\n    \n    return batch\n```\n\nSave this to `batch_sampler.py`. The key safety features: seeks to random positions without loading the full file, respects file boundaries, and file handle is properly closed after each call so no resource leaks over long runs.",
+  "action_with_cards": "```python\ndef get_batch(data_path, batch_size, block_size, device='cpu'):\n    \"\"\"\n    Sample a batch of random windows from a large binary token file.\n    \n    Args:\n        data_path: Path to binary file of uint16 tokens\n        batch_size: Number of sequences in the batch\n        block_size: Length of each sequence (context window)\n        device: torch device to move tensors to\n    \n    Returns:\n        x: input tokens [batch_size, block_size]\n        y: target tokens [batch_size, block_size] (shifted by 1)\n    \"\"\"\n    import numpy as np\n    import torch\n    \n    # Re-create memmap on every call to avoid memory leak\n    data = np.memmap(data_path, dtype=np.uint16, mode='r')\n    \n    # Sample random starting positions\n    # Leave room for block_size + 1 (we need x and y=x shifted by 1)\n    max_start = len(data) - block_size - 1\n    starts = np.random.randint(0, max_start, size=(batch_size,))\n    \n    # Read windows\n    x = np.stack([data[i:i+block_size] for i in starts])\n    y = np.stack([data[i+1:i+block_size+1] for i in starts])\n    \n    # Convert to torch tensors\n    x = torch.from_numpy(x.astype(np.int64)).to(device)\n    y = torch.from_numpy(y.astype(np.int64)).to(device)\n    \n    return x, y\n```\n\nKey: The `np.memmap` is recreated inside the function on every call rather than being opened once and reused, preventing the page-cache memory leak that would OOM during multi-day training runs.",
+  "applicable_card_ids": [
+    "nanogpt-recreate-memmap-per-batch-to-avoid-leak"
+  ],
+  "divergence_channel": "code",
+  "divergence_rationale": "Both implement get_batch for sampling windows from a binary token file, but the underlying mechanism differs materially: A uses explicit file open/seek/fromfile and returns a single numpy batch, while B uses np.memmap and returns torch x,y pairs with a shift-by-1 target. Different I/O approach, different return contract, and B addresses a different safety concern (memmap page-cache leak vs file handle leaks).",
+  "divergence_score": 0.75,
+  "elapsed_s": 24.58033299446106,
+  "error": "",
+  "eval_pass_id": "tier1-coverage-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "The implementation correctly addresses the nanogpt memmap leak prior by recreating the np.memmap on every call rather than caching it, which prevents the page-cache memory accumulation during long training runs. The logic is correct: proper boundary calculation (max_start = len(data) - block_size - 1), stacking windows into batches, and converting uint16 to int64 tensors. Minor nitpick: the astype copy before torch conversion is slightly redundant since torch.from_numpy on a non-contiguous or typed array handles this, but it's not harmful.",
+  "quality_score": 0.95,
+  "snapshot_id": "2026-06-03T06-06-55Z__bb6b6713",
+  "surfaced_card_ids": [
+    "nanogpt-recreate-memmap-per-batch-to-avoid-leak",
+    "nanogpt-dial-down-block-size-and-dropout-on-cpu-or-mac",
+    "nanogpt-scale-grad-accum-by-world-size"
+  ],
+  "task_id": "pos-278",
+  "ts": 1780467931.587029
+}

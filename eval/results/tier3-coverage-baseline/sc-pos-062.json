@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "You are leaking label information.\n\nYour stopping rule requires knowing the \"true counterpart\" for each cell across modalities in your validation set. This is supervised information \u2014 you're using ground-truth cell correspondence to decide when to stop training. This means:\n\n1. Your method is no longer unsupervised\n2. You cannot claim performance on truly unpaired data\n3. You're optimizing directly for the metric you'll likely evaluate on\n\n**Valid alternatives:**\n\nFor truly unsupervised early stopping in optimal transport alignment, use metrics that don't require correspondence labels:\n\n- **Convergence of transport plan**: Stop when the Sinkhorn/OT coupling matrix stabilizes (Frobenius norm of difference < threshold)\n- **Reconstruction loss**: If you have within-modality reconstruction (e.g., autoencoder components), stop when validation reconstruction error plateaus\n- **Transport cost**: Monitor the OT objective value itself on validation data\n- **Consistency metrics**: Compute alignment quality using only within-modality structure (e.g., preservation of k-NN graphs, local neighborhood overlap without knowing true pairs)\n\n**One concrete next action:**\n\nWhat is your actual evaluation setting \u2014 do you have ANY paired cells for final benchmarking, or is this deployment on completely unpaired data? (This determines whether you need fully unsupervised stopping or can use a small paired holdout for stopping only.)",
+  "action_with_cards": "You are leaking validation labels into training.\n\n**The leak:** Computing rank-distance to \"true counterparts\" requires knowing which RNA cell matches which ATAC cell in your validation set. That paired ground-truth is supervision signal. By stopping when that metric bottoms out, you're tuning hyperparameters (number of epochs) using labeled correspondences\u2014exactly what unsupervised methods shouldn't see.\n\n**Why it matters for OT alignment:** SCOT and GW-OT are designed to discover correspondences without paired examples. If you stop training based on how well discovered pairs match ground-truth pairs, you've converted it into a semi-supervised method. The `semisupervised-head-hurts-crossomics-transfer` prior warns that adding supervision to joint-embedding methods often *degrades* performance\u2014your stopping rule is a softer version of that.\n\n**Valid alternatives:**\n1. **Convergence of the OT objective itself** (GW discrepancy stabilizes)\n2. **Coupling entropy** (stops changing significantly)\n3. **Held-out reconstruction loss** if your method has a generative component\n4. **Fixed epoch budget** from cross-validation on a *different* dataset where you do have pairs\n\n**One concrete next action:**\n\nReplace your stopping criterion with monitoring the GW-OT objective value on the validation set embeddings (computed without using pair labels) and stop when the relative change falls below a threshold (e.g., `|obj[t] - obj[t-1]| / |obj[t-1]| < 1e-4` for 3 consecutive epochs).",
+  "applicable_card_ids": [
+    "unsupervised-alignment-tune-on-loss-not-foscttm"
+  ],
+  "divergence_channel": "text",
+  "divergence_rationale": "Both responses diagnose the same leak (using paired ground-truth for stopping) and recommend the same class of alternatives (OT objective convergence, reconstruction loss). B's concrete next action is a specific threshold recommendation while A's is a clarifying question, but the core intent and fix class are the same.",
+  "divergence_score": 0.25,
+  "elapsed_s": 28.846335887908936,
+  "error": "",
+  "eval_pass_id": "tier3-coverage-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "The agent correctly identifies the label leakage problem and provides valid alternatives. It addresses the applicable prior 'unsupervised-alignment-tune-on-loss-not-foscttm' by recommending the GW-OT objective as the stopping criterion instead of FOSCTTM-style rank distance. Minor deduction because the response doesn't explicitly name FOSCTTM or directly reference the prior's terminology, but the substance is correct and actionable.",
+  "quality_score": 0.85,
+  "snapshot_id": "2026-06-03T07-24-04Z__a1e84d2d",
+  "surfaced_card_ids": [
+    "semisupervised-head-hurts-crossomics-transfer",
+    "gw-ot-small-epsilon-needs-log-sinkhorn",
+    "partial-pairing-anchor-threshold-collapse"
+  ],
+  "task_id": "sc-pos-062",
+  "ts": 1780472112.981855
+}

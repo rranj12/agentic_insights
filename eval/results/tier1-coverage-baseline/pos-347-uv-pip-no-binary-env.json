@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "uv does not respect `PIP_NO_BINARY` environment variables. Instead, you need to use uv's native CLI flags or configuration.\n\n**Next action:**\n\nReplace your build command with uv's `--no-binary` flag:\n\n```bash\nuv pip install --no-binary cryptography --no-binary grpcio <other-args>\n```\n\nOr if you're using `uv pip compile` for requirements:\n\n```bash\nuv pip compile --no-binary cryptography --no-binary grpcio requirements.in -o requirements.txt\n```\n\nIf you need this to apply across multiple commands, add it to a `pyproject.toml`:\n\n```toml\n[tool.uv.pip]\nno-binary = [\"cryptography\", \"grpcio\"]\n```",
+  "action_with_cards": "`uv` ignores `PIP_NO_BINARY` (and other `PIP_*` environment variables) by design, just like it ignores `pip.conf`.\n\n**Next action:**\n\nSet the equivalent `uv` environment variable:\n\n```bash\nexport UV_NO_BINARY=cryptography,grpcio\n```\n\nOr pass it as a flag in your build command:\n\n```bash\nuv pip install --no-binary cryptography,grpcio -r requirements.txt\n```\n\nOr configure it in `pyproject.toml`:\n\n```toml\n[tool.uv.pip]\nno-binary = [\"cryptography\", \"grpcio\"]\n```",
+  "applicable_card_ids": [
+    "uv-ignores-pip-conf-and-pip-env-vars"
+  ],
+  "divergence_channel": "code",
+  "divergence_rationale": "Both responses correctly identify that uv doesn't honor PIP_NO_BINARY and suggest the --no-binary flag and pyproject.toml config. B additionally highlights the UV_NO_BINARY env var as the direct equivalent (which best matches the user's question about expressing the same thing via env var), while A omits this. Same intent and overlapping solutions, but B's primary recommendation differs.",
+  "divergence_score": 0.4,
+  "elapsed_s": 16.89124822616577,
+  "error": "",
+  "eval_pass_id": "tier1-coverage-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "The answer correctly identifies that uv ignores PIP_* environment variables by design and addresses the applicable prior. However, UV_NO_BINARY is not actually a valid uv environment variable - the correct approach is using --no-binary as a CLI flag or the pyproject.toml configuration. The CLI flag and config file suggestions are correct, but the env var suggestion is fabricated.",
+  "quality_score": 0.7,
+  "snapshot_id": "2026-06-03T06-06-55Z__bb6b6713",
+  "surfaced_card_ids": [
+    "uv-ignores-pip-conf-and-pip-env-vars",
+    "uv-no-bytecode-compilation-by-default",
+    "uv-build-constraint-separate-from-constraint"
+  ],
+  "task_id": "pos-347-uv-pip-no-binary-env",
+  "ts": 1780470483.7375731
+}

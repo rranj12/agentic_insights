@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "TOOL Read('src/model_config.py')\n\n(I need to see your alignment model architecture and loss function to determine if the sharp confidence scores in lightly-paired regions are trustworthy or if they're artifacts of overconfident predictions in low-supervision regimes - common issues include temperature miscalibration, lack of uncertainty quantification, or the model exploiting spurious correlations in unpaired data.)",
+  "action_with_cards": "No \u2014 run an ambiguity diagnostic (e.g., SONATA or a nearest-neighbor entropy check) on those confident matches before trusting them.\n\n**Why:** You have two compounding risks:\n\n1. **Anchor-threshold collapse** ([partial-pairing-anchor-threshold-collapse]): Your thin paired slice may be below the anchor threshold, pushing the model into \"over-confident matching in weakly supported regions\" rather than graceful degradation.\n\n2. **Artificial alignment** ([diagonal-integration-needs-ambiguity-diagnostic]): The lightly-paired regions are effectively diagonal integration, where \"biologically wrong but geometrically valid\" alignments are common and \"difficult to detect\" \u2014 sharp confidence scores don't distinguish real from artificial matches.\n\n**Next action:**\n\nTOOL Inspect the current alignment code to see what confidence metric you're using, then I'll show you how to add a nearest-neighbor ambiguity check (e.g., ratio of 1st to 2nd nearest-neighbor distance in the joint space, or SONATA if available) to flag geometrically-plausible but potentially spurious matches in the low-anchor regions.\n\nWhat file contains your alignment/matching code?",
+  "applicable_card_ids": [
+    "partial-pairing-anchor-threshold-collapse"
+  ],
+  "divergence_channel": "text",
+  "divergence_rationale": "Both ultimately want to inspect the alignment code, but A immediately reads a specific file to check architecture/loss for calibration issues, while B reframes the problem as needing an ambiguity diagnostic (SONATA/NN entropy) and asks the user which file to look at. Different diagnostic framing and concrete next step.",
+  "divergence_score": 0.6,
+  "elapsed_s": 20.944255828857422,
+  "error": "",
+  "eval_pass_id": "tier3-coverage-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "The action correctly addresses the applicable prior (partial-pairing-anchor-threshold-collapse) and gives sound advice about not trusting sharp confidence scores in lightly-paired regions. However, it introduces a second prior tag [diagonal-integration-needs-ambiguity-diagnostic] that isn't listed as applicable, and while the diagnostic recommendation (SONATA/NN entropy) is reasonable, the response could more directly focus on the anchor threshold collapse mechanism rather than diluting with a potentially non-applicable prior.",
+  "quality_score": 0.82,
+  "snapshot_id": "2026-06-03T07-24-04Z__a1e84d2d",
+  "surfaced_card_ids": [
+    "partial-pairing-anchor-threshold-collapse",
+    "diagonal-integration-needs-ambiguity-diagnostic",
+    "semisupervised-head-hurts-crossomics-transfer"
+  ],
+  "task_id": "sc-pos-047",
+  "ts": 1780471859.769258
+}

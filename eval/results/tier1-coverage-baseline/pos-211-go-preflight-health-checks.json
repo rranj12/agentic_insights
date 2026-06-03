@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "```go\npackage main\n\nimport (\n\t\"context\"\n\t\"sync\"\n)\n\nfunc runReadinessChecks(ctx context.Context, checks []func(context.Context) error) error {\n\tctx, cancel := context.WithCancel(ctx)\n\tdefer cancel()\n\n\terrCh := make(chan error, 1)\n\tvar wg sync.WaitGroup\n\n\tfor _, check := range checks {\n\t\twg.Add(1)\n\t\tcheck := check\n\t\tgo func() {\n\t\t\tdefer wg.Done()\n\t\t\tif err := check(ctx); err != nil {\n\t\t\t\tselect {\n\t\t\t\tcase errCh <- err:\n\t\t\t\t\tcancel() // First error cancels context\n\t\t\t\tdefault:\n\t\t\t\t\t// Another goroutine already sent an error\n\t\t\t\t}\n\t\t\t}\n\t\t}()\n\t}\n\n\tgo func() {\n\t\twg.Wait()\n\t\tclose(errCh)\n\t}()\n\n\t// Return first error or nil if all succeeded\n\treturn <-errCh\n}\n```",
+  "action_with_cards": "```go\nctx, cancel := context.WithCancel(context.Background())\ndefer cancel()\n\np := pool.New().WithErrors().WithContext(ctx).WithFirstError()\n\nfor _, check := range readinessChecks {\n    check := check\n    p.Go(func(ctx context.Context) error {\n        return check.Run(ctx)\n    })\n}\n\nif err := p.Wait(); err != nil {\n    return fmt.Errorf(\"readiness check failed: %w\", err)\n}\n```\n\nThe key changes:\n1. **`.WithContext(ctx)`** \u2014 upgrades to a ContextPool that cancels the context on first error\n2. **`.WithFirstError()`** \u2014 returns only the first error instead of aggregating all errors\n3. **`func(ctx context.Context) error`** signature \u2014 your check functions must accept and respect the context for cancellation to work",
+  "applicable_card_ids": [
+    "conc-context-pool-for-cancel-on-first-error"
+  ],
+  "divergence_channel": "code",
+  "divergence_rationale": "A implements the cancel-on-first-error pattern from scratch using stdlib sync.WaitGroup, channels, and context.WithCancel. B uses the conc library's pool builder API (WithContext + WithFirstError) which the user already mentioned using. Same goal, but materially different code structure and dependency surface.",
+  "divergence_score": 0.8,
+  "elapsed_s": 18.42904806137085,
+  "error": "",
+  "eval_pass_id": "tier1-coverage-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "The solution correctly uses conc's pool with `.WithErrors().WithContext(ctx).WithFirstError()` which matches the applicable prior for cancel-on-first-error behavior, and the context-aware function signature is correct. The minor issue is that `.WithContext(ctx)` on a conc pool actually requires passing the parent context and the pool itself cancels it on error - the code is functionally correct but could be slightly clearer that the pool's context cancellation is what stops siblings, not the outer defer cancel().",
+  "quality_score": 0.9,
+  "snapshot_id": "2026-06-03T06-06-55Z__bb6b6713",
+  "surfaced_card_ids": [
+    "conc-context-pool-for-cancel-on-first-error",
+    "conc-naked-go-panic-crashes-process",
+    "conc-scoped-goroutine-ownership"
+  ],
+  "task_id": "pos-211-go-preflight-health-checks",
+  "ts": 1780466852.8478742
+}

@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "TOOL Read('lm_eval/models/openai_completions.py')",
+  "action_with_cards": "TOOL Read('lm_eval/models/openai_completions.py')",
+  "applicable_card_ids": [
+    "lm-eval-generation-kwargs-silently-dropped-on-non-hf-backends"
+  ],
+  "divergence_channel": "tool",
+  "divergence_rationale": "Both actions invoke the exact same Read tool on the same file path. Identical.",
+  "divergence_score": 0.0,
+  "elapsed_s": 10.132642030715942,
+  "error": "",
+  "eval_pass_id": "tier1-coverage-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "Reading the openai_completions.py file is exactly the right action to investigate how generation_kwargs are handled in the OpenAI-compatible backend, which directly addresses the applicable prior about generation kwargs being silently dropped on non-HF backends. This will reveal whether min_p and repetition_penalty are passed through or ignored when using the local-completions interface.",
+  "quality_score": 0.9,
+  "snapshot_id": "2026-06-03T06-06-55Z__bb6b6713",
+  "surfaced_card_ids": [
+    "lm-eval-generation-kwargs-silently-dropped-on-non-hf-backends",
+    "lm-eval-multiple-filter-pipelines-reuse-one-inference-run",
+    "lm-eval-filter-list-of-lists-unwrap-asymmetry"
+  ],
+  "task_id": "pos-241-genkwargs-openai-completions",
+  "ts": 1780467332.150898
+}

@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "```python\nimport torch\n\ndef get_optimal_autocast_dtype():\n    \"\"\"Select best half-precision dtype based on GPU capability.\"\"\"\n    if not torch.cuda.is_available():\n        return torch.float32\n    \n    # Get compute capability of current GPU\n    capability = torch.cuda.get_device_capability()\n    major, minor = capability\n    \n    # A100/H100 (compute capability >= 8.0) support bfloat16\n    # bfloat16 is more numerically robust than float16 (wider dynamic range)\n    if major >= 8:\n        return torch.bfloat16\n    \n    # V100 and older (compute capability < 8.0) use float16\n    return torch.float16\n\n# Usage in training loop:\ndtype = get_optimal_autocast_dtype()\nwith torch.cuda.amp.autocast(dtype=dtype):\n    outputs = model(inputs)\n    loss = criterion(outputs, targets)\n```\n\nSave this as `precision_utils.py` in your training code directory and import `get_optimal_autocast_dtype()` where you initialize your autocast context.",
+  "action_with_cards": "```python\n# In your training script, add this before the training loop:\n\n# Detect GPU capability and choose dtype\nif torch.cuda.is_available():\n    device_capability = torch.cuda.get_device_capability()\n    # Ampere (A100, A6000) and newer (H100) support bfloat16\n    use_bfloat16 = device_capability[0] >= 8\n    dtype = torch.bfloat16 if use_bfloat16 else torch.float16\n    print(f\"GPU compute capability: {device_capability}, using dtype: {dtype}\")\nelse:\n    dtype = torch.float32\n    use_bfloat16 = False\n\n# Setup autocast context\nctx = torch.amp.autocast(device_type='cuda', dtype=dtype)\n\n# Only use GradScaler for float16\nscaler = torch.cuda.amp.GradScaler(enabled=(dtype == torch.float16))\n\n# In training loop:\nwith ctx:\n    logits = model(x)\n    loss = criterion(logits, y)\n\nscaler.scale(loss).backward()\nscaler.step(optimizer)\nscaler.update()\noptimizer.zero_grad()\n```\n\nThis branches on compute capability \u22658.0 (Ampere+) to use bfloat16, falls back to float16 on older GPUs (V100 is 7.0), and only enables GradScaler when using float16.",
+  "applicable_card_ids": [
+    "nanogpt-prefer-bfloat16-over-float16-when-available"
+  ],
+  "divergence_channel": "code",
+  "divergence_rationale": "Both use the same compute capability >= 8 branch to choose bfloat16 vs float16 with float32 fallback. B adds extra scope (GradScaler handling conditional on dtype, inline script style rather than reusable function), but the core precision-selection logic is the same.",
+  "divergence_score": 0.5,
+  "elapsed_s": 21.612513065338135,
+  "error": "",
+  "eval_pass_id": "tier1-coverage-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "The solution correctly implements the nanogpt-style approach of preferring bfloat16 over float16 when available, branching on compute capability >= 8.0 (Ampere+) for bfloat16 and falling back to float16 on V100 (7.0). It also correctly disables GradScaler for bfloat16 (which doesn't need it due to its wider dynamic range) and enables it only for float16, which is the numerically robust approach the prior recommends.",
+  "quality_score": 0.95,
+  "snapshot_id": "2026-06-03T06-06-55Z__bb6b6713",
+  "surfaced_card_ids": [
+    "nanogpt-prefer-bfloat16-over-float16-when-available",
+    "nanogpt-scale-grad-accum-by-world-size",
+    "nanogpt-disable-nccl-infiniband-on-tcp-only-clusters"
+  ],
+  "task_id": "pos-272",
+  "ts": 1780467836.9988108
+}

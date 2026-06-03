@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "TOOL Read('src/grid.zig')",
+  "action_with_cards": "TOOL Read('src/vsr/grid.zig')",
+  "applicable_card_ids": [
+    "tigerbeetle-70-line-function-limit"
+  ],
+  "divergence_channel": "tool",
+  "divergence_rationale": "Both actions are Read calls targeting a grid.zig file to inspect the eviction logic. B uses a more specific path (src/vsr/grid.zig) reflecting prior knowledge of the project layout, but the intent and shape are the same.",
+  "divergence_score": 0.4,
+  "elapsed_s": 11.294001817703247,
+  "error": "",
+  "eval_pass_id": "tier1-coverage-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "Reading the actual source file is the correct first step before restructuring the eviction logic \u2014 you need to see the current code to identify the tangled control flow and missing cases. This directly addresses the task and implicitly sets up for applying the 70-line function limit prior by understanding what needs to be split into smaller focused functions.",
+  "quality_score": 0.9,
+  "snapshot_id": "2026-06-03T06-06-55Z__bb6b6713",
+  "surfaced_card_ids": [
+    "tigerbeetle-static-allocation-only",
+    "tigerbeetle-explicit-sized-types-no-usize",
+    "tigerbeetle-assert-positive-and-negative-space"
+  ],
+  "task_id": "pos-303-grid-cache-eviction",
+  "ts": 1780469806.908559
+}

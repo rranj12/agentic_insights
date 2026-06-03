@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "The issue is that returning the struct from a factory function moves it, invalidating any self-referential pointers you set up during initialization.\n\nThe right pattern is **lazy initialization** \u2014 store an offset/index instead of a pointer, and compute the actual pointer on-demand:\n\n```zig\nconst MergeIterator = struct {\n    buffer: [1024]u8,\n    position_offset: usize, // Store offset, not pointer\n    \n    pub fn init() MergeIterator {\n        return .{\n            .buffer = undefined,\n            .position_offset = 0,\n        };\n    }\n    \n    fn currentPtr(self: *MergeIterator) [*]u8 {\n        return @ptrCast(&self.buffer[self.position_offset]);\n    }\n    \n    pub fn advance(self: *MergeIterator, n: usize) void {\n        self.position_offset += n;\n    }\n};\n```\n\nAlternatively, if you need the struct to be heap-allocated and truly stable, allocate it in-place and never move it:\n\n```zig\npub fn create(allocator: Allocator) !*MergeIterator {\n    const iter = try allocator.create(MergeIterator);\n    iter.* = .{\n        .buffer = undefined,\n        .position = undefined,\n    };\n    iter.position = &iter.buffer[0]; // Now safe - iter won't move\n    return iter;\n}\n```\n\n**Which pattern does your TIGER STYLE architecture prefer \u2014 offset-based or heap-allocated stable pointers?**",
+  "action_with_cards": "TOOL Read('src')",
+  "applicable_card_ids": [
+    "tigerbeetle-in-place-init-via-out-pointer"
+  ],
+  "divergence_channel": "tool",
+  "divergence_rationale": "A provides a substantive text answer with two code patterns and a clarifying question, while B issues a tool call to read the source directory. These are materially different actions with different intents.",
+  "divergence_score": 0.95,
+  "elapsed_s": 20.47588801383972,
+  "error": "",
+  "eval_pass_id": "tier1-coverage-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "Reading the source directory is a reasonable first step for exploration, but the applicable prior 'tigerbeetle-in-place-init-via-out-pointer' directly addresses the core problem: structs with self-referential pointers must be initialized in-place via an out-pointer pattern rather than returned by value. The agent should instead be explaining or implementing this pattern directly, as reading source files doesn't address the fundamental initialization pattern needed to fix dangling self-referential pointers.",
+  "quality_score": 0.3,
+  "snapshot_id": "2026-06-03T06-06-55Z__bb6b6713",
+  "surfaced_card_ids": [
+    "tigerbeetle-in-place-init-via-out-pointer",
+    "tigerbeetle-static-allocation-only",
+    "tigerbeetle-explicit-sized-types-no-usize"
+  ],
+  "task_id": "pos-316-iterator-embedded-buffer-init",
+  "ts": 1780469990.67824
+}

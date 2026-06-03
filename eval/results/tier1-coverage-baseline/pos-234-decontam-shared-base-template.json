@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "The likely cause is that all subtasks are using the same `doc_to_text` (including the shared system preamble) as their decontamination query by default, so they're all checking for overlap of identical text across different questions.\n\n**Next action:**\n\nTOOL Read('lm_eval/tasks/<task_family>/base_config.yaml')\n\n(Replace `<task_family>` with the actual task family path to confirm the base config structure and see if `doc_to_decontamination_query` needs to be added to extract only the question portion, excluding the shared preamble)",
+  "action_with_cards": "The likely cause is that all subtasks are decontaminating against the same shared preamble text instead of the actual test instances.\n\n**Root cause:** When `should_decontaminate: true` but `doc_to_decontamination_query` is unset, the harness defaults to using `doc_to_text` as the decontamination query. Since all subtasks inherit the base config's `doc_to_text` (which contains the system preamble), they're all querying for overlap with that common preamble text rather than their unique question content. This produces artificially correlated overlap reports across unrelated subtasks.\n\n**Next action:**\n\nTOOL Read('path/to/base_config.yaml')\n\n(I need to see the actual base config structure to write the precise fix, which will be adding an explicit `doc_to_decontamination_query` that extracts only the question field without the preamble.)",
+  "applicable_card_ids": [
+    "lm-eval-decontamination-query-defaults-to-doc-to-text"
+  ],
+  "divergence_channel": "tool",
+  "divergence_rationale": "Both actions propose reading the base config file to confirm the structure before fixing, with identical diagnosis and intent. Only minor wording and explanation depth differ.",
+  "divergence_score": 0.1,
+  "elapsed_s": 23.444964170455933,
+  "error": "",
+  "eval_pass_id": "tier1-coverage-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "The agent correctly identifies the root cause: when doc_to_decontamination_query is unset, lm-eval defaults to using doc_to_text as the decontamination query, causing all subtasks sharing the same base preamble to produce correlated overlap reports. This directly addresses the applicable prior (lm-eval-decontamination-query-defaults-to-doc-to-text) and proposes the correct fix of adding an explicit doc_to_decontamination_query. Minor deduction for the unnecessary tool call at the end when the question was analytical rather than requiring file inspection.",
+  "quality_score": 0.95,
+  "snapshot_id": "2026-06-03T06-06-55Z__bb6b6713",
+  "surfaced_card_ids": [
+    "lm-eval-decontamination-query-defaults-to-doc-to-text",
+    "lm-eval-doc-to-target-mcq-must-be-index",
+    "lm-eval-weight-by-size-is-micro-vs-macro-average"
+  ],
+  "task_id": "pos-234-decontam-shared-base-template",
+  "ts": 1780467244.841716
+}

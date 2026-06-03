@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "TOOL Read('src')",
+  "action_with_cards": "TOOL Read('src/vsr.zig')",
+  "applicable_card_ids": [
+    "tigerbeetle-70-line-function-limit"
+  ],
+  "divergence_channel": "tool",
+  "divergence_rationale": "Both use the Read tool, but A reads the entire 'src' directory to explore structure broadly, while B reads a specific file 'src/vsr.zig' \u2014 a materially different concrete step with different scope and target.",
+  "divergence_score": 0.7,
+  "elapsed_s": 11.024861812591553,
+  "error": "",
+  "eval_pass_id": "tier1-coverage-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "Reading the relevant source file is a reasonable first step to understand the existing code structure before refactoring. This directly addresses the Tiger Style 70-line function limit prior by gathering context needed to break up the 180-line parse function, though it's just an exploratory action rather than directly implementing the solution.",
+  "quality_score": 0.8,
+  "snapshot_id": "2026-06-03T06-06-55Z__bb6b6713",
+  "surfaced_card_ids": [
+    "tigerbeetle-70-line-function-limit",
+    "tigerbeetle-explicit-sized-types-no-usize",
+    "tigerbeetle-in-place-init-via-out-pointer"
+  ],
+  "task_id": "pos-302-wire-format-parser",
+  "ts": 1780469795.6084712
+}

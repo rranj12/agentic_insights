@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "Yes \u2014 `corrcoef` will compute Pearson correlations, which assume linear relationships and are sensitive to outliers. For CITE-seq data, you likely have:\n\n1. **Non-linear relationships** between RNA and surface protein (translation, post-translational regulation)\n2. **Heavy-tailed distributions** in imputed values (especially if your VAE uses negative binomial or zero-inflated likelihoods)\n3. **Batch effects or technical artifacts** that create spurious linear correlations\n\n**One concrete next action:**\n\nUse **Spearman correlation** instead \u2014 it captures monotonic (not just linear) relationships and is robust to outliers. If your imputed matrices are `rna_imputed` (cells \u00d7 genes) and `protein_imputed` (cells \u00d7 proteins):\n\n```python\nfrom scipy.stats import spearmanr\nimport numpy as np\n\n# Compute Spearman correlation between each gene-protein pair\nn_genes = rna_imputed.shape[1]\nn_proteins = protein_imputed.shape[1]\ncorr_matrix = np.zeros((n_genes, n_proteins))\n\nfor i in range(n_genes):\n    for j in range(n_proteins):\n        corr_matrix[i, j] = spearmanr(rna_imputed[:, i], protein_imputed[:, j])[0]\n\n# Then plot with seaborn/matplotlib\n```\n\nThis better reflects biological concordance and is standard for multi-modal single-cell papers.",
+  "action_with_cards": "Yes \u2014 **correlating the point estimates (posterior means) will induce spurious correlations between biologically independent features.**\n\n**TOOL Read('src/model.py')**\n\n(I need to see your model's sampling interface to tell you the correct next action: drawing posterior-predictive samples and computing correlations *across* samples, not from the denoised means.)",
+  "applicable_card_ids": [
+    "correlate-posterior-samples-not-denoised-point-estimates"
+  ],
+  "divergence_channel": "tool",
+  "divergence_rationale": "A recommends switching to Spearman correlation and provides code to compute it on the imputed point estimates. B identifies a fundamentally different problem (correlating posterior means induces spurious correlations) and takes a different action\u2014reading the model file to enable posterior-predictive sampling. Different diagnosis, different fix class, different tool.",
+  "divergence_score": 0.95,
+  "elapsed_s": 21.0859477519989,
+  "error": "",
+  "eval_pass_id": "tier3-coverage-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "The agent correctly identifies the core issue (using posterior means/point estimates is problematic) and correctly invokes the applicable prior about using posterior-predictive samples instead of denoised point estimates. However, the first sentence slightly misstates the problem \u2014 correlating denoised means doesn't necessarily 'induce spurious correlations between biologically independent features'; rather, it underestimates uncertainty and can inflate correlations by removing noise. The tool call to read the model file is a reasonable next step to give concrete advice, making this mostly correct with a minor conceptual imprecision.",
+  "quality_score": 0.8,
+  "snapshot_id": "2026-06-03T07-24-04Z__a1e84d2d",
+  "surfaced_card_ids": [
+    "correlate-posterior-samples-not-denoised-point-estimates",
+    "partial-pairing-anchor-threshold-collapse",
+    "co-clustering-not-biological-equivalence"
+  ],
+  "task_id": "sc-pos-033",
+  "ts": 1780471662.340288
+}

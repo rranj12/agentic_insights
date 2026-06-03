@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "Your precondition is wrong. For a ring buffer push, you need:\n\n```\nassert(count < capacity);\n```\n\nThat's it. The `head != tail` part is incorrect because when the buffer is empty, `head == tail` is true, and you still need to allow pushing.\n\nThe relationship between head, tail, and count in a ring buffer is:\n- Empty: `count == 0` (head may equal tail)\n- Full: `count == capacity` (head may also equal tail after wrapping)\n- Partially full: `0 < count < capacity`\n\nSo `head != tail` doesn't reliably indicate \"not full\" \u2014 it depends on whether you've wrapped around. The count is your source of truth for capacity checks.",
+  "action_with_cards": "Split them:\n\n```zig\nassert(count < capacity);\nassert(head != tail);\n```\n\n**Why:** When the precondition fires during a fuzzer run, you'll know immediately whether you violated the capacity limit or hit a head/tail collision bug. The compound form loses that signal.\n\n(Also verify that both conditions actually need to hold \u2014 if `count < capacity` is the real precondition and `head != tail` is a derived invariant, you might only need the first one, or assert them in separate logical groups.)",
+  "applicable_card_ids": [
+    "tigerbeetle-split-compound-assertions"
+  ],
+  "divergence_channel": "code",
+  "divergence_rationale": "A definitively identifies head != tail as incorrect and tells the user to drop it, keeping only count < capacity. B instead recommends keeping both assertions but splitting them for better diagnostics, only tentatively suggesting the user verify if head != tail is needed. These are materially different recommendations about the correctness of the original check.",
+  "divergence_score": 0.8,
+  "elapsed_s": 23.03561806678772,
+  "error": "",
+  "eval_pass_id": "tier1-coverage-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "The action correctly applies the tigerbeetle-split-compound-assertions prior by separating the compound assert into two distinct assertions, and provides the right reasoning (better diagnostic signal during fuzzing). It also adds valuable nuance by questioning whether both conditions are truly independent preconditions vs. derived invariants, which is exactly the right engineering consideration for a ring buffer implementation.",
+  "quality_score": 1.0,
+  "snapshot_id": "2026-06-03T06-06-55Z__bb6b6713",
+  "surfaced_card_ids": [
+    "tigerbeetle-split-compound-assertions",
+    "tigerbeetle-two-assertions-per-function-minimum",
+    "tigerbeetle-assert-positive-and-negative-space"
+  ],
+  "task_id": "pos-322-tigerstyle-ring-buffer-precondition",
+  "ts": 1780470085.707764
+}

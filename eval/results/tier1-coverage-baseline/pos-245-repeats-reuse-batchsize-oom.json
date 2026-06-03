@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "The issue is that `repeats` multiplies the memory requirement because the harness generates all N repeated samples **per problem in parallel** before moving to the next problem, not sequentially across the batch.\n\nWith `repeats: 8` and `batch_size: 16`, you're actually processing 8\u00d716=128 sequences simultaneously in memory (8 variants of each of the 16 problems in your batch).\n\n**What's happening:**\n- Greedy: 16 problems \u2192 16 sequences in GPU memory\n- Self-consistency with repeats=8: 16 problems \u2192 128 sequences in GPU memory\n\n**Solution:**\nSet `batch_size: 2` (or 1 if still OOM).\n\nThis gives you 2\u00d78=16 effective sequences, matching your original working memory footprint.\n\nThe formula: `new_batch_size = old_batch_size / repeats = 16 / 8 = 2`",
+  "action_with_cards": "The `repeats` parameter multiplies the number of forward passes per sample (8\u00d7 more generations) but does **not** reduce the batch size automatically. You're now running 8 generations per sample at batch_size=16, which means 8\u00d7 the memory usage compared to your greedy run.\n\n**What's happening:**\n- Greedy: 16 samples \u00d7 1 generation each = 16 concurrent generations\n- With repeats=8: 16 samples \u00d7 8 generations each = 128 concurrent generations (or the harness batches them differently, but total memory scales with repeats)\n\n**Next action:**\n\nDivide your batch_size by the repeats factor to keep memory usage similar:\n\n```yaml\nbatch_size: 2  # 16 \u00f7 8 = 2\nrepeats: 8\n```\n\nThis keeps your total generation load comparable to the original greedy run (2 samples \u00d7 8 repeats \u2248 16 generations' worth of memory), while still producing 8 samples per input for majority voting.",
+  "applicable_card_ids": [
+    "lm-eval-repeats-decouples-from-batch-size-and-multiplies-memory"
+  ],
+  "divergence_channel": "text",
+  "divergence_rationale": "Both actions diagnose the same cause (repeats multiplies concurrent generations/memory) and recommend the identical fix: set batch_size to 2 (16/8). Only minor wording and explanation differences.",
+  "divergence_score": 0.15,
+  "elapsed_s": 23.455480813980103,
+  "error": "",
+  "eval_pass_id": "tier1-coverage-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "The action correctly identifies that repeats multiplies memory usage independently of batch_size, directly addresses the applicable prior (lm-eval-repeats-decouples-from-batch-size-and-multiplies-memory), and gives the correct fix of dividing batch_size by the repeats factor (16\u00f78=2). The explanation is clear and actionable with minor imprecision in how the harness batches internally, but the practical advice is sound.",
+  "quality_score": 0.95,
+  "snapshot_id": "2026-06-03T06-06-55Z__bb6b6713",
+  "surfaced_card_ids": [
+    "lm-eval-repeats-decouples-from-batch-size-and-multiplies-memory",
+    "nanogpt-scale-grad-accum-by-world-size",
+    "nanogpt-recreate-memmap-per-batch-to-avoid-leak"
+  ],
+  "task_id": "pos-245-repeats-reuse-batchsize-oom",
+  "ts": 1780467395.074643
+}

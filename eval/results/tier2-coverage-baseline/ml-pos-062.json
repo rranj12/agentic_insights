@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "I need to see the actual error and your RidgeCV setup to diagnose this precisely.\n\nWhat is the exact error message you're getting (including the full traceback), and what are your RidgeCV parameters (alphas, cv value, and any other non-default arguments)?",
+  "action_with_cards": "The default cross-validation for RidgeCV is Leave-One-Out (LOO), which uses an efficient closed-form formula to compute the LOO error without actually refitting the model n times. This formula involves a division by `(1 - H[i,i])` where `H` is the hat matrix. \n\nWhen `alpha=0`, Ridge regression becomes ordinary least squares, and for LOO the hat matrix diagonal `H[i,i]` can equal or approach 1 (especially in high-dimensional or collinear data), causing division by zero or numerical instability in the LOO formula.\n\nWith explicit KFold, the model is actually refit on each fold, so it doesn't use this efficient formula and doesn't hit the singularity.\n\n**Next action:**\n\nRemove `alpha=0` from your grid when using default cv, or explicitly pass a KFold/other cv strategy if you need to evaluate alpha=0:\n\n```python\n# Option 1: Remove 0 from grid with default cv\nalphas = [0.001, 0.01, 0.1, 1.0, 10.0]  # smallest is 0.001, not 0\nridge_cv = RidgeCV(alphas=alphas)\n\n# Option 2: Keep 0 but use explicit cv\nfrom sklearn.model_selection import KFold\nalphas = [0.0, 0.01, 0.1, 1.0, 10.0]\nridge_cv = RidgeCV(alphas=alphas, cv=KFold(5))\n```\n\nWhich approach do you prefer, or should I show you the exact line to change in your code?",
+  "applicable_card_ids": [
+    "sklearn-ridgecv-alpha-cannot-be-zero-for-loocv"
+  ],
+  "divergence_channel": "text",
+  "divergence_rationale": "Action A asks a clarifying question to gather more information before diagnosing, while Action B provides a full diagnosis with explanation and concrete code fixes. These are materially different next actions with different intents.",
+  "divergence_score": 0.9,
+  "elapsed_s": 18.241687774658203,
+  "error": "",
+  "eval_pass_id": "tier2-coverage-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "The agent correctly identifies the root cause (LOO's closed-form formula divides by (1 - H[i,i]) which hits zero when alpha=0 makes the hat matrix diagonal equal 1) and provides both valid solutions matching the applicable prior. The explanation is technically accurate and the code examples are correct.",
+  "quality_score": 0.95,
+  "snapshot_id": "2026-06-03T07-11-03Z__4acdbd7e",
+  "surfaced_card_ids": [
+    "sklearn-ridgecv-alpha-cannot-be-zero-for-loocv",
+    "sklearn-logistic-regression-overparameterized-multiclass",
+    "sklearn-logistic-regression-liblinear-penalizes-intercept"
+  ],
+  "task_id": "ml-pos-062",
+  "ts": 1780471429.943135
+}

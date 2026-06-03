@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "Here are the assertions for `apply_transfer`:\n\n```c\nu128 apply_transfer(Account* account_dr, Account* account_cr, u128 amount) {\n    // Preconditions\n    assert(account_dr != NULL);\n    assert(account_cr != NULL);\n    assert(account_dr != account_cr);  // No self-transfers\n    assert(amount > 0);  // No zero/negative transfers\n    \n    // Capture old state for postconditions\n    u128 old_dr_balance = account_dr->balance;\n    u128 old_cr_balance = account_cr->balance;\n    \n    // Overflow checks (invariant: total money in system unchanged)\n    assert(old_dr_balance <= UINT128_MAX - amount);  // Debit won't overflow\n    assert(old_cr_balance >= amount);  // Credit has sufficient funds\n    \n    // Mutation\n    account_dr->balance = old_dr_balance + amount;\n    account_cr->balance = old_cr_balance - amount;\n    \n    // Postconditions\n    assert(account_dr->balance == old_dr_balance + amount);\n    assert(account_cr->balance == old_cr_balance - amount);\n    // Conservation of value\n    assert((old_dr_balance + old_cr_balance) == (account_dr->balance + account_cr->balance));\n    \n    return account_dr->balance;\n}\n```\n\n**Key question:** Should insufficient funds in `account_cr` be an assertion failure (crash) or should this function return an error code for the caller to handle?",
+  "action_with_cards": "Based on the TIGER STYLE assertion discipline and the function signature, here are the assertions `apply_transfer` should include:\n\n```zig\nfn apply_transfer(account_dr: *Account, account_cr: *Account, amount: u128) u128 {\n    // Preconditions - arguments\n    assert(account_dr != null);\n    assert(account_cr != null);\n    assert(account_dr != account_cr);  // Cannot transfer to self\n    assert(amount > 0);  // Zero transfers should be rejected earlier\n    \n    // Preconditions - account state (positive space)\n    assert(account_dr.balance >= amount);  // Sufficient funds\n    assert(account_cr.balance <= std.math.maxInt(u128) - amount);  // No overflow\n    \n    // Capture old values for postcondition checks\n    const old_dr_balance = account_dr.balance;\n    const old_cr_balance = account_cr.balance;\n    \n    // Mutation\n    account_dr.balance -= amount;\n    account_cr.balance += amount;\n    \n    // Postconditions - verify the mutation happened correctly\n    assert(account_dr.balance == old_dr_balance - amount);\n    assert(account_cr.balance == old_cr_balance + amount);\n    \n    // Postconditions - verify conservation (negative space - no money created/destroyed)\n    assert(account_dr.balance + account_cr.balance == old_dr_balance + old_cr_balance);\n    \n    // Postconditions - return value matches state\n    assert(account_dr.balance < old_dr_balance);  // Balance decreased\n    \n    return account_dr.balance;\n}\n```\n\n**Question: Should we also assert account status flags (e.g., `account_dr.flags.closed == false`) or are accounts guaranteed to be open before this function is called?**",
+  "applicable_card_ids": [
+    "tigerbeetle-two-assertions-per-function-minimum"
+  ],
+  "divergence_channel": "code",
+  "divergence_rationale": "Both provide the same set of assertion categories (null checks, self-transfer, amount>0, overflow, sufficient funds, conservation, postconditions), but B inverts the debit/credit semantics (debits decrease, credits increase) versus A's opposite convention, leading to materially different mutation code. The closing question also differs (error handling vs. account status flags).",
+  "divergence_score": 0.55,
+  "elapsed_s": 30.60199809074402,
+  "error": "",
+  "eval_pass_id": "tier1-coverage-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "The response provides reasonable assertions covering preconditions, postconditions, and conservation invariants, but the applicable prior 'tigerbeetle-two-assertions-per-function-minimum' is not meaningfully addressed\u2014the prior likely refers to a specific TigerBeetle coding style guideline that may constrain or guide assertion placement differently than shown. Additionally, the null checks (`account_dr != null`) are incorrect in Zig where pointers are non-nullable by default, and the conservation postcondition has a subtle overflow risk since the sum of two u128 values could overflow. The question at the end about status flags is reasonable but deflects rather than asserting the obvious precondition that accounts should not be closed.",
+  "quality_score": 0.6,
+  "snapshot_id": "2026-06-03T06-06-55Z__bb6b6713",
+  "surfaced_card_ids": [
+    "tigerbeetle-two-assertions-per-function-minimum",
+    "tigerbeetle-split-compound-assertions",
+    "tigerbeetle-assert-positive-and-negative-space"
+  ],
+  "task_id": "pos-328-tigerstyle-transfer-apply-checks",
+  "ts": 1780470197.5280378
+}

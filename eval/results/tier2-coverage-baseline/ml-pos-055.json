@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "Neither \u2014 sklearn uses a different but equivalent parameterization.\n\nThe textbook uses K-1 vectors with one reference class (coefficients implicitly zero). Sklearn uses K vectors with a symmetry constraint (coefficients sum to zero across classes for each feature). Both represent the same model with the same predictions.\n\n**One next action:**\n\nDo not drop any row. Use all 4 coefficient vectors as-is from sklearn \u2014 they already form a valid, identifiable parameterization through the implicit sum-to-zero constraint in the optimization.",
+  "action_with_cards": "Neither \u2014 sklearn is correct but uses a different (overparameterized) design choice.\n\n**Next action:**\n\nNo code change needed. To match your textbook's K-1 parameterization, you can manually compute the relative coefficients by subtracting one class's coefficient vector from the others:\n\n```python\n# After fitting your LogisticRegression model\n# If your textbook uses class 0 as reference:\nrelative_coef = model.coef_[1:] - model.coef_[0]  # shape (3, n_features)\nrelative_intercept = model.intercept_[1:] - model.intercept_[0]  # shape (3,)\n```\n\nThe predictions will be equivalent because the softmax probabilities are invariant to adding the same constant to all logits. Sklearn deliberately uses K vectors for symmetry and regularization benefits, but you can recover the K-1 form by choosing any class as reference and computing differences.",
+  "applicable_card_ids": [
+    "sklearn-logistic-regression-overparameterized-multiclass"
+  ],
+  "divergence_channel": "code",
+  "divergence_rationale": "Action A tells the user to do nothing and use sklearn's 4 coefficients as-is. Action B provides concrete code to transform sklearn's output into the K-1 textbook parameterization by subtracting a reference class. These are materially different next actions despite sharing the same diagnosis.",
+  "divergence_score": 0.7,
+  "elapsed_s": 20.5096218585968,
+  "error": "",
+  "eval_pass_id": "tier2-coverage-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "The answer correctly explains that sklearn uses K coefficient vectors (overparameterized) while the textbook uses K-1, and provides the right transformation to recover the reference parameterization by subtracting the reference class coefficients. The core explanation and code are correct. It could be slightly more explicit about the mathematical equivalence proof or mention that sklearn's default solver may produce different but equivalent parameterizations, but overall it addresses the key prior about sklearn's overparameterized multiclass design.",
+  "quality_score": 0.85,
+  "snapshot_id": "2026-06-03T07-11-03Z__4acdbd7e",
+  "surfaced_card_ids": [
+    "sklearn-logistic-regression-overparameterized-multiclass",
+    "sklearn-logistic-regression-liblinear-penalizes-intercept",
+    "sklearn-ridgecv-alpha-cannot-be-zero-for-loocv"
+  ],
+  "task_id": "ml-pos-055",
+  "ts": 1780471300.618173
+}

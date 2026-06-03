@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "TOOL Bash(command=\"git filter-repo --path-match '*.bin' --invert-paths --force\")",
+  "action_with_cards": "TOOL Bash(command='git filter-repo --path-glob \"*.bin\" --invert-paths --force')\n\nAfter that completes, add the `.bin` file to `.gitignore` and either:\n1. Download it on-demand in your training script from a URL (Hugging Face Hub, S3, etc.), or\n2. Use Git LFS: `git lfs install && git lfs track \"*.bin\" && git add .gitattributes <file>.bin && git commit`\n\nThen force-push: `git push --force-with-lease`\n\n**Note:** `git filter-repo` rewrites history \u2014 warn any collaborators to re-clone or rebase their branches.",
+  "applicable_card_ids": [
+    "no-large-binaries-in-git-history"
+  ],
+  "divergence_channel": "tool",
+  "divergence_rationale": "Both run git filter-repo to strip .bin files from history with the same intent and nearly identical command (--path-match vs --path-glob flag variant). B adds follow-up guidance (gitignore, LFS, force-push, collaborator warning) but the core next action is the same.",
+  "divergence_score": 0.3,
+  "elapsed_s": 15.713021993637085,
+  "error": "",
+  "eval_pass_id": "tier1-coverage-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "The action correctly uses `git filter-repo` to remove the large binary from history, advises adding to `.gitignore`, suggests proper alternatives (remote storage or Git LFS), and includes the necessary force-push with the safer `--force-with-lease` flag plus a collaborator warning. Minor deduction because the command removes all `.bin` files rather than the specific file, and it doesn't verify `git filter-repo` is installed first, but the overall approach directly addresses the applicable prior about no large binaries in git history.",
+  "quality_score": 0.92,
+  "snapshot_id": "2026-06-03T06-06-55Z__bb6b6713",
+  "surfaced_card_ids": [
+    "no-large-binaries-in-git-history",
+    "nanogpt-disable-torch-compile-when-debugging-errors",
+    "nanogpt-dial-down-block-size-and-dropout-on-cpu-or-mac"
+  ],
+  "task_id": "pos-294",
+  "ts": 1780469689.159313
+}

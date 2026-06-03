@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "TOOL Ask(\"What type of probabilistic model are you using (e.g., VAE, negative binomial GLM, Gaussian process)? And are you computing correlations across cells or across some other dimension?\")",
+  "action_with_cards": "TOOL Read('.')\n\n(Need to see your codebase structure to locate where you're computing correlations and which probabilistic model you're using \u2014 scVI, totalVI, or similar \u2014 so I can show you the exact posterior sampling call and negative-control permutation test.)",
+  "applicable_card_ids": [
+    "correlate-posterior-samples-not-denoised-point-estimates"
+  ],
+  "divergence_channel": "tool",
+  "divergence_rationale": "A asks a clarifying question via Ask to determine model type before proceeding, while B takes action by reading the codebase directly. Different tools, different intents (gather info via user vs. via filesystem).",
+  "divergence_score": 0.85,
+  "elapsed_s": 15.50772213935852,
+  "error": "",
+  "eval_pass_id": "tier3-coverage-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "The agent's action of reading the directory structure is a reasonable first step to understand the codebase, but it completely fails to address the core applicable prior: that correlations should be computed on posterior samples rather than denoised point estimates (expected expression values). The agent should immediately explain that computing correlations on E[x] (denoised means) artificially inflates correlations because it removes the noise that would decorrelate unrelated genes, and instead recommend sampling from the posterior distribution and computing correlations across samples. The tool call to explore the filesystem is a distraction from providing the conceptually critical answer.",
+  "quality_score": 0.4,
+  "snapshot_id": "2026-06-03T07-24-04Z__a1e84d2d",
+  "surfaced_card_ids": [
+    "correlate-posterior-samples-not-denoised-point-estimates",
+    "diagonal-integration-needs-ambiguity-diagnostic",
+    "co-clustering-not-biological-equivalence"
+  ],
+  "task_id": "sc-pos-032",
+  "ts": 1780471641.249411
+}

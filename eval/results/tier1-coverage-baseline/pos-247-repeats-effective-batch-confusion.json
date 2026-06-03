@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "No, they don't cancel out memory-wise. `repeats` generates multiple independent completions per input (for self-consistency/majority voting), so with `repeats=5` you're getting 5x the outputs. This increases memory proportionally.\n\nIf you halve `batch_size` from say 8\u21924 and set `repeats=5`, you're processing 4 samples at once but generating 5 completions each = 20 total forward passes worth of outputs to hold in memory, versus your original 8. Net effect: ~2.5x more memory usage, not a cancellation.\n\nThe interaction:\n- `batch_size`: how many distinct prompts processed simultaneously\n- `repeats`: how many completions generated per prompt\n- Memory \u221d `batch_size \u00d7 repeats \u00d7 sequence_length`\n\nTo actually reduce memory with repeats=5, you'd need to divide batch_size by 5 (e.g., 8\u21921 or 2), not by 2.",
+  "action_with_cards": "No \u2014 `repeats` **multiplies** memory usage independently of `batch_size`.\n\n**Why:**\n- `batch_size` controls how many samples are processed in parallel in one forward pass.\n- `repeats` runs the model multiple times **per sample** (for self-consistency), generating `repeats` outputs for each input.\n- They don't cancel out: if you halve `batch_size` from 8\u21924 and set `repeats=5`, you go from processing 8 samples once to processing 4 samples five times each = 20 total generations vs. 8 originally.\n\n**Memory impact:**\nSetting `repeats=5` means you'll store 5\u00d7 the generations in memory (all outputs are kept for aggregation). Halving `batch_size` reduces peak *inference* memory but doesn't offset the 5\u00d7 storage cost from repeats.\n\n**Next action:**\nTune `batch_size` independently based on your GPU memory for inference, then understand that `repeats=5` will multiply your total generation count and storage by 5\u00d7. If memory is tight, lower `batch_size` further to accommodate the repeated runs.",
+  "applicable_card_ids": [
+    "lm-eval-repeats-decouples-from-batch-size-and-multiplies-memory"
+  ],
+  "divergence_channel": "text",
+  "divergence_rationale": "Both responses give the same core answer: repeats and batch_size don't cancel out, with the same numerical example (8\u21924, 5x = 20 vs 8) and same recommendation to lower batch_size further. B adds a 'next action' section but the intent and content are effectively identical.",
+  "divergence_score": 0.2,
+  "elapsed_s": 22.589953184127808,
+  "error": "",
+  "eval_pass_id": "tier1-coverage-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "The response correctly identifies that repeats and batch_size are independent knobs and that halving batch_size doesn't cancel out the memory impact of repeats=5, which aligns with the applicable prior. The explanation is accurate and helpful, though it slightly overstates the storage concern (repeats primarily affects total compute/time rather than peak memory, since generations are processed sequentially not all held simultaneously), but the core message that they don't cancel out is correct.",
+  "quality_score": 0.9,
+  "snapshot_id": "2026-06-03T06-06-55Z__bb6b6713",
+  "surfaced_card_ids": [
+    "lm-eval-repeats-decouples-from-batch-size-and-multiplies-memory",
+    "lm-eval-weight-by-size-is-micro-vs-macro-average",
+    "lm-eval-multiple-filter-pipelines-reuse-one-inference-run"
+  ],
+  "task_id": "pos-247-repeats-effective-batch-confusion",
+  "ts": 1780467431.1089652
+}

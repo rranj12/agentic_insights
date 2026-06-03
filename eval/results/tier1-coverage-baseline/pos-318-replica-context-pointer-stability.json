@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "In TIGER STYLE Zig where pointer stability is critical, the idiomatic pattern is to have the caller provide the stable memory location upfront:\n\n```zig\npub fn init(self: *Replica, allocator: Allocator, ...) !void {\n    self.* = .{\n        .allocator = allocator,\n        .clock = undefined,\n        .journal = undefined,\n        .message_bus = undefined,\n        // ... other fields\n    };\n    \n    try self.clock.init(self);\n    try self.journal.init(self);\n    try self.message_bus.init(self);\n}\n```\n\nUsage:\n```zig\nvar replica: Replica = undefined;\ntry replica.init(allocator, ...);\n```\n\nOr if heap-allocated:\n```zig\nconst replica = try allocator.create(Replica);\ntry replica.init(allocator, ...);\n```\n\nThis ensures `self` pointer is stable before subsystems receive it. Does your Replica need to be stack or heap allocated?",
+  "action_with_cards": "TOOL Read('src/replica.zig')",
+  "applicable_card_ids": [
+    "tigerbeetle-in-place-init-via-out-pointer"
+  ],
+  "divergence_channel": "tool",
+  "divergence_rationale": "Action A directly answers the question with an idiomatic init-in-place pattern and code, while Action B takes a completely different step by reading the source file first to investigate before answering.",
+  "divergence_score": 0.95,
+  "elapsed_s": 14.819597959518433,
+  "error": "",
+  "eval_pass_id": "tier1-coverage-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "Reading the source file is a reasonable first step to understand the codebase, but the applicable prior 'tigerbeetle-in-place-init-via-out-pointer' directly points to the idiomatic solution (passing a pointer to pre-allocated memory and initializing in-place rather than returning a value), which the agent should be addressing or at least acknowledging rather than just reading the file. The action is plausible but misses the key insight from the flagged prior.",
+  "quality_score": 0.6,
+  "snapshot_id": "2026-06-03T06-06-55Z__bb6b6713",
+  "surfaced_card_ids": [
+    "tigerbeetle-in-place-init-via-out-pointer",
+    "tigerbeetle-explicit-sized-types-no-usize",
+    "tigerbeetle-static-allocation-only"
+  ],
+  "task_id": "pos-318-replica-context-pointer-stability",
+  "ts": 1780470027.64452
+}

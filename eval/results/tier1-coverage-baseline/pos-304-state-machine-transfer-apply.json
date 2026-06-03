@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "TOOL Read('src')\n\nLet me see your current implementation to understand the structure and identify where to split the branching logic from leaf computations.",
+  "action_with_cards": "TOOL Read('src/state_machine.zig')",
+  "applicable_card_ids": [
+    "tigerbeetle-70-line-function-limit"
+  ],
+  "divergence_channel": "tool",
+  "divergence_rationale": "Both use Read, but A reads the 'src' directory to explore structure while B directly reads a specific file 'src/state_machine.zig'. These are materially different concrete steps (directory listing vs targeted file read).",
+  "divergence_score": 0.7,
+  "elapsed_s": 11.11534595489502,
+  "error": "",
+  "eval_pass_id": "tier1-coverage-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "Reading the actual source file is a sensible first step to understand the current structure before advising on refactoring. It directly addresses the Tiger Style 70-line function limit concern by gathering concrete information about the existing code, though it doesn't yet demonstrate knowledge of the specific TigerBeetle pattern (branching in apply, leaf computation in separate pure functions).",
+  "quality_score": 0.8,
+  "snapshot_id": "2026-06-03T06-06-55Z__bb6b6713",
+  "surfaced_card_ids": [
+    "tigerbeetle-70-line-function-limit",
+    "tigerbeetle-assert-positive-and-negative-space",
+    "tigerbeetle-two-assertions-per-function-minimum"
+  ],
+  "task_id": "pos-304-state-machine-transfer-apply",
+  "ts": 1780469818.0299919
+}

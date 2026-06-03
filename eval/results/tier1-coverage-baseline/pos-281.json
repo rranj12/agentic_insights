@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "Set `gradient_accumulation_steps = 1`\n\n**Computation:**\n\nThe effective batch size (in tokens) must remain constant:\n```\neffective_batch_size = num_gpus \u00d7 micro_batch_size \u00d7 gradient_accumulation_steps\n```\n\nOriginal (4 GPUs):\n```\neffective_batch_size = 4 \u00d7 16 \u00d7 5 = 320 micro-batches\n```\n\nNew (16 GPUs):\n```\n320 = 16 \u00d7 16 \u00d7 gradient_accumulation_steps\ngradient_accumulation_steps = 320 / (16 \u00d7 16) = 320 / 256 = 1.25\n```\n\nSince gradient_accumulation_steps must be an integer, round to **1** (giving effective batch of 256) or **2** (giving effective batch of 512).\n\nTo keep optimization identical, use `gradient_accumulation_steps = 1` and adjust your learning rate by the ratio 256/320 = 0.8\u00d7 if you want to compensate for the slightly smaller effective batch.",
+  "action_with_cards": "Based on the nanogpt-scale-grad-accum-by-world-size insight, you need to **divide gradient_accumulation_steps by the ratio of world sizes**.\n\n**Computation:**\n- Original: 4 GPUs, grad_accum = 5\n- New: 16 GPUs (4\u00d7 more GPUs)\n- New grad_accum = 5 \u00f7 4 = **1.25**\n\nSince gradient_accumulation_steps must be an integer, you have two options:\n\n1. **Set gradient_accumulation_steps = 1** (rounds down)\n   - Effective batch = 16 micro \u00d7 1 accum \u00d7 16 GPUs = 256\n   - Original was: 16 \u00d7 5 \u00d7 4 = 320\n   - This gives you 80% of the original token budget\n\n2. **Set gradient_accumulation_steps = 2** (rounds up) \n   - Effective batch = 16 \u00d7 2 \u00d7 16 = 512\n   - This gives you 160% of the original token budget\n\n**To keep the optimization identical, you must also adjust the micro batch size:**\n\nSet `gradient_accumulation_steps = 1` and `per_device_train_batch_size = 20` (16 \u00d7 5 \u00f7 4 = 20)\n- Effective batch = 20 \u00d7 1 \u00d7 16 = **320** \u2713 (matches original)\n\n**Answer: Set gradient_accumulation_steps = 1 and per_device_train_batch_size = 20**",
+  "applicable_card_ids": [
+    "nanogpt-scale-grad-accum-by-world-size"
+  ],
+  "divergence_channel": "text",
+  "divergence_rationale": "Both compute the same ratio (1.25) and suggest grad_accum=1, but B goes further by recommending an additional change to per_device_train_batch_size=20 as the final answer to preserve the exact token budget, while A suggests adjusting learning rate instead. The final recommended action differs materially.",
+  "divergence_score": 0.6,
+  "elapsed_s": 21.82907271385193,
+  "error": "",
+  "eval_pass_id": "tier1-coverage-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "The agent correctly identifies the core principle (divide grad_accum by the ratio of world sizes) and gets the right answer of 1.25, but then overcomplicates the response by suggesting adjusting per_device_train_batch_size. The nanogpt-scale-grad-accum-by-world-size prior specifically addresses scaling grad_accum by world size - the clean answer is simply gradient_accumulation_steps = 5 \u00f7 4 = 1 (with acknowledgment it's not perfectly divisible), but the agent's final recommendation to change batch size deviates from the straightforward application of the prior and introduces unnecessary complexity.",
+  "quality_score": 0.6,
+  "snapshot_id": "2026-06-03T06-06-55Z__bb6b6713",
+  "surfaced_card_ids": [
+    "nanogpt-scale-grad-accum-by-world-size",
+    "nanogpt-skip-ddp-grad-sync-on-non-final-microsteps",
+    "nanogpt-divide-loss-by-accum-steps-before-backward"
+  ],
+  "task_id": "pos-281",
+  "ts": 1780467990.659137
+}

@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "TOOL Read('config.py')",
+  "action_with_cards": "TOOL Read('config/train_shakespeare_char.py')",
+  "applicable_card_ids": [
+    "nanogpt-dial-down-block-size-and-dropout-on-cpu-or-mac"
+  ],
+  "divergence_channel": "tool",
+  "divergence_rationale": "Both use Read, but they target different files. A reads a generic config.py while B reads a specific nanoGPT-style training config, indicating a materially different concrete step.",
+  "divergence_score": 0.7,
+  "elapsed_s": 10.740195274353027,
+  "error": "",
+  "eval_pass_id": "tier1-coverage-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "Reading the existing config file is a sensible first step to understand what parameters need to be changed for a fast local dev config. However, the applicable prior specifically calls out dialing down block_size and dropout on CPU/Mac, and simply reading the file doesn't yet address those specific optimizations - though it's a necessary precursor to making those changes.",
+  "quality_score": 0.8,
+  "snapshot_id": "2026-06-03T06-06-55Z__bb6b6713",
+  "surfaced_card_ids": [
+    "nanogpt-dial-down-block-size-and-dropout-on-cpu-or-mac",
+    "nanogpt-scale-grad-accum-by-world-size",
+    "nanogpt-disable-nccl-infiniband-on-tcp-only-clusters"
+  ],
+  "task_id": "pos-259",
+  "ts": 1780467630.3466392
+}

@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "TOOL Read('your_script.py')",
+  "action_with_cards": "Based on the prior insights and your description, the issue is that you're likely using `np.random.seed()` globally and passing `random_state=None` to your sklearn estimators, which makes them vulnerable to any library that consumes the global numpy RNG.\n\n**One concrete next action:**\n\nTOOL Read('your_script.py')\n\n(I need to see your actual code to show you exactly which `random_state` arguments to change, but if you want me to proceed without reading, here's what you should do:)\n\n**If you can't share the file, apply this pattern:**\n\n```python\n# At the top of your script\nimport numpy as np\n\n# Create ONE RandomState instance\nrng = np.random.RandomState(42)\n\n# Thread it into EVERY estimator and operation:\n# - Your sklearn classifiers: RandomForestClassifier(random_state=rng)\n# - Your train_test_split: train_test_split(..., random_state=rng)\n# - Your imbalanced-learn resampler: SMOTE(random_state=rng)\n# - Your UMAP: UMAP(random_state=rng)\n# - Any cross-validation: cross_val_score(..., cv=KFold(random_state=rng))\n\n# Do NOT use np.random.seed() at all\n# Do NOT pass random_state=42 (integer) if you're cloning estimators in meta-estimators\n```\n\nThe key: **every** `random_state=` argument gets `rng`, not `None` and not an integer if you're using `GridSearchCV`/`Pipeline` cloning.",
+  "applicable_card_ids": [
+    "sklearn-reproducibility-use-rng-variable-not-np-seed"
+  ],
+  "divergence_channel": "tool",
+  "divergence_rationale": "Both take the same next action of reading the script file. B adds extensive explanatory text and a fallback code pattern, but the concrete tool invocation is identical.",
+  "divergence_score": 0.3,
+  "elapsed_s": 18.61657190322876,
+  "error": "",
+  "eval_pass_id": "tier1-coverage-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "The action correctly identifies the core issue and recommends using a `np.random.RandomState(42)` instance passed to every estimator rather than `np.random.seed()`, which directly addresses the applicable prior. The minor issue is the caveat about not passing integer `random_state` when using GridSearchCV/Pipeline cloning\u2014sklearn's clone() actually handles integer random_state correctly by reusing the same integer, so this advice could be slightly misleading, but the main recommendation is sound and actionable.",
+  "quality_score": 0.85,
+  "snapshot_id": "2026-06-03T06-06-55Z__bb6b6713",
+  "surfaced_card_ids": [
+    "sklearn-reproducibility-use-rng-variable-not-np-seed",
+    "sklearn-randomstate-instance-shared-couples-estimators",
+    "experiment-reproducibility-full-seeding"
+  ],
+  "task_id": "pos-297",
+  "ts": 1780469738.7718852
+}

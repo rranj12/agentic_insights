@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "Based on TIGER STYLE (all caps with underscores), name them:\n\n```\nMSG_COUNT_CONFIG\nMSG_COUNT_CEILING\nMSG_BYTES_CONFIG\nMSG_BYTES_CEILING\n```\n\nThis clusters by prefix (`MSG_COUNT_*` and `MSG_BYTES_*`) so the pairs sort together alphabetically and visually.",
+  "action_with_cards": "Based on TIGER STYLE conventions (which favor explicit, descriptive names and logical grouping), name them:\n\n```zig\nconst messages_count_max = ...;  // configured limit\nconst messages_count_limit = ...; // hard ceiling\n\nconst message_size_max = ...;    // configured limit\nconst message_size_limit = ...;  // hard ceiling\n```\n\nThis clusters each pair with a shared prefix (`messages_count_` and `message_size_`) while using `_max` for the configured value and `_limit` for the hard ceiling, making the distinction clear at each call site.",
+  "applicable_card_ids": [
+    "tigerbeetle-units-and-qualifiers-last-descending"
+  ],
+  "divergence_channel": "code",
+  "divergence_rationale": "Both propose four clustered local names, but the casing convention and semantics differ materially: A uses ALL_CAPS constants with COUNT/BYTES and CONFIG/CEILING suffixes, while B uses snake_case with count/size and max/limit suffixes. The actual identifiers a developer would type are different.",
+  "divergence_score": 0.7,
+  "elapsed_s": 17.843525886535645,
+  "error": "",
+  "eval_pass_id": "tier1-coverage-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "The applicable prior 'tigerbeetle-units-and-qualifiers-last-descending' means TigerBeetle style puts the most significant qualifier first and units/qualifiers last, with names ordered from general to specific (e.g., `message_count_max` not `messages_count_max`). The agent's naming reverses the correct Tiger Style pattern: it should be `message_count_max` and `message_count_limit` (singular, qualifier last), and `message_size_max` / `message_size_limit`. More critically, the agent uses `_max` for configured and `_limit` for ceiling, but Tiger Style typically uses `_max` as the hard ceiling and a different qualifier for configured values. The answer fails to correctly apply the descending qualifier ordering prior.",
+  "quality_score": 0.2,
+  "snapshot_id": "2026-06-03T06-06-55Z__bb6b6713",
+  "surfaced_card_ids": [
+    "tigerbeetle-static-allocation-only",
+    "tigerbeetle-in-place-init-via-out-pointer",
+    "tigerbeetle-explicit-sized-types-no-usize"
+  ],
+  "task_id": "pos-334-tigerstyle-buffer-capacity-vars",
+  "ts": 1780470278.0444312
+}

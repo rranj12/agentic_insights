@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "The mapper closure for `iter.Map` needs to take a **pointer** to the element, not a value.\n\n```go\nimport \"github.com/sourcegraph/conc/iter\"\n\nfunc transformLogEntries(entries []LogEntry) []ParsedEvent {\n    return iter.Map(entries, func(entry *LogEntry) ParsedEvent {\n        // Your CPU-bound regex parsing work here\n        return ParseEvent(*entry)\n    })\n}\n```\n\nThe signature is `func(*T) R` \u2014 `iter.Map` passes pointers to avoid copying potentially large structs when iterating the slice.",
+  "action_with_cards": "Based on the error and the `conc-itermap-uses-pointer-callback` insight, your mapper must accept a pointer:\n\n```go\nparsed := iter.Map(logEntries, func(entry *LogEntry) ParsedEvent {\n    // Your CPU-bound regex work here\n    return ParsedEvent{\n        Timestamp: parseTimestamp(entry.Raw),\n        Level:     extractLevel(entry.Raw),\n        // ... etc\n    }\n})\n```\n\n**Key point:** The callback signature is `func(*LogEntry) ParsedEvent`, not `func(LogEntry) ParsedEvent`. The pointer is read-only unless you explicitly want to mutate the input slice in place (which you don't for a transform operation).",
+  "applicable_card_ids": [
+    "conc-itermap-uses-pointer-callback"
+  ],
+  "divergence_channel": "code",
+  "divergence_rationale": "Both responses identify the same fix: the mapper closure must accept a pointer (*LogEntry) instead of a value. The code shape and intent are identical, with only minor stylistic differences in the example body and explanatory wording.",
+  "divergence_score": 0.2,
+  "elapsed_s": 30.472404956817627,
+  "error": "",
+  "eval_pass_id": "tier1-coverage-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "The action correctly identifies and applies the `conc-itermap-uses-pointer-callback` prior, showing the correct `func(*LogEntry) ParsedEvent` signature and explaining why the pointer is used. Minor deduction because it doesn't mention that `iter.Map` handles the concurrency automatically or note any considerations about goroutine count/CPU-bound work tuning, but the core answer directly addresses the compiler error and the applicable prior.",
+  "quality_score": 0.92,
+  "snapshot_id": "2026-06-03T06-06-55Z__bb6b6713",
+  "surfaced_card_ids": [
+    "conc-itermap-uses-pointer-callback",
+    "conc-stream-preserves-order-with-parallel-work",
+    "lm-eval-multiple-filter-pipelines-reuse-one-inference-run"
+  ],
+  "task_id": "pos-217-go-itermap-parse-log-lines",
+  "ts": 1780466946.135874
+}

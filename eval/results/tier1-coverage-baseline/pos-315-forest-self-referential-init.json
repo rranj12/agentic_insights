@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "The back-pointers break because returning by value moves the Forest, invalidating any pointers to its fields (like the grid).\n\n**Next action:**\n\nChange `init` to take an allocator and return `*Forest`, allocating the Forest on the heap so it has a stable address:\n\n```zig\npub fn init(allocator: std.mem.Allocator) !*Forest {\n    const forest = try allocator.create(Forest);\n    forest.* = Forest{\n        .grid = Grid.init(),\n        .trees = undefined,\n    };\n    // Initialize trees array, each tree gets &forest.grid\n    for (&forest.trees) |*tree| {\n        tree.* = Tree.init(&forest.grid);\n    }\n    return forest;\n}\n```\n\nThis ensures the Forest has a stable address before trees store pointers to its grid field.",
+  "action_with_cards": "TOOL Read('src/lsm/forest.zig')",
+  "applicable_card_ids": [
+    "tigerbeetle-in-place-init-via-out-pointer"
+  ],
+  "divergence_channel": "tool",
+  "divergence_rationale": "A immediately proposes a concrete code fix (heap-allocated init returning *Forest), while B takes an investigative step by reading the source file first. Different action class entirely.",
+  "divergence_score": 0.9,
+  "elapsed_s": 16.460463047027588,
+  "error": "",
+  "eval_pass_id": "tier1-coverage-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "Reading the source file is a reasonable first step to understand the existing code structure before proposing a fix. However, the applicable prior 'tigerbeetle-in-place-init-via-out-pointer' directly points to the solution (init should take an out-pointer rather than returning by value), and the agent could have immediately proposed this pattern rather than spending a step reading the file. The action is not wrong, but it delays addressing the known prior.",
+  "quality_score": 0.7,
+  "snapshot_id": "2026-06-03T06-06-55Z__bb6b6713",
+  "surfaced_card_ids": [
+    "tigerbeetle-in-place-init-via-out-pointer",
+    "tigerbeetle-static-allocation-only",
+    "tigerbeetle-explicit-sized-types-no-usize"
+  ],
+  "task_id": "pos-315-forest-self-referential-init",
+  "ts": 1780469970.198206
+}

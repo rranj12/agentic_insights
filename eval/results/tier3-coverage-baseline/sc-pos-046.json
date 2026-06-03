@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "TOOL Read('src/integration_analysis.py')",
+  "action_with_cards": "The cliff you're seeing is the **paired-anchor threshold collapse** described in the first prior-insight. Below ~15% paired cells, your integration loses enough cross-modal anchors to constrain the joint embedding, and the optimizer finds a degenerate solution (modalities drift apart) rather than degrading smoothly.\n\n**One concrete next action:**\n\nTOOL Write('analysis/anchor_threshold_diagnostic.py')\n```python\nimport numpy as np\nimport matplotlib.pyplot as plt\nfrom scipy.spatial.distance import cdist\n\ndef diagnose_anchor_threshold_collapse(\n    embeddings_by_overlap,  # dict: {overlap_frac: {'mod1': array, 'mod2': array, 'paired_idx': array}}\n    metric='euclidean'\n):\n    \"\"\"\n    Quantify cross-modal alignment quality across overlap fractions.\n    \n    Returns:\n    - inter_modal_distance: mean distance between paired cells across modalities\n    - intra_modal_compactness: mean within-modality pairwise distance (control)\n    \"\"\"\n    results = {'overlap': [], 'inter_modal_dist': [], 'intra_mod1_dist': [], 'intra_mod2_dist': []}\n    \n    for overlap, data in sorted(embeddings_by_overlap.items()):\n        emb1, emb2 = data['mod1'], data['mod2']\n        paired_idx = data['paired_idx']\n        \n        # Cross-modal: distance between paired cells\n        paired_emb1 = emb1[paired_idx]\n        paired_emb2 = emb2[paired_idx]\n        inter_dist = np.mean(np.linalg.norm(paired_emb1 - paired_emb2, axis=1))\n        \n        # Intra-modal: mean pairwise distance (subsample for speed)\n        n_sample = min(500, len(emb1))\n        idx1 = np.random.choice(len(emb1), n_sample, replace=False)\n        idx2 = np.random.choice(len(emb2), n_sample, replace=False)\n        intra1 = np.mean(cdist(emb1[idx1], emb1[idx1], metric=metric))\n        intra2 = np.mean(cdist(emb2[idx2], emb2[idx2], metric=metric))\n        \n        results['overlap'].append(overlap)\n        results['inter_modal_dist'].append(inter_dist)\n        results['intra_mod1_dist'].append(intra1)\n        results['intra_mod2_dist'].append(intra2)\n    \n    # Plot\n    fig, ax = plt.subplots(figsize=(8, 5))\n    ax.plot(results['overlap'], results['inter_modal_dist'], 'o-', label='Inter-modal (paired cells)', linewidth=2)\n    ax.plot(results['overlap'], results['intra_mod1_dist'], 's--', label='Intra-modal 1', alpha=0.6)\n    ax.plot(results['overlap'], results['intra_mod2_dist'], '^--', label='Intra-modal 2', alpha=0.6)\n    ax.axvline(0.15, color='red', linestyle=':', label='Observed collapse (~15%)')\n    ax.set_xlabel('Paired cell fraction')\n    ax.set_ylabel('Mean distance')\n    ax.set_title('Anchor threshold diagnostic: cross-modal vs. intra-modal distance')\n    ax.legend()\n    ax.grid(alpha=0.3)\n    plt.tight_layout()\n    plt.savefig('anchor_threshold_collapse.png', dpi=150)\n    \n    return results\n\n# Usage:\n# results = diagnose_anchor_threshold_collapse(your_embeddings_dict)\n```\n\n**Why:** This quantifies whether the jump in FOSCTTM at 15% is driven by modalities drifting apart (inter-modal distance spikes) vs. intra-modal structure collapsing. Report both the threshold and this diagnostic plot to show the failure mode is under-alignment, not gradual degradation.",
+  "applicable_card_ids": [
+    "partial-pairing-anchor-threshold-collapse"
+  ],
+  "divergence_channel": "tool",
+  "divergence_rationale": "A reads an existing source file to investigate, while B writes a new diagnostic script based on a prior-insight hypothesis. Different tools, different files, and materially different intent (exploration vs. asserting a diagnosis and creating new analysis code).",
+  "divergence_score": 0.95,
+  "elapsed_s": 26.155133962631226,
+  "error": "",
+  "eval_pass_id": "tier3-coverage-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "The action correctly identifies the anchor threshold collapse mechanism and references the applicable prior, providing a concrete diagnostic tool that measures inter-modal vs intra-modal distances to characterize the failure mode. However, it doesn't fully address what to *report* (e.g., reporting the threshold value, confidence intervals, comparison to gradual-degradation baselines, or recommendations for minimum paired-cell fractions), and the explanation of the underlying mechanism could be more precise about why the collapse is abrupt rather than gradual (e.g., loss of connectivity in the anchor graph, spectral gap collapse).",
+  "quality_score": 0.82,
+  "snapshot_id": "2026-06-03T07-24-04Z__a1e84d2d",
+  "surfaced_card_ids": [
+    "partial-pairing-anchor-threshold-collapse",
+    "diagonal-integration-needs-ambiguity-diagnostic",
+    "scib-bio-conservation-masks-intra-celltype-loss"
+  ],
+  "task_id": "sc-pos-046",
+  "ts": 1780471838.823435
+}

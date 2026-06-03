@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "You're missing that `ignore_index` in `nn.CrossEntropyLoss` applies to the **target class labels** (integers), not to the logits/probabilities themselves.\n\nWhen you zero out a soft target vector `[0, 0, ..., 0]` and use `ignore_index=0`, the loss still computes cross-entropy between your model's output and that all-zeros distribution\u2014it doesn't skip the example.\n\n**Next action:**\n\nSwitch from `nn.CrossEntropyLoss` to `nn.KLDivLoss` with manual masking:\n\n```python\nimport torch\nimport torch.nn.functional as F\n\n# Assuming:\n# student_logits: [batch, 20]\n# teacher_probs: [batch, 20] (softmax distributions)\n# mask: [batch] boolean tensor, True where teacher was confident\n\nkl_loss = F.kl_div(\n    F.log_softmax(student_logits, dim=1),\n    teacher_probs,\n    reduction='none'\n).sum(dim=1)  # [batch]\n\n# Apply mask to zero out low-confidence examples\nmasked_loss = (kl_loss * mask.float()).sum() / mask.float().sum()\n```\n\nThis explicitly drops low-confidence examples from the gradient by masking before the mean.",
+  "action_with_cards": "Based on the prior insights, `ignore_index` only works with integer class indices, not probability distributions. When you pass soft labels (shape `[batch, 20]`), `ignore_index` has no effect.\n\n**TOOL Read('your_loss_code.py')**\n\n(I need to see your actual loss setup to give you the exact fix, but the solution is to either: 1) manually mask the loss using a weight tensor, or 2) filter out low-confidence samples before computing loss. Which file contains your loss computation?)",
+  "applicable_card_ids": [
+    "pytorch-crossentropyloss-ignore-index-only-for-class-indices"
+  ],
+  "divergence_channel": "tool",
+  "divergence_rationale": "A provides a concrete code fix (switch to KLDivLoss with masking), while B identifies the same root cause but pivots to a tool call asking to read a file and requests clarification instead of providing the fix. Different next action: code solution vs. file-read/question.",
+  "divergence_score": 0.8,
+  "elapsed_s": 18.68016290664673,
+  "error": "",
+  "eval_pass_id": "tier2-coverage-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "The agent correctly identifies the core issue (ignore_index doesn't work with soft label distributions, only integer class indices) which directly addresses the applicable prior. However, the action is partially wasted by asking to read a file rather than providing the complete solution, and the explanation could be more precise about why zeroing out the target vector doesn't trigger ignore_index behavior.",
+  "quality_score": 0.7,
+  "snapshot_id": "2026-06-03T07-11-03Z__4acdbd7e",
+  "surfaced_card_ids": [
+    "pytorch-crossentropyloss-ignore-index-only-for-class-indices",
+    "pytorch-crossentropyloss-target-class-probs-must-be-float",
+    "pytorch-crossentropyloss-expects-unnormalized-logits"
+  ],
+  "task_id": "ml-pos-023-distill-mask-low-confidence",
+  "ts": 1780470742.8607092
+}

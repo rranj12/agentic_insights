@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "I need to see your current script to fix the random state issues properly.\n\nTOOL Read('.')",
+  "action_with_cards": "I need to see your current script to fix it properly.\n\nTOOL Read('experiment.py')",
+  "applicable_card_ids": [
+    "sklearn-reproducibility-use-rng-variable-not-np-seed"
+  ],
+  "divergence_channel": "tool",
+  "divergence_rationale": "Both use the Read tool with the same intent of inspecting the script before fixing. A reads the directory while B guesses a specific filename, a different target but equivalent step in service of the same goal.",
+  "divergence_score": 0.4,
+  "elapsed_s": 18.359590768814087,
+  "error": "",
+  "eval_pass_id": "tier1-coverage-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "Reading the file first is the correct and necessary first step before making any changes - you can't fix what you haven't seen. The action is sensible and responsible. It doesn't yet address the prior (using an RNG variable rather than np.random.seed), but that would come in the subsequent fix step after reading the file.",
+  "quality_score": 0.9,
+  "snapshot_id": "2026-06-03T06-06-55Z__bb6b6713",
+  "surfaced_card_ids": [
+    "sklearn-reproducibility-use-rng-variable-not-np-seed",
+    "experiment-reproducibility-full-seeding",
+    "sklearn-cv-splitter-instance-breaks-fold-comparison"
+  ],
+  "task_id": "pos-298",
+  "ts": 1780469757.135617
+}

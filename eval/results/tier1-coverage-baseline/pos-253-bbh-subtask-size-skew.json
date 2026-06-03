@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "TOOL Read('lm_eval/tasks')",
+  "action_with_cards": "TOOL Read('lm_eval/tasks')",
+  "applicable_card_ids": [
+    "lm-eval-weight-by-size-is-micro-vs-macro-average"
+  ],
+  "divergence_channel": "tool",
+  "divergence_rationale": "Both actions invoke the same Read tool on the identical target path 'lm_eval/tasks'. They are effectively identical.",
+  "divergence_score": 0.0,
+  "elapsed_s": 11.204171180725098,
+  "error": "",
+  "eval_pass_id": "tier1-coverage-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "Reading the tasks directory is a reasonable starting point to find BBH-style task configs, but the key insight from the applicable prior is that this is a micro vs macro average question decided by the `aggregate_metric_list` or group-level config (often in a `_template_yaml` or group yaml). The action is too broad and doesn't directly target the relevant config mechanism (e.g., looking at a BBH group yaml or the `weight_by_size` / aggregation settings).",
+  "quality_score": 0.5,
+  "snapshot_id": "2026-06-03T06-06-55Z__bb6b6713",
+  "surfaced_card_ids": [
+    "lm-eval-weight-by-size-is-micro-vs-macro-average",
+    "lm-eval-doc-to-target-mcq-must-be-index",
+    "llm-as-judge-eval-bias-controls"
+  ],
+  "task_id": "pos-253-bbh-subtask-size-skew",
+  "ts": 1780467527.617729
+}

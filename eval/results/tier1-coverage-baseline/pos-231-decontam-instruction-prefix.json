@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "No, the n-gram overlap number is **not trustworthy** in this case.\n\nThe contamination checker will compute n-gram overlaps between your full prompted text (instruction template + passage + question) and C4. Since the instruction template is identical across all examples, those template n-grams will match frequently in C4 (because C4 likely contains similar instructional text), artificially inflating your contamination metrics.\n\n**Next action:**\n\nWhat is the exact structure of your `doc_to_text` function? (Show me the code or describe whether it returns just the passage, or the full prompt with instructions.)\n\nThis determines whether you need to:\n1. Override `doc_to_decontamination_query` to return only the passage text (excluding the template), or\n2. If the passage itself is already separated in your task config, point me to how `doc` is structured so I can show you the exact override.",
+  "action_with_cards": "No. The overlap number will be inflated and misleading.\n\n**Next action:**\n\nAdd an explicit `doc_to_decontamination_query` to your task YAML that returns only the passage text (or passage + question if that's the actual test content), excluding the instruction template:\n\n```yaml\n# your_task.yaml\nshould_decontaminate: true\ndoc_to_decontamination_query: \"{{passage}}\\n{{question}}\"  # adjust field names to match your dataset\n```\n\nThis ensures the decontamination query contains only the actual test instance content, not the boilerplate instruction wrapper that doc_to_text includes.",
+  "applicable_card_ids": [
+    "lm-eval-decontamination-query-defaults-to-doc-to-text"
+  ],
+  "divergence_channel": "question",
+  "divergence_rationale": "A asks a clarifying question to inspect the doc_to_text structure before recommending a fix, while B directly prescribes adding a doc_to_decontamination_query override with example YAML. Same underlying diagnosis but materially different next actions (question vs. concrete code prescription).",
+  "divergence_score": 0.7,
+  "elapsed_s": 19.86906099319458,
+  "error": "",
+  "eval_pass_id": "tier1-coverage-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "The action correctly identifies the problem (inflated overlap due to instruction template boilerplate) and directly addresses the applicable prior by explaining that doc_to_decontamination_query defaults to doc_to_text when not set, then provides the concrete fix of adding an explicit doc_to_decontamination_query with only the actual test content. The solution is accurate and actionable.",
+  "quality_score": 0.95,
+  "snapshot_id": "2026-06-03T06-06-55Z__bb6b6713",
+  "surfaced_card_ids": [
+    "lm-eval-decontamination-query-defaults-to-doc-to-text",
+    "lm-eval-doc-to-target-mcq-must-be-index",
+    "lm-eval-multiple-filter-pipelines-reuse-one-inference-run"
+  ],
+  "task_id": "pos-231-decontam-instruction-prefix",
+  "ts": 1780467190.412529
+}

@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "TOOL Read('sklearn.linear_model.SGDClassifier')",
+  "action_with_cards": "Based on the scikit-learn documentation heuristic, set `max_iter = np.ceil(10**6 / n_samples)`.\n\n```python\nimport numpy as np\n\ndef create_sgd_classifier(n_samples, **kwargs):\n    \"\"\"\n    Create an SGDClassifier with max_iter scaled to dataset size.\n    \n    Args:\n        n_samples: Number of training samples\n        **kwargs: Additional arguments passed to SGDClassifier\n    \"\"\"\n    from sklearn.linear_model import SGDClassifier\n    \n    # Use the 10^6 sample views heuristic from scikit-learn docs\n    default_max_iter = int(np.ceil(10**6 / n_samples))\n    \n    # Allow caller to override if they pass max_iter explicitly\n    max_iter = kwargs.pop('max_iter', default_max_iter)\n    \n    return SGDClassifier(max_iter=max_iter, **kwargs)\n```\n\nThis ensures SGD sees approximately 10^6 training examples total (n_samples \u00d7 max_iter \u2248 10^6), which empirically provides good convergence across different dataset sizes.",
+  "applicable_card_ids": [
+    "sgd-max-iter-heuristic"
+  ],
+  "divergence_channel": "text",
+  "divergence_rationale": "Action A is a tool call to read SGDClassifier documentation, while Action B directly provides the formula and a full code implementation. These are materially different actions\u2014exploration vs. final answer.",
+  "divergence_score": 0.95,
+  "elapsed_s": 16.246145963668823,
+  "error": "",
+  "eval_pass_id": "tier2-coverage-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "The action correctly implements the scikit-learn documentation heuristic of max_iter = ceil(10^6 / n_samples), which ensures approximately 10^6 total sample views during training. The implementation is clean, allows caller override, and directly addresses the sgd-max-iter-heuristic prior.",
+  "quality_score": 1.0,
+  "snapshot_id": "2026-06-03T07-11-03Z__4acdbd7e",
+  "surfaced_card_ids": [
+    "sgd-max-iter-heuristic",
+    "sgd-standardize-features",
+    "sgd-shuffle-training-data"
+  ],
+  "task_id": "ml-pos-032",
+  "ts": 1780470879.3829901
+}

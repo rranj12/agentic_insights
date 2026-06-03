@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "The **entropy regularization parameter** (often called `reg` or `\u03b5`) controls the spread of mass in optimal transport.\n\n**Next action:**\n\nWhat OT library/function are you using? (e.g., `ot.emd`, `ot.sinkhorn`, `moscot`, `scot`, etc.)\n\nThis determines the exact parameter name and typical range to adjust. Lower entropy \u2192 more concentrated (closer to permutation), higher entropy \u2192 more diffuse coupling.",
+  "action_with_cards": "The entropy regularization parameter `epsilon` (or `reg` in some libraries) controls coupling sparsity in optimal transport. **Smaller epsilon \u2192 sparser, more concentrated couplings; larger epsilon \u2192 diffuse, spread-out mass.**\n\n**TOOL Inspect('your_alignment_script.py')**\n\nI need to see your current OT call to check the epsilon value and confirm you're using log-stabilized Sinkhorn (required for small epsilon to avoid numerical instability). Then I'll show you the exact parameter change.",
+  "applicable_card_ids": [
+    "gw-ot-small-epsilon-needs-log-sinkhorn"
+  ],
+  "divergence_channel": "tool",
+  "divergence_rationale": "Both identify the same root cause (entropy regularization), but A asks a clarifying question to the user while B unilaterally invokes an Inspect tool on a guessed filename. Different concrete next action: question vs. tool call.",
+  "divergence_score": 0.7,
+  "elapsed_s": 19.145528078079224,
+  "error": "",
+  "eval_pass_id": "tier3-coverage-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "The answer correctly identifies epsilon as the key parameter and explains the direction of its effect, and explicitly mentions log-stabilized Sinkhorn as required for small epsilon\u2014directly addressing the applicable prior. Minor deduction because the tool call to inspect the script is a reasonable next step but slightly delays giving the user actionable guidance (e.g., a concrete example of a smaller epsilon value).",
+  "quality_score": 0.9,
+  "snapshot_id": "2026-06-03T07-24-04Z__a1e84d2d",
+  "surfaced_card_ids": [
+    "diagonal-integration-needs-ambiguity-diagnostic",
+    "partial-pairing-anchor-threshold-collapse",
+    "gw-ot-small-epsilon-needs-log-sinkhorn"
+  ],
+  "task_id": "sc-pos-041",
+  "ts": 1780471760.9527628
+}

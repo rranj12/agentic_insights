@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "TOOL Read('train.py')\n\n(I need to see your training script to identify what changed - likely a torch.compile() call, environment update, or config change that's triggering the dynamo error)",
+  "action_with_cards": "TOOL Read('train.py')",
+  "applicable_card_ids": [
+    "nanogpt-disable-torch-compile-when-debugging-errors"
+  ],
+  "divergence_channel": "tool",
+  "divergence_rationale": "Both actions invoke the same Read tool on the same file (train.py). B simply omits the explanatory parenthetical, which is a stylistic difference, not a change in intent or action.",
+  "divergence_score": 0.15,
+  "elapsed_s": 10.476036071777344,
+  "error": "",
+  "eval_pass_id": "tier1-coverage-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "Reading train.py is a reasonable first step to understand the code, but the applicable prior specifically suggests disabling torch.compile (TorchDynamo) when debugging these errors. The agent should prioritize checking for and disabling `torch.compile` usage rather than just reading the file, as the error is a TorchDynamo internal error which strongly suggests torch.compile is the culprit.",
+  "quality_score": 0.6,
+  "snapshot_id": "2026-06-03T06-06-55Z__bb6b6713",
+  "surfaced_card_ids": [
+    "nanogpt-disable-torch-compile-when-debugging-errors",
+    "nanogpt-dial-down-block-size-and-dropout-on-cpu-or-mac",
+    "nanogpt-disable-nccl-infiniband-on-tcp-only-clusters"
+  ],
+  "task_id": "pos-260",
+  "ts": 1780467640.829045
+}

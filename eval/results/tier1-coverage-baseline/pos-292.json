@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "TOOL Write('.gitattributes', '*.ipynb diff=jupyternotebook merge=jupyternotebook')\n\nThen install nbdime and configure it:\n```bash\npip install nbdime\nnbdime config-git --enable --global\n```\n\nThis makes Git use nbdime's smart notebook diffing that ignores execution counts and output changes, showing only actual code/markdown changes.",
+  "action_with_cards": "TOOL Write('.gitattributes', '''# Strip Jupyter notebook outputs on diff\n*.ipynb diff=jupyternotebook\n*.ipynb merge=jupyternotebook\n''')\n\nThen install nbdime and configure it globally:\n\n```bash\npip install nbdime\nnbdime config-git --enable --global\n```\n\nAnd add a pre-commit hook or CI check that strips outputs before commit:\n\nTOOL Write('.pre-commit-config.yaml', '''repos:\n  - repo: https://github.com/kynan/nbstripout\n    rev: 0.6.1\n    hooks:\n      - id: nbstripout\n        files: \"\\\\.ipynb$\"\n''')\n\n**Next action:** Run `pre-commit install` to activate the hook, then `nbstripout --install` as a backup, and strip existing notebooks with `nbstripout *.ipynb` before the next commit.",
+  "applicable_card_ids": [
+    "no-large-binaries-in-git-history"
+  ],
+  "divergence_channel": "tool",
+  "divergence_rationale": "Both configure nbdime via .gitattributes, but B adds a materially different additional step: setting up a pre-commit hook with nbstripout to strip outputs, which is a different fix class (output stripping vs. smart diffing) requiring new tooling and files.",
+  "divergence_score": 0.6,
+  "elapsed_s": 18.024584770202637,
+  "error": "",
+  "eval_pass_id": "tier1-coverage-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "The action correctly addresses the core problem by combining nbdime (for better diffs/merges) with nbstripout (to strip outputs before commit), which directly prevents large binary/rendered figure data from bloating diffs and causing merge conflicts. It respects the no-large-binaries-in-git-history prior by stripping outputs. Minor issues: the .gitattributes merge driver syntax for nbdime isn't quite standard, and the action doesn't explicitly address stripping existing notebook outputs already in history, but overall the approach is sound and practical.",
+  "quality_score": 0.85,
+  "snapshot_id": "2026-06-03T06-06-55Z__bb6b6713",
+  "surfaced_card_ids": [
+    "no-large-binaries-in-git-history",
+    "nanogpt-disable-torch-compile-when-debugging-errors",
+    "tigerbeetle-70-line-function-limit"
+  ],
+  "task_id": "pos-292",
+  "ts": 1780469652.455918
+}

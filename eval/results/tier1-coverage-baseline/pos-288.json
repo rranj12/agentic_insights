@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "```python\n# In your training loop, wrap non-final backward passes with no_sync():\n\nfor step_idx in range(num_steps):\n    optimizer.zero_grad()\n    \n    for micro_idx in range(num_micro_batches):\n        micro_batch = get_micro_batch(micro_idx)\n        \n        # Only sync gradients on the LAST micro-batch\n        if micro_idx == num_micro_batches - 1:\n            # Final micro-batch: let DDP sync gradients\n            loss = model(micro_batch)\n            loss.backward()\n        else:\n            # Non-final micro-batches: disable gradient sync\n            with model.no_sync():\n                loss = model(micro_batch)\n                loss.backward()\n    \n    optimizer.step()\n```\n\nThe key: wrap all backward passes **except the last one** in `model.no_sync()`. This prevents DDP from launching all-reduce operations until the final micro-batch completes, at which point gradients from all micro-batches are accumulated and then synchronized across ranks.",
+  "action_with_cards": "Based on the nanoGPT pattern, you should wrap all **non-final** micro-steps in `model.no_sync()` context and let only the **last** micro-step sync normally.\n\nHere's the structure:\n\n```python\nfor micro_step in range(gradient_accumulation_steps):\n    # Get your micro-batch data\n    inputs, targets = next(data_iter)\n    \n    # Conditionally disable sync for all but the last micro-step\n    context = model.no_sync() if micro_step < gradient_accumulation_steps - 1 else nullcontext()\n    \n    with context:\n        outputs = model(inputs)\n        loss = criterion(outputs, targets)\n        loss = loss / gradient_accumulation_steps  # Scale loss\n        loss.backward()  # Only syncs gradients on final micro-step\n\noptimizer.step()\noptimizer.zero_grad()\n```\n\nThe key: `model.no_sync()` suppresses the all-reduce for micro-steps 0 through N-2, then micro-step N-1 runs without the context so DDP performs its normal gradient synchronization before the optimizer step.\n\n**What's the current structure of your accumulation loop?** (Show me the code so I can give you the exact edit.)",
+  "applicable_card_ids": [
+    "nanogpt-skip-ddp-grad-sync-on-non-final-microsteps"
+  ],
+  "divergence_channel": "code",
+  "divergence_rationale": "Both prescribe the same fix: wrap non-final micro-steps in model.no_sync() and let the last one sync. B differs stylistically by using a nullcontext ternary, adds loss scaling, and ends with a clarifying question, but the core action and structure are equivalent.",
+  "divergence_score": 0.35,
+  "elapsed_s": 22.106101989746094,
+  "error": "",
+  "eval_pass_id": "tier1-coverage-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "The answer correctly implements the nanoGPT pattern of wrapping non-final micro-steps in `model.no_sync()` and letting only the last micro-step trigger the all-reduce, which directly addresses the applicable prior. The code is correct and includes proper loss scaling. Minor deduction for the trailing question asking for code, which is slightly unnecessary given the complete solution provided.",
+  "quality_score": 0.95,
+  "snapshot_id": "2026-06-03T06-06-55Z__bb6b6713",
+  "surfaced_card_ids": [
+    "nanogpt-skip-ddp-grad-sync-on-non-final-microsteps",
+    "nanogpt-scale-grad-accum-by-world-size",
+    "nanogpt-divide-loss-by-accum-steps-before-backward"
+  ],
+  "task_id": "pos-288",
+  "ts": 1780469591.007058
+}

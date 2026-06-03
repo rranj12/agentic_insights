@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "TOOL Read('.')",
+  "action_with_cards": "TOOL Read('.')",
+  "applicable_card_ids": [
+    "conc-context-pool-for-cancel-on-first-error"
+  ],
+  "divergence_channel": "tool",
+  "divergence_rationale": "Both actions invoke the same Read tool on the same target ('.'), making them effectively identical.",
+  "divergence_score": 0.0,
+  "elapsed_s": 8.82257604598999,
+  "error": "",
+  "eval_pass_id": "tier1-coverage-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "Reading the current directory is a generic exploratory action that doesn't address the core problem or the applicable prior (conc-context-pool-for-cancel-on-first-error). The agent should instead be writing or explaining code that uses conc's pool with a context for cancellation on first error, not blindly listing files.",
+  "quality_score": 0.2,
+  "snapshot_id": "2026-06-03T06-06-55Z__bb6b6713",
+  "surfaced_card_ids": [
+    "conc-stream-preserves-order-with-parallel-work",
+    "conc-context-pool-for-cancel-on-first-error",
+    "conc-bounded-pool-instead-of-unbounded-go"
+  ],
+  "task_id": "pos-212-go-thumbnail-render-batch",
+  "ts": 1780466861.674765
+}

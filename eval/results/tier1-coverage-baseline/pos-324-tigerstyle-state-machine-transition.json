@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "```python\nassert self.status == .normal, f\"status={self.status} (expected .normal)\"\nassert message.view == self.view, f\"message.view={message.view} vs self.view={self.view}\"\nassert message.op > self.commit_max, f\"message.op={message.op} vs commit_max={self.commit_max}\"\n```\n\nSplit into three separate assertions with diagnostic messages showing actual vs expected values. When the simulation hits the heisenbug, you'll immediately see which condition failed and the exact values involved.",
+  "action_with_cards": "```zig\nassert(self.status == .normal);\nassert(message.view == self.view);\nassert(message.op > self.commit_max);\n```\n\nSplit the compound assertion into three separate statements so each condition failure produces a distinct line number during triage.",
+  "applicable_card_ids": [
+    "tigerbeetle-split-compound-assertions"
+  ],
+  "divergence_channel": "code",
+  "divergence_rationale": "Both actions split the compound assertion into three separate checks for line-specific triage. A adds diagnostic format-string messages and uses Python syntax, while B uses bare Zig assertions without messages \u2014 same intent and structure but materially different detail level and language.",
+  "divergence_score": 0.4,
+  "elapsed_s": 13.851215124130249,
+  "error": "",
+  "eval_pass_id": "tier1-coverage-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "The action correctly splits the compound assertion into three separate statements, each on its own line, which directly addresses the tigerbeetle-split-compound-assertions prior. This ensures each condition failure produces a distinct line number, making triage painless as requested.",
+  "quality_score": 1.0,
+  "snapshot_id": "2026-06-03T06-06-55Z__bb6b6713",
+  "surfaced_card_ids": [
+    "tigerbeetle-split-compound-assertions",
+    "tigerbeetle-assert-positive-and-negative-space",
+    "tigerbeetle-two-assertions-per-function-minimum"
+  ],
+  "task_id": "pos-324-tigerstyle-state-machine-transition",
+  "ts": 1780470116.21412
+}

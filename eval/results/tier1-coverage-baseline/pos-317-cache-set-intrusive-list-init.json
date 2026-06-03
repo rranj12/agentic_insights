@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "The sentinel's `next`/`prev` pointers are pointing to addresses in the stack-allocated struct before it's returned, so they become dangling after the copy.\n\n**Next action:**\n\nChange your `init` function to take a pointer to the cache and initialize it in-place, so the sentinel pointers point to the final memory location:\n\n```c\nvoid SetAssociativeCache_init(SetAssociativeCache *cache) {\n    // Initialize fields\n    cache->sentinel.next = &cache->nodes[0];  // or wherever\n    cache->sentinel.prev = &cache->nodes[N-1];\n    // ... rest of initialization\n}\n\n// Usage:\nSetAssociativeCache cache;\nSetAssociativeCache_init(&cache);\n```\n\nThis way the pointers are set up pointing to their final addresses, not temporary stack locations.",
+  "action_with_cards": "```zig\npub fn init(cache: *SetAssociativeCache) void {\n    cache.* = .{\n        .sentinel = undefined,\n        .nodes = undefined,\n        // ... other fields with their zero values\n    };\n    \n    // Now initialize the sentinel to point into cache's own node array\n    cache.sentinel.next = &cache.nodes[0];\n    cache.sentinel.prev = &cache.nodes[cache.nodes.len - 1];\n    // ... rest of intrusive list setup\n}\n```\n\nChange the signature from `pub fn init() SetAssociativeCache` to `pub fn init(cache: *SetAssociativeCache) void` and initialize the struct in-place via the out-pointer, then wire up the self-referential sentinel links after the struct memory is stable.",
+  "applicable_card_ids": [
+    "tigerbeetle-in-place-init-via-out-pointer"
+  ],
+  "divergence_channel": "code",
+  "divergence_rationale": "Both prescribe the same fix: change init to take an out-pointer and initialize in place, then set sentinel links to the final addresses. B is in Zig syntax matching the TIGER STYLE context while A is in C, but the action and shape are identical.",
+  "divergence_score": 0.15,
+  "elapsed_s": 22.138065814971924,
+  "error": "",
+  "eval_pass_id": "tier1-coverage-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "The action correctly identifies the core problem and applies the exact pattern from the applicable prior: changing from return-by-value to an out-pointer signature (`*SetAssociativeCache`) and initializing in-place so that self-referential sentinel links remain valid after setup. The approach is sound and directly addresses why the links were garbage before (struct copy invalidates internal pointers). Minor deduction for the placeholder comments and slightly incomplete example, but the essential pattern is correct.",
+  "quality_score": 0.95,
+  "snapshot_id": "2026-06-03T06-06-55Z__bb6b6713",
+  "surfaced_card_ids": [
+    "tigerbeetle-in-place-init-via-out-pointer",
+    "tigerbeetle-static-allocation-only",
+    "tigerbeetle-explicit-library-options-no-defaults"
+  ],
+  "task_id": "pos-317-cache-set-intrusive-list-init",
+  "ts": 1780470012.8206
+}

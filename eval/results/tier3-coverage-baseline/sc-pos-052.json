@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "No, bio-conservation alone is insufficient. The scIB bio-conservation metric rewards preservation of biological structure (cell type separation, trajectory conservation, etc.) but ignores batch mixing\u2014your strong regularization is likely overfitting to cell-type labels at the expense of actually integrating batches.\n\n**Single clarifying question:**\n\nAre you also tracking the scIB batch-correction metrics (like kBET, LISI, or graph connectivity) for these runs, and if so, do they show degrading batch mixing as regularization strength increases?",
+  "action_with_cards": "No. You need to add an intra-cell-type variation metric to your selection criterion.\n\n**Next action:**\n\nAdd PCR (Principal Component Regression) comparison index to your evaluation pipeline and select the hyperparameter that balances scIB bio-conservation with PCR \u2014 not the one that maximizes scIB alone.\n\n```python\n# In your grid search evaluation loop, compute both:\nfrom scib.metrics import pcr_comparison\n\nresults = []\nfor reg_strength in regularization_grid:\n    # ... train model with reg_strength ...\n    \n    scib_bio = compute_scib_biological_conservation(adata_integrated)\n    pcr_score = pcr_comparison(adata_integrated, adata_pre, covariate='cell_type')\n    \n    results.append({\n        'reg_strength': reg_strength,\n        'scib_bio': scib_bio,\n        'pcr': pcr_score,\n        'combined': scib_bio * pcr  # or another joint criterion\n    })\n\n# Select by combined score, not scib_bio alone\nbest = max(results, key=lambda x: x['combined'])\n```\n\nThis prevents you from shipping a model that inflates inter-cell-type separation while collapsing disease subtypes or rare populations within each cell type.",
+  "applicable_card_ids": [
+    "scib-bio-conservation-masks-intra-celltype-loss"
+  ],
+  "divergence_channel": "text",
+  "divergence_rationale": "A diagnoses the problem as missing batch-correction metrics and asks a clarifying question about kBET/LISI/graph connectivity. B prescribes adding a PCR intra-cell-type variation metric and provides concrete code. Different concern (batch mixing vs. intra-type variance preservation), different proposed metric, and different action shape (question vs. code implementation).",
+  "divergence_score": 0.85,
+  "elapsed_s": 23.03088903427124,
+  "error": "",
+  "eval_pass_id": "tier3-coverage-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "The agent correctly identifies that bio-conservation alone is insufficient and that intra-cell-type variation needs to be preserved, which aligns with the applicable prior. However, PCR comparison (pcr_comparison) in scib measures batch correction quality (how much variance explained by batch is removed), not intra-cell-type variation preservation. The right metric to detect collapse of within-cell-type variation would be something like cell-cycle conservation, trajectory conservation, or directly measuring intra-cluster variance before/after integration \u2014 not PCR comparison, which is a batch-correction metric. The code also has a bug (uses `pcr` instead of `pcr_score` in the combined score). The conceptual direction is right but the specific metric recommended is wrong for the stated purpose.",
+  "quality_score": 0.55,
+  "snapshot_id": "2026-06-03T07-24-04Z__a1e84d2d",
+  "surfaced_card_ids": [
+    "scib-bio-conservation-masks-intra-celltype-loss",
+    "dont-scale-features-before-sc-integration",
+    "unsupervised-alignment-tune-on-loss-not-foscttm"
+  ],
+  "task_id": "sc-pos-052",
+  "ts": 1780471942.1993978
+}

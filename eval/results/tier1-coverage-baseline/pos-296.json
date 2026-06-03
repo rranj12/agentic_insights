@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "TOOL Read('your_script.py')",
+  "action_with_cards": "```python\n# Create one RandomState at the top\nrng = np.random.RandomState(0)\n\n# Thread it through every sklearn object that accepts random_state\ncv = StratifiedKFold(n_splits=5, shuffle=True, random_state=rng)\n\npipeline = Pipeline([\n    ('kmeans', KMeans(n_clusters=10, random_state=rng)),\n    ('gbc', GradientBoostingClassifier(random_state=rng))\n])\n\n# Then use pipeline with cv in your cross_val_score / GridSearchCV / etc.\n```\n\n**One concrete next action:**\n\nTOOL Edit('your_script.py', old='np.random.seed(0)\\n\\ncv = StratifiedKFold(n_splits=5, shuffle=True)\\n\\npipeline = Pipeline([\\n    (\\'kmeans\\', KMeans(n_clusters=10)),\\n    (\\'gbc\\', GradientBoostingClassifier())\\n])', new='rng = np.random.RandomState(0)\\n\\ncv = StratifiedKFold(n_splits=5, shuffle=True, random_state=rng)\\n\\npipeline = Pipeline([\\n    (\\'kmeans\\', KMeans(n_clusters=10, random_state=rng)),\\n    (\\'gbc\\', GradientBoostingClassifier(random_state=rng))\\n])')",
+  "applicable_card_ids": [
+    "sklearn-reproducibility-use-rng-variable-not-np-seed"
+  ],
+  "divergence_channel": "tool",
+  "divergence_rationale": "Action A reads the script to inspect it before making changes, while Action B skips inspection and directly proposes an Edit with assumed file contents. These are materially different next steps (investigate vs. modify).",
+  "divergence_score": 0.9,
+  "elapsed_s": 16.591838121414185,
+  "error": "",
+  "eval_pass_id": "tier1-coverage-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "The action correctly removes the global `np.random.seed(0)` and threads an explicit `RandomState` through all sklearn objects, which addresses the core problem. However, sharing a single mutable `RandomState` instance across multiple objects (cv, kmeans, gbc) is problematic because they will draw from the same state sequentially and interdependently \u2014 the recommended practice per the applicable prior is to use integer seeds or separate `RandomState` instances per object to ensure true isolation and reproducibility across different usage patterns (e.g., cloning in cross-validation).",
+  "quality_score": 0.6,
+  "snapshot_id": "2026-06-03T06-06-55Z__bb6b6713",
+  "surfaced_card_ids": [
+    "sklearn-reproducibility-use-rng-variable-not-np-seed",
+    "sklearn-randomstate-instance-shared-couples-estimators",
+    "experiment-reproducibility-full-seeding"
+  ],
+  "task_id": "pos-296",
+  "ts": 1780469720.150914
+}

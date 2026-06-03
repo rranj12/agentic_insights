@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "TOOL ListFiles()",
+  "action_with_cards": "TOOL Read('src/')\n\n(Need to see the actual code context and existing call sites to give you the concrete next action \u2014 which file, which line, and what the surrounding calls look like.)",
+  "applicable_card_ids": [
+    "tigerbeetle-explicit-library-options-no-defaults"
+  ],
+  "divergence_channel": "tool",
+  "divergence_rationale": "Both A and B take an exploratory file-system step to gather context before answering, but they use different tools (ListFiles vs Read) on slightly different targets. Same intent, different concrete invocation.",
+  "divergence_score": 0.4,
+  "elapsed_s": 11.78940486907959,
+  "error": "",
+  "eval_pass_id": "tier1-coverage-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "The agent correctly identifies that it needs to look at existing call sites before making a recommendation, which is the right investigative approach. However, the applicable prior 'tigerbeetle-explicit-library-options-no-defaults' strongly suggests the answer is already known \u2014 explicit alignment should be used \u2014 so the agent could have directly recommended being explicit rather than needing to read the code first. The action is reasonable but slightly misses the opportunity to apply the known prior directly.",
+  "quality_score": 0.8,
+  "snapshot_id": "2026-06-03T06-06-55Z__bb6b6713",
+  "surfaced_card_ids": [
+    "tigerbeetle-static-allocation-only",
+    "tigerbeetle-explicit-library-options-no-defaults",
+    "tigerbeetle-in-place-init-via-out-pointer"
+  ],
+  "task_id": "pos-314-alloc-alignment-default",
+  "ts": 1780469953.7322292
+}

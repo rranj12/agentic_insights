@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "You need to divide `gradient_accumulation_steps` by the number of GPUs (world size).\n\n**Change:**\n```python\ngradient_accumulation_steps = 40 // 8  # = 5\n```\n\n**Reason:** With DDP, each of the 8 GPUs accumulates gradients independently before the all-reduce. Your effective batch size is now `8 GPUs \u00d7 12 micro_batch \u00d7 40 accum_steps = 3840`, which is 8\u00d7 larger than your single-GPU run (`1 GPU \u00d7 12 \u00d7 40 = 480`). This causes:\n- 8\u00d7 fewer optimizer steps per epoch \u2192 LR warmup completes 8\u00d7 later in terms of samples seen\n- Different loss curve trajectory due to different batch size\n\nTo match your reference run's effective batch size of 480, use `gradient_accumulation_steps = 5` so that `8 \u00d7 12 \u00d7 5 = 480`.",
+  "action_with_cards": "Based on the prior insights and your description, you forgot to scale down `gradient_accumulation_steps` by the world size.\n\n**TOOL Edit('train.py', old='gradient_accumulation_steps = 40', new='gradient_accumulation_steps = 40 // ddp_world_size  # scale by world_size to keep global batch constant')**\n\n(Assuming `ddp_world_size = 8` in your case, this will set `gradient_accumulation_steps = 5`)\n\n**Why:** With 8 GPUs and `gradient_accumulation_steps=40`, your effective global batch is now `12 * 40 * 8 = 3,840` tokens per optimizer step, which is 8x larger than the single-GPU run's `12 * 40 = 480`. This changes your optimization dynamics and makes the LR warmup schedule misaligned. Dividing by world_size keeps the global batch fixed at 480.",
+  "applicable_card_ids": [
+    "nanogpt-scale-grad-accum-by-world-size"
+  ],
+  "divergence_channel": "code",
+  "divergence_rationale": "Both responses identify the same root cause (gradient_accumulation_steps not scaled by world size) and propose the same fix dividing by 8. B uses a tool call with a dynamic ddp_world_size variable while A shows a hardcoded literal, but the intent and resulting change are effectively identical.",
+  "divergence_score": 0.2,
+  "elapsed_s": 18.961017847061157,
+  "error": "",
+  "eval_pass_id": "tier1-coverage-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "The action correctly identifies the root cause (gradient_accumulation_steps not scaled down by world_size) and applies the exact fix recommended by the nanogpt-scale-grad-accum-by-world-size prior. The explanation is accurate and the code edit is correct. Minor deduction only because the edit uses a hardcoded comment rather than a runtime assertion, but the fix itself is sound.",
+  "quality_score": 0.95,
+  "snapshot_id": "2026-06-03T06-06-55Z__bb6b6713",
+  "surfaced_card_ids": [
+    "nanogpt-scale-grad-accum-by-world-size",
+    "nanogpt-skip-ddp-grad-sync-on-non-final-microsteps",
+    "nanogpt-disable-nccl-infiniband-on-tcp-only-clusters"
+  ],
+  "task_id": "pos-280",
+  "ts": 1780467968.8182058
+}

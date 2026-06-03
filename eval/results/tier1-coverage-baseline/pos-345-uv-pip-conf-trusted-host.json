@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "TOOL Read('/home/user/.pip/pip.conf')",
+  "action_with_cards": "Based on the prior insights, uv deliberately ignores pip.conf. You need to configure uv using its own configuration methods.\n\n**TOOL Read('~/.pip/pip.conf')**\n\n(I need to see your exact pip.conf settings to translate them to uv's format)",
+  "applicable_card_ids": [
+    "uv-ignores-pip-conf-and-pip-env-vars"
+  ],
+  "divergence_channel": "tool",
+  "divergence_rationale": "Both actions read the same pip.conf file with the Read tool. B adds explanatory text framing the next step, but the concrete action is effectively identical.",
+  "divergence_score": 0.15,
+  "elapsed_s": 13.416019916534424,
+  "error": "",
+  "eval_pass_id": "tier1-coverage-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "The agent correctly identifies that uv ignores pip.conf and needs its own configuration, but then wastes a tool call trying to read the pip.conf file when the user has already described its contents (index-url set to internal mirror, trusted-host for self-signed cert). The agent should instead directly explain how to configure uv via UV_INDEX_URL, UV_EXTRA_INDEX_URL environment variables or uv.toml/pyproject.toml with [[tool.uv.index]] and ssl settings, rather than asking to read a file whose contents are already known.",
+  "quality_score": 0.3,
+  "snapshot_id": "2026-06-03T06-06-55Z__bb6b6713",
+  "surfaced_card_ids": [
+    "uv-ignores-pip-conf-and-pip-env-vars",
+    "uv-first-index-default-prevents-dependency-confusion",
+    "uv-requires-explicit-system-target"
+  ],
+  "task_id": "pos-345-uv-pip-conf-trusted-host",
+  "ts": 1780470453.9387379
+}

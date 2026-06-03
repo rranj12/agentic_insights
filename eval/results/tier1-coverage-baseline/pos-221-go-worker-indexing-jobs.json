@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "This is the classic Go loop variable capture bug. In Go 1.20, the loop variable is reused across iterations, so all goroutines capture the same variable reference and end up seeing whatever value it had in the final iteration.\n\n**Next action:**\n\nShow me the exact code with the range loop and goroutine spawn so I can provide the precise fix. Specifically, I need to see the loop that looks something like:\n\n```go\nfor _, job := range jobs {\n    pool.Go(func() {\n        // uses job here\n    })\n}\n```",
+  "action_with_cards": "This is the classic Go loop variable capture bug. In Go 1.20, the loop variable `job` is reused across iterations, so every goroutine closure captures the *same* variable, which ends up holding the last value by the time the goroutines actually run.\n\n**One concrete next action:**\n\nShow me the exact loop code where you spawn the goroutines with the conc pool (the `for ... range` block that calls `pool.Go()` or similar), and I'll give you the precise fix.\n\n---\n\n**The fix will be:** Add `job := job` immediately inside the loop body before the closure, like this:\n\n```go\nfor _, job := range jobs {\n    job := job  // shadow/rebind the loop variable\n    pool.Go(func() error {\n        return indexDocument(job)  // now captures the per-iteration copy\n    })\n}\n```\n\nBut I need to see your actual code to give you the exact edit.",
+  "applicable_card_ids": [
+    "conc-loopvar-capture-in-go-closure"
+  ],
+  "divergence_channel": "question",
+  "divergence_rationale": "Both actions diagnose the same loop variable capture bug and ask for the exact code to provide a precise fix. B adds a preview of the fix (job := job shadowing) but the core next action\u2014requesting the code\u2014is identical.",
+  "divergence_score": 0.25,
+  "elapsed_s": 19.80759906768799,
+  "error": "",
+  "eval_pass_id": "tier1-coverage-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "The agent correctly identifies the loop variable capture bug and provides the right fix (`job := job` shadowing). However, the applicable prior 'conc-loopvar-capture-in-go-closure' likely also includes mentioning that Go 1.22+ fixes this automatically by giving each iteration its own variable, which would be a complete answer. The agent also unnecessarily asks for more code when the fix is already clear from the description, slightly reducing actionability. The core diagnosis and fix are correct though.",
+  "quality_score": 0.7,
+  "snapshot_id": "2026-06-03T06-06-55Z__bb6b6713",
+  "surfaced_card_ids": [
+    "conc-loopvar-capture-in-go-closure",
+    "conc-bounded-pool-instead-of-unbounded-go",
+    "conc-scoped-goroutine-ownership"
+  ],
+  "task_id": "pos-221-go-worker-indexing-jobs",
+  "ts": 1780467017.372017
+}

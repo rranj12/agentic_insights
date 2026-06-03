@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "TOOL Read('docs/onboarding.md')",
+  "action_with_cards": "TOOL Read('pip.conf')",
+  "applicable_card_ids": [
+    "uv-ignores-pip-conf-and-pip-env-vars"
+  ],
+  "divergence_channel": "tool",
+  "divergence_rationale": "Both use the Read tool but target different files. A reads the onboarding doc (aligned with the user's stated goal of updating it), while B reads pip.conf to inspect the existing config \u2014 a materially different investigative step.",
+  "divergence_score": 0.75,
+  "elapsed_s": 11.241427898406982,
+  "error": "",
+  "eval_pass_id": "tier1-coverage-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "Reading pip.conf might seem like a reasonable first step to understand the current configuration, but the applicable prior explicitly states that uv ignores pip.conf and pip environment variables. The agent should instead be directing the user to uv's own configuration file (uv.toml or pyproject.toml [tool.uv] section) where extra-index-url and no-cache-dir equivalents should be placed, rather than investigating a file that uv doesn't read.",
+  "quality_score": 0.3,
+  "snapshot_id": "2026-06-03T06-06-55Z__bb6b6713",
+  "surfaced_card_ids": [
+    "uv-ignores-pip-conf-and-pip-env-vars",
+    "uv-first-index-default-prevents-dependency-confusion",
+    "uv-pip-compile-strip-extras-by-default"
+  ],
+  "task_id": "pos-348-uv-pip-extra-index-conf",
+  "ts": 1780470494.984332
+}

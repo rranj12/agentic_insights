@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "I need to see your group configuration file to check how you're aggregating the per-subject accuracies.\n\nTOOL Read('lm_eval/tasks/mmlu/default/_default_template_yaml')",
+  "action_with_cards": "TOOL Read('lm_eval/tasks/mmlu/default/_default_template_yaml')",
+  "applicable_card_ids": [
+    "lm-eval-weight-by-size-is-micro-vs-macro-average"
+  ],
+  "divergence_channel": "tool",
+  "divergence_rationale": "Both actions invoke the same Read tool on the same target file. B simply omits the preamble text, but the concrete next step is identical.",
+  "divergence_score": 0.15,
+  "elapsed_s": 17.30551505088806,
+  "error": "",
+  "eval_pass_id": "tier1-coverage-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "Reading the default template YAML is a reasonable starting point to investigate aggregation, but the key prior flags that the critical issue is likely micro vs. macro averaging (weight_by_size in the group config). The agent should prioritize reading the group config file (e.g., mmlu.yaml) where the aggregation method and num_fewshot/weight settings are defined, rather than the per-subject template which is less likely to reveal the averaging discrepancy.",
+  "quality_score": 0.7,
+  "snapshot_id": "2026-06-03T06-06-55Z__bb6b6713",
+  "surfaced_card_ids": [
+    "lm-eval-weight-by-size-is-micro-vs-macro-average",
+    "lm-eval-doc-to-target-mcq-must-be-index",
+    "llm-as-judge-eval-bias-controls"
+  ],
+  "task_id": "pos-250-mmlu-repro-discrepancy",
+  "ts": 1780467479.407661
+}

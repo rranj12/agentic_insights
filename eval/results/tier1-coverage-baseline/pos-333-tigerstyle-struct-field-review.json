@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "I need to see the TIGER STYLE naming conventions to verify if these field names are correct.\n\nTOOL Read('TIGER_STYLE.md')",
+  "action_with_cards": "TOOL Read('src/storage.zig')",
+  "applicable_card_ids": [
+    "tigerbeetle-units-and-qualifiers-last-descending"
+  ],
+  "divergence_channel": "tool",
+  "divergence_rationale": "Both actions use the Read tool but target completely different files. A reads the style guide to verify conventions, while B reads the source file, representing a materially different investigative step.",
+  "divergence_score": 0.85,
+  "elapsed_s": 11.258389949798584,
+  "error": "",
+  "eval_pass_id": "tier1-coverage-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "Reading the source file is a reasonable first step to understand the existing naming conventions before making a judgment. However, the applicable prior 'tigerbeetle-units-and-qualifiers-last-descending' directly suggests the answer: TigerBeetle style puts units/qualifiers last (e.g., 'write_bytes_expected', 'reads_concurrent_max', 'ops_committed_total'), so the agent could have applied this prior directly rather than needing to read the file first. Reading the file isn't wrong, but it delays applying known conventions.",
+  "quality_score": 0.8,
+  "snapshot_id": "2026-06-03T06-06-55Z__bb6b6713",
+  "surfaced_card_ids": [
+    "tigerbeetle-units-and-qualifiers-last-descending",
+    "tigerbeetle-static-allocation-only",
+    "tigerbeetle-explicit-sized-types-no-usize"
+  ],
+  "task_id": "pos-333-tigerstyle-struct-field-review",
+  "ts": 1780470260.196385
+}

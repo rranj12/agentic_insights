@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "TOOL Read('requirements.in')",
+  "action_with_cards": "TOOL Read('requirements.in')",
+  "applicable_card_ids": [
+    "uv-build-constraint-separate-from-constraint"
+  ],
+  "divergence_channel": "tool",
+  "divergence_rationale": "Both actions invoke the same Read tool on the same file (requirements.in) with identical shape.",
+  "divergence_score": 0.0,
+  "elapsed_s": 10.710856914520264,
+  "error": "",
+  "eval_pass_id": "tier1-coverage-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "Reading requirements.in is not helpful for answering this question. The applicable prior 'uv-build-constraint-separate-from-constraint' points to the key solution: uv has a `--build-constraint` flag (or `build-constraints` config) specifically for constraining build-time dependencies separately from runtime constraints. The agent should be explaining this flag rather than reading a file.",
+  "quality_score": 0.1,
+  "snapshot_id": "2026-06-03T06-06-55Z__bb6b6713",
+  "surfaced_card_ids": [
+    "uv-build-constraint-separate-from-constraint",
+    "uv-ignores-requires-python-upper-bounds",
+    "uv-prereleases-require-direct-opt-in"
+  ],
+  "task_id": "pos-339-uv-build-compile-backend-pin",
+  "ts": 1780470354.8872042
+}

@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "The conversion depends on whether your original model was LogisticRegression or LinearSVC, because they scale the regularization differently:\n\n**If LogisticRegression with penalty='l1':**\n`alpha = 1 / (C * n_samples)`\n\n**If LinearSVC with penalty='l1':**\n`alpha = 1 / (2 * C * n_samples)`\n\nSo for C=2, you need:\n- LogisticRegression \u2192 `alpha = 1 / (2 * n_samples)` \n- LinearSVC \u2192 `alpha = 1 / (4 * n_samples)`\n\n**Which model was your deployed sparse linear model?**",
+  "action_with_cards": "TOOL Read('sklearn/linear_model/_coordinate_descent.py')",
+  "applicable_card_ids": [
+    "sklearn-lasso-alpha-equals-one-over-c"
+  ],
+  "divergence_channel": "tool",
+  "divergence_rationale": "Action A answers the user's question directly with text, asking a clarifying question about model type. Action B instead invokes a file-read tool on sklearn source, a materially different action with different intent.",
+  "divergence_score": 0.95,
+  "elapsed_s": 14.996491193771362,
+  "error": "",
+  "eval_pass_id": "tier2-coverage-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "Reading the Lasso source code is a reasonable approach to verify the exact parameterization and conversion formula. However, the applicable prior 'sklearn-lasso-alpha-equals-one-over-c' suggests the answer is simply alpha=1/C=0.5 without needing to account for sample count, and the agent could have answered more directly rather than reading source code \u2014 though verifying via source is not wrong, just slightly indirect.",
+  "quality_score": 0.8,
+  "snapshot_id": "2026-06-03T07-11-03Z__4acdbd7e",
+  "surfaced_card_ids": [
+    "sklearn-lasso-alpha-equals-one-over-c",
+    "sklearn-ridgecv-alpha-cannot-be-zero-for-loocv",
+    "sklearn-logistic-regression-overparameterized-multiclass"
+  ],
+  "task_id": "ml-pos-043",
+  "ts": 1780471101.013408
+}

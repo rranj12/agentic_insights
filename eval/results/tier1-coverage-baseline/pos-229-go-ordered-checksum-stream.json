@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "TOOL Read('go.mod')",
+  "action_with_cards": "```go\nimport \"github.com/sourcegraph/conc/stream\"\n\nfunc hashFileBlocks(r io.Reader, blockSize int) ([]Hash, error) {\n    s := stream.New().WithMaxGoroutines(runtime.NumCPU())\n    \n    var hashes []Hash\n    var mu sync.Mutex\n    \n    block := make([]byte, blockSize)\n    for {\n        n, err := io.ReadFull(r, block)\n        if err == io.EOF {\n            break\n        }\n        if err != nil && err != io.ErrUnexpectedEOF {\n            return nil, err\n        }\n        \n        blockCopy := make([]byte, n)\n        copy(blockCopy, block[:n])\n        \n        s.Go(func() stream.Callback {\n            h := slowRollingHash(blockCopy)\n            return func() {\n                mu.Lock()\n                hashes = append(hashes, h)\n                mu.Unlock()\n            }\n        })\n    }\n    \n    s.Wait()\n    return hashes, nil\n}\n```\n\nThe key: `stream.Go` takes a func that returns a `stream.Callback`. The outer func (the hash computation) runs concurrently; the returned callback (appending to `hashes`) runs serially in submission order, preserving block order for your manifest.",
+  "applicable_card_ids": [
+    "conc-stream-preserves-order-with-parallel-work"
+  ],
+  "divergence_channel": "tool",
+  "divergence_rationale": "Action A reads go.mod to investigate the project, while Action B directly provides a code answer using conc's stream primitive. These are materially different next actions with different intents.",
+  "divergence_score": 0.95,
+  "elapsed_s": 15.322719097137451,
+  "error": "",
+  "eval_pass_id": "tier1-coverage-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "The solution correctly uses `conc/stream` with the callback pattern where concurrent work runs in the outer func and serial ordering is enforced by the callback running in submission order - directly addressing the applicable prior. The mutex on the callback is unnecessary since stream guarantees serial callback execution, but it's harmless. The core insight about stream.Callback preserving order is correct and well-explained.",
+  "quality_score": 0.9,
+  "snapshot_id": "2026-06-03T06-06-55Z__bb6b6713",
+  "surfaced_card_ids": [
+    "conc-stream-preserves-order-with-parallel-work",
+    "conc-bounded-pool-instead-of-unbounded-go",
+    "conc-context-pool-for-cancel-on-first-error"
+  ],
+  "task_id": "pos-229-go-ordered-checksum-stream",
+  "ts": 1780467156.6599302
+}

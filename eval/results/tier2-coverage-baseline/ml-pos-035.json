@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "TOOL Read('sklearn/linear_model/_stochastic_gradient.py')",
+  "action_with_cards": "Based on the prior insight about SGD sparse intercept behavior, the issue is that **scikit-learn's SGD implementation uses a 0.01\u00d7 smaller learning rate for the intercept when training on sparse input**.\n\nThe next action is to verify this is the cause:\n\n**Question:** What are the actual intercept values you're seeing for sparse vs. dense, and are you using the default `fit_intercept=True`? (This will confirm the sparse intercept is converging more slowly/differently due to the shrunk learning rate.)\n\nHowever, if you want to make them match, the concrete next action would be:\n\n**TOOL Edit** your training code to increase `max_iter` significantly (e.g., 10\u00d7 higher) when using sparse input, since the 0.01\u00d7 learning rate means the intercept needs ~100\u00d7 more updates to reach the same convergence point as dense input.\n\nOr alternatively, explicitly set `fit_intercept=False` and manually add a constant feature column to both sparse and dense versions so the intercept is treated as a regular weight with the full learning rate.\n\nWhich approach would you prefer, or should I see your current code first?",
+  "applicable_card_ids": [
+    "sgd-sparse-intercept-shrunk-learning-rate"
+  ],
+  "divergence_channel": "tool",
+  "divergence_rationale": "A reads the sklearn source file to investigate, while B skips investigation entirely and asserts a specific cause with proposed fixes/questions. Completely different actions and intents.",
+  "divergence_score": 0.95,
+  "elapsed_s": 26.39355492591858,
+  "error": "",
+  "eval_pass_id": "tier2-coverage-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "The agent correctly identifies the core cause (SGD uses a reduced learning rate for the intercept on sparse input, specifically 0.01\u00d7), which directly addresses the applicable prior 'sgd-sparse-intercept-shrunk-learning-rate'. However, the suggested fix of increasing max_iter is somewhat misleading\u2014the intercept learning rate reduction is a deliberate design choice that doesn't simply converge to the same value with more iterations, and the 0.01\u00d7 factor doesn't mean '100\u00d7 more updates needed to reach the same point.' The alternative suggestion (fit_intercept=False with a constant feature) is a valid workaround. The response is mostly correct but contains an imprecise explanation of the fix.",
+  "quality_score": 0.7,
+  "snapshot_id": "2026-06-03T07-11-03Z__4acdbd7e",
+  "surfaced_card_ids": [
+    "sgd-sparse-intercept-shrunk-learning-rate",
+    "sgd-standardize-features",
+    "sgd-shuffle-training-data"
+  ],
+  "task_id": "ml-pos-035",
+  "ts": 1780470943.090233
+}

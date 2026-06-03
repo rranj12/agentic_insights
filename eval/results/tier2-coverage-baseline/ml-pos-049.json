@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "```python\nimport numpy as np\nfrom sklearn.linear_model import LassoLarsIC\n\ndef fit_lasso_lars_bic(X, y, noise_variance=None):\n    \"\"\"\n    Fit LassoLarsIC with BIC criterion for feature selection.\n    \n    Parameters\n    ----------\n    X : array-like of shape (n_samples, n_features)\n        Training data\n    y : array-like of shape (n_samples,)\n        Target values\n    noise_variance : float, optional\n        Noise variance estimate. If None and n_samples <= n_features,\n        uses cross-validation to estimate it. If None and n_samples > n_features,\n        lets LassoLarsIC estimate it from an OLS fit.\n    \n    Returns\n    -------\n    model : fitted LassoLarsIC instance\n    \"\"\"\n    n_samples, n_features = X.shape\n    \n    # For wide data (p >= n), LassoLarsIC's default OLS-based noise estimation fails\n    # We need to provide a noise variance estimate\n    if noise_variance is None and n_samples <= n_features:\n        # Estimate noise variance using a small ridge regression or\n        # from a highly regularized model\n        from sklearn.linear_model import RidgeCV\n        ridge = RidgeCV(alphas=np.logspace(-3, 3, 20), cv=min(5, n_samples))\n        ridge.fit(X, y)\n        residuals = y - ridge.predict(X)\n        noise_variance = np.var(residuals)\n    \n    model = LassoLarsIC(criterion='bic', noise_variance=noise_variance)\n    model.fit(X, y)\n    \n    return model\n```",
+  "action_with_cards": "Based on the prior insight about LassoLarsIC's noise variance estimation being invalid when `n_samples <= n_features`, here's a concrete next action:\n\n```python\nfrom sklearn.linear_model import LassoLarsIC\nimport numpy as np\n\ndef fit_lasso_lars_bic(X, y):\n    \"\"\"\n    Fit LassoLarsIC with BIC criterion, handling both tall and wide datasets.\n    \n    For wide datasets (n_samples <= n_features), manually estimate noise variance\n    using a ridge regression fallback to avoid invalid/negative variance estimates.\n    \"\"\"\n    n_samples, n_features = X.shape\n    \n    if n_samples <= n_features:\n        # Cannot use default noise variance estimator (n - p would be <= 0)\n        # Use ridge regression to get a stable noise estimate\n        from sklearn.linear_model import Ridge\n        from sklearn.model_selection import cross_val_predict\n        \n        ridge = Ridge(alpha=1.0)\n        y_pred = cross_val_predict(ridge, X, y, cv=min(5, n_samples))\n        residuals = y - y_pred\n        noise_variance = np.var(residuals, ddof=1)\n        \n        model = LassoLarsIC(criterion='bic', noise_variance=noise_variance)\n    else:\n        # Tall dataset: default estimator is valid\n        model = LassoLarsIC(criterion='bic')\n    \n    model.fit(X, y)\n    return model\n```\n\nThis function explicitly checks the dimensionality and provides a valid `noise_variance` estimate for wide datasets using cross-validated ridge regression, preventing the invalid `(n - p)` denominator issue.",
+  "applicable_card_ids": [
+    "sklearn-lasso-alpha-noise-variance-formula"
+  ],
+  "divergence_channel": "code",
+  "divergence_rationale": "Both responses use the same approach: detect wide datasets and fall back to a ridge-based noise variance estimate for LassoLarsIC BIC. Minor differences include B using cross_val_predict with fixed alpha Ridge vs A using RidgeCV in-sample, and B omitting the noise_variance parameter, but the intent and structure are effectively identical.",
+  "divergence_score": 0.25,
+  "elapsed_s": 25.848852396011353,
+  "error": "",
+  "eval_pass_id": "tier2-coverage-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "The function correctly identifies the wide dataset problem and uses `noise_variance` parameter to avoid invalid estimation. However, the applicable prior 'sklearn-lasso-alpha-noise-variance-formula' likely refers to the specific formula used internally by LassoLarsIC (sigma^2 * 2*k/n or similar BIC formula details), and the cross-validated ridge fallback, while reasonable, may not align with the expected approach (e.g., using a held-out subset, OLS on a subset of features, or a specific formula). The `ddof=1` in `np.var` for cross-validated residuals is also slightly off (cross-val residuals don't have a clean degrees-of-freedom correction), and using `min(5, n_samples)` for cv could cause issues with very small n_samples. The core idea is sound but misses precision on the noise variance estimation method that the prior likely specifies.",
+  "quality_score": 0.62,
+  "snapshot_id": "2026-06-03T07-11-03Z__4acdbd7e",
+  "surfaced_card_ids": [
+    "sklearn-lasso-alpha-noise-variance-formula",
+    "sgd-standardize-features",
+    "sklearn-logistic-regression-liblinear-penalizes-intercept"
+  ],
+  "task_id": "ml-pos-049",
+  "ts": 1780471197.419869
+}

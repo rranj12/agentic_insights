@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "```go\npackage main\n\nimport (\n\t\"context\"\n\t\"github.com/sourcegraph/conc/pool\"\n)\n\ntype Event struct {\n\t// your event fields\n}\n\ntype EnrichedEvent struct {\n\t// your enriched event fields\n}\n\nfunc enrichEvent(e Event) EnrichedEvent {\n\t// your expensive geo-IP + schema validation\n\treturn EnrichedEvent{}\n}\n\nfunc shipLogs(ctx context.Context, inChan <-chan Event, sink func(EnrichedEvent), maxWorkers int) {\n\tp := pool.New().WithMaxGoroutines(maxWorkers)\n\t\n\tfor event := range inChan {\n\t\tevent := event // capture loop variable\n\t\tp.Go(func() {\n\t\t\tenriched := enrichEvent(event)\n\t\t\tsink(enriched)\n\t\t})\n\t}\n\t\n\tp.Wait()\n}\n```\n\nWait - this still has the ordering problem. Let me use `conc/stream` which preserves order:\n\n```go\npackage main\n\nimport (\n\t\"context\"\n\t\"github.com/sourcegraph/conc/stream\"\n)\n\ntype Event struct {\n\t// your event fields\n}\n\ntype EnrichedEvent struct {\n\t// your enriched event fields\n}\n\nfunc enrichEvent(e Event) EnrichedEvent {\n\t// your expensive geo-IP + schema validation\n\treturn EnrichedEvent{}\n}\n\nfunc shipLogs(ctx context.Context, inChan <-chan Event, sink func(EnrichedEvent), maxWorkers int) {\n\ts := stream.New().WithMaxGoroutines(maxWorkers)\n\t\n\tfor event := range inChan {\n\t\ts.Go(func() stream.Callback {\n\t\t\tenriched := enrichEvent(event)\n\t\t\treturn func() { sink(enriched) }\n\t\t})\n\t}\n\t\n\ts.Wait()\n}\n```",
+  "action_with_cards": "```go\npackage main\n\nimport (\n\t\"context\"\n\t\"github.com/sourcegraph/conc/stream\"\n)\n\nfunc shipLogs(ctx context.Context, events <-chan Event, sink Sink, maxWorkers int) error {\n\ts := stream.New().WithMaxGoroutines(maxWorkers)\n\t\n\tfor event := range events {\n\t\tevent := event // capture loop var\n\t\ts.Go(func() stream.Callback {\n\t\t\t// Heavy work runs concurrently\n\t\t\tenriched, err := enrichEvent(event) // geo-IP + validation\n\t\t\tif err != nil {\n\t\t\t\treturn func() { /* log or handle error */ }\n\t\t\t}\n\t\t\t\n\t\t\t// Callback fires serially in input order\n\t\t\treturn func() {\n\t\t\t\tsink.Write(enriched)\n\t\t\t}\n\t\t})\n\t}\n\t\n\ts.Wait()\n\treturn nil\n}\n\nfunc enrichEvent(e Event) (Event, error) {\n\t// Your geo-IP lookup + schema validation here\n\treturn e, nil\n}\n\ntype Event struct{}\ntype Sink interface {\n\tWrite(Event)\n}\n```",
+  "applicable_card_ids": [
+    "conc-stream-preserves-order-with-parallel-work"
+  ],
+  "divergence_channel": "code",
+  "divergence_rationale": "Both arrive at the same solution using conc/stream with WithMaxGoroutines and the Callback pattern for ordered emission. Differences are cosmetic: B adds error handling and a Sink interface, while A shows an initial wrong attempt before landing on the same final answer.",
+  "divergence_score": 0.2,
+  "elapsed_s": 22.029676914215088,
+  "error": "",
+  "eval_pass_id": "tier1-coverage-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "The solution correctly uses `conc/stream` which preserves order by running callbacks serially in input order while allowing concurrent enrichment work, directly addressing the applicable prior. The heavy work runs in the goroutine (concurrent) and the sink write happens in the callback (serial, ordered). Minor issues: error handling in the callback is incomplete (just a comment), context cancellation isn't propagated to enrichEvent or checked in the loop, and the loop variable capture (`event := event`) is unnecessary in Go 1.22+, but these are minor concerns that don't affect correctness of the core approach.",
+  "quality_score": 0.92,
+  "snapshot_id": "2026-06-03T06-06-55Z__bb6b6713",
+  "surfaced_card_ids": [
+    "conc-stream-preserves-order-with-parallel-work",
+    "conc-bounded-pool-instead-of-unbounded-go",
+    "conc-context-pool-for-cancel-on-first-error"
+  ],
+  "task_id": "pos-227-go-ordered-log-shipping",
+  "ts": 1780467123.717849
+}

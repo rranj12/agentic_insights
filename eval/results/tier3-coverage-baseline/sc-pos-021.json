@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "TOOL Read('your_integration_script.R')\n\nI need to see your actual integration code to give you the specific next validation step, but if you can't share it, here's the single most critical validation you should do first:\n\n**Check if the cluster is driven by technical batch effects rather than true biological similarity:**\n\nRun differential expression between healthy and disease cells *within* that cluster. If they have hundreds of significantly different genes (adjusted p < 0.05, log2FC > 0.5), they're likely artificially merged by over-integration, not a true shared population.\n\n```r\n# Assuming your Seurat object is 'integrated_obj' and cluster is cluster 5\ncluster5_cells <- subset(integrated_obj, idents = 5)\nIdents(cluster5_cells) <- \"condition\"  # or whatever your condition metadata column is\ncluster5_markers <- FindMarkers(cluster5_cells, \n                                ident.1 = \"disease\", \n                                ident.2 = \"healthy\",\n                                min.pct = 0.1,\n                                logfc.threshold = 0.25)\n\n# If >100-200 significant DEGs: likely over-integrated\n# If <50 DEGs with small effect sizes: more likely a true shared population\n```\n\nWhat's your file path so I can see the integration parameters you used?",
+  "action_with_cards": "TOOL Read('your_integration_script.R')\n\n(I need to see your actual integration code to give you the specific validation step, but if you don't have a script file, here's what you should do next:)\n\n**Next action:** Run differential expression testing **within** that co-clustered region between healthy and disease cells.\n\n```r\n# Assuming your Seurat object is named 'integrated' and the cluster is cluster 5\ncluster_cells <- subset(integrated, idents = 5)\n\n# Test for DE genes between conditions within this cluster\nIdents(cluster_cells) <- cluster_cells$condition  # or whatever your condition metadata column is\nde_genes <- FindMarkers(cluster_cells, \n                        ident.1 = \"disease\", \n                        ident.2 = \"healthy\",\n                        min.pct = 0.1,\n                        logfc.threshold = 0.25)\n\n# If you find substantial DE (e.g., >100 genes at padj<0.05), \n# the co-clustering may be a CCA artifact, not biological equivalence\n```\n\nThis directly tests the [co-clustering-not-biological-equivalence] warning: CCA can \"zipper together\" distinct populations, so you must explicitly test for residual biological heterogeneity before claiming they're the same cell type.",
+  "applicable_card_ids": [
+    "co-clustering-not-biological-equivalence"
+  ],
+  "divergence_channel": "code",
+  "divergence_rationale": "Both actions take the same next step: read the integration script and run FindMarkers within the cluster between conditions, with nearly identical code and thresholds. B only adds slightly different framing about CCA 'zippering' but the concrete action is the same.",
+  "divergence_score": 0.15,
+  "elapsed_s": 23.66145920753479,
+  "error": "",
+  "eval_pass_id": "tier3-coverage-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "The action correctly identifies the core validation step (within-cluster DE testing between conditions) and directly addresses the co-clustering-not-biological-equivalence prior by noting CCA can artificially merge distinct populations. However, it's incomplete as a validation strategy\u2014it misses other important checks like examining canonical marker expression, mixing scores/integration diagnostics, UMAP visualization without integration, and cross-validation approaches like label transfer or independent clustering. The DE threshold heuristic ('>100 genes') is also somewhat arbitrary and not well-justified.",
+  "quality_score": 0.7,
+  "snapshot_id": "2026-06-03T07-24-04Z__a1e84d2d",
+  "surfaced_card_ids": [
+    "co-clustering-not-biological-equivalence",
+    "partial-pairing-anchor-threshold-collapse",
+    "diagonal-integration-needs-ambiguity-diagnostic"
+  ],
+  "task_id": "sc-pos-021",
+  "ts": 1780471483.873707
+}

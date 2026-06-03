@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "TOOL Read('STYLE.md')",
+  "action_with_cards": "TOOL Read('STYLE.md')",
+  "applicable_card_ids": [
+    "tigerbeetle-70-line-function-limit"
+  ],
+  "divergence_channel": "tool",
+  "divergence_rationale": "Both actions invoke the same Read tool on the same STYLE.md target with identical shape.",
+  "divergence_score": 0.0,
+  "elapsed_s": 14.052958965301514,
+  "error": "",
+  "eval_pass_id": "tier1-coverage-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "Reading STYLE.md is the correct first action to understand the numeric per-function length budget before making any code changes. This directly addresses the applicable prior (tigerbeetle-70-line-function-limit) by checking the actual documented constraint, which is necessary to know the exact limit before refactoring the dispatch handler into smaller helper functions.",
+  "quality_score": 0.9,
+  "snapshot_id": "2026-06-03T06-06-55Z__bb6b6713",
+  "surfaced_card_ids": [
+    "tigerbeetle-70-line-function-limit",
+    "tigerbeetle-two-assertions-per-function-minimum",
+    "tigerbeetle-split-compound-assertions"
+  ],
+  "task_id": "pos-301-vsr-message-dispatch",
+  "ts": 1780469784.576992
+}

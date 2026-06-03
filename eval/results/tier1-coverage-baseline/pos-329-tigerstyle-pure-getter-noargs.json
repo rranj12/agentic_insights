@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "TOOL Read('src/map.zig')",
+  "action_with_cards": "TOOL Read('src/map.zig')",
+  "applicable_card_ids": [
+    "tigerbeetle-two-assertions-per-function-minimum"
+  ],
+  "divergence_channel": "tool",
+  "divergence_rationale": "Both actions invoke the same Read tool on the same target file src/map.zig with identical shape.",
+  "divergence_score": 0.0,
+  "elapsed_s": 11.25825810432434,
+  "error": "",
+  "eval_pass_id": "tier1-coverage-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "Reading the source file is a reasonable first step to understand the current implementation before suggesting assertions. However, the applicable prior (tigerbeetle-two-assertions-per-function-minimum) suggests the agent should already know to assert invariants like capacity > 0 (to avoid division by zero) and result in [0.0, 1.0] range \u2014 reading the file is helpful but slightly indirect when the question is conceptual about assertion discipline.",
+  "quality_score": 0.7,
+  "snapshot_id": "2026-06-03T06-06-55Z__bb6b6713",
+  "surfaced_card_ids": [
+    "tigerbeetle-two-assertions-per-function-minimum",
+    "tigerbeetle-split-compound-assertions",
+    "tigerbeetle-70-line-function-limit"
+  ],
+  "task_id": "pos-329-tigerstyle-pure-getter-noargs",
+  "ts": 1780470208.792286
+}

@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "TOOL Create('test_mnlogit_comparison.py')\n```python\nimport numpy as np\nimport pandas as pd\nfrom sklearn.linear_model import LogisticRegression\nfrom statsmodels.discrete.discrete_model import MNLogit\n\n# Generate simple 4-class dataset\nnp.random.seed(42)\nX = np.random.randn(200, 3)\ny = np.random.choice([0, 1, 2, 3], size=200)\n\n# Fit sklearn\nsklearn_model = LogisticRegression(multi_class='multinomial', solver='lbfgs', \n                                   C=1e10, fit_intercept=True, max_iter=1000)\nsklearn_model.fit(X, y)\n\nprint(\"sklearn coefficients shape:\", sklearn_model.coef_.shape)\nprint(\"sklearn intercepts shape:\", sklearn_model.intercept_.shape)\nprint(\"\\nsklearn coef_:\")\nprint(sklearn_model.coef_)\nprint(\"\\nsklearn intercept_:\")\nprint(sklearn_model.intercept_)\n\n# Fit statsmodels\ndf = pd.DataFrame(X, columns=['x1', 'x2', 'x3'])\ndf['y'] = y\nsm_model = MNLogit(df['y'], df[['x1', 'x2', 'x3']])\nsm_result = sm_model.fit(disp=0)\n\nprint(\"\\n\" + \"=\"*50)\nprint(\"statsmodels params shape:\", sm_result.params.shape)\nprint(\"\\nstatsmodels params:\")\nprint(sm_result.params)\n\n# Check if sklearn coefficients sum to zero (identifiability constraint)\nprint(\"\\n\" + \"=\"*50)\nprint(\"Sum of sklearn coefficients across classes:\")\nprint(sklearn_model.coef_.sum(axis=0))\nprint(\"\\nSum of sklearn intercepts across classes:\")\nprint(sklearn_model.intercept_.sum())\n```",
+  "action_with_cards": "TOOL Read('user_code.py')",
+  "applicable_card_ids": [
+    "sklearn-logistic-regression-overparameterized-multiclass"
+  ],
+  "divergence_channel": "tool",
+  "divergence_rationale": "Action A creates a new test script to empirically demonstrate the parameterization difference, while Action B reads an existing user file. These are materially different actions with different goals.",
+  "divergence_score": 0.95,
+  "elapsed_s": 16.238766193389893,
+  "error": "",
+  "eval_pass_id": "tier2-coverage-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "Reading the user's code is a reasonable first step to understand the setup before explaining the parameterization difference. However, the applicable prior (sklearn-logistic-regression-overparameterized-multiclass) suggests the agent should already know the core issue\u2014statsmodels uses K-1 coefficients with a reference class while sklearn outputs K coefficient vectors that are overparameterized\u2014and could address this directly without needing to read the file first, making this action slightly indirect.",
+  "quality_score": 0.7,
+  "snapshot_id": "2026-06-03T07-11-03Z__4acdbd7e",
+  "surfaced_card_ids": [
+    "sklearn-logistic-regression-overparameterized-multiclass",
+    "sklearn-logistic-regression-liblinear-penalizes-intercept",
+    "sgd-sparse-intercept-shrunk-learning-rate"
+  ],
+  "task_id": "ml-pos-058",
+  "ts": 1780471354.348331
+}

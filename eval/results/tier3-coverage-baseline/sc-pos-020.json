@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "TOOL AskClarifying(\"What QC metrics have you checked? Specifically: (1) Are those cells expressing the same marker genes in both donors? (2) What are the factor loadings - is it one dominant shared factor or multiple? (3) Did you check if this cluster could be driven by technical artifacts (ambient RNA, doublets, cell cycle, mitochondrial content)?\")",
+  "action_with_cards": "TOOL Read('path/to/liger_integration_script_or_notebook')\n\n(I need to see your actual integration code and parameters to check whether you tested for biological concordance *within* that co-clustered region, or only relied on topological overlap as evidence.)",
+  "applicable_card_ids": [
+    "co-clustering-not-biological-equivalence"
+  ],
+  "divergence_channel": "tool",
+  "divergence_rationale": "Action A uses AskClarifying to query the user about QC and biological evidence, while Action B uses Read to inspect the integration code/parameters directly. Different tools, different targets, and different information-gathering strategies.",
+  "divergence_score": 0.85,
+  "elapsed_s": 15.68569302558899,
+  "error": "",
+  "eval_pass_id": "tier3-coverage-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "The action attempts to gather more information by reading the integration code, which is a reasonable investigative step, but it misses the core conceptual issue flagged by the prior: co-clustering in a joint embedding does not by itself establish biological equivalence or a 'conserved cell state.' The agent should directly address that topological overlap from iNMF is necessary but not sufficient evidence\u2014the user needs marker gene concordance, transcriptional similarity within the cluster across donors, and ideally functional validation before claiming a conserved cell state.",
+  "quality_score": 0.4,
+  "snapshot_id": "2026-06-03T07-24-04Z__a1e84d2d",
+  "surfaced_card_ids": [
+    "co-clustering-not-biological-equivalence",
+    "scib-bio-conservation-masks-intra-celltype-loss",
+    "diagonal-integration-needs-ambiguity-diagnostic"
+  ],
+  "task_id": "sc-pos-020",
+  "ts": 1780471460.206879
+}

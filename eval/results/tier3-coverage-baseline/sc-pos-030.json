@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "No, computing correlations directly on the posterior mean expression matrix loses uncertainty information and can give overconfident correlation estimates.\n\n**Next action:**\n\nInstead, sample multiple realizations from the posterior distribution and compute correlations on each, then aggregate. Here's the correct approach:\n\n```python\n# Assuming you have a trained scVI model and adata\nimport numpy as np\nfrom scipy.stats import spearmanr\n\n# Sample multiple posterior realizations (e.g., 100)\nn_samples = 100\ngene_correlations = []\n\nfor i in range(n_samples):\n    # Sample from posterior (this includes uncertainty)\n    sampled_expression = model.get_normalized_expression(\n        adata,\n        n_samples=1,\n        return_mean=False,  # Critical: get samples, not mean\n        library_size=\"latent\"\n    )\n    \n    # Compute correlation on this sample\n    corr_matrix = np.corrcoef(sampled_expression.T)  # or use spearmanr\n    gene_correlations.append(corr_matrix)\n\n# Aggregate: median or mean correlation across samples\nmedian_correlation = np.median(gene_correlations, axis=0)\n```\n\nThis propagates the uncertainty from scVI's denoising into your correlation estimates, giving you more robust GRN inference.",
+  "action_with_cards": "No. You should compute correlations from **samples** of the posterior predictive distribution, not from the posterior mean.\n\n**Next action:**\n\n```python\n# Replace your current correlation code with posterior sampling\n# Assuming you have an scVI model object called `model` and an AnnData `adata`\n\nimport numpy as np\n\n# Draw multiple samples from the posterior predictive\nn_samples = 100  # or more for stability\nsamples = []\nfor _ in range(n_samples):\n    samples.append(model.get_normalized_expression(adata, return_mean=False))\n\n# Stack samples: shape (n_samples, n_cells, n_genes)\nsamples = np.stack(samples, axis=0)\n\n# Compute correlation on the sampled distribution\n# Flatten across samples and cells, then correlate genes\nsamples_flat = samples.reshape(-1, samples.shape[2])  # (n_samples*n_cells, n_genes)\ngene_correlations = np.corrcoef(samples_flat.T)  # (n_genes, n_genes)\n```\n\nThis avoids the spurious correlations induced by correlating point estimates \u2014 the posterior mean collapses uncertainty and creates false dependencies between independent genes.",
+  "applicable_card_ids": [
+    "correlate-posterior-samples-not-denoised-point-estimates"
+  ],
+  "divergence_channel": "code",
+  "divergence_rationale": "Both recommend posterior sampling instead of using the mean, but the aggregation strategies materially differ: A computes a correlation matrix per sample and takes the median across samples, while B pools all samples and cells into one matrix and computes a single correlation. These yield different estimators of gene-gene correlation.",
+  "divergence_score": 0.6,
+  "elapsed_s": 34.17542290687561,
+  "error": "",
+  "eval_pass_id": "tier3-coverage-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "The agent correctly identifies the core issue and addresses the applicable prior (correlate-posterior-samples-not-denoised-point-estimates) by recommending sampling from the posterior predictive distribution instead of using the posterior mean. The code is mostly correct, but the approach of flattening samples and cells together before computing correlations is questionable \u2014 it mixes within-cell and across-cell variation in a non-standard way; a more principled approach would average correlations computed per-sample or compute correlations across cells for each sample and then average the correlation matrices. This is a minor methodological concern that doesn't invalidate the main point.",
+  "quality_score": 0.85,
+  "snapshot_id": "2026-06-03T07-24-04Z__a1e84d2d",
+  "surfaced_card_ids": [
+    "correlate-posterior-samples-not-denoised-point-estimates",
+    "scib-bio-conservation-masks-intra-celltype-loss",
+    "dont-scale-features-before-sc-integration"
+  ],
+  "task_id": "sc-pos-030",
+  "ts": 1780471607.770079
+}

@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "TOOL Read('tests/test_balance_update.py')",
+  "action_with_cards": "TOOL Read('src/test_balance_update.zig')",
+  "applicable_card_ids": [
+    "tigerbeetle-assert-positive-and-negative-space"
+  ],
+  "divergence_channel": "tool",
+  "divergence_rationale": "Both use Read, but target different files in different paths and languages (tests/test_balance_update.py vs src/test_balance_update.zig). The Zig file aligns with TIGER STYLE context, making it a materially different concrete step.",
+  "divergence_score": 0.7,
+  "elapsed_s": 11.975248098373413,
+  "error": "",
+  "eval_pass_id": "tier1-coverage-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "Reading the existing test file is a reasonable first step to understand current coverage before adding negative-space tests. However, the applicable prior (tigerbeetle-assert-positive-and-negative-space) specifically calls for testing both valid inputs AND invalid/boundary inputs that should be rejected \u2014 the agent should be moving toward adding negative-space tests (e.g., transfers where debits_posted would exceed credits_posted) rather than just reading the file. The action is sensible groundwork but doesn't yet address the core gap identified by the prior.",
+  "quality_score": 0.7,
+  "snapshot_id": "2026-06-03T06-06-55Z__bb6b6713",
+  "surfaced_card_ids": [
+    "tigerbeetle-assert-positive-and-negative-space",
+    "tigerbeetle-two-assertions-per-function-minimum",
+    "tigerbeetle-split-compound-assertions"
+  ],
+  "task_id": "pos-306-account-balance-boundary-test",
+  "ts": 1780469845.0649998
+}

@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "TOOL Read('sklearn/linear_model/_logistic.py')",
+  "action_with_cards": "Yes, exactly. The 'liblinear' solver penalizes the intercept term, which other solvers don't do. This breaks the usual invariance to class imbalance and can systematically shift your decision boundary.\n\n**TOOL SwitchSolver('saga')**\n\nSwitch to `solver='saga'` (or 'lbfgs', 'newton-cg', 'sag') which do not penalize the intercept. If you need L1 regularization, 'saga' supports it via `penalty='l1'`. This should eliminate the systematic bias in your probability predictions without needing manual threshold adjustment.",
+  "applicable_card_ids": [
+    "sklearn-logistic-regression-liblinear-penalizes-intercept"
+  ],
+  "divergence_channel": "tool",
+  "divergence_rationale": "A opens the source file to investigate, while B confidently asserts a diagnosis and recommends switching solvers. These are materially different actions with different intents (investigation vs. prescriptive fix).",
+  "divergence_score": 0.95,
+  "elapsed_s": 19.75099802017212,
+  "error": "",
+  "eval_pass_id": "tier2-coverage-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "The action correctly identifies the core issue (liblinear penalizes the intercept while other solvers don't) which directly matches the applicable prior, and provides actionable advice to switch solvers. Minor deduction because it doesn't mention the `intercept_scaling` parameter as an alternative workaround for staying with liblinear, but the main diagnosis and recommendation are accurate.",
+  "quality_score": 0.9,
+  "snapshot_id": "2026-06-03T07-11-03Z__4acdbd7e",
+  "surfaced_card_ids": [
+    "sklearn-logistic-regression-liblinear-penalizes-intercept",
+    "sklearn-logistic-regression-overparameterized-multiclass",
+    "pytorch-bcewithlogitsloss-pos-weight-formula"
+  ],
+  "task_id": "ml-pos-051",
+  "ts": 1780471245.369809
+}

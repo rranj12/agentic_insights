@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "I need to see your actual filter_list configuration to diagnose why scoring fails after majority_vote. \n\nTOOL Read('lm_eval/tasks/math')",
+  "action_with_cards": "The issue is almost certainly that `majority_vote` returns `List[List[str]]` (a list containing one element per document, where each element is itself a list with the winning answer), but the scorer expects `List[str]` (a flat list of strings).\n\n**Next action:**\n\nAdd `take_first` after `majority_vote` in your `filter_list` pipeline to unwrap the inner list and expose a scalar string for each document.\n\nExample fix:\n```yaml\nfilter_list:\n  - function: \"regex\"\n    regex_pattern: \"your_pattern_here\"\n  - function: \"majority_vote\"\n  - function: \"take_first\"  # Add this line\n```\n\nThis unwraps the length-1 list that `majority_vote` returns per document, giving the scorer the flat `List[str]` it expects.",
+  "applicable_card_ids": [
+    "lm-eval-filter-list-of-lists-unwrap-asymmetry"
+  ],
+  "divergence_channel": "tool",
+  "divergence_rationale": "Action A asks for more information by reading the task configuration file, while Action B directly proposes a concrete fix (adding take_first filter). These are materially different next actions with different intents.",
+  "divergence_score": 0.95,
+  "elapsed_s": 15.526405096054077,
+  "error": "",
+  "eval_pass_id": "tier1-coverage-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "The action correctly identifies the root cause (majority_vote returns List[List[str]] instead of List[str]) and provides the right fix (adding take_first after majority_vote), which directly addresses the lm-eval-filter-list-of-lists-unwrap-asymmetry prior. Minor deduction because the explanation could be slightly more precise about why the scorer sees 0.0 specifically (type mismatch causing comparison failures), but the fix is correct and actionable.",
+  "quality_score": 0.9,
+  "snapshot_id": "2026-06-03T06-06-55Z__bb6b6713",
+  "surfaced_card_ids": [
+    "lm-eval-filter-list-of-lists-unwrap-asymmetry",
+    "lm-eval-multiple-filter-pipelines-reuse-one-inference-run",
+    "llm-as-judge-eval-bias-controls"
+  ],
+  "task_id": "pos-235-filter-missing-take-first",
+  "ts": 1780467260.3738408
+}

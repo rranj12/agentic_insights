@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "TOOL Read('pyproject.toml')",
+  "action_with_cards": "Based on the prior insights, **uv prevents this out of the box** via its `--index-strategy first-index` default behavior. When you configure your Artifactory as an extra index, uv will stop searching at the first index that contains your package name (preferring extra indexes over PyPI), so a malicious PyPI package with the same name won't be considered.\n\n**One concrete next action:**\n\nTOOL Read('pyproject.toml')\n\n(I need to see your current uv configuration to verify the index setup and confirm you're relying on the safe default rather than accidentally overriding it with `unsafe-best-match`.)",
+  "applicable_card_ids": [
+    "uv-first-index-default-prevents-dependency-confusion"
+  ],
+  "divergence_channel": "tool",
+  "divergence_rationale": "Both actions execute the same tool call Read('pyproject.toml') with identical target. B adds explanatory prose around the action, but the concrete next step is the same.",
+  "divergence_score": 0.15,
+  "elapsed_s": 16.949838161468506,
+  "error": "",
+  "eval_pass_id": "tier1-coverage-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "The action correctly identifies the relevant prior (uv-first-index-default-prevents-dependency-confusion) and takes a reasonable next step to read the config file. However, the explanation contains a subtle inaccuracy: uv's default `first-index` strategy searches indexes in order (PyPI first unless configured otherwise), and extra indexes are not automatically preferred over PyPI. The safety comes from stopping at the first index that has the package, but the order matters\u2014if PyPI is listed first, a malicious PyPI package could still be found first. The agent should clarify that Artifactory must be configured as the primary/first index, not just an 'extra' index, to ensure the internal package takes precedence.",
+  "quality_score": 0.6,
+  "snapshot_id": "2026-06-03T06-06-55Z__bb6b6713",
+  "surfaced_card_ids": [
+    "uv-first-index-default-prevents-dependency-confusion",
+    "uv-ignores-pip-conf-and-pip-env-vars",
+    "uv-ignores-requires-python-upper-bounds"
+  ],
+  "task_id": "pos-344-uv-pin-package-to-index",
+  "ts": 1780470440.519239
+}

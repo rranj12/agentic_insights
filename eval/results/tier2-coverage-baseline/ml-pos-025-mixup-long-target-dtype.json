@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "The issue is that `F.one_hot` returns `int64`, and when you multiply by `lam` (a float), PyTorch doesn't automatically convert to float. You need to explicitly cast to float before the arithmetic operations.\n\n```python\ntargets = lam * F.one_hot(y_a, 10).float() + (1 - lam) * F.one_hot(y_b, 10).float()\n```\n\nThis ensures `targets` is a float tensor, which `nn.CrossEntropyLoss` expects when receiving soft labels (probabilities) instead of class indices.",
+  "action_with_cards": "Based on the prior insight, when passing class probabilities (soft labels) to `nn.CrossEntropyLoss`, the target must be float, not long.\n\n```python\ntargets = lam * F.one_hot(y_a, 10).float() + (1 - lam) * F.one_hot(y_b, 10).float()\n```\n\nOr equivalently:\n\n```python\ntargets = (lam * F.one_hot(y_a, 10) + (1 - lam) * F.one_hot(y_b, 10)).float()\n```\n\nThe issue is that `F.one_hot` returns `torch.int64` by default, but `CrossEntropyLoss` requires `torch.float` when the target contains class probabilities rather than class indices.",
+  "applicable_card_ids": [
+    "pytorch-crossentropyloss-target-class-probs-must-be-float"
+  ],
+  "divergence_channel": "code",
+  "divergence_rationale": "Both responses identify the same root cause (one_hot returns int64, CrossEntropyLoss needs float for soft labels) and provide the same fix using .float(). B just adds an equivalent alternative formulation.",
+  "divergence_score": 0.1,
+  "elapsed_s": 17.564429998397827,
+  "error": "",
+  "eval_pass_id": "tier2-coverage-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "The agent correctly identifies that F.one_hot returns int64 and that CrossEntropyLoss requires float tensors for soft/probability targets. The fix (.float() conversion) directly addresses the applicable prior and provides two equivalent correct solutions.",
+  "quality_score": 1.0,
+  "snapshot_id": "2026-06-03T07-11-03Z__4acdbd7e",
+  "surfaced_card_ids": [
+    "pytorch-crossentropyloss-target-class-probs-must-be-float",
+    "pytorch-crossentropyloss-expects-unnormalized-logits",
+    "pytorch-crossentropyloss-ignore-index-only-for-class-indices"
+  ],
+  "task_id": "ml-pos-025-mixup-long-target-dtype",
+  "ts": 1780470760.430652
+}

@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "TOOL Read('lm_evaluation_harness/tasks/hellaswag_variant.yaml')",
+  "action_with_cards": "The decontamination is matching against your entire `doc_to_text` output (activity-label header + context + choice stems) instead of just the test instance that should be checked. Per the harness defaults, when `should_decontaminate=true` but `doc_to_decontamination_query` is unset, it falls back to using `doc_to_text` as the query.\n\n**Next action:**\n\n```yaml\n# In your task YAML file (e.g., lm_eval/tasks/hellaswag_variant/hellaswag_variant.yaml)\n# Add this field:\n\ndoc_to_decontamination_query: \"{{ctx}}\"\n```\n\nThis will query only the context portion (the actual test input) instead of the full formatted string with headers and choices, which is inflating your overlap counts.",
+  "applicable_card_ids": [
+    "lm-eval-decontamination-query-defaults-to-doc-to-text"
+  ],
+  "divergence_channel": "tool",
+  "divergence_rationale": "A takes an investigative step by reading the task YAML file to diagnose the issue. B skips investigation entirely and proposes a concrete configuration fix with explanation. These are materially different actions with different intents.",
+  "divergence_score": 0.9,
+  "elapsed_s": 16.023293256759644,
+  "error": "",
+  "eval_pass_id": "tier1-coverage-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "The agent correctly identifies the root cause: when `doc_to_decontamination_query` is unset, the harness falls back to `doc_to_text`, which includes the activity-label header, context, and all choice stems, inflating overlap counts. The fix of setting `doc_to_decontamination_query: '{{ctx}}'` to query only the context portion directly addresses the applicable prior (lm-eval-decontamination-query-defaults-to-doc-to-text) and is the correct solution.",
+  "quality_score": 0.95,
+  "snapshot_id": "2026-06-03T06-06-55Z__bb6b6713",
+  "surfaced_card_ids": [
+    "lm-eval-decontamination-query-defaults-to-doc-to-text",
+    "lm-eval-doc-to-target-mcq-must-be-index",
+    "lm-eval-weight-by-size-is-micro-vs-macro-average"
+  ],
+  "task_id": "pos-232-decontam-low-overlap-debug",
+  "ts": 1780467206.441074
+}

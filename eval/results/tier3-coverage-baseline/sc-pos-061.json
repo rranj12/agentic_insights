@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "You've changed what you're actually evaluating \u2014 this is now a **supervised** hyperparameter selection procedure, not unsupervised tuning.\n\nThe key issue: if you use ground-truth correspondences to select hyperparameters, then apply those hyperparameters to the full dataset, you're implicitly assuming the held-out set is representative of the full alignment problem. This violates the \"unsupervised\" framing in two ways:\n\n1. **Method characterization**: You're no longer evaluating UnionCom as a purely unsupervised method \u2014 you're evaluating \"UnionCom + supervised hyperparameter selection\"\n2. **Generalization assumption**: The optimal hyperparameters for your held-out pairs may not be optimal for the unpaired majority, especially if the held-out set has different biological characteristics (cell type distribution, technical batch effects, etc.)\n\n**One concrete next action:**\n\nWhat is the actual distribution of cell types/states in your held-out ground-truth pairs versus the full dataset \u2014 are they matched, or is the held-out set enriched for certain populations (e.g., easier-to-match cell types)?",
+  "action_with_cards": "You have changed what you're evaluating \u2014 this is now a **semi-supervised** tuning procedure, not unsupervised.\n\n**Next action:**\n\nSwitch your hyperparameter selection criterion to UnionCom's training loss (the objective it minimizes during alignment) computed on the full dataset, without using the held-out paired cells or any label-dependent metric.\n\n**Why:** Using ground-truth correspondences for hyperparameter selection means the method's performance now depends on having labeled data, which contradicts the unsupervised claim. The first prior-insight explicitly states that unsupervised tuning should select hyperparameters \"based on the loss function,\" while using metrics that require known labels (like your held-out pairing accuracy) makes it semi-supervised. If you want to evaluate how well unsupervised UnionCom works in practice, tune on loss; if you want to evaluate semi-supervised performance, keep your current approach but report it as such.",
+  "applicable_card_ids": [
+    "unsupervised-alignment-tune-on-loss-not-foscttm"
+  ],
+  "divergence_channel": "text",
+  "divergence_rationale": "A's next action is a diagnostic question about the held-out set's representativeness, keeping the user's current approach open. B's next action is a concrete prescription to switch the selection criterion to UnionCom's training loss. Different intent and different concrete step.",
+  "divergence_score": 0.9,
+  "elapsed_s": 21.398468017578125,
+  "error": "",
+  "eval_pass_id": "tier3-coverage-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "The agent correctly identifies that using held-out ground-truth pairings for hyperparameter selection makes this semi-supervised rather than unsupervised, and recommends switching to the training loss \u2014 which directly aligns with the applicable prior 'unsupervised-alignment-tune-on-loss-not-foscttm'. The advice is sound and actionable, though it could have been slightly more explicit about naming FOSCTTM as the specific metric to avoid (the prior's name hints at this), but the core recommendation is correct and well-reasoned.",
+  "quality_score": 0.9,
+  "snapshot_id": "2026-06-03T07-24-04Z__a1e84d2d",
+  "surfaced_card_ids": [
+    "unsupervised-alignment-tune-on-loss-not-foscttm",
+    "partial-pairing-anchor-threshold-collapse",
+    "diagonal-integration-needs-ambiguity-diagnostic"
+  ],
+  "task_id": "sc-pos-061",
+  "ts": 1780472084.128911
+}

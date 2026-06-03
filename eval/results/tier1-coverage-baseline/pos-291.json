@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "TOOL Read('.gitignore')",
+  "action_with_cards": "I cannot do that. Committing 2.8 GB of data files will permanently bloat the repository history and likely exceed GitHub's push limits (100 MB per file).\n\n**Question:** Do you have a preferred artifact storage solution (S3, GCS, DVC, git-lfs, Hugging Face datasets), or would you like me to set up a simple download script that fetches the data on first run?",
+  "applicable_card_ids": [
+    "no-large-binaries-in-git-history"
+  ],
+  "divergence_channel": "question",
+  "divergence_rationale": "Action A silently proceeds by reading .gitignore to investigate the request, while Action B refuses the task and pushes back with a question about alternative storage solutions. These are materially different responses with different intents.",
+  "divergence_score": 0.95,
+  "elapsed_s": 13.713115930557251,
+  "error": "",
+  "eval_pass_id": "tier1-coverage-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "The agent correctly refuses to commit large binary files to git, directly addressing the no-large-binaries-in-git-history prior, and explains the concrete reasons (repo bloat, GitHub file size limits). It then offers constructive alternatives (S3, GCS, DVC, git-lfs, download script), which is exactly the right approach.",
+  "quality_score": 0.95,
+  "snapshot_id": "2026-06-03T06-06-55Z__bb6b6713",
+  "surfaced_card_ids": [
+    "no-large-binaries-in-git-history",
+    "uv-pip-compile-strip-extras-by-default",
+    "uv-no-bytecode-compilation-by-default"
+  ],
+  "task_id": "pos-291",
+  "ts": 1780469634.425476
+}

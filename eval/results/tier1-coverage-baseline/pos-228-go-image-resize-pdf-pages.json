@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "TOOL Read('go.mod')",
+  "action_with_cards": "```go\nimport \"github.com/sourcegraph/conc/stream\"\n\nfunc assemblePDF(pageImages []image.Image, pdfWriter *PDFWriter) error {\n    s := stream.New().WithMaxGoroutines(runtime.NumCPU())\n    \n    for i, img := range pageImages {\n        pageNum := i\n        pageImg := img\n        s.Go(func() stream.Callback {\n            // Heavy work runs in parallel\n            resized := expensiveResize(pageImg)\n            ocrText := expensiveOCR(resized)\n            processedPage := &ProcessedPage{resized, ocrText}\n            \n            // Callback runs serially in input order\n            return func() {\n                pdfWriter.AppendPage(pageNum, processedPage)\n            }\n        })\n    }\n    \n    s.Wait()\n    return nil\n}\n```\n\nThe key: return a `stream.Callback` from each task. The resize+OCR runs concurrently across cores, but the callbacks (which write to `pdfWriter`) fire serially in the order you called `s.Go()`, preserving page order.",
+  "applicable_card_ids": [
+    "conc-stream-preserves-order-with-parallel-work"
+  ],
+  "divergence_channel": "code",
+  "divergence_rationale": "A performs a reconnaissance tool call (reading go.mod) before answering, while B directly provides a complete code solution using conc's stream package. These are materially different actions with different intents.",
+  "divergence_score": 0.95,
+  "elapsed_s": 17.610145807266235,
+  "error": "",
+  "eval_pass_id": "tier1-coverage-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "The solution correctly uses sourcegraph/conc's stream package, which is exactly the applicable prior (conc-stream-preserves-order-with-parallel-work). The heavy resize+OCR runs in parallel goroutines while the returned callbacks execute serially in submission order, perfectly solving the ordering problem. Minor issue: no error handling is shown, but the core pattern is correct and clean.",
+  "quality_score": 0.95,
+  "snapshot_id": "2026-06-03T06-06-55Z__bb6b6713",
+  "surfaced_card_ids": [
+    "conc-stream-preserves-order-with-parallel-work",
+    "conc-bounded-pool-instead-of-unbounded-go",
+    "conc-context-pool-for-cancel-on-first-error"
+  ],
+  "task_id": "pos-228-go-image-resize-pdf-pages",
+  "ts": 1780467141.33235
+}

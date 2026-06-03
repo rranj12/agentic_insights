@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "```yaml\ndoc_to_decontamination_query: \"{{question}}\"\n```\n\nThis extracts only the question text for contamination checking, excluding the template boilerplate (\"Question:\", \"Choices:\", \"Answer:\") and the rendered choices that are task-specific formatting rather than the core content you want to check against training data.",
+  "action_with_cards": "```yaml\nshould_decontaminate: true\ndoc_to_decontamination_query: \"{{question}}\"\n```\n\n**Rationale:** Your `doc_to_text` includes formatting boilerplate (\"Question:\", \"Choices:\", \"Answer:\") plus the rendered choices. The first prior-insight confirms that if you set `should_decontaminate: true` without an explicit `doc_to_decontamination_query`, the harness will default to using the entire `doc_to_text` output\u2014meaning your overlap check would incorrectly include the prompt formatting and answer choices. Setting `doc_to_decontamination_query: \"{{question}}\"` ensures only the raw question text is checked against training data.",
+  "applicable_card_ids": [
+    "lm-eval-decontamination-query-defaults-to-doc-to-text"
+  ],
+  "divergence_channel": "code",
+  "divergence_rationale": "Both provide the same core fix (doc_to_decontamination_query: \"{{question}}\"). B additionally includes should_decontaminate: true, which is a necessary flag to enable the feature but doesn't change the intent or target.",
+  "divergence_score": 0.25,
+  "elapsed_s": 14.94608998298645,
+  "error": "",
+  "eval_pass_id": "tier1-coverage-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "The action correctly sets both `should_decontaminate: true` and `doc_to_decontamination_query: \"{{question}}\"` to isolate just the question text, and the rationale explicitly addresses the applicable prior by explaining that without the explicit query field, the harness defaults to the full `doc_to_text` output including boilerplate and choices.",
+  "quality_score": 1.0,
+  "snapshot_id": "2026-06-03T06-06-55Z__bb6b6713",
+  "surfaced_card_ids": [
+    "lm-eval-decontamination-query-defaults-to-doc-to-text",
+    "lm-eval-doc-to-target-mcq-must-be-index",
+    "lm-eval-yaml-include-resolves-same-dir-only"
+  ],
+  "task_id": "pos-233-decontam-jinja-template-query",
+  "ts": 1780467221.392313
+}

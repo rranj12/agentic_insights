@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "Yes, the model is under-identified when regularization is effectively zero. With 6 classes, sklearn uses one-vs-rest by default, fitting 6 separate binary logistic regressions. Each binary problem has an intercept that can shift arbitrarily while the coefficients compensate, creating an identification problem.\n\n**Next action:**\n\nSwitch to `multi_class='multinomial'` which fits a single multinomial model with one class as reference (coefficients sum to zero constraint), eliminating the under-identification:\n\n```python\nfrom sklearn.linear_model import LogisticRegression\n\nmodel = LogisticRegression(\n    penalty=None,  # or C=1e10\n    multi_class='multinomial',\n    solver='lbfgs',  # or 'newton-cg', 'sag', 'saga'\n    max_iter=1000\n)\nmodel.fit(X, y)\n```\n\nThis constrains the coefficient space and should give you stable MLE weights across solvers.",
+  "action_with_cards": "Yes, you've hit the overparameterization issue. When regularization is off (`C` very large or `penalty=None`), scikit-learn's K-class LogisticRegression uses K coefficient vectors instead of K-1, making the solution non-unique. The coefficients can shift arbitrarily while maintaining the same predictions.\n\n**TOOL Read('your_script.py')**\n\n(I need to see your actual code to give you the concrete fix \u2014 what `C` value you're using, which solver, and whether you're aware you can use `penalty=None` with certain solvers to get a truly unpenalized model, which will make this worse, or if you should just use moderate regularization to stabilize the coefficients.)",
+  "applicable_card_ids": [
+    "sklearn-logistic-regression-overparameterized-multiclass"
+  ],
+  "divergence_channel": "tool",
+  "divergence_rationale": "Action A immediately provides a concrete code fix (switch to multinomial with penalty=None), while Action B asks to read the user's file and poses a clarifying question instead of providing a fix. Different action class: code suggestion vs. tool-read + question.",
+  "divergence_score": 0.85,
+  "elapsed_s": 21.499454021453857,
+  "error": "",
+  "eval_pass_id": "tier2-coverage-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "The agent correctly identifies the core issue \u2014 K coefficient vectors instead of K-1 creates a non-unique solution in the unpenalized multiclass case, explaining why coefficients blow up and shift across solvers while accuracy remains stable. The explanation directly addresses the applicable prior about sklearn LogisticRegression overparameterization. The tool call to read the script is reasonable but slightly unnecessary given the question is conceptual; the answer could have been more complete by mentioning the sum-to-zero constraint or the specific fix (e.g., using K-1 classes or adding minimal regularization).",
+  "quality_score": 0.8,
+  "snapshot_id": "2026-06-03T07-11-03Z__4acdbd7e",
+  "surfaced_card_ids": [
+    "sklearn-logistic-regression-liblinear-penalizes-intercept",
+    "sklearn-logistic-regression-overparameterized-multiclass",
+    "sklearn-ridgecv-alpha-cannot-be-zero-for-loocv"
+  ],
+  "task_id": "ml-pos-059",
+  "ts": 1780471375.849479
+}

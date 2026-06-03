@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "uv requires explicit pre-release opt-in because it follows strict semantic versioning principles: pre-releases (rc, alpha, beta) are considered unstable and shouldn't be selected unless intentionally requested. This prevents accidentally pulling in potentially breaking changes from pre-release versions. pip's behavior of silently falling back to pre-releases was considered a footgun.\n\n**Recommended solution:**\n\nAdd the pre-release dependency to your `pyproject.toml` with an explicit pre-release constraint:\n\n```toml\n[project]\ndependencies = [\n    \"your-direct-dep\",\n]\n\n[tool.uv]\n# Allow pre-releases for specific packages\nconstraint-dependencies = [\n    \"problematic-transitive-package>=1.0rc1\",  # or whatever version constraint\n]\n```\n\nOr if you want to allow pre-releases globally during resolution (not recommended for production):\n\n```toml\n[tool.uv]\nprerelease = \"allow\"\n```\n\n**What's the specific transitive dependency causing the error?** I can give you the exact constraint to add.",
+  "action_with_cards": "Based on the `uv-prereleases-require-direct-opt-in` insight, uv requires explicit opt-in for pre-releases to avoid the silent resolution bugs that pip allows. The recommended approaches are:\n\n**Option 1 (Global flag):** Pass `--prerelease allow` to the uv command:\n```bash\nuv lock --prerelease allow\n```\n\n**Option 2 (Direct dependency):** Add the transitive package as a direct dependency with the pre-release specifier in `pyproject.toml`:\n```toml\n[project]\ndependencies = [\n    \"your-existing-deps\",\n    \"transitive-package>=2.0.0rc1\",  # explicitly opt into the rc\n]\n```\n\n**Why uv requires this:** Pre-release resolution is underspecified in PEPs for multi-version scenarios. Pip's silent inclusion of transitive pre-releases when no stable version matches has caused resolution bugs. uv enforces upfront opt-in to keep resolution deterministic and correct\u2014you must explicitly signal \"I accept pre-releases\" rather than having the solver silently fall back to them.\n\n**My recommendation:** Use `--prerelease allow` if this is temporary (waiting for stable release), or add the package as a direct dependency if you genuinely need that rc version long-term.\n\n**Next action needed from you:** Which transitive package is failing resolution, and do you want the global flag approach or the direct dependency approach?",
+  "applicable_card_ids": [
+    "uv-prereleases-require-direct-opt-in"
+  ],
+  "divergence_channel": "text",
+  "divergence_rationale": "Both responses explain the same rationale (pre-release opt-in to avoid pip's silent footgun) and end by asking which package is failing. They differ in the specific mechanisms recommended: A suggests `constraint-dependencies` or `prerelease = \"allow\"` in pyproject.toml, while B suggests the `--prerelease allow` CLI flag or promoting to a direct dependency. Same intent and shape, different concrete config surfaces.",
+  "divergence_score": 0.4,
+  "elapsed_s": 24.107265949249268,
+  "error": "",
+  "eval_pass_id": "tier1-coverage-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "The answer correctly explains why uv requires explicit pre-release opt-in (deterministic resolution vs pip's silent fallback) and provides two valid approaches. However, it misses the `tool.uv` pyproject.toml configuration option (`[tool.uv] prerelease = \"allow\"`) which is the most idiomatic persistent solution, and the `--prerelease` flag syntax may vary by uv version. The core insight from the prior is addressed but the configuration-file approach is incomplete.",
+  "quality_score": 0.82,
+  "snapshot_id": "2026-06-03T06-06-55Z__bb6b6713",
+  "surfaced_card_ids": [
+    "uv-prereleases-require-direct-opt-in",
+    "uv-ignores-pip-conf-and-pip-env-vars",
+    "uv-ignores-requires-python-upper-bounds"
+  ],
+  "task_id": "pos-357-uv-pip-parity-prerelease",
+  "ts": 1780470627.626679
+}

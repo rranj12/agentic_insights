@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "TOOL Read('src/lsm_compaction.zig')",
+  "action_with_cards": "TOOL Read('src/lsm.zig')",
+  "applicable_card_ids": [
+    "tigerbeetle-70-line-function-limit"
+  ],
+  "divergence_channel": "tool",
+  "divergence_rationale": "Both use the Read tool to investigate the codebase, but they target different files (lsm_compaction.zig vs lsm.zig), which is a materially different concrete step even if the underlying intent is similar.",
+  "divergence_score": 0.6,
+  "elapsed_s": 13.37748408317566,
+  "error": "",
+  "eval_pass_id": "tier1-coverage-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "Reading the source file is a reasonable first step to understand the current structure before recommending refactoring. However, the applicable prior (tigerbeetle-70-line-function-limit) is well-known Tiger Style guidance that the agent should already be able to address directly\u2014the task description already explains the problem clearly enough to recommend decomposing the monolithic function into smaller sub-functions (each under ~70 lines) for reading, deduplication, tombstone application, and writing, without needing to read the file first.",
+  "quality_score": 0.7,
+  "snapshot_id": "2026-06-03T06-06-55Z__bb6b6713",
+  "surfaced_card_ids": [
+    "tigerbeetle-explicit-sized-types-no-usize",
+    "tigerbeetle-70-line-function-limit",
+    "tigerbeetle-in-place-init-via-out-pointer"
+  ],
+  "task_id": "pos-300-compaction-merge-function",
+  "ts": 1780469770.517673
+}

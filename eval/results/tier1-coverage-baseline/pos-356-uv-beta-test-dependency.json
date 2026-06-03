@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "TOOL Read('pyproject.toml')",
+  "action_with_cards": "Based on the `uv-prereleases-require-direct-opt-in` insight, uv requires explicit opt-in for transitive pre-releases. You have two options:\n\n**Option 1 (Recommended):** Add the package as a direct dependency with a pre-release specifier in your `pyproject.toml`:\n\n```toml\n[project]\ndependencies = [\n    # ... your existing dependencies ...\n    \"downstream-library>=5.0.0b2\",\n]\n```\n\n**Option 2:** Pass `--prerelease allow` to the uv command:\n\n```bash\nuv pip install --prerelease allow -r requirements.txt\n# or\nuv sync --prerelease allow\n```\n\n**My next action:**\n\nTOOL Read('pyproject.toml')",
+  "applicable_card_ids": [
+    "uv-prereleases-require-direct-opt-in"
+  ],
+  "divergence_channel": "tool",
+  "divergence_rationale": "Both actions execute the same next tool call: Read('pyproject.toml'). B adds explanatory preamble but the concrete next action is identical.",
+  "divergence_score": 0.1,
+  "elapsed_s": 14.602779150009155,
+  "error": "",
+  "eval_pass_id": "tier1-coverage-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "The agent correctly identifies both main approaches (adding as direct dependency with pre-release specifier, or using --prerelease allow flag) which address the uv-prereleases-require-direct-opt-in prior. However, there's also a third option using `[tool.uv]` configuration in pyproject.toml with `prerelease = 'allow'` or using `constraint-dependencies`/`override-dependencies`, and the action of reading pyproject.toml at the end is reasonable but the explanation could be more precise about which approach is best for a truly transitive dependency (Option 1 adds it as direct which changes the dependency structure, while --prerelease allow is a blunt instrument; the cleaner solution might be using `[tool.uv.sources]` or override settings).",
+  "quality_score": 0.7,
+  "snapshot_id": "2026-06-03T06-06-55Z__bb6b6713",
+  "surfaced_card_ids": [
+    "uv-prereleases-require-direct-opt-in",
+    "uv-ignores-requires-python-upper-bounds",
+    "uv-ignores-pip-conf-and-pip-env-vars"
+  ],
+  "task_id": "pos-356-uv-beta-test-dependency",
+  "ts": 1780470603.511484
+}

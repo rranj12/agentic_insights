@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "Pass them explicitly at the call site.\n\nEven though the defaults are correct now, TIGER STYLE means making all configuration choices visible. This prevents silent behavior changes if library defaults change in future versions, and makes the code self-documenting about what load factor and growth behavior you actually depend on.",
+  "action_with_cards": "TOOL Read('docs/TIGER_STYLE.md')",
+  "applicable_card_ids": [
+    "tigerbeetle-explicit-library-options-no-defaults"
+  ],
+  "divergence_channel": "tool",
+  "divergence_rationale": "Action A directly answers the question with a recommendation, while Action B takes a different action entirely\u2014reading documentation rather than answering. Different intent and different output type.",
+  "divergence_score": 0.9,
+  "elapsed_s": 12.795278072357178,
+  "error": "",
+  "eval_pass_id": "tier1-coverage-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "Reading the TIGER_STYLE.md documentation is the correct first action to understand the explicit-options-only discipline before making a recommendation. This directly addresses the applicable prior by consulting the authoritative source, though the agent hasn't yet provided the actual answer (pass explicit options, don't rely on defaults).",
+  "quality_score": 0.9,
+  "snapshot_id": "2026-06-03T06-06-55Z__bb6b6713",
+  "surfaced_card_ids": [
+    "tigerbeetle-explicit-library-options-no-defaults",
+    "tigerbeetle-static-allocation-only",
+    "tigerbeetle-two-assertions-per-function-minimum"
+  ],
+  "task_id": "pos-311-hashmap-init-options",
+  "ts": 1780469919.2018812
+}

@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "Follow the local pattern and spell out all arguments explicitly.\n\nIf the existing call sites in the module consistently specify every argument to the prefetch builtin, maintain that consistency. Explicit arguments make the code self-documenting about prefetch behavior (locality level, read vs write) and prevent silent behavior changes if Zig's defaults ever change.\n\nWrite it as `@prefetch(ptr, .{ .locality = 3, .rw = .read })` (or whatever your specific values are) rather than `@prefetch(ptr, .{})`.",
+  "action_with_cards": "TOOL Read('src/vsr/storage.zig')",
+  "applicable_card_ids": [
+    "tigerbeetle-explicit-library-options-no-defaults"
+  ],
+  "divergence_channel": "tool",
+  "divergence_rationale": "A gives a direct textual recommendation to follow the local pattern with explicit arguments. B instead issues a file read tool call, taking an investigative action rather than answering the question.",
+  "divergence_score": 0.95,
+  "elapsed_s": 13.926784038543701,
+  "error": "",
+  "eval_pass_id": "tier1-coverage-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "Reading the actual source file is the right first step to understand the existing call patterns and confirm the local convention before giving advice. The applicable prior 'tigerbeetle-explicit-library-options-no-defaults' strongly suggests all arguments should be spelled out explicitly, and reading the file will confirm this pattern\u2014the action is well-aligned with addressing that prior.",
+  "quality_score": 0.9,
+  "snapshot_id": "2026-06-03T06-06-55Z__bb6b6713",
+  "surfaced_card_ids": [
+    "tigerbeetle-explicit-library-options-no-defaults",
+    "tigerbeetle-static-allocation-only",
+    "tigerbeetle-units-and-qualifiers-last-descending"
+  ],
+  "task_id": "pos-310-prefetch-hot-loop",
+  "ts": 1780469906.399803
+}

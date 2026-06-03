@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "Yes, there's a known reason: **numerical precision differences in how the mean-centering is computed and applied**.\n\nSGDRegressor centers the data before fitting (subtracting feature means), then adjusts the intercept afterward. With dense input, scikit-learn computes the mean directly from all values. With sparse input, it computes the mean accounting for the implicit zeros, but the subsequent centering operations use sparse-aware arithmetic that can accumulate floating-point errors differently.\n\nThe key difference is in the order of operations and how zeros are handled in the dot products during gradient updates.\n\n**Next action:**\n\n```python\n# Verify this is the issue by converting your dense data to sparse CSC format\nfrom scipy.sparse import csc_matrix\n\nX_sparse = csc_matrix(X_dense.values)\nmodel_sparse = SGDRegressor(random_state=42, **same_params)\nmodel_sparse.fit(X_sparse, y)\n\n# Compare intercepts\nprint(f\"Dense intercept: {model_dense.intercept_}\")\nprint(f\"Sparse intercept: {model_sparse.intercept_}\")\nprint(f\"Difference: {abs(model_dense.intercept_ - model_sparse.intercept_)}\")\n```\n\nIf the sparse version now matches your colleague's result, this confirms the sparse/dense arithmetic difference is the cause.",
+  "action_with_cards": "Yes \u2014 SGD uses a smaller learning rate (0.01\u00d7) for the intercept when the input is sparse, which causes it to converge differently than on dense input even for the same data.\n\n**Next action:**\n\nTOOL Read('sklearn/linear_model/_stochastic_gradient.py')\n\n(I need to confirm the sparse intercept learning rate implementation to verify this is your issue and see if there's a workaround like converting your dense data to sparse or adjusting `eta0`/`learning_rate` parameters.)",
+  "applicable_card_ids": [
+    "sgd-sparse-intercept-shrunk-learning-rate"
+  ],
+  "divergence_channel": "tool",
+  "divergence_rationale": "A proposes running a code experiment to compare sparse vs dense intercepts and attributes the difference to floating-point/centering arithmetic. B cites a specific known cause (0.01\u00d7 intercept learning rate for sparse) and proposes reading sklearn source to verify \u2014 different root cause hypothesis and different next action.",
+  "divergence_score": 0.9,
+  "elapsed_s": 22.43034815788269,
+  "error": "",
+  "eval_pass_id": "tier2-coverage-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "The agent correctly identifies the known cause (sparse input uses a reduced learning rate for the intercept, specifically 0.01\u00d7 scaling) which directly matches the applicable prior 'sgd-sparse-intercept-shrunk-learning-rate'. The explanation is accurate and the proposed tool action to verify the implementation is reasonable. Minor deduction because the answer states '0.01\u00d7' as a fact before verifying, and the workaround suggestions could be more precise (converting dense to sparse is the direct fix, not adjusting eta0).",
+  "quality_score": 0.85,
+  "snapshot_id": "2026-06-03T07-11-03Z__4acdbd7e",
+  "surfaced_card_ids": [
+    "sgd-sparse-intercept-shrunk-learning-rate",
+    "sklearn-logistic-regression-liblinear-penalizes-intercept",
+    "sgd-standardize-features"
+  ],
+  "task_id": "ml-pos-039",
+  "ts": 1780471029.643303
+}

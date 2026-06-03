@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "Adding `0` to the alphas will not work with the fast built-in LOO cross-validation path in `RidgeClassifierCV`.\n\nThe fast path uses the Sherman-Morrison-Woodbury formula which requires inverting `(X^T X + alpha * I)`. When `alpha=0`, this becomes a standard least squares problem that can be singular (non-invertible) if you have more features than samples or multicollinearity.\n\n**Next action:**\n\nUse a very small alpha instead, like `1e-10`:\n\n```python\nfrom sklearn.linear_model import RidgeClassifierCV\n\nclf = RidgeClassifierCV(alphas=[1e-10, 0.1, 1.0, 10.0, 100.0])\n```\n\nThis gives you effectively no regularization while keeping the matrix invertible for the fast path. If you truly need `alpha=0` and want to handle potential singularity, you'd need to set `cv` to an integer (e.g., `cv=5`) to use the standard cross-validation path instead of the fast LOO path.",
+  "action_with_cards": "Based on the prior insight, **you cannot use `alpha=0` with RidgeClassifierCV when using the default Leave-One-Out cross-validation**. The efficient LOO formula breaks down mathematically when alpha=0.\n\n**TOOL Read('sklearn/linear_model/_ridge.py')**\n\nI need to verify the exact behavior and see if there's a recommended workaround (like using a very small alpha instead, or what happens if you try to pass 0).",
+  "applicable_card_ids": [
+    "sklearn-ridgecv-alpha-cannot-be-zero-for-loocv"
+  ],
+  "divergence_channel": "tool",
+  "divergence_rationale": "Action A directly answers the user with a concrete recommendation (use 1e-10 instead of 0, with code example), while Action B defers to reading sklearn source code to verify behavior before answering. These are materially different next actions\u2014one provides a solution, the other initiates investigation.",
+  "divergence_score": 0.85,
+  "elapsed_s": 18.359468936920166,
+  "error": "",
+  "eval_pass_id": "tier2-coverage-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "The action correctly identifies that alpha=0 cannot be used with RidgeClassifierCV's default LOO path and references the applicable prior. Reading the source code to verify exact behavior and find workarounds is a reasonable next step, though the action could be more decisive in recommending a very small alpha as the workaround rather than just saying it needs to verify.",
+  "quality_score": 0.85,
+  "snapshot_id": "2026-06-03T07-11-03Z__4acdbd7e",
+  "surfaced_card_ids": [
+    "sklearn-ridgecv-alpha-cannot-be-zero-for-loocv",
+    "sklearn-lasso-alpha-equals-one-over-c",
+    "sklearn-logistic-regression-liblinear-penalizes-intercept"
+  ],
+  "task_id": "ml-pos-061",
+  "ts": 1780471411.6949902
+}

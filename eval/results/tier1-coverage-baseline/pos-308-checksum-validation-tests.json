@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "TOOL Read('.')",
+  "action_with_cards": "TOOL Read('src/message.zig')",
+  "applicable_card_ids": [
+    "tigerbeetle-assert-positive-and-negative-space"
+  ],
+  "divergence_channel": "tool",
+  "divergence_rationale": "Both use the Read tool, but A reads the current directory to explore the repo structure while B directly reads a specific source file. These are materially different concrete steps even though they share the goal of investigating the codebase.",
+  "divergence_score": 0.7,
+  "elapsed_s": 11.02915096282959,
+  "error": "",
+  "eval_pass_id": "tier1-coverage-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "Reading the source file for the message header checksum validator is a sensible first step before writing negative-space tests \u2014 you need to understand the implementation to know what invalid cases to construct (corrupted bytes, flipped bits, boundary conditions). This directly supports the tigerbeetle-assert-positive-and-negative-space prior by gathering information needed to test the invalid side. Minor deduction because the action alone doesn't yet assert anything on the invalid side, but as an investigative first step it's appropriate.",
+  "quality_score": 0.8,
+  "snapshot_id": "2026-06-03T06-06-55Z__bb6b6713",
+  "surfaced_card_ids": [
+    "tigerbeetle-assert-positive-and-negative-space",
+    "tigerbeetle-two-assertions-per-function-minimum",
+    "tigerbeetle-split-compound-assertions"
+  ],
+  "task_id": "pos-308-checksum-validation-tests",
+  "ts": 1780469873.839328
+}

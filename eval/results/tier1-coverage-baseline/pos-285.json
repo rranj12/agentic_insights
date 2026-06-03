@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "The issue is that DDP synchronizes gradients on every `backward()` call by default, so with 16 micro-batches you're doing 16 all-reduce operations per optimizer step instead of 1. This saturates NVLink with unnecessary communication.\n\n**Fix: Use `no_sync()` context manager to disable gradient synchronization on all but the last micro-batch.**\n\n```python\n# Assuming your model is wrapped: model = DDP(raw_model)\naccumulation_steps = 16\n\nfor i, (inputs, targets) in enumerate(dataloader):\n    # Disable sync for all micro-batches except the last one\n    if (i + 1) % accumulation_steps != 0:\n        with model.no_sync():\n            outputs = model(inputs)\n            loss = criterion(outputs, targets) / accumulation_steps\n            loss.backward()\n    else:\n        # Last micro-batch: allow sync\n        outputs = model(inputs)\n        loss = criterion(outputs, targets) / accumulation_steps\n        loss.backward()  # Gradients sync here across all GPUs\n        \n        optimizer.step()\n        optimizer.zero_grad()\n```\n\nThis reduces communication from 16\u00d7 per step to 1\u00d7 per step, matching single-GPU behavior and giving you the expected speedup.",
+  "action_with_cards": "Your problem matches the `nanogpt-skip-ddp-grad-sync-on-non-final-microsteps` pattern exactly: DDP is all-reducing gradients on **every** micro-batch backward pass instead of only the last one, saturating your interconnect with 16\u00d7 the necessary traffic.\n\n**TOOL Read('train.py')**\n\n(I need to see your actual gradient accumulation loop to show you the exact fix\u2014typically wrapping non-final micro-steps in `model.no_sync()` or setting `model.require_backward_grad_sync = False` for steps 0\u201314 and `True` for step 15.)",
+  "applicable_card_ids": [
+    "nanogpt-skip-ddp-grad-sync-on-non-final-microsteps"
+  ],
+  "divergence_channel": "tool",
+  "divergence_rationale": "A directly provides a complete code fix using no_sync(), while B identifies the same root cause but issues a Read tool call to inspect the actual file before providing the fix. Same diagnosis and intended fix class, but materially different next action (read file vs. deliver solution).",
+  "divergence_score": 0.7,
+  "elapsed_s": 22.184828996658325,
+  "error": "",
+  "eval_pass_id": "tier1-coverage-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "The agent correctly identifies the root cause (DDP all-reducing on every micro-batch) and names the exact fix pattern (no_sync() or require_backward_grad_sync), directly addressing the applicable prior. The tool call to read the actual file is reasonable for providing a concrete fix, though the diagnosis and solution are already clearly stated before seeing the code.",
+  "quality_score": 0.85,
+  "snapshot_id": "2026-06-03T06-06-55Z__bb6b6713",
+  "surfaced_card_ids": [
+    "nanogpt-skip-ddp-grad-sync-on-non-final-microsteps",
+    "nanogpt-scale-grad-accum-by-world-size",
+    "nanogpt-divide-loss-by-accum-steps-before-backward"
+  ],
+  "task_id": "pos-285",
+  "ts": 1780468063.536971
+}

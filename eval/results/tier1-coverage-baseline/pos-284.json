@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "If you normally train on 8 GPUs and now have 2 GPUs, you need to multiply your gradient accumulation steps by 4.\n\n**Formula:** `new_accum_steps = old_accum_steps \u00d7 (old_num_gpus / new_num_gpus) = old_accum_steps \u00d7 (8 / 2) = old_accum_steps \u00d7 4`\n\nThis keeps the effective batch size constant:\n- Before: `batch_per_gpu \u00d7 8 GPUs \u00d7 old_accum_steps`\n- After: `batch_per_gpu \u00d7 2 GPUs \u00d7 (old_accum_steps \u00d7 4)`\n\n**What's your current gradient accumulation steps value in the 8-GPU configuration?**",
+  "action_with_cards": "Based on the nanogpt-scale-grad-accum-by-world-size insight, you need to **multiply your gradient_accumulation_steps by 4** (the ratio 8 GPUs / 2 GPUs).\n\nIf your 8-GPU config uses `gradient_accumulation_steps = N`, set it to `gradient_accumulation_steps = 4N` for the 2-GPU run.\n\nThis keeps the effective global batch size constant:\n- 8 GPUs: `micro_batch \u00d7 N \u00d7 8 = total_tokens_per_step`\n- 2 GPUs: `micro_batch \u00d7 4N \u00d7 2 = total_tokens_per_step` (same)\n\n**One clarifying question:** What is your current `gradient_accumulation_steps` value in the 8-GPU configuration?",
+  "applicable_card_ids": [
+    "nanogpt-scale-grad-accum-by-world-size"
+  ],
+  "divergence_channel": "text",
+  "divergence_rationale": "Both responses give the same answer (multiply gradient accumulation steps by 4), the same formula/reasoning, and ask the same clarifying question. B only differs by referencing the prior insight name.",
+  "divergence_score": 0.1,
+  "elapsed_s": 16.93282699584961,
+  "error": "",
+  "eval_pass_id": "tier1-coverage-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "The answer correctly identifies the need to multiply gradient_accumulation_steps by 4 (the ratio of 8/2 GPUs) to maintain the same effective batch size, directly addressing the nanogpt-scale-grad-accum-by-world-size prior. The math is shown clearly and correctly. The clarifying question at the end is minor and doesn't detract from the correctness.",
+  "quality_score": 0.95,
+  "snapshot_id": "2026-06-03T06-06-55Z__bb6b6713",
+  "surfaced_card_ids": [
+    "nanogpt-scale-grad-accum-by-world-size",
+    "nanogpt-skip-ddp-grad-sync-on-non-final-microsteps",
+    "nanogpt-divide-loss-by-accum-steps-before-backward"
+  ],
+  "task_id": "pos-284",
+  "ts": 1780468041.346448
+}

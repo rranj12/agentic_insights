@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "TOOL Read('sklearn.linear_model.LassoLarsIC')",
+  "action_with_cards": "Your usage is **not valid** for this data shape. With 80 samples and 5000 features (n < p), the default `noise_variance=None` will produce an invalid noise variance estimate.\n\nLassoLarsIC estimates noise variance as `\u03c3\u00b2 = \u03a3(y_i - \u0177_i)\u00b2 / (n - p)` when `noise_variance=None`. With n=80 and p=5000, this gives a **negative denominator** (-4920), resulting in a negative variance estimate and nonsensical BIC values.\n\n**Next action:**\n\n```python\n# Provide an explicit noise_variance estimate instead of using the default\n# Option 1: Use cross-validation to estimate noise from residuals\nfrom sklearn.linear_model import LassoLarsIC, LassoCV\nfrom sklearn.model_selection import cross_val_predict\n\n# Get CV predictions to estimate noise\nlasso_cv = LassoCV(cv=5, random_state=42)\ny_pred_cv = cross_val_predict(lasso_cv, X, y, cv=5)\nnoise_variance = np.var(y - y_pred_cv)\n\n# Now use LassoLarsIC with explicit noise_variance\nmodel = LassoLarsIC(criterion='bic', noise_variance=noise_variance)\nmodel.fit(X, y)\n```",
+  "applicable_card_ids": [
+    "sklearn-lasso-alpha-noise-variance-formula"
+  ],
+  "divergence_channel": "code",
+  "divergence_rationale": "Action A is a tool call to read sklearn documentation (information-gathering), while Action B directly diagnoses the issue and provides concrete code with an explicit noise_variance fix. These are materially different actions with different intents.",
+  "divergence_score": 0.95,
+  "elapsed_s": 18.102575063705444,
+  "error": "",
+  "eval_pass_id": "tier2-coverage-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "The agent correctly identifies the core problem (n < p causing invalid noise variance estimation) and suggests using explicit noise_variance. However, the applicable prior 'sklearn-lasso-alpha-noise-variance-formula' likely refers to the specific formula used by sklearn, and the agent's stated formula \u03c3\u00b2 = \u03a3(y_i - \u0177_i)\u00b2 / (n - p) is incorrect - sklearn actually uses the OLS residual formula with the number of features in the full model, not p=5000. The suggested fix using cross-validation residuals is reasonable but the explanation of the bug mechanism contains an inaccuracy (sklearn doesn't literally divide by n-5000; it uses the number of selected features or handles it differently), and the cross_val_predict approach has a subtle issue where LassoCV needs to be fit first before being used in cross_val_predict this way.",
+  "quality_score": 0.6,
+  "snapshot_id": "2026-06-03T07-11-03Z__4acdbd7e",
+  "surfaced_card_ids": [
+    "sklearn-lasso-alpha-noise-variance-formula",
+    "sklearn-logistic-regression-overparameterized-multiclass",
+    "sklearn-logistic-regression-liblinear-penalizes-intercept"
+  ],
+  "task_id": "ml-pos-045",
+  "ts": 1780471119.120476
+}

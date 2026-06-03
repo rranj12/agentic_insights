@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "The issue is that `RidgeCV` with `cv=None` (leave-one-out cross-validation) uses the analytical formula for LOO-CV, which requires inverting `(X^T X + alpha * I)`. When `alpha=0.0`, this becomes singular if your feature matrix is rank-deficient or has more features than samples, causing the inversion to fail.\n\n**Next action:**\n\nReplace `0.0` with a very small positive value like `1e-10`:\n\n```python\nalphas = np.concatenate([[1e-10], np.logspace(-3, 3, 20)])\n```\n\nThis gives you effectively unregularized behavior while keeping the matrix invertible for the LOO-CV computation.",
+  "action_with_cards": "The issue is that RidgeCV with default Leave-One-Out cross-validation cannot have `alpha=0` in the grid. The efficient LOO formula used internally breaks down when alpha is zero.\n\n**Next action:**\n\n```python\n# Change your alpha grid to exclude 0, use a very small value instead:\nalphas = np.concatenate([[1e-10], np.logspace(-3, 3, 20)])\n```\n\nOr if you specifically need to test the unregularized case, explicitly pass a different cross-validation strategy:\n\n```python\nfrom sklearn.model_selection import KFold\nalphas = np.concatenate([[0.0], np.logspace(-3, 3, 20)])\nmodel = RidgeCV(alphas=alphas, cv=KFold(5))\n```",
+  "applicable_card_ids": [
+    "sklearn-ridgecv-alpha-cannot-be-zero-for-loocv"
+  ],
+  "divergence_channel": "code",
+  "divergence_rationale": "Both diagnose the same LOO-CV issue with alpha=0 and recommend the same primary fix (replace 0.0 with 1e-10). B adds an additional alternative (explicit KFold cv), but the primary next action is identical.",
+  "divergence_score": 0.25,
+  "elapsed_s": 17.473977088928223,
+  "error": "",
+  "eval_pass_id": "tier2-coverage-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "The agent correctly identifies that RidgeCV's default LOO cross-validation breaks down with alpha=0, matches the applicable prior exactly, and provides two concrete solutions: substituting a near-zero value or switching to an explicit KFold CV strategy that can handle alpha=0.",
+  "quality_score": 1.0,
+  "snapshot_id": "2026-06-03T07-11-03Z__4acdbd7e",
+  "surfaced_card_ids": [
+    "sklearn-ridgecv-alpha-cannot-be-zero-for-loocv",
+    "sklearn-logistic-regression-liblinear-penalizes-intercept",
+    "sklearn-logistic-regression-overparameterized-multiclass"
+  ],
+  "task_id": "ml-pos-060",
+  "ts": 1780471393.329228
+}

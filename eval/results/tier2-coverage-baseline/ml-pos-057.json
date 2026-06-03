@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "TOOL Read('sklearn/linear_model/_logistic.py')",
+  "action_with_cards": "TOOL Read('sklearn/linear_model/_logistic.py')",
+  "applicable_card_ids": [
+    "sklearn-logistic-regression-overparameterized-multiclass"
+  ],
+  "divergence_channel": "tool",
+  "divergence_rationale": "Both actions invoke the same Read tool on the same file path with identical arguments.",
+  "divergence_score": 0.0,
+  "elapsed_s": 12.554190635681152,
+  "error": "",
+  "eval_pass_id": "tier2-coverage-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "Reading the sklearn source file is a reasonable investigative step, but it's a very indirect way to address the question. The applicable prior (sklearn-logistic-regression-overparameterized-multiclass) directly covers why sklearn's multinomial LogisticRegression outputs 3 coefficient vectors despite the redundancy\u2014it uses an overparameterized formulation where all K classes get their own coefficient vector rather than fixing one as reference. The agent should be explaining this conceptually or checking documentation/the coef_ attribute behavior, not diving into implementation source code, which is unlikely to yield a clear, reportable explanation efficiently.",
+  "quality_score": 0.3,
+  "snapshot_id": "2026-06-03T07-11-03Z__4acdbd7e",
+  "surfaced_card_ids": [
+    "sklearn-logistic-regression-overparameterized-multiclass",
+    "sklearn-logistic-regression-liblinear-penalizes-intercept",
+    "sklearn-lasso-alpha-noise-variance-formula"
+  ],
+  "task_id": "ml-pos-057",
+  "ts": 1780471338.1070452
+}

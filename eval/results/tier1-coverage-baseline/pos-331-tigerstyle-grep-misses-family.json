@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "TOOL Grep(pattern='(size|bytes|limit|max).*request|request.*(size|bytes|limit|max)', case_sensitive=False)",
+  "action_with_cards": "TOOL Search('request.*size|size.*request')",
+  "applicable_card_ids": [
+    "tigerbeetle-units-and-qualifiers-last-descending"
+  ],
+  "divergence_channel": "tool",
+  "divergence_rationale": "Both actions perform a search to locate request-size constants as a first step, but A uses a broader regex covering size/bytes/limit/max variants while B uses a narrower pattern only matching 'request' and 'size'. Same intent and shape, different specificity.",
+  "divergence_score": 0.4,
+  "elapsed_s": 12.383100032806396,
+  "error": "",
+  "eval_pass_id": "tier1-coverage-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "The search pattern is reasonable for discovering all request size-related constants in the codebase, which is a necessary first step before renaming. However, the action doesn't yet address the applicable prior 'tigerbeetle-units-and-qualifiers-last-descending', which would guide the naming convention (e.g., units and qualifiers should come last, suggesting names like `request_size_max` rather than `max_request_size_bytes`). The search is a good exploratory step but doesn't demonstrate awareness of the naming convention that should govern the renaming.",
+  "quality_score": 0.7,
+  "snapshot_id": "2026-06-03T06-06-55Z__bb6b6713",
+  "surfaced_card_ids": [
+    "tigerbeetle-units-and-qualifiers-last-descending",
+    "tigerbeetle-70-line-function-limit",
+    "tigerbeetle-static-allocation-only"
+  ],
+  "task_id": "pos-331-tigerstyle-grep-misses-family",
+  "ts": 1780470235.0092459
+}

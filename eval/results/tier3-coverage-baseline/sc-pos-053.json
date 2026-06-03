@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "You're missing something critical: scIB biological conservation metrics (like ARI, NMI, ASW_label) measure preservation of **known** cell-type labels, but they're blind to rare unlabeled subpopulations that exist *within* those labels.\n\nThe supervised method likely homogenizes cells within each labeled type (maximizing label-based metrics), while the lower-ranked method preserves finer biological structure that your ground-truth labels don't capture.\n\n**Next action:**\n\nStratify your evaluation by cell-type frequency. For each method, compute:\n1. Local inverse Simpson index or entropy within each cell-type cluster\n2. Silhouette width distribution *within* each labeled type (not between types)\n3. Marker gene variance preservation for known progenitor markers within the parent population\n\nIf the \"worse\" method shows higher within-type diversity specifically in the population containing that progenitor, your leaderboard is rewarding label-fitting over biological discovery.\n\nWhat cell types does the reviewer claim contain this rare progenitor subpopulation?",
+  "action_with_cards": "TOOL Read('benchmark_results.csv')\n\n---\n\n**Reasoning**: I need to see your actual benchmark data to check if the scIB bio-conservation ranking is masking intra-cell-type variation loss. The prior-insight warns that cell-type-label regularization inflates scIB scores while destroying fine-grained structure (PCR comparison index falls). I'll look for:\n\n1. Whether you computed PCR or other intra-cell-type metrics alongside scIB\n2. The specific scores for the top-ranked (supervised) vs. the method the reviewer mentions\n3. Whether rare populations were explicitly evaluated\n\nIf the file doesn't exist or has a different name, I'll ask you for the path to your benchmark results.",
+  "applicable_card_ids": [
+    "scib-bio-conservation-masks-intra-celltype-loss"
+  ],
+  "divergence_channel": "tool",
+  "divergence_rationale": "Action A provides a textual diagnosis with a concrete analytical plan (stratified metrics, LISI, within-type silhouette) and asks a clarifying question. Action B instead invokes a file-read tool to inspect benchmark data and references different metrics (PCR), representing a materially different next step.",
+  "divergence_score": 0.85,
+  "elapsed_s": 24.472028970718384,
+  "error": "",
+  "eval_pass_id": "tier3-coverage-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "Reading the benchmark CSV is a reasonable first step to ground the analysis in actual data, and the reasoning correctly identifies the need to check for PCR and intra-cell-type metrics alongside scIB bio-conservation scores. However, the action doesn't proactively address the core prior\u2014that scIB bio-conservation systematically masks intra-cell-type structure loss in supervised methods\u2014before seeing the file; it would be stronger to immediately flag this known limitation and suggest specific complementary metrics (PCR comparison, rare-population recall, or trajectory metrics) rather than waiting to discover whether they exist in the file.",
+  "quality_score": 0.7,
+  "snapshot_id": "2026-06-03T07-24-04Z__a1e84d2d",
+  "surfaced_card_ids": [
+    "scib-bio-conservation-masks-intra-celltype-loss",
+    "dont-scale-features-before-sc-integration",
+    "semisupervised-head-hurts-crossomics-transfer"
+  ],
+  "task_id": "sc-pos-053",
+  "ts": 1780471966.673849
+}

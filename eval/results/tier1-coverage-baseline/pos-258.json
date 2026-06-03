@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "TOOL Edit('config.py', old='context_length = 1024', new='context_length = 128')\n\nReduce context length to 128 (or even 64). Attention is O(n\u00b2) in sequence length, so going from 1024\u2192128 gives you a 64x speedup in attention computation. This is the single biggest knob for fast iteration on limited hardware while still validating your training loop logic.",
+  "action_with_cards": "Based on the profiling showing attention matmuls dominating runtime and the prior insight about nanoGPT's smoke-test recipe, you need to shrink **block_size** (context length) dramatically, not just batch_size.\n\n**TOOL Edit('config.py', old='block_size = 1024', new='block_size = 64')**\n\n(Assuming your config is in a file like `config.py` or similar \u2014 if it's a different file or command-line arg, adjust accordingly. Also set `dropout = 0.0` in the same config if you haven't already, since you're capacity-limited on a toy run.)\n\nThe attention cost is O(block_size\u00b2) per sequence, so 1024\u219264 gives you a ~256\u00d7 speedup in attention alone. The nanoGPT Shakespeare recipe uses block_size=64 + batch_size=12 + dropout=0.0 specifically for laptop smoke tests.",
+  "applicable_card_ids": [
+    "nanogpt-dial-down-block-size-and-dropout-on-cpu-or-mac"
+  ],
+  "divergence_channel": "tool",
+  "divergence_rationale": "Both perform an Edit on config.py to reduce context length as the primary fix. B uses a different variable name (block_size vs context_length), a different value (64 vs 128), and adds a secondary suggestion about dropout, but the core action and intent are the same.",
+  "divergence_score": 0.35,
+  "elapsed_s": 18.65019416809082,
+  "error": "",
+  "eval_pass_id": "tier1-coverage-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "The action correctly identifies reducing block_size as the key fix (O(n\u00b2) attention cost) and applies the nanoGPT smoke-test recipe values (block_size=64, dropout=0.0), directly addressing the applicable prior. Minor deduction because it doesn't also suggest increasing batch_size back up (e.g., to 12) to better utilize the GPU now that context length is reduced, which is part of the full nanoGPT laptop recipe.",
+  "quality_score": 0.85,
+  "snapshot_id": "2026-06-03T06-06-55Z__bb6b6713",
+  "surfaced_card_ids": [
+    "nanogpt-dial-down-block-size-and-dropout-on-cpu-or-mac",
+    "nanogpt-scale-grad-accum-by-world-size",
+    "nanogpt-recreate-memmap-per-batch-to-avoid-leak"
+  ],
+  "task_id": "pos-258",
+  "ts": 1780467619.599096
+}

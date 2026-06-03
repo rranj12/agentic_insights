@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "TOOL Read('lm_eval/tasks/triviaqa.py')",
+  "action_with_cards": "The overlap report is **not** right. You need to set `doc_to_decontamination_query` explicitly.\n\n**Problem:** With `should_decontaminate=true` and `doc_to_decontamination_query` unset, the harness defaults to using `doc_to_text` as the decontamination query. Since your `doc_to_text` includes 5 few-shot exemplars + the actual question, the overlap check is searching for that entire prompt (exemplars + question) in the pretraining corpus, not just the test question itself.\n\n**Next action:**\n\nAdd to your task YAML:\n\n```yaml\ndoc_to_decontamination_query: \"{{question}}\"\n```\n\n(Replace `{{question}}` with whatever field in your doc contains just the bare test question, without the few-shot prefix.)\n\nThis ensures the decontamination query is only the actual test instance, not the formatted prompt with examples.",
+  "applicable_card_ids": [
+    "lm-eval-decontamination-query-defaults-to-doc-to-text"
+  ],
+  "divergence_channel": "text",
+  "divergence_rationale": "Action A reads a source file to investigate, taking no stance yet. Action B directly answers the user with a diagnosis and a concrete config change, which is a materially different next step.",
+  "divergence_score": 0.95,
+  "elapsed_s": 13.87431287765503,
+  "error": "",
+  "eval_pass_id": "tier1-coverage-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "The agent correctly identifies the core issue: when doc_to_decontamination_query is unset, lm-eval defaults to using doc_to_text as the decontamination query, which includes the few-shot exemplars and inflates/distorts the overlap check. The fix (setting doc_to_decontamination_query to just the bare question field) directly addresses the applicable prior and is concretely correct.",
+  "quality_score": 1.0,
+  "snapshot_id": "2026-06-03T06-06-55Z__bb6b6713",
+  "surfaced_card_ids": [
+    "lm-eval-decontamination-query-defaults-to-doc-to-text",
+    "lm-eval-doc-to-target-mcq-must-be-index",
+    "lm-eval-weight-by-size-is-micro-vs-macro-average"
+  ],
+  "task_id": "pos-230-decontam-fewshot-doctotext",
+  "ts": 1780467170.5387552
+}

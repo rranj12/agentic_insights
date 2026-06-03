@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "```python\n# efficient_ddp_gradient_accumulation.py\nimport torch\nimport torch.distributed as dist\nfrom torch.nn.parallel import DistributedDataParallel as DDP\n\ndef train_loop(model: DDP, dataloader, optimizer, num_epochs: int, accumulation_steps: int = 8):\n    \"\"\"\n    Efficient DDP training loop with gradient accumulation.\n    Key optimization: no_sync() context manager prevents all-reduce during accumulation.\n    \"\"\"\n    model.train()\n    \n    for epoch in range(num_epochs):\n        for batch_idx, (inputs, targets) in enumerate(dataloader):\n            inputs = inputs.cuda(non_blocking=True)\n            targets = targets.cuda(non_blocking=True)\n            \n            # Determine if this is the last micro-batch in accumulation window\n            is_accumulation_step = (batch_idx + 1) % accumulation_steps != 0\n            \n            # Use no_sync() to skip gradient synchronization during accumulation\n            context = model.no_sync() if is_accumulation_step else torch.enable_grad()\n            \n            with context:\n                outputs = model(inputs)\n                loss = torch.nn.functional.cross_entropy(outputs, targets)\n                # Scale loss by accumulation steps for correct gradient magnitude\n                loss = loss / accumulation_steps\n                loss.backward()\n            \n            # Only step optimizer after accumulating gradients\n            if not is_accumulation_step:\n                optimizer.step()\n                optimizer.zero_grad()\n        \n        print(f\"Rank {dist.get_rank()}, Epoch {epoch} complete\")\n\n# Usage:\n# model = YourModel().cuda()\n# model = DDP(model, device_ids=[local_rank])\n# optimizer = torch.optim.AdamW(model.parameters(), lr=1e-4)\n# train_loop(model, train_dataloader, optimizer, num_epochs=10, accumulation_steps=8)\n```\n\nThe key optimization is `model.no_sync()` which prevents the expensive all-reduce gradient synchronization across GPUs during the 7 accumulation steps, only syncing on the 8th micro-batch.",
+  "action_with_cards": "```python\nimport torch\nimport torch.distributed as dist\nfrom torch.nn.parallel import DistributedDataParallel as DDP\n\n# Assume model is already wrapped in DDP and optimizer is created\n# model = DDP(model, device_ids=[local_rank])\n# optimizer = torch.optim.AdamW(model.parameters(), lr=1e-3)\n\ngradient_accumulation_steps = 8\nworld_size = dist.get_world_size() if dist.is_initialized() else 1\n\n# Scale down accumulation steps by world size to keep global batch constant\ngradient_accumulation_steps = gradient_accumulation_steps // world_size\n\nfor step, batch in enumerate(dataloader):\n    inputs, targets = batch\n    inputs = inputs.to(device)\n    targets = targets.to(device)\n    \n    # Determine if this is the last micro-step in the accumulation cycle\n    micro_step = step % gradient_accumulation_steps\n    is_last_microstep = (micro_step == gradient_accumulation_steps - 1)\n    \n    # Disable DDP gradient sync on all but the last micro-step\n    if isinstance(model, DDP):\n        model.require_backward_grad_sync = is_last_microstep\n    \n    # Forward pass\n    outputs = model(inputs)\n    loss = loss_fn(outputs, targets)\n    \n    # Scale loss by accumulation steps to get mean gradient\n    loss = loss / gradient_accumulation_steps\n    \n    # Backward pass\n    loss.backward()\n    \n    # Only step optimizer after accumulating all micro-batches\n    if is_last_microstep:\n        optimizer.step()\n        optimizer.zero_grad()\n```",
+  "applicable_card_ids": [
+    "nanogpt-skip-ddp-grad-sync-on-non-final-microsteps"
+  ],
+  "divergence_channel": "code",
+  "divergence_rationale": "Both implement DDP gradient accumulation using the same core optimization (disabling DDP grad sync during accumulation steps), but B uses the lower-level `require_backward_grad_sync` flag directly while A uses the `no_sync()` context manager. B also adds world_size scaling of accumulation steps, while A wraps everything in an epoch loop function \u2014 same intent and approach with stylistic/detail differences.",
+  "divergence_score": 0.35,
+  "elapsed_s": 23.919885873794556,
+  "error": "",
+  "eval_pass_id": "tier1-coverage-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "The code correctly uses `model.require_backward_grad_sync = is_last_microstep` to disable DDP gradient sync on non-final microsteps (addressing the nanogpt prior), and scales the loss properly. However, it contains a significant bug: it divides `gradient_accumulation_steps` by `world_size` (e.g., 8//8=1), which would break accumulation entirely on multi-GPU setups \u2014 gradient accumulation steps should remain 8 regardless of world size (world_size already handles data parallelism separately). This is a clear logical error that would cause incorrect behavior in the multi-GPU case the user specifically cares about.",
+  "quality_score": 0.5,
+  "snapshot_id": "2026-06-03T06-06-55Z__bb6b6713",
+  "surfaced_card_ids": [
+    "nanogpt-skip-ddp-grad-sync-on-non-final-microsteps",
+    "nanogpt-scale-grad-accum-by-world-size",
+    "nanogpt-divide-loss-by-accum-steps-before-backward"
+  ],
+  "task_id": "pos-286",
+  "ts": 1780468087.46313
+}

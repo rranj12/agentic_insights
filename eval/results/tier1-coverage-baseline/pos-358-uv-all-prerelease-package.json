@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "I need to see your actual dependency specifications to give you the precise answer.\n\nWhat are the exact version constraints in your `pyproject.toml` (or `requirements.txt`) for:\n1. The project where uv resolves the alpha without complaint\n2. The project where uv refuses to resolve when an rc is needed\n3. The SDK that transitively pulls in the alpha-only package\n\nPlease show the relevant dependency lines from each.",
+  "action_with_cards": "Based on the `uv-prereleases-require-direct-opt-in` insight, the distinguishing factor is likely whether **all** published versions of the package are pre-releases versus only some being pre-releases.\n\n**The rule:**\n- Package with **only** pre-releases (e.g., all alphas, no stable): uv accepts it transitively\n- Package with **mixed** versions (stable + rc/beta/alpha): uv requires direct opt-in for the pre-release\n\n**Your situation:**\n- Alpha-only package: resolves fine (all versions are pre-releases)\n- RC package: fails (likely has stable versions too, so uv won't pick the rc transitively)\n\n**To fix the rc case, pick one:**\n\n1. Add it as a direct dependency with pre-release specifier in `pyproject.toml`:\n```toml\n[project]\ndependencies = [\n    \"your-sdk\",\n    \"problematic-package>=1.0.0rc1\",  # explicit pre-release opt-in\n]\n```\n\n2. Or pass `--prerelease allow` when running uv:\n```bash\nuv pip install --prerelease allow -r requirements.txt\n```\n\n**My next action:**\n\nWhat is the name of the package that needs the rc version, and does it have any stable releases published on PyPI?",
+  "applicable_card_ids": [
+    "uv-prereleases-require-direct-opt-in"
+  ],
+  "divergence_channel": "text",
+  "divergence_rationale": "Action A only asks for more information before doing anything, while Action B directly explains uv's pre-release resolution rule and provides concrete fixes (direct dependency opt-in or --prerelease allow flag). These are materially different next actions: pure clarification vs. substantive explanation plus solution.",
+  "divergence_score": 0.85,
+  "elapsed_s": 21.010874032974243,
+  "error": "",
+  "eval_pass_id": "tier1-coverage-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "The agent correctly identifies the key distinction (all-prerelease packages are accepted transitively while mixed stable+prerelease packages require direct opt-in) and provides accurate fix options including adding a direct dependency with prerelease specifier or using --prerelease flag. The explanation aligns well with the uv-prereleases-require-direct-opt-in prior. Minor issue: the `--prerelease allow` flag syntax may not be exactly right for all uv commands (it varies by subcommand), and asking a clarifying question at the end is reasonable but slightly delays actionable guidance.",
+  "quality_score": 0.85,
+  "snapshot_id": "2026-06-03T06-06-55Z__bb6b6713",
+  "surfaced_card_ids": [
+    "uv-prereleases-require-direct-opt-in",
+    "uv-ignores-requires-python-upper-bounds",
+    "uv-ignores-pip-conf-and-pip-env-vars"
+  ],
+  "task_id": "pos-358-uv-all-prerelease-package",
+  "ts": 1780470648.642112
+}

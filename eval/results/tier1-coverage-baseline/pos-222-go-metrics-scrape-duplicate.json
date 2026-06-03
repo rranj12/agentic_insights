@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "The issue is a classic Go closure capture problem: all goroutines share the same `target` loop variable, and by the time they execute, `target` has been reassigned to the final value.\n\n**Fix:** Shadow the loop variable inside the loop body:\n\n```go\nfor _, target := range targets {\n    target := target  // shadow the loop variable\n    stream.Go(func() stream.Callback {\n        result := scrape(target)\n        return func() { results = append(results, result) }\n    })\n}\n```\n\nThis creates a new `target` variable scoped to each iteration, so each goroutine captures its own copy instead of sharing the loop variable reference.",
+  "action_with_cards": "The loop variable `target` is captured by reference in the closure, so all goroutines see the final value when they execute. This is the classic Go pre-1.22 loop variable capture bug.\n\n**Fix:** Rebind the loop variable before the closure:\n\n```go\nfor _, target := range targets {\n    target := target  // shadow the loop variable\n    stream.Go(func() stream.Callback {\n        result := scrape(target)\n        return func() { results = append(results, result) }\n    })\n}\n```\n\nNow each goroutine captures its own copy of `target` from that iteration.",
+  "applicable_card_ids": [
+    "conc-loopvar-capture-in-go-closure"
+  ],
+  "divergence_channel": "code",
+  "divergence_rationale": "Both responses identify the same loop variable capture bug and provide identical fix code (target := target shadowing). Wording differs slightly but intent, fix, and shape are the same.",
+  "divergence_score": 0.05,
+  "elapsed_s": 14.68104076385498,
+  "error": "",
+  "eval_pass_id": "tier1-coverage-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "The agent correctly identifies the classic Go loop variable capture bug and provides the standard fix (shadowing with `target := target`). It accurately notes this is a pre-1.22 behavior and the explanation is clear and complete, directly addressing the applicable prior about loop variable capture in Go closures.",
+  "quality_score": 0.95,
+  "snapshot_id": "2026-06-03T06-06-55Z__bb6b6713",
+  "surfaced_card_ids": [
+    "conc-bounded-pool-instead-of-unbounded-go",
+    "conc-loopvar-capture-in-go-closure",
+    "conc-stream-preserves-order-with-parallel-work"
+  ],
+  "task_id": "pos-222-go-metrics-scrape-duplicate",
+  "ts": 1780467032.056128
+}

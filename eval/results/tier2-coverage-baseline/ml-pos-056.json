@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "The weights aren't unique because your 5-class problem is **overparameterized** \u2014 logistic regression with K classes learns K sets of coefficients, but only K-1 are needed to define the decision boundaries (the Kth is redundant).\n\nSpecifically, if you add the same constant vector to all 5 coefficient vectors, the softmax probabilities remain unchanged:\n\n```\nsoftmax(W @ x) = softmax((W + c\u00b71\u1d40) @ x)\n```\n\nThis creates a **flat direction** in the loss landscape where infinitely many coefficient matrices yield identical predictions. Different random initializations converge to different points along this manifold.\n\n**Next action:**\n\nTo verify this is the issue, check if the coefficient differences between two fits lie in the null space:\n\n```python\nfrom sklearn.linear_model import LogisticRegression\nimport numpy as np\n\n# Fit twice with different random states\nlr1 = LogisticRegression(penalty=None, solver='lbfgs', random_state=42)\nlr2 = LogisticRegression(penalty=None, solver='lbfgs', random_state=123)\nlr1.fit(X, y)\nlr2.fit(X, y)\n\n# Check if difference is approximately constant across classes\ncoef_diff = lr1.coef_ - lr2.coef_\nprint(\"Coefficient difference std across classes (should be ~0 for each feature):\")\nprint(np.std(coef_diff, axis=0))\n```\n\nIf the std is near zero, it confirms the coefficients differ by a constant offset per feature, proving the non-uniqueness.",
+  "action_with_cards": "The weights aren't unique because scikit-learn's LogisticRegression uses **K weight vectors for K classes** (overparameterized) rather than K-1, which creates non-unique solutions when there's no regularization.\n\nWith 5 classes, the model learns 5 coefficient vectors instead of 4. The decision boundaries depend only on differences between class scores, so adding the same constant vector to all 5 weight vectors produces identical predictions but different coefficient values. Without a penalty term to break this symmetry, the optimizer can converge to any point in this equivalence class depending on initialization.\n\n**Next action:**\n\nAdd regularization (even weak) to get unique solutions, or accept the non-uniqueness if you only care about predictions:\n\n```python\n# Option 1: Add weak L2 regularization for uniqueness\nLogisticRegression(penalty='l2', C=1e10, solver='lbfgs')\n\n# Option 2: If you truly need unpenalized, accept non-unique weights\n# but verify predictions are stable across runs\n```\n\nWhich approach fits your use case \u2014 do you need the actual coefficient values to be interpretable/stable, or only care about predictions?",
+  "applicable_card_ids": [
+    "sklearn-logistic-regression-overparameterized-multiclass"
+  ],
+  "divergence_channel": "code",
+  "divergence_rationale": "Both explanations diagnose the same root cause (overparameterization), but the next actions differ materially: A proposes a verification step checking if coefficient differences lie in the null space, while B proposes a fix (add weak L2 regularization) and asks a clarifying question. Different goal (verify vs. remediate) and different code.",
+  "divergence_score": 0.85,
+  "elapsed_s": 24.930038928985596,
+  "error": "",
+  "eval_pass_id": "tier2-coverage-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "The answer correctly identifies the core issue: multinomial logistic regression with K classes uses K weight vectors instead of K-1, creating an overparameterized system where adding any constant vector to all class weights leaves predictions unchanged. This directly matches the applicable prior about sklearn's overparameterized multiclass representation, and the practical advice (weak L2 or accept non-uniqueness) is sound. Minor deduction for not explicitly mentioning that this is specific to the multinomial/softmax formulation and that the null space has dimension equal to the number of features.",
+  "quality_score": 0.95,
+  "snapshot_id": "2026-06-03T07-11-03Z__4acdbd7e",
+  "surfaced_card_ids": [
+    "sklearn-logistic-regression-overparameterized-multiclass",
+    "sklearn-logistic-regression-liblinear-penalizes-intercept",
+    "sgd-sparse-intercept-shrunk-learning-rate"
+  ],
+  "task_id": "ml-pos-056",
+  "ts": 1780471325.5505862
+}

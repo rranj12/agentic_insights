@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "TOOL Read('go.mod')",
+  "action_with_cards": "```go\npackage main\n\nimport (\n\t\"context\"\n\t\"fmt\"\n\t\"io\"\n\t\n\t\"github.com/aws/aws-sdk-go-v2/service/s3\"\n\t\"github.com/sourcegraph/conc/pool\"\n)\n\nfunc downloadAndArchive(ctx context.Context, s3Client *s3.Client, bucket string, keys []string, archiveWriter io.Writer) error {\n\tp := pool.New().WithErrors().WithContext(ctx).WithFirstError().WithMaxGoroutines(20)\n\t\n\tfor _, key := range keys {\n\t\tkey := key // capture loop variable\n\t\tp.Go(func(ctx context.Context) error {\n\t\t\t// GetObject with the cancellable context\n\t\t\tresp, err := s3Client.GetObject(ctx, &s3.GetObjectInput{\n\t\t\t\tBucket: &bucket,\n\t\t\t\tKey:    &key,\n\t\t\t})\n\t\t\tif err != nil {\n\t\t\t\treturn fmt.Errorf(\"failed to download %s: %w\", key, err)\n\t\t\t}\n\t\t\tdefer resp.Body.Close()\n\t\t\t\n\t\t\t// Write to archive (you'll need proper synchronization around archiveWriter)\n\t\t\t// This is simplified - real code needs mutex or channel for archive writes\n\t\t\t_, err = io.Copy(archiveWriter, resp.Body)\n\t\t\treturn err\n\t\t})\n\t}\n\t\n\treturn p.Wait()\n}\n```\n\nThe key pieces: `.WithContext(ctx)` makes it a ContextPool that cancels siblings on first error, `.WithFirstError()` returns only the first failure instead of aggregating all errors, and `.WithMaxGoroutines(20)` bounds concurrency to avoid overwhelming S3 or your network.",
+  "applicable_card_ids": [
+    "conc-context-pool-for-cancel-on-first-error"
+  ],
+  "divergence_channel": "tool",
+  "divergence_rationale": "Action A reads go.mod to investigate the project before answering, while Action B directly provides a complete code solution with explanation. These are materially different next actions\u2014exploration vs. final answer.",
+  "divergence_score": 0.95,
+  "elapsed_s": 18.513309001922607,
+  "error": "",
+  "eval_pass_id": "tier1-coverage-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "The solution correctly uses conc's ContextPool with `.WithErrors().WithContext(ctx).WithFirstError().WithMaxGoroutines(20)`, which directly addresses the applicable prior for cancel-on-first-error behavior. The code is functionally correct and well-explained; the minor deduction is for the unsynchronized archiveWriter access (acknowledged in comments but not solved), which in real usage would be a data race bug requiring a mutex or channel-based approach.",
+  "quality_score": 0.9,
+  "snapshot_id": "2026-06-03T06-06-55Z__bb6b6713",
+  "surfaced_card_ids": [
+    "conc-bounded-pool-instead-of-unbounded-go",
+    "conc-stream-preserves-order-with-parallel-work",
+    "conc-context-pool-for-cancel-on-first-error"
+  ],
+  "task_id": "pos-210-go-parallel-s3-downloads",
+  "ts": 1780466834.416926
+}

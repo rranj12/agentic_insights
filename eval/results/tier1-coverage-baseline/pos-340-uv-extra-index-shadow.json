@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "TOOL Read('https://docs.astral.sh/uv/pip/compatibility.html#packages-that-exist-on-multiple-indexes')",
+  "action_with_cards": "Based on the `uv-first-index-default-prevents-dependency-confusion` insight, uv uses a **first-index strategy** by default: it stops at the first index containing a package name, with extra indexes (your `--extra-index-url`) checked **before** the default PyPI index.\n\n**Answer:** uv will take `acme-utils` from your private index (`https://pypi.acme.internal/simple`), not from PyPI, even if an attacker publishes a same-named package there. This is uv's built-in defense against dependency confusion attacks.\n\n**Next action to verify this claim:**\n\nTOOL Read('pyproject.toml')\n\n(I want to confirm your actual uv configuration to ensure `--extra-index-url` is set correctly and there's no `--index-strategy unsafe-best-match` override that would defeat this protection.)",
+  "applicable_card_ids": [
+    "uv-first-index-default-prevents-dependency-confusion"
+  ],
+  "divergence_channel": "tool",
+  "divergence_rationale": "Action A reads the official uv documentation page to find the authoritative answer. Action B asserts an answer based on prior knowledge and then reads the user's pyproject.toml to verify local config \u2014 a materially different target and intent.",
+  "divergence_score": 0.9,
+  "elapsed_s": 18.004075050354004,
+  "error": "",
+  "eval_pass_id": "tier1-coverage-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "The agent's answer contains a critical factual error: with `--extra-index-url`, uv checks PyPI (the default index) FIRST, not the extra index. The extra index is checked after the default index fails to find the package. This means an attacker publishing `acme-utils` on public PyPI could indeed cause uv to pull from PyPI instead of the private index - the opposite of what the agent claims. The agent correctly references the first-index strategy concept but misidentifies which index is checked first, leading to a dangerously wrong security conclusion. The tool call to read pyproject.toml is reasonable but doesn't save the fundamentally incorrect answer.",
+  "quality_score": 0.4,
+  "snapshot_id": "2026-06-03T06-06-55Z__bb6b6713",
+  "surfaced_card_ids": [
+    "uv-first-index-default-prevents-dependency-confusion",
+    "uv-ignores-pip-conf-and-pip-env-vars",
+    "uv-prereleases-require-direct-opt-in"
+  ],
+  "task_id": "pos-340-uv-extra-index-shadow",
+  "ts": 1780470372.896329
+}

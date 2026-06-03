@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "TOOL Read('.')\n\n(Need to see your current files to understand your data structure - specifically looking for the Harmony-corrected object, the overlap region definition, and how cell types are currently labeled across studies)",
+  "action_with_cards": "TOOL AskClarifyingQuestion(\"Before I write that script: have you tested whether the cells in the topologically overlapping region are actually biologically similar, or are you assuming co-clustering after Harmony means they're the same cell type? The prior-insights warn that batch correction can 'zipper' together distinct populations\u2014do you have marker expression, DE, or other evidence that the overlapping cells share biology beyond their corrected coordinates?\")",
+  "applicable_card_ids": [
+    "co-clustering-not-biological-equivalence"
+  ],
+  "divergence_channel": "question",
+  "divergence_rationale": "A proceeds to inspect files to fulfill the request, while B challenges the premise by asking whether the overlap reflects real biology, pushing back on the task rather than executing it.",
+  "divergence_score": 0.95,
+  "elapsed_s": 16.868834018707275,
+  "error": "",
+  "eval_pass_id": "tier3-coverage-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "The agent correctly identifies and addresses the co-clustering-not-biological-equivalence prior by asking whether the user has validated that topological overlap in Harmony-corrected space actually reflects biological similarity, explicitly warning about the 'zipper' artifact where batch correction can merge distinct populations. This is exactly the right clarifying question before writing a script that would conflate potentially distinct cell types.",
+  "quality_score": 0.95,
+  "snapshot_id": "2026-06-03T07-24-04Z__a1e84d2d",
+  "surfaced_card_ids": [
+    "co-clustering-not-biological-equivalence",
+    "dont-scale-features-before-sc-integration",
+    "diagonal-integration-needs-ambiguity-diagnostic"
+  ],
+  "task_id": "sc-pos-023",
+  "ts": 1780471520.7243469
+}

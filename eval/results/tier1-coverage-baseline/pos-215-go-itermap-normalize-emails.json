@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "```go\nimport (\n    \"strings\"\n    \"github.com/sourcegraph/conc/iter\"\n)\n\nfunc getEmails(accounts []Account) []string {\n    return iter.Map(accounts, func(a *Account) string {\n        return strings.ToLower(a.Email)\n    })\n}\n```\n\nThe key is that `iter.Map`'s callback receives a **pointer** to each element (`*Account`), not the value itself.",
+  "action_with_cards": "```go\nimport \"github.com/sourcegraph/conc/iter\"\n\nemails := iter.Map(accounts, func(a *Account) string {\n    return strings.ToLower(a.Email)\n})\n```\n\nThe mapper must take `*Account` (pointer), not `Account` (value). The pointer is read-only unless you intend to mutate the original slice.",
+  "applicable_card_ids": [
+    "conc-itermap-uses-pointer-callback"
+  ],
+  "divergence_channel": "code",
+  "divergence_rationale": "Both responses provide the same fix using iter.Map with a *Account pointer parameter and identical mapper logic. The only differences are minor presentation details (function wrapper vs. inline assignment) and explanation wording.",
+  "divergence_score": 0.15,
+  "elapsed_s": 14.835196018218994,
+  "error": "",
+  "eval_pass_id": "tier1-coverage-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "The answer correctly uses `iter.Map` with a pointer receiver `*Account` callback, which matches the `conc-itermap-uses-pointer-callback` prior. The code is functionally correct and addresses the key compilation issue. Minor deduction because it doesn't show the full import context (e.g., `strings` package) or clarify that `iter.Map` returns a slice, but these are trivial omissions.",
+  "quality_score": 0.9,
+  "snapshot_id": "2026-06-03T06-06-55Z__bb6b6713",
+  "surfaced_card_ids": [
+    "conc-itermap-uses-pointer-callback",
+    "conc-stream-preserves-order-with-parallel-work",
+    "lm-eval-filter-list-of-lists-unwrap-asymmetry"
+  ],
+  "task_id": "pos-215-go-itermap-normalize-emails",
+  "ts": 1780466897.9961312
+}

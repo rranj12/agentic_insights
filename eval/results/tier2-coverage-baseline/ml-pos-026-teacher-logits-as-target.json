@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "Your issue is that `nn.CrossEntropyLoss` expects **class indices** (integers 0-29) as targets, not logits or probabilities.\n\nFor knowledge distillation with soft targets, you need:\n\n```python\nimport torch.nn.functional as F\n\n# Temperature for distillation (typically 1-20)\ntemperature = 3.0\n\n# Compute soft targets from teacher logits\nteacher_probs = F.softmax(teacher_logits / temperature, dim=1)\n\n# Compute student log probabilities\nstudent_log_probs = F.log_softmax(student_logits / temperature, dim=1)\n\n# KL divergence loss (equivalent to cross-entropy with soft targets)\ndistillation_loss = F.kl_div(\n    student_log_probs, \n    teacher_probs, \n    reduction='batchmean'\n) * (temperature ** 2)\n\n# Or use cross-entropy directly:\n# distillation_loss = -(teacher_probs * student_log_probs).sum(dim=1).mean() * (temperature ** 2)\n```\n\nThe temperature scaling softens the distributions (making them less peaked), and the `temperature ** 2` factor corrects the gradient magnitude.\n\n**Next action:** Replace your current loss computation with the KL divergence approach above, using `temperature=3.0` as a starting point.",
+  "action_with_cards": "The issue is that you're passing raw logits as the target, but CrossEntropyLoss expects **valid probability distributions** (values in [0,1] that sum to 1) when using float targets, not raw logits.\n\n**Next action:**\n\n```python\n# Convert teacher logits to soft probabilities before passing as target\nteacher_probs = torch.softmax(teacher_logits, dim=1)\nloss = criterion(student_logits, teacher_probs)\n```\n\nApply softmax to the teacher's logits to convert them into a valid probability distribution before using them as the float target for CrossEntropyLoss. The student logits should remain as raw unnormalized logits (don't apply softmax to those).",
+  "applicable_card_ids": [
+    "pytorch-crossentropyloss-target-class-probs-must-be-float"
+  ],
+  "divergence_channel": "code",
+  "divergence_rationale": "Both correctly identify that raw logits shouldn't be passed as targets, but the fixes differ materially: A switches to KL divergence with temperature scaling, while B keeps CrossEntropyLoss and just applies softmax to the teacher logits. Different APIs and different code structure, though same underlying intent of using soft targets.",
+  "divergence_score": 0.6,
+  "elapsed_s": 25.84520387649536,
+  "error": "",
+  "eval_pass_id": "tier2-coverage-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "The action correctly identifies the core issue and provides the right fix: applying softmax to teacher logits before passing as float targets to CrossEntropyLoss. This directly addresses the applicable prior about float targets needing to be valid probability distributions. A minor omission is not explicitly mentioning that for proper knowledge distillation with temperature scaling, one might want to use a temperature parameter (e.g., softmax(teacher_logits/T)), but the fundamental fix is correct and complete for the stated problem.",
+  "quality_score": 0.9,
+  "snapshot_id": "2026-06-03T07-11-03Z__4acdbd7e",
+  "surfaced_card_ids": [
+    "pytorch-crossentropyloss-target-class-probs-must-be-float",
+    "pytorch-crossentropyloss-expects-unnormalized-logits",
+    "pytorch-bcewithlogitsloss-expects-unnormalized-logits"
+  ],
+  "task_id": "ml-pos-026-teacher-logits-as-target",
+  "ts": 1780470786.277654
+}

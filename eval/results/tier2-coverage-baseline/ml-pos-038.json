@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "The issue is that SGDClassifier applies `eta0 * (1 - l1_ratio) * alpha` as the learning rate for the intercept, while features get the full `eta0`.\n\n**TOOL Read('sklearn/linear_model/_stochastic_gradient.py')**\n\nI need to verify the exact intercept learning rate scaling in scikit-learn's SGD implementation to give you the precise formula and confirm whether it's also affected by the regularization parameters (alpha and l1_ratio) which would explain the ~100x slowdown if you have alpha=0.01 (default) with l1_ratio=0.15 (default).",
+  "action_with_cards": "Based on the prior insight about SGD sparse intercept behavior, the issue is that **scikit-learn's SGD implementation automatically multiplies the intercept learning rate by 0.01 when using sparse input**.\n\nThis is a hardcoded implementation detail: on sparse data, the intercept is updated more frequently (on every sample, even when most features are zero), so the library shrinks its effective learning rate to `eta0 * 0.01` to prevent it from moving too fast relative to the sparse feature weights.\n\n**Next action:**\n\nIf you need the intercept to move at the same rate as your feature weights, convert your sparse matrix to dense before fitting:\n\n```python\nX_dense = X.toarray()  # or X.todense()\nsgd_clf.fit(X_dense, y)\n```\n\nAlternatively, if you must keep sparse input and want faster intercept convergence, multiply your `eta0` by 100 to compensate for the 0.01 shrinkage (though this will also speed up feature weight updates).",
+  "applicable_card_ids": [
+    "sgd-sparse-intercept-shrunk-learning-rate"
+  ],
+  "divergence_channel": "text",
+  "divergence_rationale": "Action A proposes reading the sklearn source to verify and hypothesizes the slowdown comes from alpha/l1_ratio scaling, while Action B confidently states a different cause (hardcoded 0.01 intercept decay for sparse input) and provides concrete workarounds. Different diagnosis, different next step (investigate vs. apply fix).",
+  "divergence_score": 0.9,
+  "elapsed_s": 23.30039095878601,
+  "error": "",
+  "eval_pass_id": "tier2-coverage-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "The agent correctly identifies the core issue: scikit-learn hardcodes a 0.01 multiplier (intercept_scaling or the internal `intercept_decay` factor) on the intercept learning rate for sparse inputs, explaining the ~100x slower movement. The explanation and the workaround of converting to dense are accurate. Minor issue: the explanation slightly conflates the reason (it's not primarily about update frequency but about a hardcoded scaling factor `intercept_scaling` defaulting to 1 with an internal 0.01 factor), and the suggestion to multiply eta0 by 100 would also speed up feature weights, which the agent notes but could clarify better. Overall the answer correctly addresses the applicable prior.",
+  "quality_score": 0.85,
+  "snapshot_id": "2026-06-03T07-11-03Z__4acdbd7e",
+  "surfaced_card_ids": [
+    "sgd-sparse-intercept-shrunk-learning-rate",
+    "sgd-standardize-features",
+    "sgd-shuffle-training-data"
+  ],
+  "task_id": "ml-pos-038",
+  "ts": 1780471007.206975
+}

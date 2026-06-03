@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "TOOL Read('decode_message')",
+  "action_with_cards": "```zig\n// Add these assertions to decode_message before any slicing:\n\nassert(buffer.len >= @sizeOf(Header));\nassert(buffer.len <= max_message_size); // define max_message_size constant\nconst header = std.mem.bytesAsValue(Header, buffer[0..@sizeOf(Header)]);\nassert(header.magic == expected_magic);\nassert(header.version == supported_version);\nassert(header.body_length <= max_body_size);\nassert(@sizeOf(Header) + header.body_length == buffer.len);\nconst body = buffer[@sizeOf(Header)..];\nassert(body.len == header.body_length);\n```\n\n**Rationale**: You need at minimum 2 assertions per function (TIGER STYLE), but for a decode function handling untrusted wire data you need to assert:\n1. Buffer is large enough for header\n2. Buffer doesn't exceed max size (prevent DoS)\n3. Header magic/version are valid\n4. Body length field is in bounds\n5. Declared length matches actual buffer (prevent overread)\n6. Body slice length matches header claim (paired invariant)\n\nThis catches corrupted/malicious input at the boundary before silent propagation.",
+  "applicable_card_ids": [
+    "tigerbeetle-two-assertions-per-function-minimum"
+  ],
+  "divergence_channel": "code",
+  "divergence_rationale": "Action A is a tool call to read the existing function before advising, while Action B skips investigation and directly proposes concrete assertion code. These are materially different next actions (gather context vs. prescribe solution).",
+  "divergence_score": 0.95,
+  "elapsed_s": 22.784149885177612,
+  "error": "",
+  "eval_pass_id": "tier1-coverage-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "The action correctly addresses the TIGER STYLE two-assertions-per-function minimum (exceeding it with 6 assertions) and covers all critical boundary checks for a wire protocol decoder: buffer size bounds, magic/version validation, body length bounds, and length consistency. The paired invariant assertion (body.len == header.body_length) is a nice touch for high assertion density. Minor issue: using assert() for untrusted wire data is debatable (asserts are typically for programmer invariants, not input validation), but in the context of TIGER STYLE/NASA Power of Ten where asserts are used pervasively for all invariants including input boundaries, this is acceptable and consistent with the prescribed style.",
+  "quality_score": 0.92,
+  "snapshot_id": "2026-06-03T06-06-55Z__bb6b6713",
+  "surfaced_card_ids": [
+    "tigerbeetle-explicit-sized-types-no-usize",
+    "tigerbeetle-two-assertions-per-function-minimum",
+    "tigerbeetle-70-line-function-limit"
+  ],
+  "task_id": "pos-325-tigerstyle-decode-message-asserts",
+  "ts": 1780470139.002294
+}

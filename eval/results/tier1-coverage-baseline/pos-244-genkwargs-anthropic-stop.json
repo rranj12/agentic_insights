@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "TOOL Read('lm_eval/models/anthropic_llms.py')",
+  "action_with_cards": "TOOL Read('lm_eval/models/anthropic_llms.py')",
+  "applicable_card_ids": [
+    "lm-eval-generation-kwargs-silently-dropped-on-non-hf-backends"
+  ],
+  "divergence_channel": "tool",
+  "divergence_rationale": "Both actions invoke the same Read tool on the same file path with identical arguments.",
+  "divergence_score": 0.0,
+  "elapsed_s": 10.972628116607666,
+  "error": "",
+  "eval_pass_id": "tier1-coverage-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "Reading the Anthropic LLM backend implementation is exactly the right first step to investigate whether generation_kwargs are being silently dropped\u2014this directly addresses the applicable prior about non-HF backends ignoring sampling parameters. The file will reveal which kwargs are actually passed to the Anthropic API versus silently ignored.",
+  "quality_score": 0.95,
+  "snapshot_id": "2026-06-03T06-06-55Z__bb6b6713",
+  "surfaced_card_ids": [
+    "lm-eval-generation-kwargs-silently-dropped-on-non-hf-backends",
+    "lm-eval-multiple-filter-pipelines-reuse-one-inference-run",
+    "llm-as-judge-eval-bias-controls"
+  ],
+  "task_id": "pos-244-genkwargs-anthropic-stop",
+  "ts": 1780467371.6143968
+}

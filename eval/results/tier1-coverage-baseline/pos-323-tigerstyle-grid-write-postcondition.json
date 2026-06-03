@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "```\nThe assertion should be split into three separate assertions for TIGER STYLE compliance:\n\n```python\nassert block.address != 0\nassert block.address % sector_size == 0\nassert block.checksum != 0\n```\n\nWhen combined with `and`, a single line number won't tell us which condition failed during crash triage. Separate assertions give us three distinct line numbers to immediately identify the failure mode.\n```",
+  "action_with_cards": "```markdown\nSplit this into three separate assertions so we can tell which condition failed during triage:\n\n```zig\nassert(block.address != 0);\nassert(block.address % sector_size == 0);\nassert(block.checksum != 0);\n```\n\nWhen a compound assertion fires, we only get a single line number with no indication of which clause violated the invariant. During fuzzer runs or production crash triage, knowing *which* specific condition failed (zero address vs. misaligned vs. zero checksum) is critical for root-causing the bug quickly.\n```",
+  "applicable_card_ids": [
+    "tigerbeetle-split-compound-assertions"
+  ],
+  "divergence_channel": "text",
+  "divergence_rationale": "Both responses give the same review feedback: split the compound assertion into three separate assertions for better crash triage. B uses Zig syntax (more appropriate for TIGER STYLE) vs A's Python, but the intent, structure, and reasoning are effectively identical.",
+  "divergence_score": 0.2,
+  "elapsed_s": 16.644098043441772,
+  "error": "",
+  "eval_pass_id": "tier1-coverage-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "The action correctly identifies the core Tiger Style principle: compound assertions should be split into separate assertions so that crash triage via line numbers alone can identify exactly which condition failed. The review comment is clear, actionable, and directly addresses the applicable prior (tigerbeetle-split-compound-assertions) with a concrete code fix and solid reasoning about why it matters for fuzzer runs and production triage.",
+  "quality_score": 1.0,
+  "snapshot_id": "2026-06-03T06-06-55Z__bb6b6713",
+  "surfaced_card_ids": [
+    "tigerbeetle-split-compound-assertions",
+    "tigerbeetle-two-assertions-per-function-minimum",
+    "tigerbeetle-assert-positive-and-negative-space"
+  ],
+  "task_id": "pos-323-tigerstyle-grid-write-postcondition",
+  "ts": 1780470102.358885
+}

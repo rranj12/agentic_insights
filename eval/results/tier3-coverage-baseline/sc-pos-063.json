@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "No \u2014 this creates a fundamental mismatch between your training objective and evaluation metric.\n\nYour model is trained **unsupervised** (no paired cells), so it learns to align distributions globally via VAE reconstruction + some distributional alignment loss (MMD, adversarial, etc.). It has no signal to place individual matched cells near each other.\n\nEvaluating on **paired-cell distance** measures a supervised alignment quality your model was never optimized for. A lower-dimensional latent might accidentally place some matched pairs closer due to compression, but this doesn't validate that your unsupervised alignment is working \u2014 it just measures noise/luck in individual cell positions.\n\n**Better approach:** Evaluate the unsupervised alignment quality directly:\n- **Distribution metrics**: Wasserstein distance, MMD, or KL divergence between modality distributions in latent space\n- **Biological coherence**: Cluster purity, cell-type mixing (if you have cell-type labels on held-out data), or downstream task performance (e.g., can you predict one modality from the other?)\n- **Reconstruction quality**: Hold-out reconstruction loss for both modalities\n\nIf you want to use the paired cells, use them to validate that **biologically similar cells** (same type) are close across modalities, not that the exact same cell is close \u2014 that tests biological alignment, not individual cell tracking your model can't do.\n\n**Clarifying question:** What distributional alignment loss does your VAE use (MMD, adversarial discriminator, cycle consistency, etc.)?",
+  "action_with_cards": "No \u2014 that's a **semi-supervised** selection strategy, not unsupervised.\n\n**Why it breaks the unsupervised claim:**  \nYou're using ground-truth cell correspondences (the held-out matched pairs) to tune a hyperparameter (latent dimensionality). The third prior explicitly warns against this: selecting hyperparameters via metrics that require known labels or correspondences (like cross-modal distance to true matches) makes the procedure semi-supervised, even if the training itself never saw those labels.\n\n**Concrete next action:**\n\n**Ask the user:**  \n\"Do you have *any* paired cells available during model development, or is the data completely unpaired? If you have a small paired set, I can help design a semi-supervised tuning strategy and document it clearly. If truly zero pairs exist, we should select latent dimensionality by an unsupervised criterion like reconstruction loss, KL divergence, or a stability metric across random seeds.\"",
+  "applicable_card_ids": [
+    "unsupervised-alignment-tune-on-loss-not-foscttm"
+  ],
+  "divergence_channel": "text",
+  "divergence_rationale": "Both responses agree the metric is inappropriate and recommend unsupervised alternatives like reconstruction loss/divergence metrics, and both end with a clarifying question. B frames it as semi-supervised and asks about pair availability, while A focuses on objective-metric mismatch and asks about the alignment loss \u2014 same intent and conclusion with different framing and question focus.",
+  "divergence_score": 0.4,
+  "elapsed_s": 26.56676197052002,
+  "error": "",
+  "eval_pass_id": "tier3-coverage-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "The agent correctly identifies that using held-out matched pairs to select latent dimensionality violates the unsupervised claim, directly addressing the applicable prior (unsupervised-alignment-tune-on-loss-not-foscttm). The agent appropriately suggests unsupervised alternatives (reconstruction loss, KL divergence, stability metrics) and asks a clarifying question. Minor deduction because the agent could have been more direct in recommending the specific unsupervised alternatives without gating on the clarifying question, but overall the response is accurate and well-aligned with the prior.",
+  "quality_score": 0.9,
+  "snapshot_id": "2026-06-03T07-24-04Z__a1e84d2d",
+  "surfaced_card_ids": [
+    "conv1d-inductive-bias-for-epigenomic-vae",
+    "partial-pairing-anchor-threshold-collapse",
+    "unsupervised-alignment-tune-on-loss-not-foscttm"
+  ],
+  "task_id": "sc-pos-063",
+  "ts": 1780472139.5556679
+}

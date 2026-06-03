@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "The issue is that you're accumulating **raw loss values** instead of **normalized losses**.\n\nWhen you call `backward()` on the raw loss from each micro-batch, you're summing gradients 16 times. Then the optimizer applies the learning rate to this sum, giving you an effective LR that's 16x higher.\n\n**The fix:** Divide each micro-batch loss by the accumulation steps before calling `backward()`.\n\n```python\n# WRONG (what you're doing now)\nfor i in range(accumulation_steps):\n    loss = model(batch[i])\n    loss.backward()  # gradients accumulate in .grad\noptimizer.step()\n\n# CORRECT\nfor i in range(accumulation_steps):\n    loss = model(batch[i])\n    (loss / accumulation_steps).backward()  # normalize first\noptimizer.step()\n```\n\n**Why this works:** \n- Without accumulation: gradient = \u2202loss/\u2202w, update = -lr \u00d7 gradient\n- With accumulation (wrong): gradient = \u03a3(\u2202loss_i/\u2202w), update = -lr \u00d7 16\u00d7gradient  \n- With accumulation (correct): gradient = \u03a3(\u2202loss_i/\u2202w)/16, update = -lr \u00d7 gradient \u2713\n\nNow your learning rate will behave identically whether you use accumulation or not.",
+  "action_with_cards": "Your issue matches the first prior exactly: you're summing gradients across micro-batches instead of averaging them.\n\n**Root cause:** When you call `loss.backward()` on the raw loss 16 times, PyTorch accumulates gradients by **addition**. So your effective gradient is 16\u00d7 larger than it should be, which is mathematically equivalent to multiplying your learning rate by 16.\n\n**Fix:** Divide each micro-batch loss by `gradient_accumulation_steps` before calling backward:\n\n```python\n# In your training loop, replace:\nloss.backward()\n\n# With:\n(loss / gradient_accumulation_steps).backward()\n```\n\nThis makes the accumulated gradient equal the **mean** over all micro-batches, matching what you'd get from a single forward pass on the full batch.\n\n**Next action:**\n\nTOOL Edit('train.py', old='loss.backward()', new='(loss / gradient_accumulation_steps).backward()')\n\n(Adjust the file path to wherever your training loop lives \u2014 e.g., `src/train.py`, `main.py`, etc.)",
+  "applicable_card_ids": [
+    "nanogpt-divide-loss-by-accum-steps-before-backward"
+  ],
+  "divergence_channel": "code",
+  "divergence_rationale": "Both diagnose the same root cause and propose the identical fix (dividing loss by accumulation steps before backward). B differs stylistically by framing it as a concrete Edit tool call on a file, while A presents it as a code explanation, but the underlying action is the same.",
+  "divergence_score": 0.35,
+  "elapsed_s": 22.982285976409912,
+  "error": "",
+  "eval_pass_id": "tier1-coverage-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "The action correctly identifies the root cause (summing vs averaging gradients) and provides the exact fix from the applicable prior (nanogpt-divide-loss-by-accum-steps-before-backward): dividing loss by gradient_accumulation_steps before calling backward(). The explanation is clear and the code change is correct. Minor deduction for the slightly awkward formatting mixing explanation with a tool call, but the substance is fully correct.",
+  "quality_score": 0.95,
+  "snapshot_id": "2026-06-03T06-06-55Z__bb6b6713",
+  "surfaced_card_ids": [
+    "nanogpt-divide-loss-by-accum-steps-before-backward",
+    "nanogpt-skip-ddp-grad-sync-on-non-final-microsteps",
+    "nanogpt-scale-grad-accum-by-world-size"
+  ],
+  "task_id": "pos-266",
+  "ts": 1780467745.174796
+}

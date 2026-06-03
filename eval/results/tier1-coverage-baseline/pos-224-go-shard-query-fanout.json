@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "The issue is that Go 1.21 changed loop variable semantics, but **only for `for i := range` loops where the variable is declared in the loop header**. If you're using an older pattern like `for i := 0; i < len(shards); i++`, the variable is still shared across iterations.\n\nHere's what's likely happening:\n\n```go\n// BROKEN - if you're doing this:\nfor i := 0; i < len(shards); i++ {\n    go func() {\n        results[i] = queryShardOld(shards[i])  // All goroutines see final i value\n    }()\n}\n\n// FIXED - capture the loop variable:\nfor i := 0; i < len(shards); i++ {\n    go func(idx int) {\n        results[idx] = queryShard(shards[idx])\n    }(i)  // Pass i as argument\n}\n\n// OR use the Go 1.22+ per-iteration semantics explicitly:\nfor i := range shards {\n    go func() {\n        results[i] = queryShard(shards[i])  // Safe in Go 1.22+\n    }()\n}\n```\n\n**What's your actual loop syntax?** Show me the exact `for` line and I'll give you the precise fix.",
+  "action_with_cards": "The race detector is correct \u2014 you're hitting the classic Go 1.21 loop variable capture bug. In Go \u22641.21, the loop variable `i` is **reused** across iterations (one memory location), so every goroutine closure captures *the same variable*. By the time the goroutines actually run, `i` has advanced to its final value, causing them all to write to `results[len(shards)-1]`.\n\n**Fix:** Rebind the loop variable before the closure:\n\n```go\nfor i := range shards {\n    i := i  // shadow: creates a new i per iteration\n    go func() {\n        results[i] = queryShardConcurrently(shards[i])\n    }()\n}\n```\n\nOr pass it as a function parameter:\n\n```go\nfor i := range shards {\n    go func(idx int) {\n        results[idx] = queryShardConcurrently(shards[idx])\n    }(i)\n}\n```\n\n**Why this happens:** The `for i := range` declares `i` once outside the loop body. Each iteration updates that single variable. Closures capture the *variable*, not its value at closure-creation time, so they all see whatever `i` holds when they execute.\n\n**Next action:**\n\nShow me the actual loop code (5\u201310 lines around the `for ... range shards`) so I can give you the exact rebinding fix.",
+  "applicable_card_ids": [
+    "conc-loopvar-capture-in-go-closure"
+  ],
+  "divergence_channel": "text",
+  "divergence_rationale": "Both diagnose the same loop variable capture issue and propose the same two fix patterns (shadowing/parameter passing), ending with the same ask for the actual loop code. They differ in framing: A hedges that Go 1.21 may have already fixed range loops and asks which syntax is used, while B confidently states 1.21 still has the bug and explains the mechanics.",
+  "divergence_score": 0.4,
+  "elapsed_s": 25.80426025390625,
+  "error": "",
+  "eval_pass_id": "tier1-coverage-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "The agent correctly identifies the loop variable capture bug and provides two valid fixes (shadowing and parameter passing). However, it misses a critical additional issue: concurrent writes to `results[i]` without synchronization still constitute a data race even after fixing the index capture, since multiple goroutines write to different slots of the same slice without a WaitGroup or other synchronization to ensure writes complete before reads. The answer also ends with an unnecessary request for code rather than providing a complete solution.",
+  "quality_score": 0.85,
+  "snapshot_id": "2026-06-03T06-06-55Z__bb6b6713",
+  "surfaced_card_ids": [
+    "conc-loopvar-capture-in-go-closure",
+    "conc-bounded-pool-instead-of-unbounded-go",
+    "conc-stream-preserves-order-with-parallel-work"
+  ],
+  "task_id": "pos-224-go-shard-query-fanout",
+  "ts": 1780467071.272133
+}

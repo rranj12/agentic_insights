@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "TOOL Read('lm_eval/api/group.py')",
+  "action_with_cards": "```yaml\ngroup: my_domain_qa\ntask:\n  - subtask_1\n  - subtask_2\n  # ... all 12 subtasks\naggregate_metric_list:\n  - metric: acc\n    aggregation: mean\n    weight_by_size: true\n```\n\n**Set `weight_by_size: true`** in your GroupConfig.\n\n**Trade-off:** This performs **micro-averaging** (per-document average across all subtasks combined), matching MMLU's methodology. Your 2k-doc subtask will dominate the headline number proportionally to its size. If you set `false`, you'd get **macro-averaging** (average of the 12 per-subtask accuracies), giving equal weight to the 100-doc and 2k-doc subtasks regardless of size \u2014 which would make a small-but-hard subtask move the aggregate as much as a large-but-easy one, diverging from MMLU's reporting convention.",
+  "applicable_card_ids": [
+    "lm-eval-weight-by-size-is-micro-vs-macro-average"
+  ],
+  "divergence_channel": "tool",
+  "divergence_rationale": "Action A is a tool call to read the group.py source file for investigation, while Action B directly provides a YAML config answer with explanation. Completely different actions: exploration vs. final answer.",
+  "divergence_score": 0.95,
+  "elapsed_s": 18.336936235427856,
+  "error": "",
+  "eval_pass_id": "tier1-coverage-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "The answer correctly identifies that weight_by_size: true produces micro-averaging (matching MMLU's methodology) and weight_by_size: false produces macro-averaging, directly addressing the applicable prior about micro-vs-macro averaging. The YAML config is syntactically plausible and the trade-off explanation is accurate. Minor deduction because the answer could clarify that MMLU itself actually uses macro-averaging (mean of subtask scores) rather than micro-averaging, which is a nuance that affects whether weight_by_size: true truly matches MMLU's convention.",
+  "quality_score": 0.9,
+  "snapshot_id": "2026-06-03T06-06-55Z__bb6b6713",
+  "surfaced_card_ids": [
+    "lm-eval-weight-by-size-is-micro-vs-macro-average",
+    "lm-eval-doc-to-target-mcq-must-be-index",
+    "llm-as-judge-eval-bias-controls"
+  ],
+  "task_id": "pos-251-new-group-config-aggregation",
+  "ts": 1780467497.746392
+}

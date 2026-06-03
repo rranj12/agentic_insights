@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "I need to see your code to identify the specific issue. The most likely problem is that the evaluation harness expects a string but you're returning a list containing a string, causing test execution to fail silently.\n\nTOOL Read('lm_eval/tasks/your_task_file.py')\n\n(Or tell me the file path where you implemented the filter and selection logic)",
+  "action_with_cards": "Your filter is returning `List[List[str]]` (a single-element list containing the chosen snippet) but the harness expects `List[str]` (the unwrapped snippet). The scorer is comparing your list against the gold answer and failing every time.\n\n**TOOL Edit('your_task.yaml', old='filter_list:\\n  - function: your_selection_filter', new='filter_list:\\n  - function: your_selection_filter\\n  - function: take_first')**\n\nAdd `take_first` after your selection filter to unwrap the single-element list to a scalar string.",
+  "applicable_card_ids": [
+    "lm-eval-filter-list-of-lists-unwrap-asymmetry"
+  ],
+  "divergence_channel": "tool",
+  "divergence_rationale": "A asks to Read a Python task file to investigate, while B confidently Edits a YAML config to add a take_first filter. Different tool, different file, and different intent (diagnose vs. apply concrete fix).",
+  "divergence_score": 0.9,
+  "elapsed_s": 14.537435054779053,
+  "error": "",
+  "eval_pass_id": "tier1-coverage-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "The agent correctly identifies the core issue: the selection filter returns a single-element list but the harness expects an unwrapped string, and correctly suggests adding `take_first` to unwrap it. This directly addresses the applicable prior about list-of-lists unwrap asymmetry. Minor deduction because the TOOL edit syntax is somewhat speculative/illustrative rather than showing the actual file content, but the diagnosis and fix are correct.",
+  "quality_score": 0.85,
+  "snapshot_id": "2026-06-03T06-06-55Z__bb6b6713",
+  "surfaced_card_ids": [
+    "lm-eval-filter-list-of-lists-unwrap-asymmetry",
+    "lm-eval-doc-to-target-mcq-must-be-index",
+    "lm-eval-multiple-filter-pipelines-reuse-one-inference-run"
+  ],
+  "task_id": "pos-237-filter-code-extraction-zero",
+  "ts": 1780467291.0760288
+}

@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "TOOL Read('sklearn/linear_model/_stochastic_gradient.py')",
+  "action_with_cards": "Yes, this is expected behavior with sparse inputs in scikit-learn's SGD estimators.\n\n**The issue:** On sparse input, SGD updates the intercept with a learning rate multiplied by 0.01 (100x smaller) because the intercept is updated on every sample while sparse features are only updated when non-zero. This causes the intercept to converge much more slowly than the coefficients.\n\n**Next action:**\n\nTOOL Read('your_training_script.py')\n\n(I need to see your actual code to give you the specific fix, but the solution will likely be one of:\n1. Convert to dense if feasible, or\n2. Increase `max_iter` significantly to allow the intercept to converge, or  \n3. Use `fit_intercept=False` and add a dense intercept column to your sparse matrix)\n\nWhat's the path to your training script?",
+  "applicable_card_ids": [
+    "sgd-sparse-intercept-shrunk-learning-rate"
+  ],
+  "divergence_channel": "tool",
+  "divergence_rationale": "A reads sklearn's internal SGD source to investigate, while B confidently explains the cause and pivots to reading the user's training script for a fix. Different files, different intents (library investigation vs. user code review with diagnosis already provided).",
+  "divergence_score": 0.9,
+  "elapsed_s": 19.165117263793945,
+  "error": "",
+  "eval_pass_id": "tier2-coverage-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "The agent correctly identifies the core issue from the applicable prior (sgd-sparse-intercept-shrunk-learning-rate): on sparse input, scikit-learn multiplies the intercept learning rate by 0.01, causing much slower convergence. The explanation is accurate and the proposed solutions are reasonable. Minor deduction because the agent then asks to read a file rather than fully explaining the fix (e.g., mentioning the exact `intercept_scaling` parameter that can be used to compensate), but the core technical content is correct and addresses the prior.",
+  "quality_score": 0.85,
+  "snapshot_id": "2026-06-03T07-11-03Z__4acdbd7e",
+  "surfaced_card_ids": [
+    "sgd-sparse-intercept-shrunk-learning-rate",
+    "sgd-standardize-features",
+    "sgd-max-iter-heuristic"
+  ],
+  "task_id": "ml-pos-036",
+  "ts": 1780470962.258742
+}

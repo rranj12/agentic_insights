@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "TOOL Read('.')",
+  "action_with_cards": "Based on the prior insights, `ignore_index` only works with class indices (integer targets), not with class probabilities (soft labels). When you have soft targets of shape `[batch, 6, H, W]`, the `ignore_index` parameter has no effect.\n\n**Solution:** Manually mask out void pixels using a separate mask tensor.\n\n```python\n# Assuming your soft targets are shape [batch, 6, H, W] and sum to 1 over dim=1\n# And you have a void_mask of shape [batch, H, W] where True = void pixel\n\ncriterion = nn.CrossEntropyLoss(reduction='none')  # Get per-pixel loss\nloss = criterion(logits, soft_targets)  # logits: [batch, 6, H, W], soft_targets: [batch, 6, H, W] (float)\n\n# Create void mask (True where pixel should be ignored)\n# If you encode void as a specific pattern in soft_targets, e.g., all zeros:\nvoid_mask = (soft_targets.sum(dim=1) == 0)  # [batch, H, W]\n\n# Mask out void pixels\nloss = loss * (~void_mask).float()  # Zero out void pixels\nloss = loss.sum() / (~void_mask).sum()  # Average over valid pixels only\n```\n\n**Question:** How are void pixels currently encoded in your soft target maps? (e.g., all zeros across the 6 classes, or a specific pattern?)",
+  "applicable_card_ids": [
+    "pytorch-crossentropyloss-ignore-index-only-for-class-indices"
+  ],
+  "divergence_channel": "tool",
+  "divergence_rationale": "A is exploring the filesystem with a Read tool call to investigate, while B directly provides a complete code solution and follow-up question. These are materially different next actions.",
+  "divergence_score": 0.95,
+  "elapsed_s": 18.07302498817444,
+  "error": "",
+  "eval_pass_id": "tier2-coverage-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "The agent correctly identifies the core issue (ignore_index doesn't work with soft/float targets) and provides a valid manual masking solution. It addresses the applicable prior directly. Minor issue: it asks a clarifying question about void encoding rather than also showing the common pattern of storing void as a separate integer mask alongside soft targets, but the solution code is functionally correct and the question is reasonable given ambiguity.",
+  "quality_score": 0.85,
+  "snapshot_id": "2026-06-03T07-11-03Z__4acdbd7e",
+  "surfaced_card_ids": [
+    "pytorch-crossentropyloss-target-class-probs-must-be-float",
+    "pytorch-crossentropyloss-ignore-index-only-for-class-indices",
+    "pytorch-crossentropyloss-expects-unnormalized-logits"
+  ],
+  "task_id": "ml-pos-021-segmentation-soft-ignore-region",
+  "ts": 1780470705.391103
+}

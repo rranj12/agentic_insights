@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "TOOL Read('pyproject.toml')",
+  "action_with_cards": "Based on the `uv-prereleases-require-direct-opt-in` insight, uv won't select a transitive pre-release unless you explicitly opt in.\n\n**One concrete next action:**\n\nAdd the numerical library as a direct dependency with the pre-release specifier in your requirements file (or pyproject.toml), for example:\n\n```\nnumpy>=2.0.0rc1  # or whatever the actual package and version is\n```\n\nAlternatively, if you want to keep it transitive and allow all pre-releases in CI only, run:\n\n```bash\nuv lock --prerelease allow\n```\n\n**Which specific approach would you prefer, or what is the name of the numerical library so I can show the exact syntax?**",
+  "applicable_card_ids": [
+    "uv-prereleases-require-direct-opt-in"
+  ],
+  "divergence_channel": "text",
+  "divergence_rationale": "Action A reads pyproject.toml to investigate, while Action B directly provides a solution explanation and asks a clarifying question. These are materially different next actions with different intents.",
+  "divergence_score": 0.95,
+  "elapsed_s": 13.473922967910767,
+  "error": "",
+  "eval_pass_id": "tier1-coverage-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "The action correctly addresses the applicable prior (uv-prereleases-require-direct-opt-in) by explaining that uv won't select transitive pre-releases without explicit opt-in, and provides two concrete solutions: adding the package as a direct dependency with a pre-release specifier, or using `--prerelease allow` flag for CI. The `--prerelease allow` flag syntax is slightly off (the correct flag is `--prerelease=allow` or checking exact uv docs), but the overall approach is sound and directly addresses the prior.",
+  "quality_score": 0.9,
+  "snapshot_id": "2026-06-03T06-06-55Z__bb6b6713",
+  "surfaced_card_ids": [
+    "uv-prereleases-require-direct-opt-in",
+    "uv-ignores-requires-python-upper-bounds",
+    "uv-build-constraint-separate-from-constraint"
+  ],
+  "task_id": "pos-359-uv-ci-prerelease-resolution",
+  "ts": 1780470662.119921
+}

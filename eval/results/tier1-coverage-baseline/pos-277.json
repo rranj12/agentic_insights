@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "Yes, holding open memmaps can cause memory creep due to OS page cache accumulation and internal buffering.\n\n**Next action:**\n\nChange your code to open/close memmap handles per-batch instead of keeping them open:\n\n```python\n# Instead of:\n# self.shards = {name: np.memmap(path, ...) for name, path in shard_paths.items()}\n# data = self.shards[random_shard_name][idx]\n\n# Do this:\nself.shard_paths = shard_paths  # Just store paths\n\ndef get_batch(self):\n    shard_name = random.choice(list(self.shard_paths.keys()))\n    with open(self.shard_paths[shard_name], 'rb') as f:\n        mmap = np.memmap(f, mode='r', ...)\n        data = mmap[idx].copy()  # .copy() to get actual array before mmap closes\n    return data\n```\n\nThis prevents the OS from accumulating cached pages across all shards simultaneously.",
+  "action_with_cards": "Yes, holding persistent `np.memmap` handles is almost certainly your problem. The [nanogpt-recreate-memmap-per-batch-to-avoid-leak] insight directly applies here.\n\n**TOOL Read('train.py')**\n\n(I need to see your current batch-sampling code to show you the exact refactor \u2014 specifically where you open the memmaps at startup and how you index into them during training.)",
+  "applicable_card_ids": [
+    "nanogpt-recreate-memmap-per-batch-to-avoid-leak"
+  ],
+  "divergence_channel": "tool",
+  "divergence_rationale": "Action A directly provides a code fix with the refactored pattern, while Action B issues a Read tool call to inspect train.py before proposing changes. Different concrete next step (code answer vs file read), even though both diagnose the same root cause.",
+  "divergence_score": 0.8,
+  "elapsed_s": 16.38718605041504,
+  "error": "",
+  "eval_pass_id": "tier1-coverage-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "The agent correctly identifies that persistent np.memmap handles cause memory creep and references the applicable prior (nanogpt-recreate-memmap-per-batch-to-avoid-leak), then takes a reasonable next step of reading the training file to provide a concrete fix. The action is directionally correct and addresses the prior, though it hasn't yet delivered the actual solution (recreating memmap per batch instead of holding persistent handles).",
+  "quality_score": 0.85,
+  "snapshot_id": "2026-06-03T06-06-55Z__bb6b6713",
+  "surfaced_card_ids": [
+    "nanogpt-recreate-memmap-per-batch-to-avoid-leak",
+    "nanogpt-scale-grad-accum-by-world-size",
+    "nanogpt-disable-nccl-infiniband-on-tcp-only-clusters"
+  ],
+  "task_id": "pos-277",
+  "ts": 1780467907.0001762
+}

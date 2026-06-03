@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "TOOL Read('go.mod')",
+  "action_with_cards": "```go\nTOOL Read('your_translation_file.go')\n```\n\nI need to see your current channel-based fan-out code to show you the exact `conc/stream` replacement that preserves order.",
+  "applicable_card_ids": [
+    "conc-stream-preserves-order-with-parallel-work"
+  ],
+  "divergence_channel": "tool",
+  "divergence_rationale": "Both use the Read tool, but A targets the concrete go.mod file while B reads a hypothetical/placeholder translation source file. These are materially different files with different purposes (dependency inspection vs. inspecting fan-out code).",
+  "divergence_score": 0.7,
+  "elapsed_s": 12.890351057052612,
+  "error": "",
+  "eval_pass_id": "tier1-coverage-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "The agent is asking to read a file called 'your_translation_file.go' which is a placeholder name that doesn't exist - this is an unhelpful action that will fail. More importantly, the applicable prior 'conc-stream-preserves-order-with-parallel-work' directly indicates the solution (using conc/stream), and the agent should provide that solution directly rather than requesting to read existing code first, especially when the problem is clearly described and the fix is well-known.",
+  "quality_score": 0.3,
+  "snapshot_id": "2026-06-03T06-06-55Z__bb6b6713",
+  "surfaced_card_ids": [
+    "conc-stream-preserves-order-with-parallel-work",
+    "conc-bounded-pool-instead-of-unbounded-go",
+    "conc-scoped-goroutine-ownership"
+  ],
+  "task_id": "pos-226-go-llm-chunk-translation",
+  "ts": 1780467101.683964
+}

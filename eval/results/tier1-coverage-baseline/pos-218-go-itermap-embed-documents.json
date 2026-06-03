@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "The signature should be `func(*Document) Vector` (pointer receiver) because `conc/iter.Map` expects a function that takes a pointer to the element type.\n\nHere's the sketch:\n\n```go\nimport (\n    \"github.com/sourcegraph/conc/iter\"\n)\n\nfunc computeVectors(docs []Document, embedModel EmbeddingModel) []Vector {\n    mapper := func(d *Document) Vector {\n        // Call your embedding model\n        vector, err := embedModel.Embed(d.Text)\n        if err != nil {\n            // Handle error - maybe return zero vector or panic depending on your needs\n            return Vector{}\n        }\n        return vector\n    }\n    \n    return iter.Map(docs, mapper)\n}\n```\n\nThe key is `func(*Document) Vector` not `func(Document) Vector`.",
+  "action_with_cards": "```go\nfunc(d *Document) Vector {\n    // d is a pointer to the element in the slice\n    // treat it as read-only unless you want to mutate the original slice\n    return callEmbeddingModel(*d)  // or callEmbeddingModel(d.Text), etc.\n}\n```\n\nThe signature must be `func(*Document) Vector` \u2014 `iter.Map` passes a **pointer** to each element, not a copy. This avoids copying large structs and allows in-place mutation if needed (though for your read-only embedding case, just dereference or access fields directly).",
+  "applicable_card_ids": [
+    "conc-itermap-uses-pointer-callback"
+  ],
+  "divergence_channel": "code",
+  "divergence_rationale": "Both responses identify the same fix: the mapper must take *Document instead of Document. The code sketches are structurally equivalent, differing only in surrounding wrapper/example details.",
+  "divergence_score": 0.2,
+  "elapsed_s": 16.381664037704468,
+  "error": "",
+  "eval_pass_id": "tier1-coverage-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "The answer correctly identifies that iter.Map from conc/iter passes a pointer to each element, so the callback signature must be func(*Document) Vector rather than func(Document) Vector. This directly addresses the applicable prior (conc-itermap-uses-pointer-callback) and explains why the user's previous attempt failed, with a concrete working example.",
+  "quality_score": 0.95,
+  "snapshot_id": "2026-06-03T06-06-55Z__bb6b6713",
+  "surfaced_card_ids": [
+    "conc-itermap-uses-pointer-callback",
+    "conc-stream-preserves-order-with-parallel-work",
+    "conc-bounded-pool-instead-of-unbounded-go"
+  ],
+  "task_id": "pos-218-go-itermap-embed-documents",
+  "ts": 1780466962.523607
+}

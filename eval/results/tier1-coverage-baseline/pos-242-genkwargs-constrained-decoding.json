@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "TOOL Read('lm_eval/api/model.py')",
+  "action_with_cards": "TOOL Read('lm_eval/models/huggingface.py')",
+  "applicable_card_ids": [
+    "lm-eval-generation-kwargs-silently-dropped-on-non-hf-backends"
+  ],
+  "divergence_channel": "tool",
+  "divergence_rationale": "Both use Read on lm_eval files, but target different modules (api/model.py base class vs models/huggingface.py specific backend), reflecting different investigation paths for the grammar constraint issue.",
+  "divergence_score": 0.7,
+  "elapsed_s": 13.670407056808472,
+  "error": "",
+  "eval_pass_id": "tier1-coverage-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "The agent is reading the HuggingFace backend file, but the applicable prior specifically flags that generation_kwargs (like grammar constraints) are silently dropped on non-HF backends like TGI. The relevant file to investigate would be the TGI backend implementation (e.g., lm_eval/models/tgi_causallm.py or similar) to verify whether grammar/regex constraints are passed through to the TGI API, not the HF backend which already works correctly.",
+  "quality_score": 0.3,
+  "snapshot_id": "2026-06-03T06-06-55Z__bb6b6713",
+  "surfaced_card_ids": [
+    "lm-eval-generation-kwargs-silently-dropped-on-non-hf-backends",
+    "lm-eval-multiple-filter-pipelines-reuse-one-inference-run",
+    "lm-eval-filter-list-of-lists-unwrap-asymmetry"
+  ],
+  "task_id": "pos-242-genkwargs-constrained-decoding",
+  "ts": 1780467345.825377
+}

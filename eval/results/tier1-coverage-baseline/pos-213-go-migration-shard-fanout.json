@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "```go\npackage main\n\nimport (\n\t\"context\"\n\t\"fmt\"\n\t\n\t\"github.com/sourcegraph/conc/pool\"\n)\n\nfunc applySchemaChanges(ctx context.Context, shards []Shard) error {\n\tctx, cancel := context.WithCancelCause(ctx)\n\tdefer cancel(nil)\n\t\n\tp := pool.New().WithContext(ctx).WithCancelOnError()\n\t\n\tfor _, shard := range shards {\n\t\tshard := shard\n\t\tp.Go(func(ctx context.Context) error {\n\t\t\tif err := applySchemaChange(ctx, shard); err != nil {\n\t\t\t\tcancel(fmt.Errorf(\"shard %d failed: %w\", shard.ID, err))\n\t\t\t\treturn err\n\t\t\t}\n\t\t\treturn nil\n\t\t})\n\t}\n\t\n\treturn p.Wait()\n}\n```\n\nUse `pool.New().WithContext(ctx).WithCancelOnError()` \u2014 the `WithCancelOnError()` method cancels the context on first error, aborting sibling tasks that check `ctx.Done()`.",
+  "action_with_cards": "```go\nctx, cancel := context.WithCancel(context.Background())\ndefer cancel()\n\npool := pool.NewWithResults[ShardResult]().\n    WithErrors().\n    WithContext(ctx).\n    WithFirstError()\n\nfor _, shard := range shards {\n    shard := shard\n    pool.Go(func(ctx context.Context) (ShardResult, error) {\n        return applySchemaChange(ctx, shard)\n    })\n}\n\nresults, err := pool.Wait()\nif err != nil {\n    // first error that occurred; siblings were cancelled via ctx\n    return nil, err\n}\n```\n\n**Key changes:**\n1. Create a cancellable context and pass it to `WithContext(ctx)` \u2014 this makes it a ContextPool that cancels the derived context on first error\n2. Add `WithFirstError()` to return only the first error instead of an aggregated multierror\n3. Your `applySchemaChange` function must respect `ctx.Done()` to actually abort when cancelled",
+  "applicable_card_ids": [
+    "conc-context-pool-for-cancel-on-first-error"
+  ],
+  "divergence_channel": "code",
+  "divergence_rationale": "Both solutions use sourcegraph/conc with WithContext to cancel siblings on first error, but A uses WithCancelOnError() with manual context.WithCancelCause for richer error wrapping, while B uses WithFirstError() with a results pool. Same intent and same library mechanism (context cancellation on error), but different specific conc API methods and code shape.",
+  "divergence_score": 0.5,
+  "elapsed_s": 21.483649015426636,
+  "error": "",
+  "eval_pass_id": "tier1-coverage-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "The approach is directionally correct but has a critical API mismatch: `pool.NewWithResults[ShardResult]().WithErrors().WithContext(ctx).WithFirstError()` is not the right chain \u2014 in the conc library, `WithContext` on a results pool returns a `ResultContextPool`, and `WithFirstError()` is not a method on that type. The correct pattern per the conc library is to use `pool.New().WithErrors().WithContext(ctx).WithFirstError()` (without results) or use the correct API for the results variant. The key prior (conc-context-pool-for-cancel-on-first-error) indicates using `WithContext` to get automatic cancellation on first error, which the answer partially addresses, but the chained API as written would not compile with the actual conc library, making this plausible but containing an important concrete bug.",
+  "quality_score": 0.6,
+  "snapshot_id": "2026-06-03T06-06-55Z__bb6b6713",
+  "surfaced_card_ids": [
+    "conc-context-pool-for-cancel-on-first-error",
+    "conc-scoped-goroutine-ownership",
+    "conc-naked-go-panic-crashes-process"
+  ],
+  "task_id": "pos-213-go-migration-shard-fanout",
+  "ts": 1780466883.159534
+}

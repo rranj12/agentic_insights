@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "No, that approach has a fundamental problem: you stated you have **no annotations**, so there are no labels to transfer or measure accuracy against.\n\n**One concrete next action:**\n\nWhat ground truth do you actually have available? (e.g., cell type labels on a subset, known cell correspondences, batch/sample metadata, or are you purely unsupervised?)",
+  "action_with_cards": "No \u2014 that's semi-supervised tuning disguised as unsupervised.\n\n**Why this breaks your claim:**  \nYou said \"no annotations,\" but label-transfer accuracy *requires* known cell-type labels on the held-out slice. The moment you evaluate transfer accuracy, you're using ground-truth labels to pick hyperparameters, which makes the procedure semi-supervised, not unsupervised.\n\n**What happens:**  \nThe `unsupervised-alignment-tune-on-loss-not-foscttm` prior directly addresses this: when you have no ground-truth labels, select hyperparameters by the **training loss** (e.g., MMD-MA's alignment objective), not by label-dependent metrics like transfer accuracy or FOSCTTM. Using labels for hyperparameter selection changes the problem class and can bias the method toward label-preserving alignment at the expense of other biological structure.\n\n**One concrete next action:**\n\nWrite a hyperparameter sweep script that selects the kernel bandwidth and regularization weights by **minimizing MMD-MA's training loss** (the MMD distance + regularization terms) on a validation split, with zero use of cell-type labels. If you *want* semi-supervised tuning, explicitly call it that and document the label dependency.",
+  "applicable_card_ids": [
+    "unsupervised-alignment-tune-on-loss-not-foscttm"
+  ],
+  "divergence_channel": "text",
+  "divergence_rationale": "A asks a clarifying question to find out what ground truth exists, while B prescribes a concrete different action: tune by minimizing MMD-MA training loss. Different intent (question vs. directive solution) and different concrete next step.",
+  "divergence_score": 0.85,
+  "elapsed_s": 21.72022294998169,
+  "error": "",
+  "eval_pass_id": "tier3-coverage-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "The agent correctly identifies the core issue (using labels for hyperparameter selection makes the procedure semi-supervised, not unsupervised) and addresses the applicable prior by recommending MMD-MA's training loss for model selection instead. The response is accurate and actionable, though it slightly mischaracterizes FOSCTTM (which is a cell-matching metric requiring ground-truth correspondences, not exactly the same as label transfer accuracy) and could be clearer that minimizing training loss alone has its own limitations for hyperparameter selection.",
+  "quality_score": 0.85,
+  "snapshot_id": "2026-06-03T07-24-04Z__a1e84d2d",
+  "surfaced_card_ids": [
+    "scib-bio-conservation-masks-intra-celltype-loss",
+    "unsupervised-alignment-tune-on-loss-not-foscttm",
+    "semisupervised-head-hurts-crossomics-transfer"
+  ],
+  "task_id": "sc-pos-060",
+  "ts": 1780472062.7246542
+}

@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "The issue is that `uv` doesn't use `PIP_CONSTRAINT` or `--constraint` to control build-time dependencies \u2014 constraints only affect what gets *installed*, not what's used in isolated build environments.\n\nUnder pip, `PIP_CONSTRAINT` affected the build backend's environment. Under `uv`, build dependencies are resolved independently from constraints.\n\n**Next action:**\n\nTOOL Read('build-pins.txt')\n\n(I need to see your constraint file structure to give you the exact solution, but the fix will be one of these:)\n\n1. **If you control the package being built**: Add `wheel==0.40.0` to `[build-system] requires` in `pyproject.toml`\n2. **If building third-party packages**: Use `UV_CONSTRAINT` environment variable (uv 0.5.0+) which applies to build environments too\n3. **Alternative**: Use `--no-build-isolation` with pre-installed build tools, but this is fragile\n\nWhich approach depends on your constraint file contents and whether you're building your own packages or third-party ones.",
+  "action_with_cards": "The issue is that uv separates runtime constraints (`--constraint`) from build-time constraints (`--build-constraint`). Your `wheel==0.40.0` pin in `build-pins.txt` is no longer applied during builds because `--constraint` only affects runtime resolution in uv.\n\n**Next action:**\n\n```bash\nuv pip install --build-constraint build-pins.txt --constraint build-pins.txt <your-requirements>\n```\n\nOr set the environment variable:\n```bash\nexport UV_BUILD_CONSTRAINT=build-pins.txt\nuv pip install --constraint build-pins.txt <your-requirements>\n```\n\nThis applies `build-pins.txt` to both build-time dependencies (like `wheel`, `setuptools`) and runtime dependencies, restoring your reproducible builds.",
+  "applicable_card_ids": [
+    "uv-build-constraint-separate-from-constraint"
+  ],
+  "divergence_channel": "tool",
+  "divergence_rationale": "A's next action is a Read tool call to inspect build-pins.txt before recommending a fix, while B skips investigation and directly prescribes a concrete command using --build-constraint/UV_BUILD_CONSTRAINT. Different action types (info-gathering vs. solution execution) with different concrete outputs.",
+  "divergence_score": 0.85,
+  "elapsed_s": 19.966415882110596,
+  "error": "",
+  "eval_pass_id": "tier1-coverage-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "The answer correctly identifies the core issue (uv separates --constraint from --build-constraint) and provides the right solution using --build-constraint or UV_BUILD_CONSTRAINT, directly addressing the applicable prior 'uv-build-constraint-separate-from-constraint'. Minor deduction because the explanation could clarify that wheel is a build-time tool specifically, but the solution is accurate and actionable.",
+  "quality_score": 0.95,
+  "snapshot_id": "2026-06-03T06-06-55Z__bb6b6713",
+  "surfaced_card_ids": [
+    "uv-build-constraint-separate-from-constraint",
+    "uv-pip-compile-strip-extras-by-default",
+    "uv-ignores-pip-conf-and-pip-env-vars"
+  ],
+  "task_id": "pos-336-uv-build-pip-constraint-migration",
+  "ts": 1780470307.499499
+}

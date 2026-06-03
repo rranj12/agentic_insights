@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "```go\ncallback := func(addr Address) LatLng {\n    // Make a copy of the Address to avoid mutating the original\n    addrCopy := addr\n    addrCopy.Street = strings.TrimSpace(canonicalize(addrCopy.Street))\n    return geocode(addrCopy)\n}\n\nresults := iter.Map(addresses, callback)\n```\n\nThe key is that `addr` is passed by value (Address is a struct), so modifications to `addr` or `addrCopy` inside the callback won't affect the original slice. If Address were a pointer type or contained pointer fields that you're modifying, you'd need to deep copy those fields as well.",
+  "action_with_cards": "```go\nresults := iter.Map(addresses, func(addr *Address) LatLng {\n    // Make a local copy to avoid mutating the input slice\n    localAddr := *addr\n    localAddr.Street = strings.TrimSpace(localAddr.Street)\n    localAddr.Street = canonicalize(localAddr.Street)\n    \n    return geocode(&localAddr)\n})\n```\n\nThe key is to dereference the pointer immediately (`localAddr := *addr`) so all your trimming/canonicalization happens on the copy, not the original slice element.",
+  "applicable_card_ids": [
+    "conc-itermap-uses-pointer-callback"
+  ],
+  "divergence_channel": "code",
+  "divergence_rationale": "Both solutions address the same concern (copying to avoid mutation) using iter.Map with the same canonicalization steps. The main difference is B uses a pointer signature (*Address) requiring dereference, while A uses value semantics, but the core fix pattern and intent are identical.",
+  "divergence_score": 0.4,
+  "elapsed_s": 18.35672092437744,
+  "error": "",
+  "eval_pass_id": "tier1-coverage-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "The applicable prior 'conc-itermap-uses-pointer-callback' is critical here: iter.Map from sourcegraph/conc passes a pointer to each element of the input slice to the callback, not a copy. The agent's code uses `func(addr *Address)` which is correct for the callback signature, but the explanation implies the pointer comes from the user's design choice rather than being how iter.Map always works. More importantly, if `addresses` is `[]Address` (not `[]*Address`), iter.Map passes `*Address` pointing into the slice, so `localAddr := *addr` correctly copies it. However, if `addresses` is already `[]*Address`, then `*addr` dereferences the pointer to get the Address value, which is also correct. The core issue the prior flags is that iter.Map's callback receives a pointer to the slice element, meaning without the copy, mutations would affect the original \u2014 the agent does make a copy but doesn't clearly explain this is because iter.Map always passes pointers into the original slice, which is the key insight from the prior. The solution works but the explanation misses the critical prior about why iter.Map specifically requires this pattern.",
+  "quality_score": 0.2,
+  "snapshot_id": "2026-06-03T06-06-55Z__bb6b6713",
+  "surfaced_card_ids": [
+    "conc-itermap-uses-pointer-callback",
+    "conc-stream-preserves-order-with-parallel-work",
+    "conc-bounded-pool-instead-of-unbounded-go"
+  ],
+  "task_id": "pos-219-go-itermap-geocode-addresses",
+  "ts": 1780466980.885052
+}

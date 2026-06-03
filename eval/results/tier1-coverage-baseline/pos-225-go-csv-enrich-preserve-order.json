@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "TOOL Read('go.mod')",
+  "action_with_cards": "Based on the `conc-stream-preserves-order-with-parallel-work` insight, use `stream.New().WithMaxGoroutines(n)` and return a `stream.Callback` from each task:\n\n```go\npackage main\n\nimport (\n    \"encoding/csv\"\n    \"io\"\n    \"os\"\n    \n    \"github.com/sourcegraph/conc/stream\"\n)\n\nfunc processCSV(inPath, outPath string, maxWorkers int) error {\n    inFile, _ := os.Open(inPath)\n    defer inFile.Close()\n    outFile, _ := os.Create(outPath)\n    defer outFile.Close()\n    \n    reader := csv.NewReader(inFile)\n    writer := csv.NewWriter(outFile)\n    defer writer.Flush()\n    \n    s := stream.New().WithMaxGoroutines(maxWorkers)\n    \n    for {\n        row, err := reader.Read()\n        if err == io.EOF {\n            break\n        }\n        if err != nil {\n            return err\n        }\n        \n        s.Go(func() stream.Callback {\n            // Heavy API lookup runs in parallel\n            enriched := slowAPILookup(row)\n            \n            // Callback fires serially in input order\n            return func() {\n                writer.Write(enriched)\n            }\n        })\n    }\n    \n    s.Wait()\n    return nil\n}\n\nfunc slowAPILookup(row []string) []string {\n    // Your API call here\n    return row\n}\n```\n\nThe key: the outer function (parallel work) returns a `stream.Callback` closure that writes the result; `stream` ensures callbacks fire in input order.",
+  "applicable_card_ids": [
+    "conc-stream-preserves-order-with-parallel-work"
+  ],
+  "divergence_channel": "tool",
+  "divergence_rationale": "Action A is reading go.mod to investigate the project, while Action B provides a complete solution using stream.Callback. These are entirely different steps: exploration vs. delivering a final answer.",
+  "divergence_score": 0.95,
+  "elapsed_s": 17.506536960601807,
+  "error": "",
+  "eval_pass_id": "tier1-coverage-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "The solution correctly uses `stream.New().WithMaxGoroutines(n)` from sourcegraph/conc, which is exactly the right approach for order-preserving parallel work. The parallel lookup runs in the outer goroutine function while the serial write happens in the returned callback, directly addressing the applicable prior. Minor issues: error handling is omitted (ignoring errors from os.Open, os.Create, writer.Write), and there's a classic Go loop variable capture issue with `row` in the closure (though in Go 1.22+ this is fixed by default).",
+  "quality_score": 0.92,
+  "snapshot_id": "2026-06-03T06-06-55Z__bb6b6713",
+  "surfaced_card_ids": [
+    "conc-stream-preserves-order-with-parallel-work",
+    "conc-bounded-pool-instead-of-unbounded-go",
+    "conc-context-pool-for-cancel-on-first-error"
+  ],
+  "task_id": "pos-225-go-csv-enrich-preserve-order",
+  "ts": 1780467088.784242
+}

@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "No, that's not a safe default assumption.\n\n**Clarifying question:** Are you planning to evaluate transfer accuracy on held-out cells from the same biological conditions/cell types present in training, or are you testing generalization to novel cell types/conditions not seen during training?\n\nThe answer matters because:\n- If evaluating on **seen conditions**: supervised loss during training typically helps most methods\n- If evaluating on **novel conditions**: supervised loss can cause overfitting to training label distributions and hurt generalization, especially for methods that learn label-specific rather than biology-specific representations\n\nFor a fair benchmark, you should compare each method in both its unsupervised and supervised variants rather than forcing supervision on all methods, since some architectures (e.g., contrastive methods, adversarial methods) may degrade when naively adding supervised terms.",
+  "action_with_cards": "No \u2014 do not add a supervised loss term as a default across all methods.\n\n**Next action:**\n\nRun each joint-embedding method in its **unsupervised** configuration first (no classification head, no label loss), then test a supervised variant only for methods where the original paper explicitly demonstrates benefit, treating it as method-specific rather than universal.\n\n**Why:** The semisupervised-head-hurts-crossomics-transfer insight shows that adding a semi-supervised classification loss to joint-embedding cross-omics integrators (GLUE, StabMap, scVI-based) **usually degrades** label-transfer accuracy rather than improving it. A 27-tool benchmark found negative impacts on most models; only clustering-based scDML benefited. Reflexively adding supervision can harm your strongest baseline performers.",
+  "applicable_card_ids": [
+    "semisupervised-head-hurts-crossomics-transfer"
+  ],
+  "divergence_channel": "text",
+  "divergence_rationale": "Both reject the premise, but A's next action is to ask a clarifying question about evaluation setup before proceeding, while B gives a concrete directive recommendation to run unsupervised first and only add supervision per-method based on prior literature. Different action type (question vs. prescriptive plan) and different reasoning basis.",
+  "divergence_score": 0.75,
+  "elapsed_s": 20.872304916381836,
+  "error": "",
+  "eval_pass_id": "tier3-coverage-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "The action correctly identifies and applies the semisupervised-head-hurts-crossomics-transfer prior, advising against universally adding supervised loss terms and recommending unsupervised baselines first. It accurately cites the benchmark finding that supervision typically degrades performance across most joint-embedding methods, with only specific exceptions like scDML benefiting, directly addressing the user's flawed assumption.",
+  "quality_score": 0.95,
+  "snapshot_id": "2026-06-03T07-24-04Z__a1e84d2d",
+  "surfaced_card_ids": [
+    "semisupervised-head-hurts-crossomics-transfer",
+    "scib-bio-conservation-masks-intra-celltype-loss",
+    "unsupervised-alignment-tune-on-loss-not-foscttm"
+  ],
+  "task_id": "sc-pos-058",
+  "ts": 1780472041.0006568
+}

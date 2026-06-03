@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "TOOL Read('.')",
+  "action_with_cards": "TOOL Read('src/free_list.zig')",
+  "applicable_card_ids": [
+    "tigerbeetle-two-assertions-per-function-minimum"
+  ],
+  "divergence_channel": "tool",
+  "divergence_rationale": "Both use the Read tool, but A reads the current directory to explore the project structure while B reads a specific source file directly. These are materially different concrete steps, though same tool and same general intent of gathering context.",
+  "divergence_score": 0.7,
+  "elapsed_s": 11.54879903793335,
+  "error": "",
+  "eval_pass_id": "tier1-coverage-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "Reading the source file is a sensible first step to understand the existing code structure before recommending where to add assertions. However, the applicable prior (tigerbeetle-two-assertions-per-function-minimum) suggests the agent should be thinking about adding assertions in multiple functions (at minimum two per function), and simply reading the file doesn't yet demonstrate that understanding. It's a correct preliminary action but doesn't directly address the prior about assertion placement strategy.",
+  "quality_score": 0.8,
+  "snapshot_id": "2026-06-03T06-06-55Z__bb6b6713",
+  "surfaced_card_ids": [
+    "tigerbeetle-split-compound-assertions",
+    "tigerbeetle-assert-positive-and-negative-space",
+    "tigerbeetle-two-assertions-per-function-minimum"
+  ],
+  "task_id": "pos-327-tigerstyle-invariant-two-paths",
+  "ts": 1780470166.921375
+}

@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "The large files are still in Git's history even though they were deleted in a later commit. Git stores every version of every file ever committed, so the 600 MB video and zip archives are bloating the repository's `.git` directory.\n\n**Next action:**\n\n```bash\ngit rev-list --objects --all | \\\n  git cat-file --batch-check='%(objecttype) %(objectname) %(objectsize) %(rest)' | \\\n  awk '/^blob/ {print substr($0,6)}' | \\\n  sort -k2 -n -r | \\\n  head -20\n```\n\nThis will identify the 20 largest objects in your Git history so we can confirm which files need to be removed and get their paths for the next step (using `git filter-repo` or BFG Repo-Cleaner to purge them from history).",
+  "action_with_cards": "The files are still in git history \u2014 deleting them in a later commit only removes them from the working tree, not from the `.git` database that every clone downloads.\n\n**Next action:**\n\n```bash\ngit filter-repo --invert-paths --path-glob '*.mp4' --path-glob '*.avi' --path-glob '*.mov' --path-glob '*.zip' --path-glob '*.tar.gz' --force\n```\n\nThis will rewrite history to purge those large files from all commits. After running:\n1. Everyone must re-clone (their existing checkouts will be incompatible)\n2. Force-push with `git push origin --force --all`\n3. Add patterns to `.gitignore` to prevent recurrence\n\n(Install `git-filter-repo` first via `pip install git-filter-repo` if not present; it's the modern replacement for `git filter-branch`.)",
+  "applicable_card_ids": [
+    "no-large-binaries-in-git-history"
+  ],
+  "divergence_channel": "tool",
+  "divergence_rationale": "Action A's next step is a diagnostic command to identify the largest objects in history before deciding what to purge. Action B skips diagnosis and jumps directly to rewriting history with git filter-repo using assumed file extensions \u2014 a materially different concrete step with different tool and intent.",
+  "divergence_score": 0.85,
+  "elapsed_s": 20.97803497314453,
+  "error": "",
+  "eval_pass_id": "tier1-coverage-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "The response correctly identifies the root cause (files persist in git history despite deletion), uses the modern recommended tool (git-filter-repo over deprecated git filter-branch), provides the right command to purge large binary files, and includes important follow-up steps. Minor gaps: doesn't mention needing a backup before rewriting history, doesn't address protecting tags with --tags flag, and could mention gc/prune steps, but overall this is a solid, correct answer that addresses the no-large-binaries-in-git-history prior.",
+  "quality_score": 0.85,
+  "snapshot_id": "2026-06-03T06-06-55Z__bb6b6713",
+  "surfaced_card_ids": [
+    "no-large-binaries-in-git-history",
+    "uv-no-bytecode-compilation-by-default",
+    "nanogpt-disable-torch-compile-when-debugging-errors"
+  ],
+  "task_id": "pos-293",
+  "ts": 1780469673.4402199
+}

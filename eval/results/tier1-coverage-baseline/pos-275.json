@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "The memory leak is likely caused by the memory-mapped file caching pages in the OS page cache that never get released, combined with Python keeping references to the mapped regions.\n\n**Next action:**\n\n```python\n# In your training script, modify get_batch to explicitly release memory:\n\nimport mmap\nimport os\n\n# Instead of keeping one memmap open at module level, do this:\n\ndef get_batch(split):\n    # Open fresh each time or periodically\n    data = np.memmap('data.bin', dtype=np.uint16, mode='r')\n    \n    # Get your batch\n    ix = torch.randint(len(data) - block_size, (batch_size,))\n    x = torch.stack([torch.from_numpy((data[i:i+block_size]).astype(np.int64)) for i in ix])\n    y = torch.stack([torch.from_numpy((data[i+1:i+1+block_size]).astype(np.int64)) for i in ix])\n    \n    # Critical: delete the memmap reference and advise kernel to drop cache\n    del data\n    \n    # Additionally, periodically call this every N steps (e.g., every 100 steps):\n    if step % 100 == 0:\n        import gc\n        gc.collect()\n        # Drop page cache for the file (requires opening it)\n        with open('data.bin', 'rb') as f:\n            os.posix_fadvise(f.fileno(), 0, 0, os.POSIX_FADV_DONTNEED)\n    \n    return x, y\n```\n\nThis forces the OS to release cached pages and prevents indefinite accumulation.",
+  "action_with_cards": "The persistent `np.memmap` handle is accumulating page-cache references over hundreds of thousands of iterations, causing unbounded RSS growth.\n\n**TOOL Edit('train.py', old='''\n# Module-level memmap (current anti-pattern)\ntrain_data = np.memmap('data/train.bin', dtype=np.uint16, mode='r')\n\ndef get_batch(split):\n    data = train_data if split == 'train' else val_data\n    ix = torch.randint(len(data) - block_size, (batch_size,))\n    x = torch.stack([torch.from_numpy((data[i:i+block_size]).astype(np.int64)) for i in ix])\n    y = torch.stack([torch.from_numpy((data[i+1:i+1+block_size]).astype(np.int64)) for i in ix])\n    return x, y\n''', new='''\n# Recreate memmap each call to avoid memory leak\ndef get_batch(split):\n    data = np.memmap('data/train.bin' if split == 'train' else 'data/val.bin', dtype=np.uint16, mode='r')\n    ix = torch.randint(len(data) - block_size, (batch_size,))\n    x = torch.stack([torch.from_numpy((data[i:i+block_size]).astype(np.int64)) for i in ix])\n    y = torch.stack([torch.from_numpy((data[i+1:i+1+block_size]).astype(np.int64)) for i in ix])\n    return x, y\n''')**",
+  "applicable_card_ids": [
+    "nanogpt-recreate-memmap-per-batch-to-avoid-leak"
+  ],
+  "divergence_channel": "code",
+  "divergence_rationale": "Both diagnose the persistent memmap as the cause and recommend recreating it per call. B is a focused edit to that pattern, while A adds extra mitigations (gc.collect, posix_fadvise every N steps) but the core fix is the same.",
+  "divergence_score": 0.4,
+  "elapsed_s": 22.551374912261963,
+  "error": "",
+  "eval_pass_id": "tier1-coverage-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "The action correctly identifies the fix and directly matches the applicable prior (nanogpt-recreate-memmap-per-batch-to-avoid-leak): recreating the np.memmap object on each get_batch call prevents the accumulation of page-cache references that causes RSS growth. The diagnosis explanation about 'page-cache references' is slightly imprecise (the real issue is numpy/mmap internal bookkeeping and page table entries not being released), but the code fix is exactly correct and matches the known solution.",
+  "quality_score": 0.95,
+  "snapshot_id": "2026-06-03T06-06-55Z__bb6b6713",
+  "surfaced_card_ids": [
+    "nanogpt-recreate-memmap-per-batch-to-avoid-leak",
+    "nanogpt-dial-down-block-size-and-dropout-on-cpu-or-mac",
+    "nanogpt-scale-grad-accum-by-world-size"
+  ],
+  "task_id": "pos-275",
+  "ts": 1780467875.362849
+}

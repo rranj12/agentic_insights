@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "I need to see your filter code to verify the return shape matches what the metric expects.\n\nTOOL Read('path/to/your/filter/file.py')\n\n(Please provide the actual file path where you're implementing this filter)",
+  "action_with_cards": "Your filter should return `List[str]` (flat, one string per document), **not** `List[List[str]]` matching the input nesting.\n\n**Why:** lm-eval filters receive `List[List[str]]` (outer list = documents, inner list = generations per doc) but must return `List[str]` \u2014 one final answer per document, unwrapped. The scorer expects a flat list to compare against gold labels. If you return `List[List[str]]`, the scorer will compare a list object against a scalar gold answer, silently producing 0 accuracy.\n\n**Concrete next action:**\n\nShow me your filter's `apply` method return statement (the last 2-3 lines) so I can confirm you're returning the unwrapped list, not `results` wrapped in another list or left as nested structure.",
+  "applicable_card_ids": [
+    "lm-eval-filter-list-of-lists-unwrap-asymmetry"
+  ],
+  "divergence_channel": "text",
+  "divergence_rationale": "Action A asks to read the file before making any claim, taking no substantive position. Action B asserts a specific technical answer (return List[str], not nested) and then asks for a narrower confirmation snippet \u2014 a materially different intent and concrete step.",
+  "divergence_score": 0.85,
+  "elapsed_s": 16.154814958572388,
+  "error": "",
+  "eval_pass_id": "tier1-coverage-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "The agent's claim is factually wrong. In lm-eval, filters must return `List[List[str]]` (preserving the outer document \u00d7 inner generations nesting), not a flat `List[str]`. The applicable prior 'lm-eval-filter-list-of-lists-unwrap-asymmetry' flags exactly this asymmetry \u2014 filters keep the nested structure while the scorer ultimately selects/aggregates \u2014 and the agent inverts this, giving harmful advice that would break the pipeline.",
+  "quality_score": 0.1,
+  "snapshot_id": "2026-06-03T06-06-55Z__bb6b6713",
+  "surfaced_card_ids": [
+    "lm-eval-filter-list-of-lists-unwrap-asymmetry",
+    "lm-eval-multiple-filter-pipelines-reuse-one-inference-run",
+    "llm-as-judge-eval-bias-controls"
+  ],
+  "task_id": "pos-236-filter-custom-return-shape",
+  "ts": 1780467276.535037
+}

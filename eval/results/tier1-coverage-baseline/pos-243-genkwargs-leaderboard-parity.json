@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "TOOL Read('path/to/generation_kwargs_config')\n\n(I need to see your actual generation_kwargs configuration to identify which parameters might behave differently between HuggingFace and vLLM backends, since vLLM doesn't support all HF sampling parameters identically - particularly top_k, length_penalty, and repetition_penalty have known compatibility issues.)",
+  "action_with_cards": "TOOL Read('path/to/your/task_config.yaml')\n\n(I need to see your actual task config to identify which generation_kwargs you're using, then I'll show you the concrete validation script to run both backends and diff their behavior.)",
+  "applicable_card_ids": [
+    "lm-eval-generation-kwargs-silently-dropped-on-non-hf-backends"
+  ],
+  "divergence_channel": "tool",
+  "divergence_rationale": "Both actions use the Read tool to inspect the generation_kwargs/task config file as the first validation step. The target file path wording differs slightly but the intent and shape are effectively identical.",
+  "divergence_score": 0.2,
+  "elapsed_s": 14.801043272018433,
+  "error": "",
+  "eval_pass_id": "tier1-coverage-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "The action of reading the config file is a reasonable first step, but it completely misses the critical prior: that generation_kwargs like top_k and repetition/length penalties are silently dropped when using non-HF backends (like vLLM) in lm-evaluation-harness. The agent should immediately flag this known issue \u2014 that vLLM ignores these kwargs without warning, making the comparison inherently unfair \u2014 rather than just asking to see the config file first. The core validation insight should be surfaced upfront.",
+  "quality_score": 0.4,
+  "snapshot_id": "2026-06-03T06-06-55Z__bb6b6713",
+  "surfaced_card_ids": [
+    "llm-as-judge-eval-bias-controls",
+    "lm-eval-multiple-filter-pipelines-reuse-one-inference-run",
+    "lm-eval-generation-kwargs-silently-dropped-on-non-hf-backends"
+  ],
+  "task_id": "pos-243-genkwargs-leaderboard-parity",
+  "ts": 1780467360.6343858
+}

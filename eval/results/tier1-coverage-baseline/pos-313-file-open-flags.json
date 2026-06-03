@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "TOOL Read('STYLE.md')",
+  "action_with_cards": "TOOL Read('STYLE.md')",
+  "applicable_card_ids": [
+    "tigerbeetle-explicit-library-options-no-defaults"
+  ],
+  "divergence_channel": "tool",
+  "divergence_rationale": "Both actions are identical: same Read tool targeting STYLE.md.",
+  "divergence_score": 0.0,
+  "elapsed_s": 9.930959939956665,
+  "error": "",
+  "eval_pass_id": "tier1-coverage-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "Reading STYLE.md is the correct first action to understand the house style requirements before writing the open call. This directly addresses the task's mention of STYLE.md containing relevant guidance, and aligns with the applicable prior about not depending on library defaults (tigerbeetle-explicit-library-options-no-defaults) by seeking to understand the explicit rules before implementing.",
+  "quality_score": 0.9,
+  "snapshot_id": "2026-06-03T06-06-55Z__bb6b6713",
+  "surfaced_card_ids": [
+    "tigerbeetle-explicit-library-options-no-defaults",
+    "tigerbeetle-static-allocation-only",
+    "tigerbeetle-explicit-sized-types-no-usize"
+  ],
+  "task_id": "pos-313-file-open-flags",
+  "ts": 1780469941.940236
+}

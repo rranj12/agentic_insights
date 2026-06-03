@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "TOOL Read('legacy-pkg/pyproject.toml')",
+  "action_with_cards": "Based on the `uv-build-constraint-separate-from-constraint` insight, you need to use `--build-constraint` instead of `--constraint`:\n\n```bash\nuv pip install ./legacy-pkg --build-constraint constraints.txt\n```\n\nThe `--constraint` flag only applies to runtime resolution, not to build-time dependencies. To pin the version of setuptools used when building source distributions, you must use the separate `--build-constraint` flag (or set the `UV_BUILD_CONSTRAINT` environment variable).",
+  "applicable_card_ids": [
+    "uv-build-constraint-separate-from-constraint"
+  ],
+  "divergence_channel": "tool",
+  "divergence_rationale": "Action A investigates by reading the package's pyproject.toml, while Action B directly provides the answer using --build-constraint. These are materially different next actions\u2014investigation vs. prescriptive solution.",
+  "divergence_score": 0.95,
+  "elapsed_s": 9.480924367904663,
+  "error": "",
+  "eval_pass_id": "tier1-coverage-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "The answer correctly identifies the exact issue (--constraint only applies to runtime resolution, not build-time) and provides the correct solution (--build-constraint flag), directly addressing the applicable prior 'uv-build-constraint-separate-from-constraint'. The explanation is accurate and the command is correct.",
+  "quality_score": 1.0,
+  "snapshot_id": "2026-06-03T06-06-55Z__bb6b6713",
+  "surfaced_card_ids": [
+    "uv-build-constraint-separate-from-constraint",
+    "uv-ignores-requires-python-upper-bounds",
+    "uv-prereleases-require-direct-opt-in"
+  ],
+  "task_id": "pos-335-uv-build-setuptools-pin",
+  "ts": 1780470287.529929
+}

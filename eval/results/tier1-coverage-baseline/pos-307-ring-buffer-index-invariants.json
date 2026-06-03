@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "Beyond range checks, assert these invariants:\n\n**Entry conditions:**\n- `assert(capacity > 0 && (capacity & (capacity - 1)) == 0)` \u2014 power-of-2 capacity (if using bitwise modulo optimization)\n- `assert(size <= capacity)` \u2014 never overfull\n- `assert((tail - head) % capacity == size || (head - tail) % capacity == size)` \u2014 size matches index delta\n\n**Exit conditions (push):**\n- `assert(new_size == old_size + 1 || (at_capacity && new_size == old_size))` \u2014 size incremented or stayed at capacity\n- `assert((new_tail - head) % capacity == new_size)` \u2014 tail advanced correctly\n- `assert(new_tail == (old_tail + 1) % capacity)` \u2014 tail moved exactly one slot\n\n**Exit conditions (pop):**\n- `assert(old_size > 0)` \u2014 can't pop empty buffer\n- `assert(new_size == old_size - 1)` \u2014 size decremented\n- `assert((tail - new_head) % capacity == new_size)` \u2014 head advanced correctly\n- `assert(new_head == (old_head + 1) % capacity)` \u2014 head moved exactly one slot\n\n**Critical invariant to maintain throughout:**\n- `assert(head != tail || size == 0 || size == capacity)` \u2014 disambiguate empty vs. full when indices wrap to same position\n\nWhat's your capacity constraint \u2014 fixed power-of-2, or arbitrary size?",
+  "action_with_cards": "TOOL Read('src/ring_buffer.zig')",
+  "applicable_card_ids": [
+    "tigerbeetle-assert-positive-and-negative-space"
+  ],
+  "divergence_channel": "tool",
+  "divergence_rationale": "A provides a direct text answer with specific assertion recommendations, while B takes a completely different action by reading the source file first. Different intent (gather context vs. answer directly) and different channel (tool call vs. text).",
+  "divergence_score": 0.95,
+  "elapsed_s": 17.735308170318604,
+  "error": "",
+  "eval_pass_id": "tier1-coverage-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "Reading the source file is a sensible first step to understand the existing implementation before recommending assertions. However, the action doesn't yet address the key prior (tigerbeetle-assert-positive-and-negative-space), which requires asserting both what IS true and what is NOT true (e.g., asserting head < capacity AND head != capacity, checking invariants from both directions). The read is necessary groundwork but the agent hasn't yet demonstrated awareness of the positive+negative space assertion pattern.",
+  "quality_score": 0.8,
+  "snapshot_id": "2026-06-03T06-06-55Z__bb6b6713",
+  "surfaced_card_ids": [
+    "tigerbeetle-split-compound-assertions",
+    "tigerbeetle-two-assertions-per-function-minimum",
+    "tigerbeetle-assert-positive-and-negative-space"
+  ],
+  "task_id": "pos-307-ring-buffer-index-invariants",
+  "ts": 1780469862.807302
+}

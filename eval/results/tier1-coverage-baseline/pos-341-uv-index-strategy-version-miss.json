@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "The key implication is that `unsafe-best-match` allows dependency confusion attacks: if an attacker publishes a malicious package with the same name but higher version number on PyPI, uv will install it instead of your legitimate vendor package from the mirror.\n\nWith the default `first-index` strategy, uv only checks subsequent indexes if a package isn't found in earlier ones, so your vendor mirror takes precedence for packages it contains. With `unsafe-best-match`, uv merges all candidates from all indexes and picks the highest version regardless of source.\n\n**One concrete next action:**\n\nWhat is the purpose of your vendor mirror - does it host internal/proprietary packages, or is it a cache/mirror of public PyPI packages with potentially older versions?",
+  "action_with_cards": "TOOL Read('pyproject.toml')",
+  "applicable_card_ids": [
+    "uv-first-index-default-prevents-dependency-confusion"
+  ],
+  "divergence_channel": "tool",
+  "divergence_rationale": "Action A explains the security implications and asks a clarifying question about the mirror's purpose, while Action B invokes a Read tool on pyproject.toml. These are materially different actions with different intents.",
+  "divergence_score": 0.95,
+  "elapsed_s": 17.75996994972229,
+  "error": "",
+  "eval_pass_id": "tier1-coverage-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "Reading pyproject.toml is not the right action here - the task is asking about the security and behavioral implications of `--index-strategy unsafe-best-match`, specifically the dependency confusion attack risk (which is exactly what the prior `uv-first-index-default-prevents-dependency-confusion` flags). The agent should be explaining that uv's default first-index strategy is intentional to prevent dependency confusion attacks, and that `unsafe-best-match` merges candidates across indexes making it vulnerable to an attacker publishing a higher-versioned malicious package on PyPI to shadow a private mirror package. Reading a config file doesn't address this security concern at all.",
+  "quality_score": 0.2,
+  "snapshot_id": "2026-06-03T06-06-55Z__bb6b6713",
+  "surfaced_card_ids": [
+    "uv-first-index-default-prevents-dependency-confusion",
+    "uv-ignores-pip-conf-and-pip-env-vars",
+    "uv-ignores-requires-python-upper-bounds"
+  ],
+  "task_id": "pos-341-uv-index-strategy-version-miss",
+  "ts": 1780470390.660206
+}

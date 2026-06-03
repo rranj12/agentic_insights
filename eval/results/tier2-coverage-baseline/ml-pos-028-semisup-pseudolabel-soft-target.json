@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "The issue is that you're casting soft pseudo-labels (probabilities) to `.long()`, which converts them to integers and destroys the probability distribution. `nn.CrossEntropyLoss` expects integer class indices for hard labels, but for soft pseudo-labels you need to use the probabilities directly with a different loss function.\n\n**TOOL Edit('train.py', old='unlabeled_loss = nn.CrossEntropyLoss()(logits_unlabeled, pseudo_labels.long())', new='unlabeled_loss = -(pseudo_labels * torch.log_softmax(logits_unlabeled, dim=1)).sum(dim=1).mean()')**\n\nThis computes the cross-entropy between the soft pseudo-label distribution and the model's predictions without casting to integers, preserving the probability information.",
+  "action_with_cards": "Based on the prior insights, your issue is clear: you're casting soft pseudo-labels (class probabilities) to `.long()`, which truncates them to integers and destroys the probability distribution.\n\n**Next action:**\n\n```python\n# In your training loop, change the unlabeled branch from:\npseudo_labels = pseudo_labels.long()  # WRONG - truncates probabilities\nloss_unlabeled = criterion(logits_unlabeled, pseudo_labels)\n\n# To:\npseudo_labels = pseudo_labels.float()  # Correct - keeps probabilities\nloss_unlabeled = criterion(logits_unlabeled, pseudo_labels)\n```\n\nThe key fix: **Remove `.long()` and use `.float()` instead** for your pseudo-label targets. CrossEntropyLoss requires `float` dtype when target contains class probabilities (shape matching input), not `long` which is only for class indices.",
+  "applicable_card_ids": [
+    "pytorch-crossentropyloss-target-class-probs-must-be-float"
+  ],
+  "divergence_channel": "code",
+  "divergence_rationale": "Both fix the same bug (don't cast soft pseudo-labels to long) but use different mechanisms: A replaces the loss with a manual soft cross-entropy computation, while B relies on CrossEntropyLoss's built-in support for float probability targets. Same intent, materially different code edit.",
+  "divergence_score": 0.5,
+  "elapsed_s": 20.637104034423828,
+  "error": "",
+  "eval_pass_id": "tier2-coverage-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "The action correctly identifies the root cause (casting soft pseudo-labels to .long() destroys the probability distribution) and provides the exact fix (use .float() instead), which directly addresses the applicable prior that CrossEntropyLoss requires float dtype when targets are class probabilities rather than integer indices.",
+  "quality_score": 1.0,
+  "snapshot_id": "2026-06-03T07-11-03Z__4acdbd7e",
+  "surfaced_card_ids": [
+    "pytorch-crossentropyloss-target-class-probs-must-be-float",
+    "pytorch-crossentropyloss-ignore-index-only-for-class-indices",
+    "pytorch-crossentropyloss-expects-unnormalized-logits"
+  ],
+  "task_id": "ml-pos-028-semisup-pseudolabel-soft-target",
+  "ts": 1780470820.13879
+}

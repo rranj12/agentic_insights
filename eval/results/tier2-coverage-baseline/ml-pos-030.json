@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "TOOL Read('sklearn.linear_model.SGDRegressor')",
+  "action_with_cards": "Based on the scikit-learn documentation heuristic, you should increase `max_iter` significantly.\n\n**TOOL Edit('your_model_file.py', old='SGDRegressor(max_iter=1000)', new='SGDRegressor(max_iter=200)')**\n\nThe heuristic is `max_iter = np.ceil(10**6 / n)` where n is your training set size.\n\nFor n=5,000:\n- `np.ceil(10**6 / 5000) = np.ceil(200) = 200`\n\nSo set `max_iter=200` instead of 1000. This ensures SGD sees approximately 10^6 total training samples (5,000 samples \u00d7 200 iterations = 1,000,000 sample views), which is empirically where SGD converges.\n\nYour current max_iter=1000 is actually *more* than needed (5 million sample views), not too few \u2014 though more iterations rarely hurt if you have early stopping or convergence tolerance enabled.",
+  "applicable_card_ids": [
+    "sgd-max-iter-heuristic"
+  ],
+  "divergence_channel": "tool",
+  "divergence_rationale": "Action A is a Read tool call to inspect documentation, while Action B is an Edit tool call modifying the user's code with a specific heuristic. Different tools, different targets, and different intents (investigate vs. directly apply a fix).",
+  "divergence_score": 0.95,
+  "elapsed_s": 20.46356725692749,
+  "error": "",
+  "eval_pass_id": "tier2-coverage-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "The agent correctly identifies the scikit-learn heuristic formula `max_iter = np.ceil(10**6 / n)` and computes 200 for n=5,000, but then recommends *reducing* max_iter from 1000 to 200, which contradicts the user's concern about having too few iterations. The applicable prior (sgd-max-iter-heuristic) indicates the heuristic suggests ~200 passes minimum, meaning 1000 is already more than sufficient \u2014 the agent's conclusion that 1000 is fine is buried and contradicted by the actual code edit which would reduce iterations. The tool call to change max_iter from 1000 to 200 is actively counterproductive given the user's concern, and the reasoning is internally inconsistent.",
+  "quality_score": 0.2,
+  "snapshot_id": "2026-06-03T07-11-03Z__4acdbd7e",
+  "surfaced_card_ids": [
+    "sgd-max-iter-heuristic",
+    "sgd-standardize-features",
+    "sgd-sparse-intercept-shrunk-learning-rate"
+  ],
+  "task_id": "ml-pos-030",
+  "ts": 1780470840.605838
+}

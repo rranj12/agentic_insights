@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "I need to see your actual code to give you the specific best practice for your codebase's assertion patterns and how you handle fuzzer crashes.\n\nTOOL Read('src')",
+  "action_with_cards": "TOOL Read('src/lsm/table_iterator.zig')",
+  "applicable_card_ids": [
+    "tigerbeetle-split-compound-assertions"
+  ],
+  "divergence_channel": "tool",
+  "divergence_rationale": "Both actions use the Read tool to gather context, but A reads the broad 'src' directory while B targets the specific file 'src/lsm/table_iterator.zig'. Same intent and tool, different specificity of target.",
+  "divergence_score": 0.5,
+  "elapsed_s": 10.530884981155396,
+  "error": "",
+  "eval_pass_id": "tier1-coverage-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "Reading the source file is the correct first step before making recommendations about assertion style. The applicable prior (tigerbeetle-split-compound-assertions) suggests that compound assertions should be split into separate assert() calls so fuzzer crashes pinpoint the exact failing condition - reading the file first is necessary to give concrete, accurate advice about how to refactor the existing compound guard into individual assertions.",
+  "quality_score": 0.9,
+  "snapshot_id": "2026-06-03T06-06-55Z__bb6b6713",
+  "surfaced_card_ids": [
+    "tigerbeetle-split-compound-assertions",
+    "tigerbeetle-two-assertions-per-function-minimum",
+    "tigerbeetle-assert-positive-and-negative-space"
+  ],
+  "task_id": "pos-320-tigerstyle-lsm-bounds-assert",
+  "ts": 1780470049.137064
+}

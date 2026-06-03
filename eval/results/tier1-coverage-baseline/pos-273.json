@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "Yes, use **bfloat16** instead of float16. It has the same exponent range as float32 (8 bits) but only 7 mantissa bits, so it won't underflow on tiny gradients like float16 does.\n\n**TOOL Edit('train.py', old='autocast_dtype = torch.float16', new='autocast_dtype = torch.bfloat16')**\n\nOr if you're using the context manager directly:\n\n```python\n# Change from:\nwith torch.cuda.amp.autocast(dtype=torch.float16):\n    loss = model(inputs)\n\n# To:\nwith torch.cuda.amp.autocast(dtype=torch.bfloat16):\n    loss = model(inputs)\n```\n\nA100s have native bfloat16 support, and you can remove the GradScaler entirely since bfloat16 doesn't need loss scaling due to its wider exponent range.",
+  "action_with_cards": "TOOL Edit('train.py', old='dtype = \"float16\"', new='dtype = \"bfloat16\"')",
+  "applicable_card_ids": [
+    "nanogpt-prefer-bfloat16-over-float16-when-available"
+  ],
+  "divergence_channel": "tool",
+  "divergence_rationale": "Both perform the same Edit on train.py to switch from float16 to bfloat16. The old/new strings differ slightly (variable name vs string literal), and A includes additional explanation and GradScaler advice, but the core action and intent are the same.",
+  "divergence_score": 0.25,
+  "elapsed_s": 15.795032978057861,
+  "error": "",
+  "eval_pass_id": "tier1-coverage-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "Switching from float16 to bfloat16 is exactly the right solution - bfloat16 has the same 8-bit exponent range as float32 (vs float16's 5-bit exponent), which prevents gradient underflow without needing GradScaler. This directly addresses the nanogpt-prefer-bfloat16-over-float16-when-available prior and is correct for A100s which natively support bfloat16. Minor deduction because the edit only changes the dtype string but doesn't remove/disable the GradScaler which becomes unnecessary with bfloat16.",
+  "quality_score": 0.9,
+  "snapshot_id": "2026-06-03T06-06-55Z__bb6b6713",
+  "surfaced_card_ids": [
+    "nanogpt-prefer-bfloat16-over-float16-when-available",
+    "nanogpt-scale-grad-accum-by-world-size",
+    "nanogpt-divide-loss-by-accum-steps-before-backward"
+  ],
+  "task_id": "pos-273",
+  "ts": 1780467852.8015192
+}

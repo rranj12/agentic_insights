@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "I need to see the codebase's naming conventions to answer accurately.\n\nTOOL Read('TIGER_STYLE')",
+  "action_with_cards": "Based on the TIGER STYLE convention, units and qualifiers should be at the end in descending significance order. For latency measurements with min/max/default qualifiers, the unit (`ms`) comes first, then the qualifier:\n\n```zig\nlatency_ms_min: u64,\nlatency_ms_max: u64,\nlatency_ms_default: u64,\n```\n\nThis groups all `latency_ms_*` fields together lexically and makes `git grep latency_ms` show the complete family.",
+  "applicable_card_ids": [
+    "tigerbeetle-units-and-qualifiers-last-descending"
+  ],
+  "divergence_channel": "tool",
+  "divergence_rationale": "A defers to read the TIGER_STYLE file before answering, taking no concrete naming stance. B skips verification and directly provides renamed field declarations with a different ordering convention. These are materially different next actions\u2014investigation vs. confident answer.",
+  "divergence_score": 0.9,
+  "elapsed_s": 13.820971012115479,
+  "error": "",
+  "eval_pass_id": "tier1-coverage-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "The agent correctly applies the TIGER STYLE convention (units and qualifiers last in descending significance order), producing `latency_ms_min`, `latency_ms_max`, `latency_ms_default` \u2014 which matches the applicable prior. The explanation about lexical grouping and grep-ability is accurate and relevant. Minor deduction only because the agent didn't explicitly address why the user's original names (`min_latency_ms`, etc.) were wrong before presenting the correct ones.",
+  "quality_score": 0.95,
+  "snapshot_id": "2026-06-03T06-06-55Z__bb6b6713",
+  "surfaced_card_ids": [
+    "tigerbeetle-units-and-qualifiers-last-descending",
+    "tigerbeetle-explicit-library-options-no-defaults",
+    "tigerbeetle-static-allocation-only"
+  ],
+  "task_id": "pos-330-tigerstyle-latency-config-fields",
+  "ts": 1780470222.618138
+}

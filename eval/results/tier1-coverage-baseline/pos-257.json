@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "```yaml\n# config/debug_shakespeare.yaml\n# Fast debug config for 2017 MacBook - trains in ~2-3 minutes\n\n# Data\ndata_dir: 'data/shakespeare_char'\nbatch_size: 16\nblock_size: 64  # context length - small for speed\n\n# Model - tiny GPT\nn_layer: 2\nn_head: 2\nn_embd: 64\ndropout: 0.0  # no regularization needed for debug\n\n# Training\nmax_iters: 500\neval_interval: 100\neval_iters: 20\nlog_interval: 10\n\n# Optimizer\nlearning_rate: 1e-3\nweight_decay: 0.0\nbeta1: 0.9\nbeta2: 0.95\ngrad_clip: 1.0\n\n# Learning rate decay\ndecay_lr: true\nwarmup_iters: 50\nlr_decay_iters: 500\nmin_lr: 1e-4\n\n# System\ndevice: 'cpu'  # or 'mps' if you have M1/M2\ncompile: false  # skip torch.compile on older Mac\ndtype: 'float32'\n\n# Checkpointing\nout_dir: 'out-shakespeare-debug'\nalways_save_checkpoint: true\n```",
+  "action_with_cards": "```python\n# config/train_shakespeare_debug.py\n# Debug config for smoke-testing on CPU/MacBook\n# Optimized for fast iteration, not model quality\n\n# I/O\nout_dir = 'out-shakespeare-debug'\neval_interval = 100\nlog_interval = 10\neval_iters = 20\neval_only = False\nalways_save_checkpoint = False\ninit_from = 'scratch'\n\n# Data\ndataset = 'shakespeare_char'\ngradient_accumulation_steps = 1\nbatch_size = 8\nblock_size = 64  # Small context for fast attention on CPU\n\n# Model - tiny for speed\nn_layer = 4\nn_head = 4\nn_embd = 128\ndropout = 0.0  # No regularization needed for tiny model\n\n# Optimizer\nlearning_rate = 1e-3\nmax_iters = 2000\nlr_decay_iters = 2000\nmin_lr = 1e-4\nbeta2 = 0.99\nwarmup_iters = 100\n\n# System\ndevice = 'cpu'\ncompile = False  # Disable torch.compile for debugging\n```\n\nSave this as `config/train_shakespeare_debug.py`, then run:\n```bash\npython train.py config/train_shakespeare_debug.py\n```\n\nThis should complete ~10 iters/sec on a 2017 MacBook and hit 2000 iters in ~3-5 minutes, enough to verify data loading, loss descent, sampling, and checkpoint I/O all work.",
+  "applicable_card_ids": [
+    "nanogpt-dial-down-block-size-and-dropout-on-cpu-or-mac"
+  ],
+  "divergence_channel": "code",
+  "divergence_rationale": "Both produce a debug GPT training config with the same intent and similar hyperparameter categories, but B uses a Python config file (nanoGPT-style) while A uses YAML, and the concrete values differ notably (n_layer 4 vs 2, n_embd 128 vs 64, max_iters 2000 vs 500, batch_size 8 vs 16, checkpointing behavior inverted).",
+  "divergence_score": 0.55,
+  "elapsed_s": 24.584465265274048,
+  "error": "",
+  "eval_pass_id": "tier1-coverage-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "The config correctly sets device='cpu', compile=False, small model size (4 layers, 128 embd), and small batch_size=8, but the applicable prior specifically calls for dialing down both block_size AND dropout on CPU/Mac. The agent sets block_size=64 (good) but sets dropout=0.0 with the justification 'no regularization needed for tiny model' - while dropout=0.0 is technically the minimum value, the prior suggests dropout should be explicitly considered/reduced for CPU debug runs. The block_size of 64 is reasonable but could be even smaller (e.g., 32) per the prior's emphasis. Overall the config is functional and mostly correct for a debug run.",
+  "quality_score": 0.7,
+  "snapshot_id": "2026-06-03T06-06-55Z__bb6b6713",
+  "surfaced_card_ids": [
+    "nanogpt-dial-down-block-size-and-dropout-on-cpu-or-mac",
+    "nanogpt-scale-grad-accum-by-world-size",
+    "nanogpt-disable-torch-compile-when-debugging-errors"
+  ],
+  "task_id": "pos-257",
+  "ts": 1780467600.944688
+}

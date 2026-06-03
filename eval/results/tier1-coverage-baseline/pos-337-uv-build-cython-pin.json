@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "TOOL Write('pyproject.toml', content='''[build-system]\nrequires = [\"setuptools\", \"wheel\", \"cython<3\"]\nbuild-backend = \"setuptools.build_meta\"\n''')\n\n**Explanation**: Constraints files don't affect build-time dependencies. You need to create a `pyproject.toml` in the source distribution's directory (or patch it if one exists) to specify `cython<3` in the `build-system.requires` array. If you can't modify the upstream package, use `uv pip install --no-build-isolation` and pre-install `cython<3` in your environment, or create a patched wheel and install that instead.",
+  "action_with_cards": "TOOL Edit('pyproject.toml', old='', new='[tool.uv]\\nbuild-constraint = \"constraints.txt\"\\n')\n\n(Or if you're using CLI flags instead of config, the next action is to run: `uv pip install -r requirements.txt --build-constraint constraints.txt`)\n\nThe `--constraint` flag only applies to runtime resolution. You need `--build-constraint` to pin build-time dependencies like Cython that are used when compiling source distributions.",
+  "applicable_card_ids": [
+    "uv-build-constraint-separate-from-constraint"
+  ],
+  "divergence_channel": "code",
+  "divergence_rationale": "Action A modifies the dependency's pyproject.toml to hardcode cython<3 in build-system.requires (patching upstream), while Action B configures uv's build-constraint feature to apply the existing constraints file to build-time resolution. These are materially different fix classes targeting different mechanisms.",
+  "divergence_score": 0.9,
+  "elapsed_s": 17.718027114868164,
+  "error": "",
+  "eval_pass_id": "tier1-coverage-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "The action correctly identifies that `--build-constraint` (or `tool.uv.build-constraint` in config) is the right mechanism to restrict build-time dependencies like Cython, which directly addresses the applicable prior about build constraints being separate from runtime constraints. Minor issue: the pyproject.toml edit syntax for `build-constraint` may not be exactly correct (the actual uv config key might differ), but the core concept and CLI flag recommendation are accurate.",
+  "quality_score": 0.9,
+  "snapshot_id": "2026-06-03T06-06-55Z__bb6b6713",
+  "surfaced_card_ids": [
+    "uv-build-constraint-separate-from-constraint",
+    "uv-ignores-requires-python-upper-bounds",
+    "uv-prereleases-require-direct-opt-in"
+  ],
+  "task_id": "pos-337-uv-build-cython-pin",
+  "ts": 1780470325.220886
+}

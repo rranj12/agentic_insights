@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "TOOL Read('src/client_session.zig')",
+  "action_with_cards": "```zig\nif (session.state == .ready) {\n    assert(session.state == .ready);\n    // ... process request ...\n    assert(session.state == .ready or session.state == .processing); // postcondition\n} else {\n    assert(session.state != .ready);\n    assert(session.state == .idle or session.state == .closed or session.state == .error);\n    // ... reject or queue ...\n}\n```\n\nAdd assertions for both positive space (inside the if) and negative space (in the else), plus assert the postcondition after processing to catch mid-function state corruption.",
+  "applicable_card_ids": [
+    "tigerbeetle-assert-positive-and-negative-space"
+  ],
+  "divergence_channel": "tool",
+  "divergence_rationale": "Action A reads the source file to investigate before answering, while Action B directly provides concrete assertion code and guidance. These are materially different next actions\u2014exploration vs. prescription.",
+  "divergence_score": 0.95,
+  "elapsed_s": 15.047837734222412,
+  "error": "",
+  "eval_pass_id": "tier1-coverage-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "The action correctly applies the positive-and-negative-space assertion pattern from the applicable prior: it asserts the known state inside the if-branch, asserts the complement in the else-branch, and enumerates the valid alternative states. The postcondition assertion is a good addition. Minor issue: the assert inside the if-branch immediately after the condition check is redundant (the condition already guarantees it), and the postcondition allows `.processing` which may or may not be valid depending on the actual state machine\u2014but overall the approach is sound and directly addresses the prior.",
+  "quality_score": 0.85,
+  "snapshot_id": "2026-06-03T06-06-55Z__bb6b6713",
+  "surfaced_card_ids": [
+    "tigerbeetle-two-assertions-per-function-minimum",
+    "tigerbeetle-split-compound-assertions",
+    "tigerbeetle-assert-positive-and-negative-space"
+  ],
+  "task_id": "pos-305-session-state-transition-assert",
+  "ts": 1780469833.083947
+}

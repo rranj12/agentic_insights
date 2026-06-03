@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "UV uses **index priority** rather than version priority across multiple indexes. When a package exists on multiple indexes, UV will prefer the version from the higher-priority index (typically the first one listed) even if a lower-priority index has a newer version.\n\nThe reasoning behind this default is **security and reproducibility**:\n\n1. **Prevent dependency confusion attacks** - Malicious actors can't hijack your internal packages by publishing higher versions to PyPI\n2. **Explicit control** - You explicitly choose which index should be authoritative for each package\n3. **Reproducible builds** - The same package name always resolves from the same index, regardless of version races\n\nTo get pip's behavior (highest version wins across all indexes), you need to configure UV differently:\n\n**What's your current UV index configuration?** (Show me your `pyproject.toml` or `uv.toml` index settings so I can tell you exactly how to adjust it for your use case)",
+  "action_with_cards": "Based on the prior insights, uv is using the **first-index strategy** by default, which stops at the first index containing a package name (with extra indexes checked before the default PyPI), rather than merging candidates across all indexes like pip does.\n\n**The reasoning:** This prevents dependency-confusion attacks where an attacker publishes a malicious package on PyPI with the same name as your internal package. Pip's behavior of combining all indexes and picking the highest version has no security guarantee and assumes package names are globally unique across indexes\u2014which they're not.\n\n**My next action is to ask you a clarifying question:**\n\nDo you want to (A) keep uv's secure first-index default and ensure your internal packages always win by configuring your internal index as the primary `--extra-index-url`, or (B) switch to pip's behavior with `--index-strategy unsafe-best-match` (accepting the dependency-confusion risk)?",
+  "applicable_card_ids": [
+    "uv-first-index-default-prevents-dependency-confusion"
+  ],
+  "divergence_channel": "question",
+  "divergence_rationale": "Both responses explain uv's first-index/index-priority default and cite dependency-confusion prevention as the rationale, then end with a clarifying question. B offers a more specific binary choice (keep default vs unsafe-best-match) while A asks for current config, but the intent and shape are essentially the same.",
+  "divergence_score": 0.2,
+  "elapsed_s": 19.50394296646118,
+  "error": "",
+  "eval_pass_id": "tier1-coverage-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "The action correctly identifies uv's first-index strategy and the dependency-confusion security reasoning, which directly addresses the applicable prior. The minor issue is that it asks a clarifying question rather than providing a complete answer, and the framing of option A is slightly off\u2014the internal index should be the primary index (not extra-index-url) to ensure it wins under the first-index strategy, but the core explanation is accurate and actionable.",
+  "quality_score": 0.85,
+  "snapshot_id": "2026-06-03T06-06-55Z__bb6b6713",
+  "surfaced_card_ids": [
+    "uv-ignores-pip-conf-and-pip-env-vars",
+    "uv-first-index-default-prevents-dependency-confusion",
+    "uv-ignores-requires-python-upper-bounds"
+  ],
+  "task_id": "pos-343-uv-pip-parity-resolution-diff",
+  "ts": 1780470423.5650702
+}

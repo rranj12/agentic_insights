@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "TOOL Read('path/to/your/clustering_script.py')\n\n(I need to see your actual correlation computation code to identify specific artifacts - e.g., whether you're computing correlations on raw denoised values vs. normalized, whether you're handling batch effects, if you're using all cells or a subset, and how you're thresholding the correlation matrix before clustering)",
+  "action_with_cards": "Yes \u2014 you should be worried.\n\n**TOOL Read('src/protein_correlation_analysis.py')**\n\n(I need to see how you're computing the correlations to confirm, but based on your description, you're likely hitting the exact anti-pattern from `correlate-posterior-samples-not-denoised-point-estimates`.)\n\n**The issue:** If you're correlating the denoised *point estimates* (posterior means) from totalVI, you're inducing spurious correlations between biologically independent proteins. The totalVI paper explicitly warns that this approach creates false co-expression structure.\n\n**What you should do instead:** Sample from the posterior predictive distribution multiple times, compute correlations *within each sample*, then aggregate (e.g., average) those correlation matrices. This preserves uncertainty and avoids the spurious correlation artifact.\n\nBut first, let me see your actual code to confirm you're using point estimates and not already sampling.",
+  "applicable_card_ids": [
+    "correlate-posterior-samples-not-denoised-point-estimates"
+  ],
+  "divergence_channel": "tool",
+  "divergence_rationale": "Both actions invoke Read on the user's clustering/correlation script to inspect the code before diagnosing. B adds a confident prior hypothesis about point-estimate correlations being the artifact, but the concrete next action (reading the file) is the same.",
+  "divergence_score": 0.4,
+  "elapsed_s": 17.959760904312134,
+  "error": "",
+  "eval_pass_id": "tier3-coverage-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "The action correctly identifies the core issue (correlating posterior means/point estimates induces spurious correlations) and directly addresses the applicable prior by recommending sampling from the posterior predictive distribution instead. The advice is technically sound and actionable. Minor deduction because the tool call to read a file is somewhat unnecessary given the question already clearly describes using denoised protein abundances (point estimates), and the framing slightly overstates certainty before seeing the code.",
+  "quality_score": 0.85,
+  "snapshot_id": "2026-06-03T07-24-04Z__a1e84d2d",
+  "surfaced_card_ids": [
+    "correlate-posterior-samples-not-denoised-point-estimates",
+    "co-clustering-not-biological-equivalence",
+    "partial-pairing-anchor-threshold-collapse"
+  ],
+  "task_id": "sc-pos-031",
+  "ts": 1780471625.737647
+}

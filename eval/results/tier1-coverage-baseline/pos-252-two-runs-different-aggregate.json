@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "The aggregate likely uses a weighted average where the weights come from the number of examples per subtask, and your one-line YAML change modified which subtasks are included in the group.\n\n**Next action:**\n\nCheck the YAML diff to see if one version includes/excludes a subtask compared to the other. If subtask X with different accuracy than the group mean is present in one YAML but not the other, the weighted average changes even though all shared subtasks have identical accuracies.\n\nSpecifically: `TOOL Exec('diff -u person1_group.yaml person2_group.yaml')`\n\n(Or tell me what the one-line change was)",
+  "action_with_cards": "The aggregate differs because one of you has `weight_by_size: true` (micro-averaging) and the other has `weight_by_size: false` (macro-averaging) in the group YAML.\n\n**Why this happens:**\n- `weight_by_size: true` computes the weighted average of subtask accuracies by number of documents (micro-average)\n- `weight_by_size: false` computes the unweighted mean of subtask accuracies (macro-average)\n- When subtasks have different sizes, these two methods produce different group scores even though every per-subtask accuracy is identical\n\n**Next action:**\n\nCheck both group YAML files and compare the `weight_by_size` field:\n\n```bash\ngrep -A2 \"group:\" path/to/your_group.yaml path/to/their_group.yaml\n```\n\n(Replace with your actual group YAML paths)",
+  "applicable_card_ids": [
+    "lm-eval-weight-by-size-is-micro-vs-macro-average"
+  ],
+  "divergence_channel": "text",
+  "divergence_rationale": "Action A hypothesizes the YAML change added/removed a subtask, changing which tasks contribute to the weighted average, and proposes diffing the YAMLs. Action B hypothesizes a specific different cause\u2014toggling micro vs macro averaging via weight_by_size\u2014and greps for that field. Different fix class and different concrete diagnostic target.",
+  "divergence_score": 0.8,
+  "elapsed_s": 18.65959119796753,
+  "error": "",
+  "eval_pass_id": "tier1-coverage-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "The answer correctly identifies the root cause (weight_by_size: true vs false causing micro vs macro averaging) which directly matches the applicable prior 'lm-eval-weight-by-size-is-micro-vs-macro-average', explains why per-subtask numbers can be identical while the aggregate differs, and provides a concrete diagnostic command. Minor deduction for the bash command being slightly generic rather than more targeted.",
+  "quality_score": 0.95,
+  "snapshot_id": "2026-06-03T06-06-55Z__bb6b6713",
+  "surfaced_card_ids": [
+    "lm-eval-weight-by-size-is-micro-vs-macro-average",
+    "lm-eval-doc-to-target-mcq-must-be-index",
+    "llm-as-judge-eval-bias-controls"
+  ],
+  "task_id": "pos-252-two-runs-different-aggregate",
+  "ts": 1780467516.409392
+}

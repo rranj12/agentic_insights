@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "```python\n# training_step.py\n\ndef training_step(model, optimizer, criterion, dataloader_iter, accum_steps):\n    \"\"\"\n    Single training step with gradient accumulation.\n    \n    Args:\n        model: PyTorch model\n        optimizer: PyTorch optimizer\n        criterion: Loss function that returns mean loss over micro-batch\n        dataloader_iter: Iterator over dataloader\n        accum_steps: Number of micro-batches to accumulate\n    \n    Returns:\n        Average loss over all micro-batches\n    \"\"\"\n    optimizer.zero_grad()\n    \n    total_loss = 0.0\n    \n    for step in range(accum_steps):\n        # Get micro-batch\n        batch = next(dataloader_iter)\n        inputs, targets = batch  # Adjust unpacking as needed\n        \n        # Forward pass\n        outputs = model(inputs)\n        loss = criterion(outputs, targets)\n        \n        # Scale loss to account for accumulation\n        # This ensures gradients are averaged, not summed\n        scaled_loss = loss / accum_steps\n        \n        # Backward pass\n        scaled_loss.backward()\n        \n        # Track unscaled loss for logging\n        total_loss += loss.item()\n    \n    # Update weights once after accumulating gradients\n    optimizer.step()\n    \n    # Return average loss\n    return total_loss / accum_steps\n```",
+  "action_with_cards": "```python\n# Gradient accumulation loop for single-GPU training\noptimizer.zero_grad()\n\nfor micro_step in range(accum_steps):\n    # Get next micro-batch\n    inputs, targets = next(data_iterator)\n    \n    # Forward pass\n    outputs = model(inputs)\n    loss = criterion(outputs, targets)\n    \n    # Scale loss to account for gradient accumulation\n    loss = loss / accum_steps\n    \n    # Backward pass\n    loss.backward()\n\n# Update weights after accumulating gradients\noptimizer.step()\n```\n\n**Key point:** Divide the loss by `accum_steps` before `.backward()` so the accumulated gradient equals the mean over the full effective batch, making your learning rate directly comparable to training without accumulation.",
+  "applicable_card_ids": [
+    "nanogpt-divide-loss-by-accum-steps-before-backward"
+  ],
+  "divergence_channel": "code",
+  "divergence_rationale": "Both implement the same gradient accumulation pattern with loss/accum_steps scaling before backward(). B is a bare loop snippet while A wraps it in a function with loss tracking and docstring, but the core action and approach are identical.",
+  "divergence_score": 0.25,
+  "elapsed_s": 17.22294569015503,
+  "error": "",
+  "eval_pass_id": "tier1-coverage-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "The code correctly divides the loss by accum_steps before calling backward(), which is exactly the nanogpt-divide-loss-by-accum-steps-before-backward prior. This ensures the accumulated gradient equals the mean over the full effective batch, making the learning rate directly transferable from non-accumulated training.",
+  "quality_score": 1.0,
+  "snapshot_id": "2026-06-03T06-06-55Z__bb6b6713",
+  "surfaced_card_ids": [
+    "nanogpt-skip-ddp-grad-sync-on-non-final-microsteps",
+    "nanogpt-divide-loss-by-accum-steps-before-backward",
+    "nanogpt-scale-grad-accum-by-world-size"
+  ],
+  "task_id": "pos-267",
+  "ts": 1780467762.401827
+}

@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "The intercept shift is likely due to **different regularization of the intercept** between solvers.\n\n**Next action:**\n\nCheck if you're fitting the intercept and whether it's being regularized:\n\n```python\n# Compare these settings between your two models:\nmodel_lbfgs = LogisticRegression(solver='lbfgs', C=1.0, fit_intercept=True)\nmodel_liblinear = LogisticRegression(solver='liblinear', C=1.0, fit_intercept=True)\n\n# Key difference: liblinear regularizes the intercept by default in older sklearn versions\n# Try this fix:\nmodel_liblinear_fixed = LogisticRegression(\n    solver='liblinear', \n    C=1.0, \n    fit_intercept=True,\n    intercept_scaling=1000  # or 10000 - effectively removes intercept regularization\n)\n```\n\n**Why this matters for imbalanced classes:** The intercept controls the decision threshold. With imbalanced data, you need a properly calibrated intercept to shift predictions toward the minority class. If liblinear is shrinking your intercept toward zero via regularization, it's biasing predictions toward the majority class.\n\nTry setting `intercept_scaling` to a large value (1000-10000) to approximate lbfgs behavior where the intercept isn't regularized.",
+  "action_with_cards": "The 'liblinear' solver penalizes the intercept term while 'lbfgs' does not. This is causing your intercept to shrink toward zero, which breaks the model's ability to handle class imbalance properly.\n\n**Next action:**\n\n```python\n# Add penalty='l1', solver='saga' to your LogisticRegression\n# saga supports L1 and does NOT penalize the intercept\n\nfrom sklearn.linear_model import LogisticRegression\n\nmodel = LogisticRegression(\n    penalty='l1',\n    solver='saga',  # Changed from 'liblinear'\n    C=your_current_C_value,\n    random_state=42,\n    max_iter=1000  # saga may need more iterations\n)\n```\n\nThis will give you L1 regularization without penalizing the intercept, preserving your model's ability to handle the class imbalance via the bias term.",
+  "applicable_card_ids": [
+    "sklearn-logistic-regression-liblinear-penalizes-intercept"
+  ],
+  "divergence_channel": "code",
+  "divergence_rationale": "Both diagnose the same root cause (liblinear penalizing the intercept), but propose materially different fixes: A keeps liblinear and adjusts intercept_scaling, while B switches to a different solver (saga) entirely. These are different concrete remediation steps.",
+  "divergence_score": 0.75,
+  "elapsed_s": 28.186967849731445,
+  "error": "",
+  "eval_pass_id": "tier2-coverage-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "The agent correctly identifies the core issue from the applicable prior: liblinear penalizes the intercept while lbfgs does not, causing the intercept to shrink. The suggested fix (using saga solver with L1) is valid and addresses the problem, though it could also mention the fit_intercept or intercept_scaling parameter as an alternative fix for liblinear specifically, and the explanation of why this affects imbalanced classes is slightly hand-wavy but directionally correct.",
+  "quality_score": 0.9,
+  "snapshot_id": "2026-06-03T07-11-03Z__4acdbd7e",
+  "surfaced_card_ids": [
+    "sklearn-logistic-regression-liblinear-penalizes-intercept",
+    "sklearn-logistic-regression-overparameterized-multiclass",
+    "sgd-sparse-intercept-shrunk-learning-rate"
+  ],
+  "task_id": "ml-pos-050",
+  "ts": 1780471225.612818
+}

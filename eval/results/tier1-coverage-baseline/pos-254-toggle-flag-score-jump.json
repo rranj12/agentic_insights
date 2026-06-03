@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "I need to see the GroupConfig structure and the boolean you changed to tell you what it controls.\n\nWhat is the name of the boolean field you flipped in the GroupConfig?",
+  "action_with_cards": "The boolean is `weight_by_size` in the GroupConfig, and it controls **micro-averaging (true) vs. macro-averaging (false)** of subtask accuracies.\n\n- `weight_by_size: true` = **micro-average**: each document across all subtasks contributes equally to the group score (weighted by subtask size)\n- `weight_by_size: false` = **macro-average**: each subtask's accuracy contributes equally, regardless of how many documents it contains\n\nWith wildly uneven test set sizes, flipping this will materially change the group score. If you have one large language with 10,000 examples and several small languages with 100 examples each, micro-averaging gives the large language ~100\u00d7 more influence on the final number.\n\n**Next action:**\n\nWhat is the published/reference aggregation method for this benchmark \u2014 does the paper or leaderboard specify micro or macro averaging across languages?",
+  "applicable_card_ids": [
+    "lm-eval-weight-by-size-is-micro-vs-macro-average"
+  ],
+  "divergence_channel": "question",
+  "divergence_rationale": "Action A asks the user to identify which boolean was flipped, making no assumptions. Action B assumes the boolean is `weight_by_size`, provides a full explanation, and asks a completely different follow-up question about the benchmark's reference aggregation method.",
+  "divergence_score": 0.85,
+  "elapsed_s": 16.5033061504364,
+  "error": "",
+  "eval_pass_id": "tier1-coverage-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "The agent correctly identifies `weight_by_size` as the boolean and accurately explains that it controls micro-averaging (true) vs. macro-averaging (false), which directly matches the applicable prior. The explanation of why flipping it causes a >1 point jump with uneven language sizes is technically sound, and the follow-up question about the benchmark's reference aggregation method is the right next step. Minor deduction only because the agent could have been slightly more explicit about which direction the flip went (from true to false or vice versa) based on the described accuracy jump.",
+  "quality_score": 0.95,
+  "snapshot_id": "2026-06-03T06-06-55Z__bb6b6713",
+  "surfaced_card_ids": [
+    "lm-eval-weight-by-size-is-micro-vs-macro-average",
+    "lm-eval-doc-to-target-mcq-must-be-index",
+    "lm-eval-decontamination-query-defaults-to-doc-to-text"
+  ],
+  "task_id": "pos-254-toggle-flag-score-jump",
+  "ts": 1780467544.125979
+}

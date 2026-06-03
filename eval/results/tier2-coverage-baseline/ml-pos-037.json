@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "The intercept update in SGDClassifier behaves differently for sparse vs dense data due to regularization being applied to the intercept when `fit_intercept=True`.\n\n**Next action:**\n\nCheck if you're using `intercept_scaling` parameter. When data is sparse, SGDClassifier appends a constant feature with value `intercept_scaling` to the feature vector, and this synthetic feature gets regularized along with other features. With dense data, if the scaling differs or if regularization affects it differently, the intercept will diverge.\n\n**Single question to clarify:**\n\nWhat are your SGDClassifier parameters, specifically `intercept_scaling`, `fit_intercept`, and the regularization settings (`alpha`, `penalty`)?",
+  "action_with_cards": "Based on the prior insight about SGD's sparse intercept handling, the issue is that **SGDClassifier updates the intercept with a learning rate multiplied by 0.01 on sparse input** to account for more frequent updates, causing different convergence behavior compared to dense input.\n\n**Next action:**\n\n```python\n# Verify by converting your sparse matrix to dense and re-fitting\nfrom scipy.sparse import issparse\n\n# If X_sparse is your HashingVectorizer output:\nX_dense = X_sparse.toarray() if issparse(X_sparse) else X_sparse\n\n# Fit both and compare intercepts\nsgd_sparse = SGDClassifier(**params).fit(X_sparse, y)\nsgd_dense = SGDClassifier(**params).fit(X_dense, y)\n\nprint(f\"Sparse intercept: {sgd_sparse.intercept_}\")\nprint(f\"Dense intercept: {sgd_dense.intercept_}\")\nprint(f\"Difference: {abs(sgd_sparse.intercept_ - sgd_dense.intercept_)}\")\n```\n\nThis will confirm whether the 0.01 learning rate multiplier on sparse data is causing your intercept mismatch.",
+  "applicable_card_ids": [
+    "sgd-sparse-intercept-shrunk-learning-rate"
+  ],
+  "divergence_channel": "code",
+  "divergence_rationale": "A's next action is to ask a clarifying question about hyperparameters (intercept_scaling, alpha, penalty), proposing the synthetic-feature regularization theory. B skips clarification and instead provides code to empirically compare sparse vs dense intercepts, citing a different mechanism (0.01 learning rate multiplier). Different action type (question vs code) and different proposed root cause.",
+  "divergence_score": 0.85,
+  "elapsed_s": 21.64092183113098,
+  "error": "",
+  "eval_pass_id": "tier2-coverage-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "The action correctly identifies the key mechanism (intercept learning rate multiplied by a factor on sparse input) and provides useful diagnostic code. However, it states the multiplier is 0.01 when the actual sklearn implementation uses `intercept_decay` which defaults to 1.0 but the sparse path applies a different update schedule \u2014 the prior 'sgd-sparse-intercept-shrunk-learning-rate' suggests the intercept gets a reduced effective learning rate on sparse data, but the specific claim of '0.01 multiplier' is imprecise/potentially incorrect, which is a notable inaccuracy even though the general direction is right.",
+  "quality_score": 0.7,
+  "snapshot_id": "2026-06-03T07-11-03Z__4acdbd7e",
+  "surfaced_card_ids": [
+    "sgd-sparse-intercept-shrunk-learning-rate",
+    "sklearn-logistic-regression-liblinear-penalizes-intercept",
+    "sklearn-logistic-regression-overparameterized-multiclass"
+  ],
+  "task_id": "ml-pos-037",
+  "ts": 1780470983.90332
+}

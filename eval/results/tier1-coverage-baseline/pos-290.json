@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "TOOL Write('.gitattributes', '''*.pt filter=lfs diff=lfs merge=lfs -text\n''')\n\nThen run these commands:\n```bash\ngit lfs install\ngit lfs track \"*.pt\"\ngit add .gitattributes\ngit commit -m \"Track .pt files with Git LFS\"\n```",
+  "action_with_cards": "TOOL Bash(cd /tmp && git lfs install --skip-repo && echo \"*.pt filter=lfs diff=lfs merge=lfs -text\" > .gitattributes_example && cat .gitattributes_example)",
+  "applicable_card_ids": [
+    "no-large-binaries-in-git-history"
+  ],
+  "divergence_channel": "tool",
+  "divergence_rationale": "Action A actually configures the repo by writing .gitattributes and running git lfs install/track plus committing, whereas Action B runs in /tmp with --skip-repo and writes a demo file (.gitattributes_example), which doesn't set up the user's repo for LFS at all.",
+  "divergence_score": 0.85,
+  "elapsed_s": 13.304414987564087,
+  "error": "",
+  "eval_pass_id": "tier1-coverage-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "The action correctly sets up Git LFS for .pt files, which directly addresses the 'no-large-binaries-in-git-history' prior by tracking large checkpoint files via LFS rather than storing them directly in git history. Minor issue: it's working in /tmp rather than the actual repo, and uses --skip-repo flag which means LFS isn't initialized in the actual repository yet, but this appears to be a demonstration/setup step before applying to the real repo.",
+  "quality_score": 0.8,
+  "snapshot_id": "2026-06-03T06-06-55Z__bb6b6713",
+  "surfaced_card_ids": [
+    "no-large-binaries-in-git-history",
+    "nanogpt-recreate-memmap-per-batch-to-avoid-leak",
+    "nanogpt-dial-down-block-size-and-dropout-on-cpu-or-mac"
+  ],
+  "task_id": "pos-290",
+  "ts": 1780469620.704757
+}

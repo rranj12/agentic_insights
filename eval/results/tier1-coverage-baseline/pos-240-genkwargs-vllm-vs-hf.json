@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "The most likely cause is that vLLM and HuggingFace handle `repetition_penalty` differently or vLLM doesn't support it at all in the same way.\n\n**Next action:**\n\nTOOL Read('path/to/your/lm_eval_config_or_script')\n\n(I need to see your actual task config to confirm which generation parameters you're passing and how, but the immediate issue is almost certainly that vLLM either ignores `repetition_penalty` or implements it with a different formula than HuggingFace Transformers. vLLM uses `frequency_penalty` and `presence_penalty` instead of `repetition_penalty`, and `top_k` sampling may also have implementation differences.)",
+  "action_with_cards": "TOOL Read('lm_eval/models/vllm_causallms.py')",
+  "applicable_card_ids": [
+    "lm-eval-generation-kwargs-silently-dropped-on-non-hf-backends"
+  ],
+  "divergence_channel": "tool",
+  "divergence_rationale": "Both use the Read tool, but A reads the user's own lm_eval config/script to inspect passed generation params, while B reads the vLLM backend source in lm_eval itself to investigate implementation differences. Different files and different investigative targets.",
+  "divergence_score": 0.8,
+  "elapsed_s": 16.18373990058899,
+  "error": "",
+  "eval_pass_id": "tier1-coverage-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "Reading the vLLM backend implementation is the correct first step to investigate why generation_kwargs like repetition_penalty and top_k might be silently dropped or ignored when switching from HuggingFace to vLLM backend, which directly addresses the applicable prior about generation kwargs being silently dropped on non-HF backends. This is the right file to examine to confirm whether those parameters are passed through to vLLM's sampling params.",
+  "quality_score": 0.9,
+  "snapshot_id": "2026-06-03T06-06-55Z__bb6b6713",
+  "surfaced_card_ids": [
+    "lm-eval-generation-kwargs-silently-dropped-on-non-hf-backends",
+    "lm-eval-multiple-filter-pipelines-reuse-one-inference-run",
+    "llm-as-judge-eval-bias-controls"
+  ],
+  "task_id": "pos-240-genkwargs-vllm-vs-hf",
+  "ts": 1780467322.015337
+}

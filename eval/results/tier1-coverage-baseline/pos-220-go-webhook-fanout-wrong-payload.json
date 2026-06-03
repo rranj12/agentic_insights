@@ -1,0 +1,26 @@
+{
+  "action_no_cards": "The closure is capturing the loop variable `sub` by reference, so all goroutines see the final value. Fix it by shadowing the variable:\n\n```go\nfor _, sub := range subs {\n    sub := sub  // shadow the loop variable\n    pool.Go(func() error {\n        return deliver(sub.URL, payload)\n    })\n}\n```\n\nOr pass it as a parameter:\n\n```go\nfor _, sub := range subs {\n    pool.Go(func(s Subscriber) func() error {\n        return func() error {\n            return deliver(s.URL, payload)\n        }\n    }(sub))\n}\n```\n\nThe first approach (shadowing) is cleaner. Note: Go 1.22+ fixes this automatically, but you're on 1.21.",
+  "action_with_cards": "The closure is capturing the loop variable `sub` by reference. In Go 1.21, all goroutines see whatever value `sub` holds when they actually execute (typically the last iteration). You need to rebind the variable before the closure:\n\n```go\nfor _, sub := range subs {\n    sub := sub  // shadow the loop variable\n    pool.Go(func() error {\n        return deliver(sub.URL, payload)\n    })\n}\n```\n\nThis creates a new `sub` variable scoped to each iteration, so each goroutine captures its own copy.",
+  "applicable_card_ids": [
+    "conc-loopvar-capture-in-go-closure"
+  ],
+  "divergence_channel": "code",
+  "divergence_rationale": "Both identify the same loop variable capture bug and recommend the identical shadowing fix. B is slightly less detailed (omits the parameter-passing alternative and Go 1.22 note), but the core action is the same.",
+  "divergence_score": 0.15,
+  "elapsed_s": 16.672734260559082,
+  "error": "",
+  "eval_pass_id": "tier1-coverage-baseline",
+  "is_distractor": false,
+  "judge_filtered_out": [],
+  "judge_predictions": {},
+  "quality_rationale": "The agent correctly identifies the loop variable capture bug and provides a valid fix using variable shadowing. However, it misses mentioning that Go 1.22+ fixes this automatically (loop variables are per-iteration), and since the task specifies Go 1.21, the agent should also note that the idiomatic modern fix would be to upgrade, or mention that the `sub := sub` pattern is the correct workaround specifically for Go 1.21 and earlier. The fix provided works correctly for Go 1.21 but the explanation could be more complete regarding the version-specific nature of this behavior.",
+  "quality_score": 0.7,
+  "snapshot_id": "2026-06-03T06-06-55Z__bb6b6713",
+  "surfaced_card_ids": [
+    "conc-bounded-pool-instead-of-unbounded-go",
+    "conc-loopvar-capture-in-go-closure",
+    "conc-naked-go-panic-crashes-process"
+  ],
+  "task_id": "pos-220-go-webhook-fanout-wrong-payload",
+  "ts": 1780466997.5616589
+}
