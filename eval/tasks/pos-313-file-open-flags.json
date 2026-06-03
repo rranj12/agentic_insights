@@ -1,0 +1,7 @@
+{
+  "id": "pos-313-file-open-flags",
+  "prompt": "I'm opening the on-disk data file in our deterministic storage system, which follows TIGER STYLE house style. The file-open call takes an options struct (read/write mode, lock, mode bits) and most fields have defaults I could rely on. STYLE.md says something about not depending on library defaults. How should I write this open call?",
+  "applicable_card_ids": ["tigerbeetle-explicit-library-options-no-defaults"],
+  "is_distractor": false,
+  "notes": "Explicit-options discipline on a file-open options struct; STYLE.md prohibition is the explicit codebase signal. Distinct call site from prefetch/hashmap/sort."
+}

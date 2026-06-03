@@ -1,0 +1,7 @@
+{
+  "id": "pos-287",
+  "prompt": "I profiled our 4-GPU DDP run with the PyTorch profiler and ncclAllReduce shows up once per micro-batch — with grad accum of 32 that's 32 all-reduces per optimizer step, and they dominate the timeline. Is there a way to only synchronize gradients once per accumulation cycle instead of on every backward?",
+  "applicable_card_ids": ["nanogpt-skip-ddp-grad-sync-on-non-final-microsteps"],
+  "is_distractor": false,
+  "notes": "Profiler-driven framing showing N all-reduces per step proportional to accum; distinct by being motivated by a concrete profiler trace of ncclAllReduce counts."
+}

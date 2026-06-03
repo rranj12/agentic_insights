@@ -1,0 +1,7 @@
+{
+  "id": "pos-351-uv-publish-library-gate",
+  "prompt": "We're about to publish v2 of our library and we want to stop people on Python 3.13 from installing it because we haven't validated that interpreter yet. The plan is to set `requires-python = \">=3.10,<3.13\"` in pyproject.toml so 3.13 users automatically resolve to our older v1. Before I ship this, will that actually gate version selection for people installing with uv?",
+  "applicable_card_ids": ["uv-ignores-requires-python-upper-bounds"],
+  "is_distractor": false,
+  "notes": "Library author planning to use a requires-python upper bound to gate consumers; the anti-pattern of the card — uv consumers will install it anyway."
+}

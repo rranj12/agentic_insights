@@ -1,0 +1,7 @@
+{
+  "id": "pos-302-wire-format-parser",
+  "prompt": "Adding a parser for our binary wire format in this TIGER STYLE Zig project. My parse function reads the header, validates each field, decodes the variable-length body, and handles three framing variants — it's pushing 180 lines now. The existing functions in this module are all tiny and pure. What's the right way to break this up?",
+  "applicable_card_ids": ["tigerbeetle-70-line-function-limit"],
+  "is_distractor": false,
+  "notes": "Length-limit situation in a binary wire-format parser; the cue that surrounding functions are short and pure matches the trigger, distinct from compaction/dispatch."
+}

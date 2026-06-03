@@ -1,0 +1,7 @@
+{
+  "id": "pos-339-uv-build-compile-backend-pin",
+  "prompt": "When I run `uv pip compile requirements.in`, uv builds a couple of source distributions (sdists) to read their metadata, and the build backend pulls a brand-new setuptools that throws a deprecation error and aborts the whole compile. I pinned the older setuptools in the constraints file I pass with `--constraint`, but uv applies that only to the runtime resolution — the build-time dependency for the sdist still resolves to the newest setuptools. How do I constrain the build backend version used during those sdist builds, separately from my runtime constraint?",
+  "applicable_card_ids": ["uv-build-constraint-separate-from-constraint"],
+  "is_distractor": false,
+  "notes": "Build occurs during `uv pip compile` metadata resolution; runtime constraint doesn't apply, needs --build-constraint — distinct from install-time scenarios."
+}

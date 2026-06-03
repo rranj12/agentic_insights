@@ -1,0 +1,7 @@
+{
+  "id": "pos-359-uv-ci-prerelease-resolution",
+  "prompt": "Our nightly CI job needs the latest release candidate of a numerical library because it fixes a bug we hit, but that rc only shows up as a constraint coming through a higher-level package we depend on, not as a line in our own requirements. `uv lock` keeps resolving to the last stable and never the rc. How do I get uv to prefer the rc in this CI run?",
+  "applicable_card_ids": ["uv-prereleases-require-direct-opt-in"],
+  "is_distractor": false,
+  "notes": "CI nightly wants a transitively-reachable rc; uv won't select it without opt-in. Distinct CI/nightly context from the others."
+}

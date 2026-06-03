@@ -1,0 +1,7 @@
+{
+  "id": "pos-333-tigerstyle-struct-field-review",
+  "prompt": "Reviewing a PR that adds fields to our Storage struct: `expected_write_bytes`, `max_concurrent_reads`, and `total_committed_ops`. We hold to TIGER STYLE's naming conventions in this repo. Do these field names follow our convention, and if not, comment with the corrected names.",
+  "applicable_card_ids": ["tigerbeetle-units-and-qualifiers-last-descending"],
+  "is_distractor": false,
+  "notes": "Code-review of three struct fields carrying unit/qualifier words in leading position; differs by being a review of mixed examples (bytes/count/ops qualifiers) rather than authoring."
+}

@@ -1,0 +1,7 @@
+{
+  "id": "pos-289",
+  "prompt": "We bumped gradient_accumulation_steps from 4 to 40 on our multi-GPU DDP job to push the effective batch up, and surprisingly the wall-clock per step got almost 10x worse instead of staying flat — the GPUs spend most of their time waiting on cross-rank gradient communication. Increasing accumulation shouldn't multiply the communication cost like that, right? What's the loop doing wrong?",
+  "applicable_card_ids": ["nanogpt-skip-ddp-grad-sync-on-non-final-microsteps"],
+  "is_distractor": false,
+  "notes": "Symptom is comm cost scaling linearly with accum_steps after raising accumulation; distinct by tying the slowdown to increasing accum rather than to adding GPUs."
+}

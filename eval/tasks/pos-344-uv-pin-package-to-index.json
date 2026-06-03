@@ -1,0 +1,7 @@
+{
+  "id": "pos-344-uv-pin-package-to-index",
+  "prompt": "I'm setting up a fresh repo that needs one company-internal package from our Artifactory index and everything else from PyPI. I'm nervous about the recent supply-chain incidents where an attacker uploaded a malicious package under the same name as an internal one. With both indexes configured in uv, can a public package masquerade as our internal one, or does uv prevent that out of the box?",
+  "applicable_card_ids": ["uv-first-index-default-prevents-dependency-confusion"],
+  "is_distractor": false,
+  "notes": "Greenfield setup explicitly referencing supply-chain/same-name attacks; asks whether uv's default blocks the masquerade (first-index strategy)."
+}

@@ -1,0 +1,7 @@
+{
+  "id": "pos-323-tigerstyle-grid-write-postcondition",
+  "prompt": "Reviewing a teammate's PR on our grid block writer. They added `assert(block.address != 0 and block.address % sector_size == 0 and block.checksum != 0)` as a postcondition after acquiring a free block. We follow TIGER STYLE and triage rare crashes from line numbers alone. Leave a review comment on how this assertion should be written.",
+  "applicable_card_ids": ["tigerbeetle-split-compound-assertions"],
+  "is_distractor": false,
+  "notes": "Code-review framing of a three-clause postcondition on block addressing; differs by being a review of someone else's combined assert rather than authoring one's own."
+}

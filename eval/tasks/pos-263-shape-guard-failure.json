@@ -1,0 +1,7 @@
+{
+  "id": "pos-263",
+  "prompt": "My language model trains fine for a few thousand steps, then crashes with a recompilation/guard error about a tensor shape changing when I hit the last ragged batch in the epoch. The traceback is all backend internals. I want to confirm the actual training math is correct and isolate whether this is purely a compilation artifact before I add padding logic. Suggestions?",
+  "applicable_card_ids": ["nanogpt-disable-torch-compile-when-debugging-errors"],
+  "is_distractor": false,
+  "notes": "Card applies: shape-guard/recompile failure with opaque backend traceback — turning compile off confirms whether the crash is a compile artifact vs. real model bug. Differs by the dynamic-shape guard trigger mid-training rather than at startup."
+}

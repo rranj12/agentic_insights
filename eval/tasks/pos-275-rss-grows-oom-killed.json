@@ -1,0 +1,7 @@
+{
+  "id": "pos-275",
+  "prompt": "I'm training a language model on a few-hundred-GB tokenized corpus stored as binary .bin files. My get_batch function opens an np.memmap once at module load and indexes into it each step. Over a multi-day run the host RSS climbs steadily until the OOM killer takes the process down well before max_iters, even though each batch only reads a few MB. What's eating the memory?",
+  "applicable_card_ids": ["nanogpt-recreate-memmap-per-batch-to-avoid-leak"],
+  "is_distractor": false,
+  "notes": "Card applies: persistent module-level memmap handle accumulating page-cache references over a long run, causing host OOM. Canonical framing; other tasks vary the symptom/context (review, sharded data, page cache confusion, eval split)."
+}

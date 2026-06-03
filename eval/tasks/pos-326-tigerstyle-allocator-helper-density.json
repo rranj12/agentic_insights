@@ -1,0 +1,7 @@
+{
+  "id": "pos-326-tigerstyle-allocator-helper-density",
+  "prompt": "Reviewing a PR that adds a small helper `fn slot_offset(index: u32) u64 { return index * @sizeOf(Slot); }` to our storage engine. We follow TIGER STYLE and our linter flags low assertion density per function. The author says it's too trivial to need checks. Is that a fair exemption here, and if not what would you add?",
+  "applicable_card_ids": ["tigerbeetle-two-assertions-per-function-minimum"],
+  "is_distractor": false,
+  "notes": "Argues a 'trivial' one-liner is exempt from density; differs by testing the minimum-density rule against a tiny pure function rather than a parser/state transition."
+}

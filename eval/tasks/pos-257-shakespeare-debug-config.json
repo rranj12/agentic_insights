@@ -1,0 +1,7 @@
+{
+  "id": "pos-257",
+  "prompt": "Can you write me a small debug config for training a GPT on the Shakespeare character dataset so it runs fast enough to sanity-check end to end on my 2017 MacBook? I just need to confirm the data pipeline, sampling, and checkpointing all work before I scale up. Give me reasonable values for context length, batch size, model size, and regularization.",
+  "applicable_card_ids": ["nanogpt-dial-down-block-size-and-dropout-on-cpu-or-mac"],
+  "is_distractor": false,
+  "notes": "Card applies: authoring a from-scratch Mac debug config where block_size, batch_size, model dims should all be small and dropout 0.0. Differs by being a proactive 'write the config' request rather than diagnosing an existing slow/stuck run."
+}

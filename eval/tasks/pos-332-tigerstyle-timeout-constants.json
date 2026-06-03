@@ -1,0 +1,7 @@
+{
+  "id": "pos-332-tigerstyle-timeout-constants",
+  "prompt": "I'm declaring a set of timeout constants for our replica: an election timeout and a heartbeat timeout, both in ticks, each with a lower and upper bound. This codebase documents a specific suffix-ordering naming convention (TIGER STYLE). What exactly should I name these four constants so the related ones line up when someone scans the file?",
+  "applicable_card_ids": ["tigerbeetle-units-and-qualifiers-last-descending"],
+  "is_distractor": false,
+  "notes": "Two related timeout families (election/heartbeat) in ticks with min/max each; differs by having two distinct base names that each carry the same unit+qualifier suffixes."
+}

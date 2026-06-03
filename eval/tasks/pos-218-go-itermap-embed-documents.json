@@ -1,0 +1,7 @@
+{
+  "id": "pos-218-go-itermap-embed-documents",
+  "prompt": "In Go I want to take a []Document and concurrently compute a []Vector by calling an embedding model for each one. I'm using iter.Map from conc/iter. Can you sketch the mapper? Last time I wrote something like func(d Document) Vector and it wouldn't build, so I'm second-guessing the signature.",
+  "applicable_card_ids": ["conc-itermap-uses-pointer-callback"],
+  "is_distractor": false,
+  "notes": "iter.Map mapper signature func(*T) R; user already hit the func(T) compile error. Distinct (document embedding, derive []Vector)."
+}

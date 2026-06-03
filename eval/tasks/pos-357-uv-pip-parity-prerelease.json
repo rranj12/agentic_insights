@@ -1,0 +1,7 @@
+{
+  "id": "pos-357-uv-pip-parity-prerelease",
+  "prompt": "We moved our uv lockfile/resolution off pip. With pip, when no stable version of a transitive dependency satisfied the constraints, it silently grabbed a release candidate and resolution succeeded. uv refuses that same transitive pre-release (rc) and errors out unless we explicitly opt in. Why does uv require this upfront pre-release opt-in, and what's the recommended way to allow the rc during resolution?",
+  "applicable_card_ids": ["uv-prereleases-require-direct-opt-in"],
+  "is_distractor": false,
+  "notes": "Migration: pip silently includes transitive pre-releases when no stable matches; uv errors. Asks rationale + recommended handling. Distinct comparative framing."
+}

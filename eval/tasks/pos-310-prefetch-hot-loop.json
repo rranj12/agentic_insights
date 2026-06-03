@@ -1,0 +1,7 @@
+{
+  "id": "pos-310-prefetch-hot-loop",
+  "prompt": "I'm adding software prefetching to a hot scan loop in our TIGER STYLE Zig storage engine. I was going to call the prefetch builtin and just leave the optional locality/rw arguments off since the defaults match what I want today. The existing call sites in this module all spell out every argument. Is leaving the defaults off fine here, or should I follow the local pattern?",
+  "applicable_card_ids": ["tigerbeetle-explicit-library-options-no-defaults"],
+  "is_distractor": false,
+  "notes": "Directly the prefetch-defaults anti-pattern; cue that local call sites spell out args matches trigger. This is the canonical instance."
+}

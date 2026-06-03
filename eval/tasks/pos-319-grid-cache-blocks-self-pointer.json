@@ -1,0 +1,7 @@
+{
+  "id": "pos-319-grid-cache-blocks-self-pointer",
+  "prompt": "Refactoring the Grid struct's setup in our deterministic-latency Zig project (we follow TIGER STYLE). The Grid embeds a large block cache and a write-back queue, and the queue entries store pointers into the embedded cache's slots. The Grid is huge, so I'm also worried about the intermediate stack copy when returning it from init. How should I construct a struct this big with these internal pointers?",
+  "applicable_card_ids": ["tigerbeetle-in-place-init-via-out-pointer"],
+  "is_distractor": false,
+  "notes": "Large struct with internal pointers AND stack-copy concern on return — hits both halves of the evidence. Distinct: Grid embedding cache + write-back queue."
+}

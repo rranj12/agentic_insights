@@ -1,0 +1,7 @@
+{
+  "id": "pos-321-tigerstyle-vopr-crash-pinpoint",
+  "prompt": "Our VOPR simulator hit an assertion failure deep in a multi-hour run and all I get is a line number for `assert(header.checksum == computed and header.size == payload.len)`. I can't tell which half tripped from the log. In our TIGER STYLE codebase, how should I have written that check so the next failure tells me exactly which condition broke without re-running?",
+  "applicable_card_ids": ["tigerbeetle-split-compound-assertions"],
+  "is_distractor": false,
+  "notes": "Driven by a real fuzzer crash where the conjunction obscured which clause fired; differs by being a two-clause header-validation assert framed as a postmortem debuggability problem."
+}

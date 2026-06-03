@@ -1,0 +1,7 @@
+{
+  "id": "pos-241-genkwargs-openai-completions",
+  "prompt": "I'm setting up an lm-evaluation-harness run that uses our self-hosted model through the local-completions (OpenAI-compatible) interface. My task YAML sets generation_kwargs with min_p and a custom repetition_penalty that worked great when I prototyped against a local transformers model. Before I kick off the full sweep across the OpenAI-style endpoint, is there anything I should double-check?",
+  "applicable_card_ids": ["lm-eval-generation-kwargs-silently-dropped-on-non-hf-backends"],
+  "is_distractor": false,
+  "notes": "OpenAI-compatible backend may ignore min_p/repetition_penalty that worked on transformers. Distinct context: local-completions endpoint, pre-run sanity check rather than post-hoc debugging."
+}

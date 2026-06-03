@@ -1,0 +1,7 @@
+{
+  "id": "pos-309-free-list-allocator-assert",
+  "prompt": "Our storage project uses defensive assertions everywhere (TIGER STYLE lineage, Power-of-Ten style). I'm adding the acquire/release functions for a block free-list. When releasing a block I assert the block index is in range. A reviewer said my assertions are too optimistic — they only confirm the things I expect to be true. What else should I be guarding against here?",
+  "applicable_card_ids": ["tigerbeetle-assert-positive-and-negative-space"],
+  "is_distractor": false,
+  "notes": "Assertion situation where reviewer flags only-expected-truths checks (positive space); Power-of-Ten cue matches trigger. Distinct: free-list double-free / impossible-state guarding."
+}

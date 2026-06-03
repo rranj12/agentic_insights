@@ -1,0 +1,7 @@
+{
+  "id": "pos-292",
+  "prompt": "Every time two of us edit the same analysis notebook and commit, the PR diff is thousands of lines of unreadable gibberish and we get merge conflicts we can't resolve. The notebook has lots of inline plots and rendered figures. How should we set up our workflow so committing these notebooks stops blowing up the diffs?",
+  "applicable_card_ids": ["no-large-binaries-in-git-history"],
+  "is_distractor": false,
+  "notes": "Notebook cell outputs (base64 plots) bloating diffs and causing merge conflicts; distinct by focusing on the strip-outputs-before-commit aspect of the card."
+}

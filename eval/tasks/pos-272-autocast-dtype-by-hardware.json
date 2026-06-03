@@ -1,0 +1,7 @@
+{
+  "id": "pos-272",
+  "prompt": "Our training code needs to run on a mix of machines — some old V100 boxes and some newer A100/H100 nodes. I want to pick the autocast dtype at runtime based on what the GPU supports. How should I branch the precision selection so each machine uses the most numerically robust half-precision option it can?",
+  "applicable_card_ids": ["nanogpt-prefer-bfloat16-over-float16-when-available"],
+  "is_distractor": false,
+  "notes": "Runtime dtype branching across mixed hardware where only newer GPUs support bf16; distinct by being about conditionally selecting precision per-device, including the fp16 fallback for V100."
+}

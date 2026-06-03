@@ -1,0 +1,7 @@
+{
+  "id": "pos-222-go-metrics-scrape-duplicate",
+  "prompt": "Go 1.21 here. I scrape a list of targets concurrently:\n\nfor _, target := range targets {\n    stream.Go(func() stream.Callback {\n        result := scrape(target)\n        return func() { results = append(results, result) }\n    })\n}\n\nThe results slice keeps filling up with duplicates of the final target instead of one entry per target. Why, and what's the fix?",
+  "applicable_card_ids": ["conc-loopvar-capture-in-go-closure"],
+  "is_distractor": false,
+  "notes": "Loop variable captured by stream callback closure on 1.21 — every goroutine reads last target; rebind target := target. Distinct (metrics scrape, stream primitive, shows code)."
+}

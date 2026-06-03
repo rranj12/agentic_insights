@@ -1,0 +1,7 @@
+{
+  "id": "pos-324-tigerstyle-state-machine-transition",
+  "prompt": "I'm validating a state transition in our replica's consensus state machine. The codebase has strict assertion discipline (TIGER STYLE) and we lean on these checks when a simulation finds a heisenbug. My guard is `assert(self.status == .normal and message.view == self.view and message.op > self.commit_max)`. How should I lay this out so triage is painless?",
+  "applicable_card_ids": ["tigerbeetle-split-compound-assertions"],
+  "is_distractor": false,
+  "notes": "Three-clause guard on a consensus state-machine transition; differs by domain (view/op consensus invariants) and by the explicit heisenbug-triage motivation."
+}

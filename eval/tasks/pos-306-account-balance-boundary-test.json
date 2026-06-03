@@ -1,0 +1,7 @@
+{
+  "id": "pos-306-account-balance-boundary-test",
+  "prompt": "Our ledger code follows TIGER STYLE defensive-programming discipline. I'm writing tests for the balance-update routine that enforces debits_posted <= credits_posted. Right now my tests only feed in well-formed transfers that succeed. How should I round out the test coverage for this invariant?",
+  "applicable_card_ids": ["tigerbeetle-assert-positive-and-negative-space"],
+  "is_distractor": false,
+  "notes": "Boundary-testing situation: tests only exercise valid data, missing the valid/invalid transition. Distinct instance: ledger balance invariant tests."
+}

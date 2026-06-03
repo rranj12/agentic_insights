@@ -1,0 +1,7 @@
+{
+  "id": "pos-340-uv-extra-index-shadow",
+  "prompt": "We host an internal package called `acme-utils` on our private index and add it with `--extra-index-url https://pypi.acme.internal/simple` alongside PyPI. A security reviewer asked whether someone could publish a package named `acme-utils` on public PyPI and have our uv installs pull theirs instead of ours. With this config, which index does uv actually take the package from?",
+  "applicable_card_ids": ["uv-first-index-default-prevents-dependency-confusion"],
+  "is_distractor": false,
+  "notes": "Direct dependency-confusion threat question with extra-index-url + PyPI; about uv's default first-index resolution behavior."
+}

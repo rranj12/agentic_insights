@@ -1,0 +1,7 @@
+{
+  "id": "pos-304-state-machine-transfer-apply",
+  "prompt": "I'm implementing the transfer-apply step in our ledger state machine. This is a TIGER STYLE codebase with a hard cap on function length. The apply path does balance checks, pending-transfer resolution, posting, and event emission, and it keeps growing past the limit as I add validation. Where should the branching live versus the leaf computation?",
+  "applicable_card_ids": ["tigerbeetle-70-line-function-limit"],
+  "is_distractor": false,
+  "notes": "Length-limit with an explicit push-ifs-up / fors-down framing on a ledger state-machine apply path; distinct domain from compaction, dispatch, parser, eviction."
+}

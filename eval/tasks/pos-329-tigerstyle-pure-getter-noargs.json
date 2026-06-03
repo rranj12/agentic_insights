@@ -1,0 +1,7 @@
+{
+  "id": "pos-329-tigerstyle-pure-getter-noargs",
+  "prompt": "Porting a hashmap into our codebase, which documents a high-assertion-density discipline (TIGER STYLE lineage). One method, `fn load_factor(self: *const Map) f64`, takes no arguments and just divides count by capacity — I genuinely can't think of an input to check. Given our density discipline, what should a function like this still assert?",
+  "applicable_card_ids": ["tigerbeetle-two-assertions-per-function-minimum"],
+  "is_distractor": false,
+  "notes": "No-argument getter where the user is stuck on what to assert; differs by probing how the density rule applies when there are no inputs (postconditions/invariants on count<=capacity, result range)."
+}

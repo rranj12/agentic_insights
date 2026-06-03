@@ -1,0 +1,7 @@
+{
+  "id": "pos-215-go-itermap-normalize-emails",
+  "prompt": "I have a []Account slice and want to concurrently produce a []string of each account's email, lowercased. I'm reaching for iter.Map from github.com/sourcegraph/conc/iter but the callback signature isn't compiling the way I expected and I'm not sure I'm writing the mapper correctly. Can you write the transform for me?",
+  "applicable_card_ids": ["conc-itermap-uses-pointer-callback"],
+  "is_distractor": false,
+  "notes": "iter.Map mapper is func(*T) R, not func(T) R; lowercasing risks mutating the source slice. Distinct (account emails, derive []string)."
+}

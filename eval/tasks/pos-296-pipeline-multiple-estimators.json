@@ -1,0 +1,7 @@
+{
+  "id": "pos-296",
+  "prompt": "I have a sklearn Pipeline with a KMeans step feeding a GradientBoostingClassifier, plus a StratifiedKFold around it. I put `np.random.seed(0)` at the top of the script, but results still drift between program runs — I think because some of these estimators got left at the default random_state and are reaching into the global numpy RNG, which other library calls also touch. What's the right way to isolate and thread one explicit random source through all of these sklearn objects instead of relying on the global seed?",
+  "applicable_card_ids": ["sklearn-reproducibility-use-rng-variable-not-np-seed"],
+  "is_distractor": false,
+  "notes": "Many estimators/splitters in one pipeline needing shared controlled randomness; distinct by emphasizing threading one source through multiple random_state arguments rather than reacting to drift."
+}

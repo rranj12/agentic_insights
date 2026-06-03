@@ -1,0 +1,7 @@
+{
+  "id": "pos-230-decontam-fewshot-doctotext",
+  "prompt": "I'm turning on should_decontaminate for our custom TriviaQA-style task in lm-evaluation-harness to check overlap against the pretraining corpus. The task's doc_to_text builds a prompt that prepends 5 few-shot exemplars before the actual question. I left doc_to_decontamination_query unset. Does the overlap report look right to you, and is there anything I should set?",
+  "applicable_card_ids": ["lm-eval-decontamination-query-defaults-to-doc-to-text"],
+  "is_distractor": false,
+  "notes": "doc_to_text includes few-shot exemplars; unset query defaults to doc_to_text, so the decontamination query is polluted with exemplar boilerplate. Unlike sibling tasks this is a QA task with explicit few-shot in the prompt string."
+}

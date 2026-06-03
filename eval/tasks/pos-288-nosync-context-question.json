@@ -1,0 +1,7 @@
+{
+  "id": "pos-288",
+  "prompt": "Our DDP trainer accumulates over several micro-batches per step. A reviewer commented that we should be wrapping the non-final backward passes in some kind of context manager so DDP doesn't reduce gradients prematurely, but I'm not sure which micro-steps should and shouldn't trigger the sync. How should I structure the accumulation loop so the all-reduce only happens on the right micro-step?",
+  "applicable_card_ids": ["nanogpt-skip-ddp-grad-sync-on-non-final-microsteps"],
+  "is_distractor": false,
+  "notes": "Focuses on WHICH micro-step should sync and the no_sync()/require_backward_grad_sync mechanism; distinct by being a 'how do I structure it correctly' clarification rather than a perf symptom."
+}

@@ -1,0 +1,7 @@
+{
+  "id": "pos-336-uv-build-pip-constraint-migration",
+  "prompt": "Our old pip workflow set PIP_CONSTRAINT=build-pins.txt and that file pinned `wheel==0.40.0` so our packages built reproducibly. We just moved to `uv pip compile` and `uv pip install` and pass the same file via --constraint, but the wheel version used during builds isn't being held to 0.40.0 anymore. What changed and how do I get reproducible build tooling back under uv?",
+  "applicable_card_ids": ["uv-build-constraint-separate-from-constraint"],
+  "is_distractor": false,
+  "notes": "Migration where pip's PIP_CONSTRAINT conflated runtime+build; under uv the same file only constrains runtime, needs --build-constraint."
+}

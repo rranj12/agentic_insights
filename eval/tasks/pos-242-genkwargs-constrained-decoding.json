@@ -1,0 +1,7 @@
+{
+  "id": "pos-242-genkwargs-constrained-decoding",
+  "prompt": "Our lm-eval generative task relies on constrained decoding (a regex/grammar passed through generation_kwargs) to force the model to emit a JSON answer. It behaves correctly on the HF backend. We're migrating the harness evaluation to a TGI-hosted endpoint to share infra with the serving team. How do I make sure the grammar constraint is actually applied before I trust the migrated results?",
+  "applicable_card_ids": ["lm-eval-generation-kwargs-silently-dropped-on-non-hf-backends"],
+  "is_distractor": false,
+  "notes": "Constrained-decoding kwarg may not transfer to TGI backend; needs verification before trusting results. Distinct context: grammar/regex constrained decoding + TGI."
+}

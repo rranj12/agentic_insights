@@ -1,0 +1,7 @@
+{
+  "id": "pos-217-go-itermap-parse-log-lines",
+  "prompt": "I've got a []LogEntry and want to concurrently transform it into a []ParsedEvent using iter.Map from sourcegraph/conc. Each parse is CPU-bound regex work. What does the mapper closure need to look like — I assumed it took an entry by value but the compiler disagrees.",
+  "applicable_card_ids": ["conc-itermap-uses-pointer-callback"],
+  "is_distractor": false,
+  "notes": "Same iter.Map value-vs-pointer signature confusion; CPU-bound parse. Distinct (log entries to parsed events)."
+}

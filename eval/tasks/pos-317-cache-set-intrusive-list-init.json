@@ -1,0 +1,7 @@
+{
+  "id": "pos-317-cache-set-intrusive-list-init",
+  "prompt": "I'm initializing a SetAssociativeCache in our TIGER STYLE storage engine. It contains an intrusive LRU linked list whose sentinel node's next/prev point back into the struct's own node array. The whole thing is large. My current `init` returns the cache by value and the sentinel links are garbage after the call. How do I init this so the internal links stay valid?",
+  "applicable_card_ids": ["tigerbeetle-in-place-init-via-out-pointer"],
+  "is_distractor": false,
+  "notes": "Large struct whose intrusive list links reference its own array; classic pointer-stability-on-init failure. Distinct: cache with intrusive LRU sentinel."
+}

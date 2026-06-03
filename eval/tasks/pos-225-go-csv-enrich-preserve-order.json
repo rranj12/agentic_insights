@@ -1,0 +1,7 @@
+{
+  "id": "pos-225-go-csv-enrich-preserve-order",
+  "prompt": "In Go I'm reading rows from a large CSV, enriching each row with a slow API lookup, and writing them back out to a new CSV. I parallelized the lookups with a goroutine per row writing to an output channel, but now the output rows are shuffled relative to the input and the file is useless to the downstream consumer. I need the heavy lookups to run concurrently but the rows to come out in the original order. We use sourcegraph/conc. What's the right approach?",
+  "applicable_card_ids": ["conc-stream-preserves-order-with-parallel-work"],
+  "is_distractor": false,
+  "notes": "Parallel work but ordered output required — stream.Stream with serial callbacks. Distinct from video-transcode card example (CSV row enrichment)."
+}

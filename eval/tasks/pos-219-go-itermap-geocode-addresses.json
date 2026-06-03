@@ -1,0 +1,7 @@
+{
+  "id": "pos-219-go-itermap-geocode-addresses",
+  "prompt": "I need to geocode a []Address slice in parallel into a []LatLng in Go, and I'd like to use iter.Map from sourcegraph/conc so I don't hand-roll the worker pool. The geocode call also trims and canonicalizes the street string. How do I write the callback so I'm not unintentionally rewriting the addresses in the input slice?",
+  "applicable_card_ids": ["conc-itermap-uses-pointer-callback"],
+  "is_distractor": false,
+  "notes": "iter.Map gives *T; canonicalizing the string risks in-place mutation of caller's slice — the exact anti-pattern. Distinct (geocoding addresses to LatLng)."
+}

@@ -1,0 +1,7 @@
+{
+  "id": "pos-315-forest-self-referential-init",
+  "prompt": "Writing the init for our LSM Forest struct in this TIGER STYLE Zig codebase (deterministic latency, pointer stability is a documented invariant). The Forest holds an array of trees, and each tree keeps a back-pointer to the Forest's shared grid. I drafted `fn init() Forest` returning by value but the back-pointers seem to break. How should init be shaped here?",
+  "applicable_card_ids": ["tigerbeetle-in-place-init-via-out-pointer"],
+  "is_distractor": false,
+  "notes": "Self-referential struct with internal back-pointers in a pointer-stability codebase; return-by-value dangles. Canonical instance: LSM Forest."
+}

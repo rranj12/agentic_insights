@@ -1,0 +1,7 @@
+{
+  "id": "pos-282",
+  "prompt": "I'm reviewing a teammate's PR that adds multi-GPU support to our trainer. They left gradient_accumulation_steps hardcoded and just added the DDP wrapper plus torchrun. I printed micro_batch * grad_accum * world_size and it's now 2x what we ran before on half the GPUs, and our scaling experiments keep drifting every time we change the GPU count. Is the effective batch supposed to grow like that?",
+  "applicable_card_ids": ["nanogpt-scale-grad-accum-by-world-size"],
+  "is_distractor": false,
+  "notes": "Code-review framing where effective global batch silently doubles with GPU count; distinct by being about reviewing someone else's DDP change and the explicit micro*accum*world_size product."
+}

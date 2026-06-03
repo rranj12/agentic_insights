@@ -1,0 +1,7 @@
+{
+  "id": "pos-358-uv-all-prerelease-package",
+  "prompt": "We depend on a brand-new package that has only ever published alpha releases so far (no stable cut yet), and it's pulled in transitively by our SDK rather than listed by us. I'm trying to understand uv's rules here: in some of our projects uv resolves these alphas without complaint, but in another project where a different dep needs an rc it refuses. What distinguishes the cases, and how do I make the rc one resolve?",
+  "applicable_card_ids": ["uv-prereleases-require-direct-opt-in"],
+  "is_distractor": false,
+  "notes": "Contrasts the 'all versions are pre-releases' allowed case vs the transitive-rc refused case; asks the distinction and the fix. Distinct by probing both halves of the card's claim."
+}

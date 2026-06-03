@@ -1,0 +1,7 @@
+{
+  "id": "pos-248-repeats-runtime-blowup",
+  "prompt": "I added repeats: 10 to my HumanEval-style code-generation task in lm-eval to estimate pass@10, and the run is taking roughly ten times longer than the single-sample version even though I didn't touch batch_size. Is that expected, or did I misconfigure something? My GPU isn't fully utilized either.",
+  "applicable_card_ids": ["lm-eval-repeats-decouples-from-batch-size-and-multiplies-memory"],
+  "is_distractor": false,
+  "notes": "repeats multiplies total generations per sample; runtime scales while batch_size unchanged leaves GPU underutilized. Distinct context: code-gen pass@k, runtime (not memory) blowup + low utilization."
+}

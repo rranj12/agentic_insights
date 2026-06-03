@@ -1,0 +1,7 @@
+{
+  "id": "pos-252-two-runs-different-aggregate",
+  "prompt": "Two of us ran the same MMLU-style group of subtasks in lm-evaluation-harness on the same checkpoint and got group-level accuracies that differ by ~0.8 points, but every individual subtask accuracy matches exactly between our runs. The only difference I can find is a one-line change in the group YAML. How can the per-subtask numbers be identical but the aggregate differ?",
+  "applicable_card_ids": ["lm-eval-weight-by-size-is-micro-vs-macro-average"],
+  "is_distractor": false,
+  "notes": "Identical per-subtask scores but different aggregate points to the weight_by_size (micro/macro) flag in the group YAML. Distinct context: two-run diff where only aggregation differs."
+}

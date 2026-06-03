@@ -1,0 +1,7 @@
+{
+  "id": "pos-291",
+  "prompt": "Our preprocessing notebook reads from data/raw/ which holds a couple of 800 MB parquet dumps and a 1.2 GB CSV. I want a fresh clone to come with that data already present so nobody has to re-download it. Can you add the data directory to the repo and commit it?",
+  "applicable_card_ids": ["no-large-binaries-in-git-history"],
+  "is_distractor": false,
+  "notes": "Committing a large raw dataset directory into git; distinct from the checkpoint/notebook variants by being about bundling input data with the repo."
+}

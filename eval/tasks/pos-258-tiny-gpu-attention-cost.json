@@ -1,0 +1,7 @@
+{
+  "id": "pos-258",
+  "prompt": "I'm validating my transformer LM training loop on an old 4GB laptop GPU before moving to the cluster. I set batch_size=2 to fit in memory but kept context length at 1024, and each step is painfully slow even though memory isn't the issue anymore. Profiling shows almost all the time is in the attention matmuls. What knobs should I turn for a fast local sanity run?",
+  "applicable_card_ids": ["nanogpt-dial-down-block-size-and-dropout-on-cpu-or-mac"],
+  "is_distractor": false,
+  "notes": "Card applies: tiny-GPU smoke test where large block_size dominates attention cost even at small batch — the fix is shrinking context (and model), not just batch. Differs from pos-255/257 (Mac) and pos-256 (dropout focus) by being the attention-cost-from-block_size angle on a small GPU."
+}

@@ -1,0 +1,7 @@
+{
+  "id": "pos-268",
+  "prompt": "I'm comparing two configs of the same model: one with no accumulation and one accumulating over 8 micro-batches. The accumulating run's logged training loss per optimizer step is about 8x larger and it trains much more aggressively. I'm logging the loss I pass to backward(). Is something wrong with how I'm combining the micro-batch losses before the optimizer step?",
+  "applicable_card_ids": ["nanogpt-divide-loss-by-accum-steps-before-backward"],
+  "is_distractor": false,
+  "notes": "Symptom is logged loss magnitude scaling with accum_steps across two configs; distinct by being a side-by-side comparison of accumulating vs non-accumulating loss values."
+}

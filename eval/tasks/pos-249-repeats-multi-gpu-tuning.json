@@ -1,0 +1,7 @@
+{
+  "id": "pos-249-repeats-multi-gpu-tuning",
+  "prompt": "I'm scaling up a self-consistency eval in lm-evaluation-harness on a 7B model. I had batch_size auto-tuned nicely for repeats: 1, but I'm about to bump repeats to 32 for a paper ablation. Should I leave batch_size as-is, and what should I watch for on the memory side as I increase repeats?",
+  "applicable_card_ids": ["lm-eval-repeats-decouples-from-batch-size-and-multiplies-memory"],
+  "is_distractor": false,
+  "notes": "Asking whether a previously auto-tuned batch_size carries over when bumping repeats to 32. Distinct context: re-tuning an already-tuned batch_size for a large-repeats ablation."
+}

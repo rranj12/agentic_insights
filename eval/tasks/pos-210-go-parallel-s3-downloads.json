@@ -1,0 +1,7 @@
+{
+  "id": "pos-210-go-parallel-s3-downloads",
+  "prompt": "In Go I'm downloading ~500 object keys from S3 in parallel to assemble a single archive. If any one download 404s or times out, the archive is useless, so I'd rather bail out immediately and not waste bandwidth pulling the rest. We already use sourcegraph/conc in this service. How should I wire this up?",
+  "applicable_card_ids": ["conc-context-pool-for-cancel-on-first-error"],
+  "is_distractor": false,
+  "notes": "Fan-out fallible downloads where first failure should abort siblings; ContextPool over ErrorPool. Distinct from the DB-importer task (network/object-store fetch, not a transaction)."
+}

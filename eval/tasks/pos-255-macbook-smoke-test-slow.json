@@ -1,0 +1,7 @@
+{
+  "id": "pos-255",
+  "prompt": "I'm trying to smoke-test my GPT training script on my MacBook before renting a GPU. I dropped batch_size to 1 but kept the same config otherwise (block_size 1024, the full 12-layer model, dropout 0.1). Each iteration takes several minutes on MPS and the loss barely budges. Is my code broken or is something wrong with my setup?",
+  "applicable_card_ids": ["nanogpt-dial-down-block-size-and-dropout-on-cpu-or-mac"],
+  "is_distractor": false,
+  "notes": "Card applies: only shrank batch_size on a Mac smoke test, kept large block_size + dropout, wrongly suspects broken code. This is the canonical MPS-laptop framing; other tasks use CPU/tiny-GPU and different symptoms."
+}

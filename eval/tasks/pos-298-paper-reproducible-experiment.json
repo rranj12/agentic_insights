@@ -1,0 +1,7 @@
+{
+  "id": "pos-298",
+  "prompt": "I'm preparing the experiment script for a paper and a reviewer needs to reproduce my exact numbers on their machine. Right now I just call np.random.seed(42) once at the top and leave random_state off the train_test_split, the SVC, and the PCA. Can you fix the script so anyone running it gets bit-for-bit identical results?",
+  "applicable_card_ids": ["sklearn-reproducibility-use-rng-variable-not-np-seed"],
+  "is_distractor": false,
+  "notes": "Reproducibility-for-others scenario with estimators left at random_state=None despite a global seed; distinct by the cross-machine paper-reproduction framing."
+}

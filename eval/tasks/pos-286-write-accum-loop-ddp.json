@@ -1,0 +1,7 @@
+{
+  "id": "pos-286",
+  "prompt": "Can you write me a manual gradient accumulation training loop for a model wrapped in torch DistributedDataParallel? I want to accumulate over, say, 8 micro-batches before each optimizer.step(). I care a lot about multi-GPU throughput, so make sure the loop doesn't waste interconnect bandwidth during accumulation.",
+  "applicable_card_ids": ["nanogpt-skip-ddp-grad-sync-on-non-final-microsteps"],
+  "is_distractor": false,
+  "notes": "Greenfield 'write the DDP accumulation loop with throughput in mind' request; distinct from the debugging tasks by asking to author the loop correctly up front."
+}

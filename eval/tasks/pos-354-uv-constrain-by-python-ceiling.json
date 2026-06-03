@@ -1,0 +1,7 @@
+{
+  "id": "pos-354-uv-constrain-by-python-ceiling",
+  "prompt": "I want our dependency `tensorstore` to only ever resolve to versions that officially support the Python we're on. Its newer releases declare an upper Python bound, and I assumed uv would automatically respect that ceiling and back off to a compatible release. It doesn't seem to. What's the right way to actually pin this within uv given that the metadata ceiling isn't doing it?",
+  "applicable_card_ids": ["uv-ignores-requires-python-upper-bounds"],
+  "is_distractor": false,
+  "notes": "User relying on dependency's requires-python upper bound as an automatic ceiling for selection; uv ignores it, so an explicit pin is needed. Forward-looking 'how to pin' angle."
+}

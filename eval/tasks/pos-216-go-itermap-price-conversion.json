@@ -1,0 +1,7 @@
+{
+  "id": "pos-216-go-itermap-price-conversion",
+  "prompt": "Using conc's iter package in Go, I want to map a []Product into a []float64 of prices converted to USD, running the conversions in parallel since each hits an FX rate cache. Could you write the mapping function? I keep getting a type error on the callback I pass to iter.Map and I don't want to accidentally change the original products.",
+  "applicable_card_ids": ["conc-itermap-uses-pointer-callback"],
+  "is_distractor": false,
+  "notes": "iter.Map callback receives *T; user explicitly worried about mutating source. Distinct (product FX conversion, derive []float64)."
+}

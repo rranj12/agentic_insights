@@ -1,0 +1,7 @@
+{
+  "id": "pos-330-tigerstyle-latency-config-fields",
+  "prompt": "Adding tuning knobs to our config struct in a codebase that follows TIGER STYLE naming conventions. I need a floor and ceiling for request latency in milliseconds, plus a default. I was about to call them `min_latency_ms`, `max_latency_ms`, and `default_latency_ms`. Are those named the way this codebase wants? Show me the field declarations.",
+  "applicable_card_ids": ["tigerbeetle-units-and-qualifiers-last-descending"],
+  "is_distractor": false,
+  "notes": "A min/max/default family on a latency-ms field; differs by being the canonical latency example with three qualifiers that should group lexically."
+}

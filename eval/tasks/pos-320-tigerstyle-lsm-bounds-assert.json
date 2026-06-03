@@ -1,0 +1,7 @@
+{
+  "id": "pos-320-tigerstyle-lsm-bounds-assert",
+  "prompt": "I'm hardening the table iterator in our LSM tree. Our Zig codebase follows TIGER STYLE with heavy assertion discipline. Right now I have a guard `assert(level < config.lsm_levels and key_min <= key_max and value_count <= table_capacity)` at the top of advance(). Review this and tell me the best way to express these invariant checks given how we triage fuzzer crashes.",
+  "applicable_card_ids": ["tigerbeetle-split-compound-assertions"],
+  "is_distractor": false,
+  "notes": "A three-clause `and`-combined assert in a fuzz-triaged TigerStyle codebase; differs from the other tasks by being an LSM iterator with three packed conditions reviewed for crash-triage."
+}

@@ -1,0 +1,7 @@
+{
+  "id": "pos-305-session-state-transition-assert",
+  "prompt": "In our TIGER STYLE Zig codebase, assertions are the primary correctness mechanism. I'm hardening the client session handler: when a request arrives I check `if (session.state == .ready)` and process it. What assertions should I add around this state handling so a bad transition can't slip through silently?",
+  "applicable_card_ids": ["tigerbeetle-assert-positive-and-negative-space"],
+  "is_distractor": false,
+  "notes": "Defensive-assertion situation in an assertion-first codebase; the if-with-no-else-on-state shape matches the anti-pattern. Distinct instance: client session state."
+}

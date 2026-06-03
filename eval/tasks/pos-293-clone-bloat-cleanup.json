@@ -1,0 +1,7 @@
+{
+  "id": "pos-293",
+  "prompt": "A teammate ran `git add .` last month and swept a 600 MB exported video and some zip archives into a commit. They were deleted in a later commit, but a fresh clone of our repo is still 1.5 GB and takes forever. What's going on and how do we get the repo back to a reasonable size?",
+  "applicable_card_ids": ["no-large-binaries-in-git-history"],
+  "is_distractor": false,
+  "notes": "Persistent clone bloat after deleting a binary, requiring history rewrite; distinct by being the after-the-fact cleanup / why-is-clone-huge scenario rather than a pre-commit one."
+}

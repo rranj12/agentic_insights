@@ -1,0 +1,7 @@
+{
+  "id": "pos-335-uv-build-setuptools-pin",
+  "prompt": "We have an old internal package whose source dist only builds with setuptools<60 (newer setuptools breaks its custom build hook). I put `setuptools<60` in a constraints.txt and run `uv pip install ./legacy-pkg --constraint constraints.txt`, but uv still grabs the latest setuptools to build the sdist and the build fails. How do I force the build to use the older setuptools?",
+  "applicable_card_ids": ["uv-build-constraint-separate-from-constraint"],
+  "is_distractor": false,
+  "notes": "Pinning the build backend version for an sdist build; differs from the others by being a --constraint not affecting build-time, needing --build-constraint."
+}

@@ -1,0 +1,7 @@
+{
+  "id": "pos-256",
+  "prompt": "I want a tiny toy config for my char-level transformer so I can iterate on the training loop entirely on CPU (no GPU available right now). I shrank n_layer, n_head, and n_embd down to small numbers, but I left dropout at 0.2 since that's what the big config uses. Training loss plateaus high and won't go below ~2.5. What should the toy config look like?",
+  "applicable_card_ids": ["nanogpt-dial-down-block-size-and-dropout-on-cpu-or-mac"],
+  "is_distractor": false,
+  "notes": "Card applies: shrank model dims for a CPU toy run but left dropout on, so a capacity-limited tiny model is also being regularized and can't fit. Differs from pos-255 (Mac, large block_size) by focusing on the dropout-on-tiny-model failure on CPU."
+}

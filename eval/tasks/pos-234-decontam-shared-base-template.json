@@ -1,0 +1,7 @@
+{
+  "id": "pos-234-decontam-shared-base-template",
+  "prompt": "We enabled should_decontaminate across a family of lm-evaluation-harness tasks that all inherit a shared base config. The base defines a doc_to_text with a common system-style preamble, and each subtask only overrides the question field. None of them set a separate decontamination query. Two reviewers flagged that the overlap reports for unrelated subtasks look weirdly correlated. What's the likely cause?",
+  "applicable_card_ids": ["lm-eval-decontamination-query-defaults-to-doc-to-text"],
+  "is_distractor": false,
+  "notes": "Shared preamble in inherited doc_to_text becomes the decontamination query for every subtask, correlating overlap. Distinct context: multi-task inheritance and cross-subtask correlation symptom."
+}

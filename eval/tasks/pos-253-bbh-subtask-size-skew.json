@@ -1,0 +1,7 @@
+{
+  "id": "pos-253-bbh-subtask-size-skew",
+  "prompt": "I'm reporting an aggregate over a BIG-Bench-Hard-style task group in lm-evaluation-harness. The subtasks range from ~40 examples to several hundred. A reviewer asked whether our single headline accuracy number gives each subtask equal weight or weights by example count. Where in the harness config is that decided, and which way is ours set?",
+  "applicable_card_ids": ["lm-eval-weight-by-size-is-micro-vs-macro-average"],
+  "is_distractor": false,
+  "notes": "Reviewer asks equal-weight vs example-count weighting on a skewed BBH-style group; that is exactly weight_by_size (macro vs micro). Distinct context: BBH, reviewer-driven question about weighting semantics."
+}

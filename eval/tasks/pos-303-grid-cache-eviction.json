@@ -1,0 +1,7 @@
+{
+  "id": "pos-303-grid-cache-eviction",
+  "prompt": "Working on the grid block-cache eviction logic in our deterministic Zig storage system (we follow TIGER STYLE). The eviction function has grown to interleave scanning the clock hand, checking pin counts, writing back dirty blocks, and updating the free list — all the control flow is tangled together. I think I'm missing a case. How should I lay this out?",
+  "applicable_card_ids": ["tigerbeetle-70-line-function-limit"],
+  "is_distractor": false,
+  "notes": "Length-limit/control-flow situation for a cache eviction routine with tangled branches and a suspected missing case; distinct subsystem from the others."
+}

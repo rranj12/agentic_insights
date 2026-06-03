@@ -1,0 +1,7 @@
+{
+  "id": "pos-338-uv-build-constraint-env-ci",
+  "prompt": "In our CI we want every `uv pip install` step to build any source distributions using a frozen set of build tools (a fixed setuptools, wheel, and pip version) so build outputs are deterministic across runners. Setting a constraints file via UV_CONSTRAINT doesn't seem to pin the tools that actually do the building. Is there an environment variable specifically for locking the build-time toolchain in uv?",
+  "applicable_card_ids": ["uv-build-constraint-separate-from-constraint"],
+  "is_distractor": false,
+  "notes": "CI wants deterministic build toolchain via env var; UV_CONSTRAINT only covers runtime, the answer is UV_BUILD_CONSTRAINT."
+}

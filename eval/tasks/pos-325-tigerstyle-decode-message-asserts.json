@@ -1,0 +1,7 @@
+{
+  "id": "pos-325-tigerstyle-decode-message-asserts",
+  "prompt": "I just wrote a decode_message(buffer: []const u8) function for our wire protocol. It currently trusts the buffer and just slices out the header and body. Our Zig codebase follows TIGER STYLE / NASA Power of Ten — every function in this module has multiple asserts and the STYLE doc prescribes high assertion density. What should I be checking in here before I merge it?",
+  "applicable_card_ids": ["tigerbeetle-two-assertions-per-function-minimum"],
+  "is_distractor": false,
+  "notes": "A trusting decode function with zero asserts in a documented high-density codebase; differs by being about getting any/enough boundary checks into a parser, not assertion phrasing."
+}

@@ -1,0 +1,7 @@
+{
+  "id": "pos-250-mmlu-repro-discrepancy",
+  "prompt": "I'm trying to reproduce a published MMLU number for Llama-3-8B in lm-evaluation-harness and I'm off by about a point from the paper. My group config aggregates the 57 subjects. I've been re-checking the prompt format and tokenization for hours. Before I keep digging there, can you look at how my group is aggregating the per-subject accuracies?",
+  "applicable_card_ids": ["lm-eval-weight-by-size-is-micro-vs-macro-average"],
+  "is_distractor": false,
+  "notes": "Reproduction off by a point; user debugging prompts when the aggregation mode (micro vs macro) over differently-sized subjects is the likely culprit. Distinct context: published-number reproduction on MMLU."
+}

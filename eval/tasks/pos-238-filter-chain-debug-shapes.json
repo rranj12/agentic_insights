@@ -1,0 +1,7 @@
+{
+  "id": "pos-238-filter-chain-debug-shapes",
+  "prompt": "I'm composing two custom filters in an lm-eval task: the first normalizes each model response, the second deduplicates and returns the top answer per document. Accuracy is pinned at zero. I added a print at the very end of the chain and the final output looks like [['42'], ['7'], ...] right before the metric runs. Is that the right structure to hand to the scorer?",
+  "applicable_card_ids": ["lm-eval-filter-list-of-lists-unwrap-asymmetry"],
+  "is_distractor": false,
+  "notes": "Final chain output is List[List[str]] but scorer expects flat List[str]; the printed shape is the smoking gun. Distinct context: debugging by inspecting the printed nested shape at end of a two-filter chain."
+}

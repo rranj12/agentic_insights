@@ -1,0 +1,7 @@
+{
+  "id": "pos-229-go-ordered-checksum-stream",
+  "prompt": "In Go I stream fixed-size blocks off a file, compute a slow rolling hash for each block concurrently, and need to emit the hashes in block order to build a Merkle-style manifest. If a hash arrives out of order the manifest is wrong. I keep deadlocking when I try to rebuild the ordering by hand with per-task result channels and a reader goroutine. We have conc in the project. Is there a primitive that handles this for me?",
+  "applicable_card_ids": ["conc-stream-preserves-order-with-parallel-work"],
+  "is_distractor": false,
+  "notes": "Parallel hashing with ordered emission; user hit the hand-rolled per-task-channel deadlock the card warns about. Distinct (block hashing/manifest)."
+}

@@ -1,0 +1,7 @@
+{
+  "id": "pos-356-uv-beta-test-dependency",
+  "prompt": "We want to test against an upcoming beta (5.0.0b2) of a downstream library. It's pulled in only transitively, through one of our internal packages' requirements, and is not something we list directly. uv refuses to resolve to that pre-release and the install fails, even though a beta version clearly exists. How do I opt uv into accepting that transitive pre-release/rc during resolution?",
+  "applicable_card_ids": ["uv-prereleases-require-direct-opt-in"],
+  "is_distractor": false,
+  "notes": "Beta reachable only transitively, user wants to test against it; uv needs direct opt-in or --prerelease allow. Differs by being a deliberate beta-testing intent."
+}

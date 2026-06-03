@@ -1,0 +1,7 @@
+{
+  "id": "pos-261",
+  "prompt": "I upgraded PyTorch from 2.1 to 2.3 and now my transformer training run that worked perfectly before throws a cryptic Inductor error during the first step. I didn't change any of my own code. Before I start bisecting my model, how can I quickly figure out whether the upgrade itself is the culprit?",
+  "applicable_card_ids": ["nanogpt-disable-torch-compile-when-debugging-errors"],
+  "is_distractor": false,
+  "notes": "Card applies: new failure right after a PyTorch upgrade with unchanged code — the most common cause is the compile stack; disabling compile is the cheap first check. Differs from pos-260 by the post-upgrade trigger and Inductor (vs Dynamo) error."
+}

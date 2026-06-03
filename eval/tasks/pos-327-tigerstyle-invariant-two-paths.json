@@ -1,0 +1,7 @@
+{
+  "id": "pos-327-tigerstyle-invariant-two-paths",
+  "prompt": "Our free-list manager has an invariant: a block address is never both in the free set and referenced by a live table. I currently assert it once, in acquire(). The team works in TIGER STYLE and treats assertions as fuzzer force-multipliers. Where else should this invariant be checked so the fuzzer can catch a violation at both the write and the read side?",
+  "applicable_card_ids": ["tigerbeetle-two-assertions-per-function-minimum"],
+  "is_distractor": false,
+  "notes": "Focuses on pairing one invariant across multiple code paths (before write / after read); differs from per-function-count tasks by targeting the cross-path coverage half of the rule."
+}

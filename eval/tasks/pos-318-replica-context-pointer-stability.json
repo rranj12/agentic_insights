@@ -1,0 +1,7 @@
+{
+  "id": "pos-318-replica-context-pointer-stability",
+  "prompt": "Our consensus replica is a big struct in this TIGER STYLE Zig codebase where pointer stability is an explicit invariant. Several of its subsystems (the clock, the journal, the message bus) need a pointer to the parent replica handed to them during setup. I'm currently doing `var replica = Replica.init(...)` and passing `&replica` afterward, but moving the returned value invalidates everything. What's the idiomatic init shape here?",
+  "applicable_card_ids": ["tigerbeetle-in-place-init-via-out-pointer"],
+  "is_distractor": false,
+  "notes": "Parent struct whose children hold pointers back to it; taking address of a returned-by-value local is unstable. Distinct: replica/subsystem parent-pointer wiring, shows the viral nature."
+}

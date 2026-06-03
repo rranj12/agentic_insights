@@ -1,0 +1,7 @@
+{
+  "id": "pos-297",
+  "prompt": "After I added an imbalanced-learn resampler and a UMAP call into my sklearn classification script, my final model's predictions stopped being reproducible even though I set the numpy seed at the start. It seems like those libraries are interfering with my randomness somehow. How do I make my own estimators' results independent of whatever those libraries do?",
+  "applicable_card_ids": ["sklearn-reproducibility-use-rng-variable-not-np-seed"],
+  "is_distractor": false,
+  "notes": "Third-party libs consuming the global numpy RNG and perturbing sklearn results; distinct by the isolate-from-other-libraries angle that motivates an explicit RandomState over the global seed."
+}

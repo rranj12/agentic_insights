@@ -1,0 +1,7 @@
+{
+  "id": "pos-247-repeats-effective-batch-confusion",
+  "prompt": "Quick conceptual question about lm-evaluation-harness: I'm setting repeats to 5 for a self-consistency run. Is repeats basically just another knob on the effective batch, i.e. if I halve batch_size and set repeats to 5 does it roughly cancel out memory-wise? Trying to understand how the two interact before I launch.",
+  "applicable_card_ids": ["lm-eval-repeats-decouples-from-batch-size-and-multiplies-memory"],
+  "is_distractor": false,
+  "notes": "Directly probing the repeats/batch_size relationship under the 'effective batch' misconception. Distinct context: pure conceptual interaction question, no benchmark named."
+}

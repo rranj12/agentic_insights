@@ -1,0 +1,7 @@
+{
+  "id": "pos-211-go-preflight-health-checks",
+  "prompt": "Before a deploy, my Go release tool runs 30 fallible readiness checks concurrently in a conc pool. I don't care about ordering or returning results — each check just succeeds or returns an error. The moment any one check errors I want to abort the deploy and have the first error cancel the shared context so the in-flight sibling probes stop instead of running to completion. My current pool just collects all the errors after every probe finishes. How do I make the first error cancel the rest?",
+  "applicable_card_ids": ["conc-context-pool-for-cancel-on-first-error"],
+  "is_distractor": false,
+  "notes": "Concurrent readiness probes where first unhealthy result should cancel in-flight peers; ContextPool. Distinct (preflight health checks, slow probes)."
+}

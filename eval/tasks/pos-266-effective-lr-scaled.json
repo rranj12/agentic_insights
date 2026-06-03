@@ -1,0 +1,7 @@
+{
+  "id": "pos-266",
+  "prompt": "Odd observation: with gradient accumulation of N=16, my training behaves as if the learning rate is roughly 16x higher than what I configured — gradient norms are huge and I have to crank the LR way down to match the no-accumulation baseline. I accumulate by calling backward() on each micro-batch's raw loss and stepping once per 16. Why does adding accumulation effectively inflate my learning rate, and what's the correct way to set it up?",
+  "applicable_card_ids": ["nanogpt-divide-loss-by-accum-steps-before-backward"],
+  "is_distractor": false,
+  "notes": "Frames the symptom as effective-LR inflation by accum_steps and oversized grad norms; distinct from the explicit-divergence tasks by the 'LR feels Nx too big' angle."
+}

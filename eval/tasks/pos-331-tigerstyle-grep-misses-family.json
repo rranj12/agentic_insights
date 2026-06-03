@@ -1,0 +1,7 @@
+{
+  "id": "pos-331-tigerstyle-grep-misses-family",
+  "prompt": "Frustrated: in our TIGER STYLE codebase I grepped for everything related to `request` size and `git grep request_size` only caught half the constants — turns out some are `max_request_size_bytes` and the related buffer one is named differently. How should these size constants be named so a single grep surfaces the whole family? Rename them for me.",
+  "applicable_card_ids": ["tigerbeetle-units-and-qualifiers-last-descending"],
+  "is_distractor": false,
+  "notes": "Driven by the grep-misses-half-the-family anti-pattern on *_bytes size constants; differs by being a rename motivated by a failed grep rather than fresh naming."
+}

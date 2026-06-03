@@ -1,0 +1,7 @@
+{
+  "id": "pos-270",
+  "prompt": "My long language-model pretraining run on A100s keeps logging 'Gradient overflow, skipping step' from the GradScaler every few hundred iterations, and once in a while the loss spikes to NaN and I have to resume from a checkpoint. I'm using torch.cuda.amp autocast with float16. The hardware is recent. Is there a precision choice that would make these skipped steps and NaNs go away?",
+  "applicable_card_ids": ["nanogpt-prefer-bfloat16-over-float16-when-available"],
+  "is_distractor": false,
+  "notes": "Concrete fp16 GradScaler skip-step + NaN symptom on A100 (bf16-capable); distinct from pos-014 by being a debugging case with the GradScaler warnings rather than an upfront setup choice."
+}

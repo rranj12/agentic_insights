@@ -1,0 +1,7 @@
+{
+  "id": "pos-246-repeats-maj-at-k-planning",
+  "prompt": "I want to report maj@16 on GSM8K using lm-evaluation-harness. I'm planning to set repeats: 16 in the task config. Can you help me think through how to pick batch_size and roughly how much GPU memory and wall-clock this will need compared to my current greedy run?",
+  "applicable_card_ids": ["lm-eval-repeats-decouples-from-batch-size-and-multiplies-memory"],
+  "is_distractor": false,
+  "notes": "Planning resources for maj@16; repeats multiplies total generations independently of batch_size. Distinct context: forward-looking capacity planning rather than debugging an error."
+}

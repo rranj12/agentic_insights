@@ -1,0 +1,7 @@
+{
+  "id": "pos-308-checksum-validation-tests",
+  "prompt": "I'm writing the test suite and assertions for our message header checksum validation in this TIGER STYLE codebase. Right now I only assert and test the cases I expect to be valid — headers whose stored checksum matches the computed one all return ok. I'm not exercising anything in the space I expect to be rejected: corrupted headers, flipped bits, the exact boundary where a valid checksum becomes invalid. What should I be asserting and testing on the invalid side to really trust this validator?",
+  "applicable_card_ids": ["tigerbeetle-assert-positive-and-negative-space"],
+  "is_distractor": false,
+  "notes": "Boundary/invalid-data testing for checksum validation in an assertion-disciplined codebase; tests cover only the valid case. Distinct: checksum/corruption boundary."
+}

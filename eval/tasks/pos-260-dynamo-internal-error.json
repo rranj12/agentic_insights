@@ -1,0 +1,7 @@
+{
+  "id": "pos-260",
+  "prompt": "My GPT training script crashes at startup with a giant 'TorchDynamo internal error' traceback that points deep into torch internals, not my code. The model forward pass looks fine to me and trained last week. Where do I even begin narrowing this down?",
+  "applicable_card_ids": ["nanogpt-disable-torch-compile-when-debugging-errors"],
+  "is_distractor": false,
+  "notes": "Card applies: opaque TorchDynamo internal error; cheapest disambiguation is toggling compile off to localize the bug. Canonical Dynamo-traceback framing; other tasks vary the trigger (PyTorch upgrade, unsupported op, shape guard)."
+}

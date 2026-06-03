@@ -1,0 +1,7 @@
+{
+  "id": "pos-345-uv-pip-conf-trusted-host",
+  "prompt": "On my workstation I have a ~/.pip/pip.conf with an `[global]` section that sets `index-url` to our internal mirror and a `trusted-host` for it because the mirror uses a self-signed cert. pip respects this fine, but when I switch to `uv pip install` it ignores all of that and tries to hit PyPI over a host it doesn't trust. How do I carry these settings over to uv?",
+  "applicable_card_ids": ["uv-ignores-pip-conf-and-pip-env-vars"],
+  "is_distractor": false,
+  "notes": "Local pip.conf file (index-url + trusted-host) ignored by uv; differs from pos-021 (CI env vars) by being the config file plus trusted-host settings."
+}

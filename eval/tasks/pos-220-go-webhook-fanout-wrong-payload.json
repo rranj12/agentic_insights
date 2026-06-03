@@ -1,0 +1,7 @@
+{
+  "id": "pos-220-go-webhook-fanout-wrong-payload",
+  "prompt": "I'm on Go 1.21. This loop fans out a webhook POST per subscriber but in production almost every delivery ends up carrying the same subscriber's URL and body — usually the last one in the list. Can you spot what's wrong?\n\nfor _, sub := range subs {\n    pool.Go(func() error {\n        return deliver(sub.URL, payload)\n    })\n}",
+  "applicable_card_ids": ["conc-loopvar-capture-in-go-closure"],
+  "is_distractor": false,
+  "notes": "Closure over range variable on Go 1.21 — all goroutines see last sub; needs sub := sub rebind. Distinct (webhook fan-out, shows the buggy code)."
+}

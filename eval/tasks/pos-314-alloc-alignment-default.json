@@ -1,0 +1,7 @@
+{
+  "id": "pos-314-alloc-alignment-default",
+  "prompt": "Adding a call to our arena allocator's alloc helper in this TIGER STYLE Zig codebase. It has an optional alignment argument that defaults to natural alignment, which is what I need. Other call sites I see always write out the alignment explicitly. Is it worth being explicit here too, or is the default fine to lean on?",
+  "applicable_card_ids": ["tigerbeetle-explicit-library-options-no-defaults"],
+  "is_distractor": false,
+  "notes": "Explicit-options discipline on an allocator alignment arg; existing explicit call sites are the signal. Distinct from the other four call sites."
+}

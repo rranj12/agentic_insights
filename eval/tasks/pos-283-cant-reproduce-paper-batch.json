@@ -1,0 +1,7 @@
+{
+  "id": "pos-283",
+  "prompt": "I'm trying to reproduce a paper that reports a global batch of 0.5M tokens with a sequence length of 1024. I set my per-GPU micro batch and accumulation to hit that on one GPU, but our cluster gives me 8 GPUs and I want to use all of them. If I just run my existing config on 8 ranks, will I still be training at the same global batch the paper used?",
+  "applicable_card_ids": ["nanogpt-scale-grad-accum-by-world-size"],
+  "is_distractor": false,
+  "notes": "Reproduction context where the goal is a fixed token-per-step budget across world sizes; distinct by being motivated by matching a published global batch rather than an internal reference run."
+}

@@ -1,0 +1,7 @@
+{
+  "id": "pos-232-decontam-low-overlap-debug",
+  "prompt": "I ran decontamination on my new HellaSwag-variant lm-evaluation-harness task and the overlap percentages came back much higher than I expected for a freshly written dataset. The doc_to_text concatenates the activity-label header, the context, and the multiple-choice stems into one big string. I didn't configure doc_to_decontamination_query separately. Can you help me figure out why the numbers are inflated?",
+  "applicable_card_ids": ["lm-eval-decontamination-query-defaults-to-doc-to-text"],
+  "is_distractor": false,
+  "notes": "Inflated overlap symptom: query defaulted to a doc_to_text that bundles header + choices, not the bare test instance. Distinct framing: debugging suspiciously high overlap rather than setting up fresh."
+}

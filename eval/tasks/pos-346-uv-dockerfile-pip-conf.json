@@ -1,0 +1,7 @@
+{
+  "id": "pos-346-uv-dockerfile-pip-conf",
+  "prompt": "Our Dockerfile copies a /etc/pip.conf into the image that points pip at our corporate Nexus repository, and that's worked for years. I just rewrote the install layer to use `uv pip install` instead of pip, and now the build pulls from public PyPI and fails on packages that only live in Nexus. The pip.conf is definitely still in the image. What do I need to add so uv uses Nexus?",
+  "applicable_card_ids": ["uv-ignores-pip-conf-and-pip-env-vars"],
+  "is_distractor": false,
+  "notes": "Docker image ships /etc/pip.conf pointing at Nexus; uv ignores it. Distinct from pos-021 (CI env vars) and pos-345 (workstation file) by being a system-wide pip.conf in a container."
+}

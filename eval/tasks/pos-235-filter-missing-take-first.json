@@ -1,0 +1,7 @@
+{
+  "id": "pos-235-filter-missing-take-first",
+  "prompt": "In my lm-evaluation-harness MATH task I have a filter_list pipeline that runs a regex extraction step followed by a majority_vote step, and the metric comes out as 0.0. The generations and the extracted answers both look correct when I print them. The pipeline ends right after majority_vote. Can you review the filter chain and tell me why scoring fails?",
+  "applicable_card_ids": ["lm-eval-filter-list-of-lists-unwrap-asymmetry"],
+  "is_distractor": false,
+  "notes": "majority_vote leaves a length-1 list; pipeline lacks take_first to unwrap to a scalar, so the scorer compares list vs gold and yields 0. Distinct from pos-010: MATH + explicit regex->majority_vote chain ending without take_first."
+}

@@ -1,0 +1,7 @@
+{
+  "id": "pos-245-repeats-reuse-batchsize-oom",
+  "prompt": "My MATH eval in lm-evaluation-harness ran fine at batch_size 16 for greedy decoding. I just set repeats: 8 to do self-consistency and kept batch_size at 16, and now I'm getting CUDA OOM partway through. I assumed repeats and batch size would balance out into the same effective load. What's actually happening and how should I set batch_size now?",
+  "applicable_card_ids": ["lm-eval-repeats-decouples-from-batch-size-and-multiplies-memory"],
+  "is_distractor": false,
+  "notes": "User assumed repeats and batch_size compose; reused prior batch_size and hit OOM. Distinct context: MATH, OOM-after-adding-repeats with explicit 'balance out' misconception."
+}

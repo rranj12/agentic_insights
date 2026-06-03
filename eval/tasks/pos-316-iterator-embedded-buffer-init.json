@@ -1,0 +1,7 @@
+{
+  "id": "pos-316-iterator-embedded-buffer-init",
+  "prompt": "In our deterministic Zig systems project (TIGER STYLE, stable-pointer invariants), I'm building a merge iterator that owns an inline scratch buffer and stores a pointer into that buffer to track its current position. When I construct it and return it from a factory function, the position pointer ends up dangling. What's the right initialization pattern for a struct that points into its own storage?",
+  "applicable_card_ids": ["tigerbeetle-in-place-init-via-out-pointer"],
+  "is_distractor": false,
+  "notes": "Struct with an embedded buffer plus a pointer into itself; return-from-factory invalidates it. Distinct from Forest: iterator with self-pointer into inline buffer."
+}

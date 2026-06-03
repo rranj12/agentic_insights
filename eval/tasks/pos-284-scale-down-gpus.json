@@ -1,0 +1,7 @@
+{
+  "id": "pos-284",
+  "prompt": "We normally train on 8 GPUs but tonight only 2 are free, and I still want the run to behave the same so I can fold the results into the same sweep. The trainer uses DDP plus a grad accumulation loop. Other than it being slower, what do I have to adjust in the accumulation setting so the per-step gradient is computed over the same number of tokens as the 8-GPU runs?",
+  "applicable_card_ids": ["nanogpt-scale-grad-accum-by-world-size"],
+  "is_distractor": false,
+  "notes": "Scaling DOWN from 8 to 2 GPUs (accum must increase) to keep the recipe fixed; distinct direction of world-size change from the other scale-up tasks."
+}

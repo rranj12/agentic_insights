@@ -1,0 +1,7 @@
+{
+  "id": "pos-311-hashmap-init-options",
+  "prompt": "Our codebase documents an explicit-options-only discipline (TIGER STYLE). I'm initializing a hash map from the standard library and there are a few config knobs — load factor / growth behavior — that have sensible defaults. Should I rely on those defaults or pass them at the call site? They're correct for us right now anyway.",
+  "applicable_card_ids": ["tigerbeetle-explicit-library-options-no-defaults"],
+  "is_distractor": false,
+  "notes": "Explicit-options discipline applied to stdlib hashmap config knobs; differs from prefetch by being a data-structure init call. The 'correct right now' phrasing matches the evidence about upstream default drift."
+}

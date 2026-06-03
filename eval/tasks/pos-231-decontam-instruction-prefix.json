@@ -1,0 +1,7 @@
+{
+  "id": "pos-231-decontam-instruction-prefix",
+  "prompt": "Our lm-eval task for a reading-comprehension benchmark has a doc_to_text that wraps each example in a long instruction template (\"Read the passage and answer...\") plus the passage and question. We want to enable contamination checking against C4. I'm just flipping should_decontaminate to true and running it. Is the resulting n-gram overlap number trustworthy?",
+  "applicable_card_ids": ["lm-eval-decontamination-query-defaults-to-doc-to-text"],
+  "is_distractor": false,
+  "notes": "doc_to_text carries a fixed instruction template + passage; defaulting the decontamination query to doc_to_text injects shared boilerplate. Distinct context: instruction-tuned template rather than few-shot exemplars."
+}

@@ -1,0 +1,7 @@
+{
+  "id": "pos-267",
+  "prompt": "Please write me a clean gradient accumulation loop for a single-GPU PyTorch training step. The model's criterion already returns a mean loss over the micro-batch, and I want to accumulate over accum_steps micro-batches before optimizer.step(). I want the accumulated gradient to match what I'd get from one big batch of that size, so the same LR transfers over.",
+  "applicable_card_ids": ["nanogpt-divide-loss-by-accum-steps-before-backward"],
+  "is_distractor": false,
+  "notes": "Greenfield single-GPU accumulation loop where the goal is gradient == mean over the full effective batch; distinct by asking to author it correctly (no DDP), not debug a divergence."
+}

@@ -1,0 +1,7 @@
+{
+  "id": "pos-350-uv-newer-dep-than-expected",
+  "prompt": "On Python 3.13, uv is installing `numcodecs` 0.13 even though that release declares `requires-python = \">=3.9,<3.13\"` in its metadata. I expected uv to skip it and pick the last version that lists 3.13 as compatible, but it grabs it anyway and then I get a runtime warning. Why is uv selecting a version whose Python ceiling excludes my interpreter?",
+  "applicable_card_ids": ["uv-ignores-requires-python-upper-bounds"],
+  "is_distractor": false,
+  "notes": "Diagnosing why uv picks a version whose requires-python upper bound excludes the current interpreter; core trigger context of the card."
+}

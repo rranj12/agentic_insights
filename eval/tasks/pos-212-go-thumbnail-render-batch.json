@@ -1,0 +1,7 @@
+{
+  "id": "pos-212-go-thumbnail-render-batch",
+  "prompt": "I render thumbnails for an uploaded photo set in Go, processing each image on its own goroutine via conc. The whole set is rejected if any single image fails to decode. Right now I collect all the errors at the end, but the slow valid images keep churning for a while after a corrupt one has already failed. I want the remaining work to stop the moment one image errors out. How?",
+  "applicable_card_ids": ["conc-context-pool-for-cancel-on-first-error"],
+  "is_distractor": false,
+  "notes": "Image batch where collecting errors at the end wastes work; needs cancel-on-first-error via ContextPool. Distinct (CPU image decode, explicitly contrasts error-collection behavior)."
+}

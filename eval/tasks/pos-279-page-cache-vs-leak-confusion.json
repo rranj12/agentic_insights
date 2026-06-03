@@ -1,0 +1,7 @@
+{
+  "id": "pos-279",
+  "prompt": "Long training jobs on our shared box keep getting killed for memory even though the GPU is fine and the Python process should be tiny. I'm reading random slices from a big memory-mapped token file every iteration, and the same memmap object lives for the whole run. A colleague says it's just OS page cache and harmless, but the process actually gets OOM-killed. Can you confirm what's happening and how to stop it?",
+  "applicable_card_ids": ["nanogpt-recreate-memmap-per-batch-to-avoid-leak"],
+  "is_distractor": false,
+  "notes": "Card applies: persistent memmap accumulating references that get charged to the process and trigger OOM, vs. the mistaken 'just page cache' assumption; fix is per-batch recreation. Differs by directly confronting the page-cache misconception on a shared host."
+}

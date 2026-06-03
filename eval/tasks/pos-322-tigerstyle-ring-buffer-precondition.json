@@ -1,0 +1,7 @@
+{
+  "id": "pos-322-tigerstyle-ring-buffer-precondition",
+  "prompt": "Writing a push() for a fixed-capacity ring buffer in our systems project that uses NASA-style invariants everywhere. I want to assert the precondition before I write the slot. I was going to do `assert(head != tail and count < capacity)`. Is that the right shape for a check like this here, or should I structure it differently?",
+  "applicable_card_ids": ["tigerbeetle-split-compound-assertions"],
+  "is_distractor": false,
+  "notes": "A two-condition precondition on a ring-buffer push being authored fresh; differs by being proactive design (not crash triage) on queue-fullness invariants."
+}

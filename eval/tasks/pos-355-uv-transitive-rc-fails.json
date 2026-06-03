@@ -1,0 +1,7 @@
+{
+  "id": "pos-355-uv-transitive-rc-fails",
+  "prompt": "I added `mypackage` as a dependency and it requires `pydantic>=2.0.0rc1`. With pip this just worked and pulled the rc, but `uv pip install` fails resolution saying it can't find a satisfying version of pydantic. The only versions that match the spec are release candidates. How do I get uv to accept the rc that my dependency needs?",
+  "applicable_card_ids": ["uv-prereleases-require-direct-opt-in"],
+  "is_distractor": false,
+  "notes": "Transitive dependency only satisfiable by a pre-release; uv refuses without opt-in. Core trigger context of the card."
+}

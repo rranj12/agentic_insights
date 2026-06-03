@@ -1,0 +1,7 @@
+{
+  "id": "pos-264",
+  "prompt": "I moved my transformer training script from an A100 box to a new H100 node and now it fails immediately with an obscure backend stack trace I've never seen, full of references to triton and the inductor cache. Same code, same data, same PyTorch version pinned in requirements. What's the fastest way to figure out if the model code is actually the problem here?",
+  "applicable_card_ids": ["nanogpt-disable-torch-compile-when-debugging-errors"],
+  "is_distractor": false,
+  "notes": "Card applies: cryptic triton/inductor backend failure after a hardware change with unchanged code — disable compile to determine whether the model code or the compile stack is at fault. Differs by the new-hardware trigger (vs upgrade, custom op, dynamic shape)."
+}

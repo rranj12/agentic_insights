@@ -1,0 +1,7 @@
+{
+  "id": "pos-233-decontam-jinja-template-query",
+  "prompt": "I'm adding contamination analysis to a custom lm-eval task whose doc_to_text is a Jinja template that renders \"Question: {{question}}\\nChoices:\\n{{rendered_choices}}\\nAnswer:\". I want the overlap check to reflect only the actual test question text against our training data. How should I wire up the decontamination fields in the YAML?",
+  "applicable_card_ids": ["lm-eval-decontamination-query-defaults-to-doc-to-text"],
+  "is_distractor": false,
+  "notes": "User wants overlap on bare question only, but doc_to_text renders extra scaffolding; needs an explicit doc_to_decontamination_query. Distinct context: Jinja-templated doc_to_text and an explicit intent to isolate the test input."
+}

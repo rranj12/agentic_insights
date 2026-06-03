@@ -1,0 +1,7 @@
+{
+  "id": "pos-236-filter-custom-return-shape",
+  "prompt": "I'm writing a custom filter class for an lm-eval extractive-QA task. The apply method receives the model responses and I'm iterating per-document, building a new list where each entry is the cleaned answer for that doc. I'm matching the input nesting in my return value to be safe. Can you sanity-check the return shape my filter should produce so the metric scores correctly?",
+  "applicable_card_ids": ["lm-eval-filter-list-of-lists-unwrap-asymmetry"],
+  "is_distractor": false,
+  "notes": "Author mirrors the List[List[str]] input shape on output; harness expects flat List[str]. Distinct context: writing a fresh custom filter class and asking about correct return shape before running."
+}

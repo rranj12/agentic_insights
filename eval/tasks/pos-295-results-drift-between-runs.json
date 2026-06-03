@@ -1,0 +1,7 @@
+{
+  "id": "pos-295",
+  "prompt": "I put np.random.seed(0) at the very top of my training script, but every time I run the whole thing again my RandomForest and the train/test split give slightly different numbers. I expected setting the seed once up front to lock everything down. Can you make this script give identical results run to run?",
+  "applicable_card_ids": ["sklearn-reproducibility-use-rng-variable-not-np-seed"],
+  "is_distractor": false,
+  "notes": "Global np.random.seed set but sklearn estimators left at random_state=None so results drift; distinct as the direct surprise-it-still-drifts scenario."
+}

@@ -1,0 +1,7 @@
+{
+  "id": "pos-281",
+  "prompt": "Our recipe was tuned on 4 GPUs with a per-device micro batch of 16 and grad accum of 5, giving the token budget per step we want. We're now moving the same job to 16 GPUs. What value of gradient_accumulation_steps should I set so the optimization stays identical, and how do I compute it?",
+  "applicable_card_ids": ["nanogpt-scale-grad-accum-by-world-size"],
+  "is_distractor": false,
+  "notes": "Forward-looking 'pick the right accum for a new world size' question (4 to 16 GPUs); differs from the debugging-framed tasks by asking for the formula proactively."
+}

@@ -1,0 +1,7 @@
+{
+  "id": "pos-280",
+  "prompt": "I'm taking our single-GPU GPT pretraining script and launching it under torchrun on a single node with 8 GPUs. The script has gradient_accumulation_steps=40 and a micro batch of 12, and I just wrapped the model in DDP and kept everything else the same. The loss curve and the LR warmup no longer line up with the single-GPU reference run we tuned. What did I miss in the config?",
+  "applicable_card_ids": ["nanogpt-scale-grad-accum-by-world-size"],
+  "is_distractor": false,
+  "notes": "Direct single-GPU-to-8-GPU DDP port keeping grad_accum unchanged; differs from the others by being a concrete mismatched-curves debugging case at world_size 8."
+}

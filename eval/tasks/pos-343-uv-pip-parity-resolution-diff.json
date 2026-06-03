@@ -1,0 +1,7 @@
+{
+  "id": "pos-343-uv-pip-parity-resolution-diff",
+  "prompt": "We moved a project from pip to uv and pip used to combine our two configured indexes and pick whatever version was highest regardless of which index it came from. Under uv the resolved versions are different for a couple of packages that exist on both our internal index and PyPI. Why does uv resolve differently across multiple indexes, and what's the reasoning behind that default?",
+  "applicable_card_ids": ["uv-first-index-default-prevents-dependency-confusion"],
+  "is_distractor": false,
+  "notes": "Migration surprise: pip merges candidates across indexes, uv stops at first index; asks the rationale (dependency confusion) — distinct from the threat-model framing of the others."
+}

@@ -1,0 +1,7 @@
+{
+  "id": "pos-312-sort-comparator-defaults",
+  "prompt": "In our TIGER STYLE project I'm calling the standard sort routine on a slice of records. There's an optional stability/strategy parameter I can omit. A teammate's nearby call passes it explicitly. Since omitting it gives the behavior I want anyway, can I just leave it out to keep the line short?",
+  "applicable_card_ids": ["tigerbeetle-explicit-library-options-no-defaults"],
+  "is_distractor": false,
+  "notes": "Explicit-options discipline at a sort call site with an omittable strategy arg; distinct from prefetch/hashmap. Nearby explicit call is the codebase signal."
+}

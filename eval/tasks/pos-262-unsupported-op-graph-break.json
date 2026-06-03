@@ -1,0 +1,7 @@
+{
+  "id": "pos-262",
+  "prompt": "I added a custom attention variant to my GPT and now training dies with an error mentioning an unsupported operator and something about a graph break in the backend. The error doesn't tell me which line of my code is at fault. I'm not sure if my new module has a real bug or if it's just incompatible with the compilation. How do I tell the difference?",
+  "applicable_card_ids": ["nanogpt-disable-torch-compile-when-debugging-errors"],
+  "is_distractor": false,
+  "notes": "Card applies: unsupported-op/graph-break error from a custom module — disabling compile separates a genuine code bug from a compile-stack incompatibility. Differs by the unsupported-op trigger from new user code rather than an internal error or upgrade."
+}

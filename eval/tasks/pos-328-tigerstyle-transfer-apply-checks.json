@@ -1,0 +1,7 @@
+{
+  "id": "pos-328-tigerstyle-transfer-apply-checks",
+  "prompt": "I'm writing apply_transfer(account_dr: *Account, account_cr: *Account, amount: u128) for our ledger. It mutates both balances and returns the new debit balance. Our systems codebase has strict assertion discipline (NASA-style) and we want silent correctness bugs to become loud crashes instead of data loss downstream. Help me figure out what pre/postconditions and invariants this function should be asserting.",
+  "applicable_card_ids": ["tigerbeetle-two-assertions-per-function-minimum"],
+  "is_distractor": false,
+  "notes": "A mutating ledger function with args, return value, and balance invariants to cover; differs by emphasizing the full args/return/pre/post coverage spectrum on financial state."
+}

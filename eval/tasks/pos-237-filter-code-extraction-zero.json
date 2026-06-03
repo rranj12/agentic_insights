@@ -1,0 +1,7 @@
+{
+  "id": "pos-237-filter-code-extraction-zero",
+  "prompt": "My lm-evaluation-harness code task samples 8 completions per problem and I added a filter that pulls the function body out of each completion and then picks one. The pass rate is reporting 0 even though several extracted snippets clearly pass the unit tests when I run them by hand. My selection step returns the chosen snippet inside a single-element list. Where's the break?",
+  "applicable_card_ids": ["lm-eval-filter-list-of-lists-unwrap-asymmetry"],
+  "is_distractor": false,
+  "notes": "Selection step returns a length-1 list per doc rather than a scalar, breaking scoring silently. Distinct context: code generation with extraction+selection over 8 samples, not majority_vote on math."
+}

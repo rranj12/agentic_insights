@@ -1,0 +1,7 @@
+{
+  "id": "pos-341-uv-index-strategy-version-miss",
+  "prompt": "We have PyPI plus an extra index for a vendor mirror. A teammate noticed uv installs version 1.2.0 of `reportlib` from our mirror even though PyPI has 1.4.0, and proposed switching to `--index-strategy unsafe-best-match` so it always picks the newest across both indexes. Before I approve that change, what are the implications of merging candidates across all indexes like that?",
+  "applicable_card_ids": ["uv-first-index-default-prevents-dependency-confusion"],
+  "is_distractor": false,
+  "notes": "Someone wants to switch off the default first-index strategy to unsafe-best-match; the anti-pattern is exactly this, opening dependency confusion."
+}

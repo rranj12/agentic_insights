@@ -1,0 +1,7 @@
+{
+  "id": "pos-224-go-shard-query-fanout",
+  "prompt": "On Go 1.21 I fan out a query across shards inside a for i := range shards loop, capturing i in each goroutine to write into results[i]. Intermittently several goroutines write to the same index (always the highest) and other slots stay empty. The race detector flags it but I don't see why each closure isn't getting its own i. Can you explain and fix?",
+  "applicable_card_ids": ["conc-loopvar-capture-in-go-closure"],
+  "is_distractor": false,
+  "notes": "Index loop variable captured by closure on 1.21 — goroutines share final i; rebind i := i. Distinct (sharded query, captures index not element, race-detector angle)."
+}

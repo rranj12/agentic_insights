@@ -1,0 +1,7 @@
+{
+  "id": "pos-228-go-image-resize-pdf-pages",
+  "prompt": "I'm assembling a PDF in Go from a sequence of page images. Each page needs an expensive resize+OCR step, and I want to run those across multiple cores, but the pages have to be appended to the PDF writer in page-number order or the document is jumbled. My current worker-pool-plus-output-channel design loses the ordering. We use sourcegraph/conc. What's the cleanest pattern that keeps the heavy step parallel but the writes ordered?",
+  "applicable_card_ids": ["conc-stream-preserves-order-with-parallel-work"],
+  "is_distractor": false,
+  "notes": "Parallel per-page CPU work but ordered append to PDF — stream.Stream serial callbacks. Distinct (PDF page assembly; close to but not video frames)."
+}

@@ -1,0 +1,7 @@
+{
+  "id": "pos-337-uv-build-cython-pin",
+  "prompt": "One of our dependencies ships only as a source distribution and its Cython extension won't compile against Cython 3.x — it needs Cython<3. I added `cython<3` to my pinned constraints file and run uv to install, but the sdist build keeps pulling Cython 3.0 and erroring out. The constraint clearly has no effect on what gets used to compile the package. How do I restrict the build environment?",
+  "applicable_card_ids": ["uv-build-constraint-separate-from-constraint"],
+  "is_distractor": false,
+  "notes": "Constraining a non-setuptools build dependency (Cython) used to compile an sdist extension; runtime --constraint ignored at build time."
+}

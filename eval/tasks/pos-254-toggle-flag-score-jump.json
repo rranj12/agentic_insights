@@ -1,0 +1,7 @@
+{
+  "id": "pos-254-toggle-flag-score-jump",
+  "prompt": "While cleaning up our lm-evaluation-harness group YAML for a multilingual benchmark with wildly uneven per-language test set sizes, I flipped one boolean in the GroupConfig because it looked like a leftover. The reported group accuracy jumped by over a point afterward. Can you tell me what that boolean actually controls before I commit the change?",
+  "applicable_card_ids": ["lm-eval-weight-by-size-is-micro-vs-macro-average"],
+  "is_distractor": false,
+  "notes": "Flipping the GroupConfig boolean (weight_by_size) on uneven multilingual subtasks shifts the aggregate via micro/macro switch. Distinct context: multilingual, accidental toggle during cleanup."
+}

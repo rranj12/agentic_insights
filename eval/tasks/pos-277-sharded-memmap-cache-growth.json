@@ -1,0 +1,7 @@
+{
+  "id": "pos-277",
+  "prompt": "My dataset is split across several large memory-mapped shard files. At the start of training I open all of them into a dict of np.memmap objects and reuse those handles for the entire run, picking a random shard per batch. After about a day of training the node's memory usage is way higher than the model + activations should need, and it keeps creeping up. Is holding all those open mmaps the problem?",
+  "applicable_card_ids": ["nanogpt-recreate-memmap-per-batch-to-avoid-leak"],
+  "is_distractor": false,
+  "notes": "Card applies: persistent memmap handles (here, multiple shards) accumulate page references over a long run; fix is re-opening inside the sampling call. Differs from pos-275 by the multi-shard handle-dict variant."
+}

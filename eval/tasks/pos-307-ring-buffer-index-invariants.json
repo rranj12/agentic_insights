@@ -1,0 +1,7 @@
+{
+  "id": "pos-307-ring-buffer-index-invariants",
+  "prompt": "Adding a fixed-capacity ring buffer to our deterministic systems project (we treat assertions as first-class correctness checks per TIGER STYLE). The push/pop functions compute head and tail indices modulo capacity. I want to bullet-proof the index arithmetic with assertions — what should I be checking on entry and exit beyond just the expected ranges?",
+  "applicable_card_ids": ["tigerbeetle-assert-positive-and-negative-space"],
+  "is_distractor": false,
+  "notes": "Assertion-hardening of index arithmetic in an assertion-first codebase; the 'beyond expected ranges' phrasing nudges toward checking what shouldn't happen. Distinct: ring-buffer indices."
+}

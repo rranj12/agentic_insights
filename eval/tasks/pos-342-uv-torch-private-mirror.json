@@ -1,0 +1,7 @@
+{
+  "id": "pos-342-uv-torch-private-mirror",
+  "prompt": "Our ML team mirrors a few internal CUDA-built wheels (one of them is literally named the same as a public package) on a private index and also needs regular packages from PyPI. We configure uv with both indexes. I want to make sure the internal wheel is what gets installed and that a same-named public package can never sneak in. How does uv decide which index a name comes from, and is the default safe here?",
+  "applicable_card_ids": ["uv-first-index-default-prevents-dependency-confusion"],
+  "is_distractor": false,
+  "notes": "ML wheel-mirror scenario with name collision risk; asks how uv chooses the source index and whether the default protects against confusion."
+}

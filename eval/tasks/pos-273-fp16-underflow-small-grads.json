@@ -1,0 +1,7 @@
+{
+  "id": "pos-273",
+  "prompt": "Late in training, my model's gradients get very small and with float16 autocast a lot of them seem to be flushing to zero / underflowing, so learning stalls even though I'm tuning the GradScaler's growth settings. I'm on A100s. Is there a half-precision format with a wider exponent range that wouldn't underflow these tiny gradients?",
+  "applicable_card_ids": ["nanogpt-prefer-bfloat16-over-float16-when-available"],
+  "is_distractor": false,
+  "notes": "Symptom is fp16 gradient underflow / flush-to-zero late in training on bf16-capable hardware; distinct by emphasizing bf16's fp32-equal exponent range vs fp16 underflow rather than NaN/skip warnings."
+}

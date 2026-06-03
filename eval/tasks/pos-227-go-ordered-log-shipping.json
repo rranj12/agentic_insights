@@ -1,0 +1,7 @@
+{
+  "id": "pos-227-go-ordered-log-shipping",
+  "prompt": "My Go log shipper reads events off an ordered channel, runs an expensive enrichment (geo-IP + schema validation) on each, and forwards them to a sink that requires events in their original sequence. I tried go-ing each enrichment and writing to an out channel, but the sink now sees them out of order. I want the enrichment concurrent but emission serial and ordered, with a bounded number of workers. We have conc available. Can you write this?",
+  "applicable_card_ids": ["conc-stream-preserves-order-with-parallel-work"],
+  "is_distractor": false,
+  "notes": "Ordered-channel pipeline, parallel enrichment, serial ordered emit, bounded workers — exactly stream.New().WithMaxGoroutines. Distinct (log shipping)."
+}

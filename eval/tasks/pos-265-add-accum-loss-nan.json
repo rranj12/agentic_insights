@@ -1,0 +1,7 @@
+{
+  "id": "pos-265",
+  "prompt": "I retrofitted gradient accumulation onto a working fine-tuning script so I could use a larger effective batch on the same card. I summed up several micro-batches' losses and called backward on each, stepping the optimizer every 4 micro-batches. Now the run goes to NaN almost immediately, even though the exact same LR and schedule were perfectly stable before I touched accumulation. Where's the bug?",
+  "applicable_card_ids": ["nanogpt-divide-loss-by-accum-steps-before-backward"],
+  "is_distractor": false,
+  "notes": "NaN-immediately-after-adding-accum framing; differs from pos-013 (diverges over ~200 steps with loop shown) by being a fine-tuning retrofit that NaNs right away."
+}

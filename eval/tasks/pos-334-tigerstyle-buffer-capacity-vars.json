@@ -1,0 +1,7 @@
+{
+  "id": "pos-334-tigerstyle-buffer-capacity-vars",
+  "prompt": "Setting up the message-pool sizing locals in our allocator init. I have a count of messages and a per-message byte size, and for each I track a configured value and a hard ceiling. Our codebase follows the TIGER STYLE naming convention. What should I name these four locals so the message-count pair and the message-byte pair each cluster together?",
+  "applicable_card_ids": ["tigerbeetle-units-and-qualifiers-last-descending"],
+  "is_distractor": false,
+  "notes": "Local variables for message count and message byte-size, each with configured/max; differs by being function-local sizing vars with two unit dimensions to cluster."
+}

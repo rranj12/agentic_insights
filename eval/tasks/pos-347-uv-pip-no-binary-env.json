@@ -1,0 +1,7 @@
+{
+  "id": "pos-347-uv-pip-no-binary-env",
+  "prompt": "We force-compile a couple of packages from source by exporting PIP_NO_BINARY=cryptography,grpcio in our build environment, and pip honors it. After moving the build to uv, those packages are coming down as prebuilt wheels again as if the variable isn't set. The env var is still exported. Why isn't uv respecting it and how do I express the same thing?",
+  "applicable_card_ids": ["uv-ignores-pip-conf-and-pip-env-vars"],
+  "is_distractor": false,
+  "notes": "PIP_NO_BINARY env var ignored by uv (not just index URLs); a different pip-specific setting than pos-021's PIP_INDEX_URL, broadening the card's coverage."
+}

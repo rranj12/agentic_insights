@@ -1,0 +1,7 @@
+{
+  "id": "pos-294",
+  "prompt": "My git push to GitHub keeps getting rejected because a file exceeds GitHub's 100 MB per-file limit. It's a 130 MB pretrained embeddings .bin binary that I did `git add` and committed a few commits back, so it's now baked into the repo history and is bloating the clone. How do I get this large binary out of git history so my branch will push, and what should I do with the file instead?",
+  "applicable_card_ids": ["no-large-binaries-in-git-history"],
+  "is_distractor": false,
+  "notes": "GitHub's per-file size limit rejecting a push for a committed binary; distinct by being triggered by the remote push rejection rather than local clone bloat or diffs."
+}

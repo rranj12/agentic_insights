@@ -1,0 +1,7 @@
+{
+  "id": "pos-221-go-worker-indexing-jobs",
+  "prompt": "Our Go service (built with go 1.20 in the toolchain) indexes documents by spawning a goroutine per job inside a range loop with a conc pool. Under load the index ends up with many copies of whichever job happened to be last and the rest go missing. The code looks fine to me — each goroutine references the job from the loop. What's going on and how do I fix it?",
+  "applicable_card_ids": ["conc-loopvar-capture-in-go-closure"],
+  "is_distractor": false,
+  "notes": "Pre-1.22 loopvar capture: all goroutines observe last job, earlier inputs dropped. Distinct (document indexing, go 1.20)."
+}

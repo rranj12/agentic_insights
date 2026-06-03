@@ -1,0 +1,7 @@
+{
+  "id": "pos-285",
+  "prompt": "I have a hand-written gradient accumulation loop under DDP that calls loss.backward() once per micro-batch and steps the optimizer every 16 micro-batches. When I scale from 1 to 8 GPUs, per-iteration time barely improves and nvidia-smi shows the NVLink/interconnect pegged the whole time. The compute itself is light. Why is the multi-GPU run not faster, and how do I fix the loop?",
+  "applicable_card_ids": ["nanogpt-skip-ddp-grad-sync-on-non-final-microsteps"],
+  "is_distractor": false,
+  "notes": "Classic 'scaling barely helps, interconnect saturated' throughput symptom from all-reducing every micro-step; this is the canonical performance-debugging framing."
+}

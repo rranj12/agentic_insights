@@ -1,0 +1,7 @@
+{
+  "id": "pos-352-uv-runtime-import-error",
+  "prompt": "After `uv sync` on a 3.12 environment, importing one of our transitive deps crashes with a clear 'this package requires Python <3.12' check at import time. The package's metadata does declare an upper bound below 3.12, so I assumed the resolver would never have selected it for us. How did this version even get chosen, and how do I keep uv off it?",
+  "applicable_card_ids": ["uv-ignores-requires-python-upper-bounds"],
+  "is_distractor": false,
+  "notes": "Runtime import-time failure traced back to uv ignoring the upper bound during resolution; distinct from pos-350 by being a transitive dep crashing at import, and a 'how do I avoid it' angle."
+}

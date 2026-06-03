@@ -1,0 +1,7 @@
+{
+  "id": "pos-278",
+  "prompt": "I'm writing the batch sampler for an LM trainer from scratch. The data is a single flat binary file of uint16 tokens that's larger than RAM, and I'll be drawing random fixed-length windows from it for hundreds of thousands of steps. Write me a get_batch helper that reads windows efficiently without loading the whole file, and make sure it's safe to call repeatedly for very long runs.",
+  "applicable_card_ids": ["nanogpt-recreate-memmap-per-batch-to-avoid-leak"],
+  "is_distractor": false,
+  "notes": "Card applies: authoring a get_batch over a larger-than-RAM token .bin where the memmap must be recreated each call to stay safe over long runs. Differs by being a write-from-scratch request rather than diagnosing/reviewing an existing leak."
+}

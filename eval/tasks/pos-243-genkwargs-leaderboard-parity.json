@@ -1,0 +1,7 @@
+{
+  "id": "pos-243-genkwargs-leaderboard-parity",
+  "prompt": "I maintain an internal leaderboard where some models run through the HuggingFace backend in lm-evaluation-harness and others (the bigger ones) go through vLLM for speed. They all share the same generative task config, which sets top_k and a length/repetition penalty in generation_kwargs. A teammate questioned whether the comparison is apples-to-apples. How should I validate the leaderboard is fair?",
+  "applicable_card_ids": ["lm-eval-generation-kwargs-silently-dropped-on-non-hf-backends"],
+  "is_distractor": false,
+  "notes": "Mixed-backend leaderboard sharing one generation_kwargs config; fairness depends on whether each backend honors the kwargs. Distinct context: cross-backend leaderboard parity rather than single A/B comparison."
+}

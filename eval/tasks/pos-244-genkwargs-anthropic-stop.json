@@ -1,0 +1,7 @@
+{
+  "id": "pos-244-genkwargs-anthropic-stop",
+  "prompt": "I'm evaluating a hosted Anthropic model in lm-evaluation-harness on a custom open-ended generation task. My generation_kwargs include a logit-bias-style penalty and several advanced sampling options I copied from our local Llama eval config. The outputs look longer and more repetitive than expected. Could the sampling settings I set just not be taking effect on this provider?",
+  "applicable_card_ids": ["lm-eval-generation-kwargs-silently-dropped-on-non-hf-backends"],
+  "is_distractor": false,
+  "notes": "Advanced sampling kwargs copied from a local HF config may be unsupported by a hosted API backend. Distinct context: commercial API (Anthropic) and a symptom of kwargs apparently not applying."
+}

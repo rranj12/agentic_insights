@@ -1,0 +1,7 @@
+{
+  "id": "pos-276",
+  "prompt": "Can you review my data loading code before I kick off a 300k-iteration training run? I store the train tokens as one np.memmap created once in __init__ and keep that handle for the whole run, then slice random windows out of it for each batch. I want to make sure nothing in here will bite me over a long job. Anything concerning?",
+  "applicable_card_ids": ["nanogpt-recreate-memmap-per-batch-to-avoid-leak"],
+  "is_distractor": false,
+  "notes": "Card applies: a long-lived single memmap handle reused per batch is exactly the leak pattern; reviewer should flag re-opening per call. Differs from pos-275 by being a proactive pre-run code review rather than diagnosing an active OOM."
+}

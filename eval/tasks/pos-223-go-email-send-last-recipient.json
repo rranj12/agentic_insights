@@ -1,0 +1,7 @@
+{
+  "id": "pos-223-go-email-send-last-recipient",
+  "prompt": "We send a batch of personalized emails concurrently in Go (module says go 1.19). Each user in the slice is supposed to get their own templated message, but testers report everyone receives the email meant for the last user in the batch. The send happens in a goroutine launched from inside the range-over-users loop. Help me track this down.",
+  "applicable_card_ids": ["conc-loopvar-capture-in-go-closure"],
+  "is_distractor": false,
+  "notes": "Pre-1.22 loop variable shared across goroutines so all sends use last user; fix with rebind. Distinct (personalized email batch, go 1.19, symptom-only)."
+}

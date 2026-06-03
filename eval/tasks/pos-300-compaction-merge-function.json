@@ -1,0 +1,7 @@
+{
+  "id": "pos-300-compaction-merge-function",
+  "prompt": "Our Zig storage engine follows TIGER STYLE. I'm writing the LSM compaction merge routine and it's ballooning: it reads from two sorted tables, dedupes keys, applies tombstones, and writes the survivors, all in one function with several nested switches on table state. How should I structure this so reviewers can actually audit the control flow?",
+  "applicable_card_ids": ["tigerbeetle-70-line-function-limit"],
+  "is_distractor": false,
+  "notes": "Function-size/control-flow situation in a TIGER STYLE codebase; this instance is an LSM compaction merge with nested switches, distinct from the other length-limit tasks."
+}

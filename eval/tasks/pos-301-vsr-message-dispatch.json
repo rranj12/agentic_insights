@@ -1,0 +1,7 @@
+{
+  "id": "pos-301-vsr-message-dispatch",
+  "prompt": "I'm extending the message dispatch handler in our consensus module — the codebase enforces a numeric per-function length budget documented in STYLE.md. The handler already branches on a dozen message types and I need to add prepare/commit handling. It's getting hard to scroll. How do I keep this maintainable while adding the new cases?",
+  "applicable_card_ids": ["tigerbeetle-70-line-function-limit"],
+  "is_distractor": false,
+  "notes": "Same length-limit rule, but a consensus message-dispatch handler with many branches; differs from the compaction-merge and parser instances."
+}

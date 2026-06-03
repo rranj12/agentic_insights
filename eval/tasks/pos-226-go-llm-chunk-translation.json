@@ -1,0 +1,7 @@
+{
+  "id": "pos-226-go-llm-chunk-translation",
+  "prompt": "I split a document into ordered chunks and translate each chunk via a slow LLM call, in Go. I want to run several translations at once to cut latency, but the translated chunks must be concatenated back in the original document order or the output is gibberish. Right now my channel-based fan-out scrambles them. We already depend on conc — how do I keep ordering while parallelizing?",
+  "applicable_card_ids": ["conc-stream-preserves-order-with-parallel-work"],
+  "is_distractor": false,
+  "notes": "Concurrent chunk translation needing input-order reassembly — stream.Stream. Distinct (document translation pipeline)."
+}

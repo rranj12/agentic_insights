@@ -1,0 +1,7 @@
+{
+  "id": "pos-271",
+  "prompt": "I'm cleaning up the mixed-precision path in our trainer. Right now we always construct a torch.cuda.amp.GradScaler and wrap every step's loss in scaler.scale(...).backward() / scaler.step(). On our newer Ampere and Hopper cards, is all that GradScaler machinery actually necessary, or can I pick an autocast dtype that lets me drop it entirely?",
+  "applicable_card_ids": ["nanogpt-prefer-bfloat16-over-float16-when-available"],
+  "is_distractor": false,
+  "notes": "Focuses on whether the GradScaler dance can be removed by dtype choice on Ampere+; distinct from pos-014 by being a code-cleanup question about eliminating the scaler, not a fresh fp16-vs-bf16 decision."
+}

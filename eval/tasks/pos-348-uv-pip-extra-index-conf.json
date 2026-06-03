@@ -1,0 +1,7 @@
+{
+  "id": "pos-348-uv-pip-extra-index-conf",
+  "prompt": "A new hire followed our onboarding doc and put `extra-index-url` and `no-cache-dir` settings in pip.conf, but they're using uv for everything per our updated standards. Their installs keep missing the package on the extra index. I want to update the onboarding doc with the correct way to configure these for uv since pip.conf clearly isn't being read. Where should these go instead?",
+  "applicable_card_ids": ["uv-ignores-pip-conf-and-pip-env-vars"],
+  "is_distractor": false,
+  "notes": "Onboarding-doc framing: pip.conf settings (extra-index-url, no-cache-dir) not read by uv; asks the correct uv config location (uv.toml / [tool.uv]). Distinct from the troubleshooting framing of the others."
+}

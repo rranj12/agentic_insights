@@ -1,0 +1,7 @@
+{
+  "id": "pos-240-genkwargs-vllm-vs-hf",
+  "prompt": "I tuned generation_kwargs (repetition_penalty: 1.15, top_k: 40) on our GSM8K lm-eval task under the HuggingFace backend and got the numbers I wanted. Now I'm re-running the exact same task config against vLLM for throughput and the accuracy is noticeably different. Same model weights, same prompts. Why would just switching the backend move the score?",
+  "applicable_card_ids": ["lm-eval-generation-kwargs-silently-dropped-on-non-hf-backends"],
+  "is_distractor": false,
+  "notes": "HF-tuned generation kwargs may not be honored by vLLM, shifting scores cross-backend. Distinct context: vLLM with repetition_penalty/top_k, score-drift debugging."
+}

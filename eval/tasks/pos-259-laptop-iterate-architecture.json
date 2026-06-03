@@ -1,0 +1,7 @@
+{
+  "id": "pos-259",
+  "prompt": "While I wait for cloud GPU quota I want to iterate on architecture changes to my small language model locally on my Mac. Every code change needs a quick train run to make sure nothing crashed and loss goes down for a few hundred steps. Right now my dev config is just my production config with batch_size lowered, and it's way too slow to iterate on. How should I set up a genuinely fast local dev config?",
+  "applicable_card_ids": ["nanogpt-dial-down-block-size-and-dropout-on-cpu-or-mac"],
+  "is_distractor": false,
+  "notes": "Card applies: a local Mac dev config reused from prod with only batch_size lowered is too slow; needs smaller block_size/model and dropout off. Differs by framing as an iteration-velocity workflow rather than a single stuck/diagnostic run."
+}

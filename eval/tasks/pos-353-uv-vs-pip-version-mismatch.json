@@ -1,0 +1,7 @@
+{
+  "id": "pos-353-uv-vs-pip-version-mismatch",
+  "prompt": "Same requirements file, same Python 3.13 interpreter: pip resolves `awkward` to 2.5.x but uv resolves it to 2.6.x. The 2.6 release lists an upper bound of `<3.13` in requires-python, so pip excludes it and uv apparently doesn't. Is this a uv bug or intended, and which behavior should I trust?",
+  "applicable_card_ids": ["uv-ignores-requires-python-upper-bounds"],
+  "is_distractor": false,
+  "notes": "pip-vs-uv divergence specifically caused by uv ignoring requires-python upper bounds; asks whether it's intended — distinct comparative framing."
+}

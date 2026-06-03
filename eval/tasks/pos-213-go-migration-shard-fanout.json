@@ -1,0 +1,7 @@
+{
+  "id": "pos-213-go-migration-shard-fanout",
+  "prompt": "In Go I fan out the same fallible task — applying a schema change — across 64 database shards concurrently using a sourcegraph/conc pool. Right now I collect the errors at the end, but when one shard's task fails the other 63 keep running for minutes against an already-doomed rollout. I want the first error to cancel the shared context and abort the in-flight sibling tasks immediately, not just be aggregated after they all finish. How should I wire the conc pool so the first failure cancels the rest?",
+  "applicable_card_ids": ["conc-context-pool-for-cancel-on-first-error"],
+  "is_distractor": false,
+  "notes": "Sharded migration fan-out where first failure should abort peers to limit rollback scope; ContextPool. Distinct (multi-shard schema rollout)."
+}

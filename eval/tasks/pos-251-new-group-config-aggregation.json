@@ -1,0 +1,7 @@
+{
+  "id": "pos-251-new-group-config-aggregation",
+  "prompt": "I'm authoring a new group in lm-evaluation-harness that bundles 12 domain-specific QA subtasks of very different sizes (one has 2k docs, several have under 100). I want the group's headline accuracy to be comparable to how MMLU reports its aggregate. What should I set in the GroupConfig for the aggregation, and what's the trade-off?",
+  "applicable_card_ids": ["lm-eval-weight-by-size-is-micro-vs-macro-average"],
+  "is_distractor": false,
+  "notes": "Designing a new group over uneven subtask sizes, wanting MMLU-style aggregation; weight_by_size controls micro vs macro. Distinct context: authoring a fresh GroupConfig, not reproducing a number."
+}
