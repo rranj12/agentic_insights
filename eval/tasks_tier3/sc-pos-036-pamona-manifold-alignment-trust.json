@@ -1,0 +1,9 @@
+{
+  "id": "sc-pos-036",
+  "prompt": "Pamona gave me a manifold alignment between my unpaired RNA and ATAC single-cell datasets, and the resulting integrated embedding has low batch-mixing entropy and clean structure. I want to use the aligned coordinates to transfer pseudotime from RNA onto the ATAC cells. Before I do, is a clean-looking alignment enough to trust the correspondences?",
+  "applicable_card_ids": [
+    "diagonal-integration-needs-ambiguity-diagnostic"
+  ],
+  "is_distractor": false,
+  "notes": "Same card via Pamona manifold alignment, framed around a downstream pseudotime transfer that relies on correspondence correctness; distinct method and downstream use from the other diagonal tasks."
+}

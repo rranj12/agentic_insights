@@ -1,0 +1,9 @@
+{
+  "id": "sc-pos-020",
+  "prompt": "I integrated two scRNA-seq donors with LIGER and the iNMF shared factors put a chunk of cells from both donors into the same region of the joint embedding. I want to write up that region as a conserved cell state shared across donors. Does that conclusion hold?",
+  "applicable_card_ids": [
+    "co-clustering-not-biological-equivalence"
+  ],
+  "is_distractor": false,
+  "notes": "Same card (overlap after correction != biological equivalence) but via LIGER iNMF factors and a 'conserved state' framing, distinct from the Harmony replication task."
+}

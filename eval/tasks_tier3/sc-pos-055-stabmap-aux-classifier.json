@@ -1,0 +1,9 @@
+{
+  "id": "sc-pos-055",
+  "prompt": "I'm running StabMap to map snATAC cells onto an scRNA reference and transfer cell-type labels. The RNA side is fully annotated, so I'm planning to tack an extra cross-entropy term onto the joint-embedding objective so the latent space is shaped by the known labels. Will that improve the transferred ATAC annotations?",
+  "applicable_card_ids": [
+    "semisupervised-head-hurts-crossomics-transfer"
+  ],
+  "is_distractor": false,
+  "notes": "Same anti-pattern (adding supervised loss to a joint-embedding cross-omics integrator) but on StabMap with an explicit extra CE term rather than GLUE; distinct method/framing from sc-pos-006."
+}

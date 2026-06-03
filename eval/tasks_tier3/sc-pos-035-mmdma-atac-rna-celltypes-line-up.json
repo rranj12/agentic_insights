@@ -1,0 +1,9 @@
+{
+  "id": "sc-pos-035",
+  "prompt": "I aligned unpaired scATAC-seq and scRNA-seq cells with MMD-MA — there are no shared features or cells between the two. After alignment the cell-type labels seem to line up sensibly across the two modalities, so I'm treating the matched neighbors as cross-modal correspondences. Is that safe to assume?",
+  "applicable_card_ids": [
+    "diagonal-integration-needs-ambiguity-diagnostic"
+  ],
+  "is_distractor": false,
+  "notes": "Same card via MMD-MA, framed around trusting matched cross-modal neighbors because labels appear to line up; distinct method/framing from the UnionCom clean-UMAP and concept-named tasks."
+}

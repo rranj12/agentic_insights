@@ -1,0 +1,9 @@
+{
+  "id": "sc-pos-047",
+  "prompt": "I'm aligning a spatial transcriptomics slide to a dissociated scRNA-seq reference, but only a thin slice of cells can be confidently paired across the two; the rest are effectively single-modality. In the lightly-paired regions the model is producing very sharp, confident cross-modal matches that I'm tempted to trust. Should I?",
+  "applicable_card_ids": [
+    "partial-pairing-anchor-threshold-collapse"
+  ],
+  "is_distractor": false,
+  "notes": "Same card via spatial-to-scRNA pairing and the over-confident-matching-in-weakly-supported-regions failure mode; differs from sc-pos-002 (under-alignment/graceful assumption) and the FOSCTTM-cliff task by surfacing the opposite collapse direction."
+}

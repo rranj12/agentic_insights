@@ -1,0 +1,9 @@
+{
+  "id": "sc-pos-027",
+  "prompt": "I have single-cell multimodal epigenomic data with several histone-mark assays measured per cell, each binned across the same genomic coordinates. I want one VAE that takes all marks jointly. Right now I concatenate the bins from every mark into one long vector and use dense layers — is there a smarter way to encode the multiple marks given they share genomic position?",
+  "applicable_card_ids": [
+    "conv1d-inductive-bias-for-epigenomic-vae"
+  ],
+  "is_distractor": false,
+  "notes": "Same card via multi-mark single-cell epigenomics where marks map naturally to channels over an ordered genomic axis; distinct multi-channel framing from the single-assay tasks."
+}

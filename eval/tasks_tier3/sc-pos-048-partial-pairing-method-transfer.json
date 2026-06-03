@@ -1,0 +1,9 @@
+{
+  "id": "sc-pos-048",
+  "prompt": "A cross-modal integration method was published with benchmarks on fully-paired multiome data and looked great. My dataset only has roughly 10% of cells with both assays measured, the rest unimodal. Can I expect the reported alignment performance to roughly carry over to my partial-pairing setting, or is there something I should check first?",
+  "applicable_card_ids": [
+    "partial-pairing-anchor-threshold-collapse"
+  ],
+  "is_distractor": false,
+  "notes": "Same card via the anti-pattern of assuming fully-paired benchmarks transfer to low overlap and not locating the anchor threshold; distinct from sc-pos-002 by framing it as method-reuse/benchmark-transfer rather than a fresh training-everything-on plan."
+}

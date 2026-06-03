@@ -1,0 +1,9 @@
+{
+  "id": "sc-pos-051",
+  "prompt": "I selected my batch-integration model by picking the one with the best scIB cell-type-conservation score, training with strong supervision on coarse cell-type labels. Now in the integrated embedding two disease-associated subpopulations within my T cell compartment have merged into one blob and I can't recover the diseased subtype anymore. Did I pick the model wrong?",
+  "applicable_card_ids": [
+    "scib-bio-conservation-masks-intra-celltype-loss"
+  ],
+  "is_distractor": false,
+  "notes": "Same card showing the downstream cost: a high-scIB model collapses fine-grained disease subtypes; distinct from sc-pos-005 (the act of maximizing) and sc-pos-050 (the metric divergence) by being about lost intra-cell-type biology after the fact."
+}

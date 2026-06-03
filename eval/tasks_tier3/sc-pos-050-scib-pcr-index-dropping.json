@@ -1,0 +1,9 @@
+{
+  "id": "sc-pos-050",
+  "prompt": "As I increase the weight on the cell-type-label term in my integration model, all the scIB biological-conservation metrics (NMI, ARI, cell-type silhouette) keep going up, but the principal-component regression comparison score is moving the other way and dropping. I was going to ignore that one as noise and keep turning up the label weight. Is that fine?",
+  "applicable_card_ids": [
+    "scib-bio-conservation-masks-intra-celltype-loss"
+  ],
+  "is_distractor": false,
+  "notes": "Same card pinned to the exact diverging-signal symptom (bio-conservation up, PCR comparison down) under stronger label regularization; sc-pos-005 is about maximizing the total score, this one is the user dismissing the falling PCR index."
+}

@@ -1,0 +1,9 @@
+{
+  "id": "sc-pos-031",
+  "prompt": "From a totalVI fit on CITE-seq I pulled the denoised protein abundances and I'm clustering proteins into co-expression modules using their pairwise Spearman correlations across cells. Should I be worried the modules are partly artifacts of how I got the correlations?",
+  "applicable_card_ids": [
+    "correlate-posterior-samples-not-denoised-point-estimates"
+  ],
+  "is_distractor": false,
+  "notes": "Same card via totalVI protein-protein correlations for module detection on point estimates; distinct feature pair (protein-protein) and downstream goal from the gene-protein task."
+}

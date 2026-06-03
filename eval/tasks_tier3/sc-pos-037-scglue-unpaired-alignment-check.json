@@ -1,0 +1,9 @@
+{
+  "id": "sc-pos-037",
+  "prompt": "I used GLUE to integrate unpaired scRNA-seq and scATAC-seq and the joint embedding mixes the two modalities really well with no obvious failed regions. My PI wants to know what could go wrong even when the integration looks successful — what diagnostic should I run to rule out subtly mismatched alignments?",
+  "applicable_card_ids": [
+    "diagonal-integration-needs-ambiguity-diagnostic"
+  ],
+  "is_distractor": false,
+  "notes": "Same card via scGLUE, explicitly asking what can go wrong despite a clean-looking integration and what diagnostic to run; distinct method/framing without naming the 'artificial integration' concept (vs sc-pos-012)."
+}

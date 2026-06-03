@@ -1,0 +1,9 @@
+{
+  "id": "sc-pos-058",
+  "prompt": "Setting up a benchmark of joint-embedding methods for transferring labels from annotated scRNA to unannotated scATAC. For each integrator I want to feed the available RNA labels into the model during training via a supervised loss term, assuming more supervision is strictly better than the purely unsupervised variant. Is that a safe default to apply across all the methods I'm comparing?",
+  "applicable_card_ids": [
+    "semisupervised-head-hurts-crossomics-transfer"
+  ],
+  "is_distractor": false,
+  "notes": "Benchmark-wide framing: applying a supervised loss as a default across many joint-embedding integrators; card warns it usually hurts and is method-specific, distinct from single-method framings above."
+}

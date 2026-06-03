@@ -1,0 +1,9 @@
+{
+  "id": "sc-pos-026",
+  "prompt": "I'm training a VAE on single-cell DNA methylation profiles summarized as average methylation in consecutive fixed-size windows tiled along each chromosome. I currently flatten all windows and feed them into fully-connected encoder layers. Is there an architecture that better respects the layout of this data?",
+  "applicable_card_ids": [
+    "conv1d-inductive-bias-for-epigenomic-vae"
+  ],
+  "is_distractor": false,
+  "notes": "Same card via single-cell methylation windows tiled along chromosomes; distinct epigenomic assay from scATAC/multiome tasks, emphasizing the genome-ordered layout."
+}

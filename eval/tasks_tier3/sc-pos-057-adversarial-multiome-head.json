@@ -1,0 +1,9 @@
+{
+  "id": "sc-pos-057",
+  "prompt": "My adversarial cross-omics integrator already aligns RNA and ATAC into a shared latent for downstream label propagation. Since training cells from the RNA modality come with curated annotations, I'm thinking of jointly optimizing an auxiliary cell-type classifier on the embedding alongside the alignment loss. Should I expect that to sharpen the predicted labels on the ATAC cells, or could it backfire?",
+  "applicable_card_ids": [
+    "semisupervised-head-hurts-crossomics-transfer"
+  ],
+  "is_distractor": false,
+  "notes": "Adversarial (not VAE) integrator with an auxiliary classifier on the latent; the user even flags possible backfire, but the situation is exactly the card's anti-pattern, distinct method-family from the others."
+}

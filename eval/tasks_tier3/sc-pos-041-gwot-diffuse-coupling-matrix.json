@@ -1,0 +1,9 @@
+{
+  "id": "sc-pos-041",
+  "prompt": "I plotted the transport coupling matrix from my OT-based alignment of two single-cell omics layers and almost every source cell has nonzero mass spread across dozens of target cells instead of a clean diagonal. I'd expected something close to a permutation. What knob controls how concentrated versus spread-out the matched mass is?",
+  "applicable_card_ids": [
+    "gw-ot-small-epsilon-needs-log-sinkhorn"
+  ],
+  "is_distractor": false,
+  "notes": "Same card but the entry point is observing diffuse many-to-many coupling mass in the transport plan and asking what controls sparsity; sc-pos-008 already chose a large epsilon, this one diagnoses the symptom."
+}

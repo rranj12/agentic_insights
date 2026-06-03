@@ -1,0 +1,9 @@
+{
+  "id": "sc-pos-021",
+  "prompt": "Using Seurat CCA anchors I integrated a healthy and a disease cohort. A cluster now contains cells from both conditions sitting on top of each other, and I'm about to call it a novel shared population that exists in both. How should I validate that before claiming it?",
+  "applicable_card_ids": [
+    "co-clustering-not-biological-equivalence"
+  ],
+  "is_distractor": false,
+  "notes": "Same card via Seurat CCA anchors and a disease-vs-healthy 'novel shared population' framing; distinct method and biological setup from the other co-clustering tasks."
+}

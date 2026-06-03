@@ -1,0 +1,9 @@
+{
+  "id": "sc-pos-062",
+  "prompt": "My optimal-transport alignment (SCOT-style) integrates unpaired scRNA and scATAC. For early stopping I'm computing, each epoch, the average rank-distance between each cell's embedding and its true counterpart in the other modality on a validation set, and stopping when that bottoms out. Is that a valid stopping rule for an unsupervised method, or am I leaking something?",
+  "applicable_card_ids": [
+    "unsupervised-alignment-tune-on-loss-not-foscttm"
+  ],
+  "is_distractor": false,
+  "notes": "OT-based (SCOT) alignment, early-stopping on a per-cell distance-to-true-counterpart metric (FOSCTTM in disguise) which needs ground-truth pairs; the user even suspects leakage, distinct from grid-search/transfer-acc framings."
+}

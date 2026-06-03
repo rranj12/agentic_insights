@@ -1,0 +1,9 @@
+{
+  "id": "sc-pos-030",
+  "prompt": "I denoised my scRNA-seq with scVI and grabbed the imputed expression matrix (posterior mean per gene per cell). I'm building a gene regulatory network by computing pairwise gene-gene correlations on that matrix. Is this the right way to get the correlations from the model?",
+  "applicable_card_ids": [
+    "correlate-posterior-samples-not-denoised-point-estimates"
+  ],
+  "is_distractor": false,
+  "notes": "Same card via scVI gene-gene correlations for a GRN, using the posterior-mean matrix; distinct model and gene-gene (vs gene-protein) framing from the totalVI task."
+}

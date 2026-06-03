@@ -1,0 +1,9 @@
+{
+  "id": "sc-pos-046",
+  "prompt": "I varied the fraction of jointly-profiled cells in my multimodal integration from 50% down to 5% and the FOSCTTM stayed flat and good until somewhere around 15%, where it suddenly jumped and the two modalities ended up in totally separate parts of the embedding. I assumed I'd see a gradual decline. Why the cliff, and what should I report?",
+  "applicable_card_ids": [
+    "partial-pairing-anchor-threshold-collapse"
+  ],
+  "is_distractor": false,
+  "notes": "Same card observed as a sharp FOSCTTM cliff and modalities drifting apart at low overlap; distinct from sc-pos-002 (a-priori assumption at 8%) by being a post-hoc diagnosis of the non-graceful breakdown."
+}

@@ -1,0 +1,9 @@
+{
+  "id": "sc-pos-043",
+  "prompt": "I'm writing a new entropic Gromov-Wasserstein aligner to match cells between a chromatin-accessibility assay and an expression assay, and I'm picking a default value for the entropic term. I was going to set it on the larger side so the iterations stay numerically well-behaved out of the box. Is that a reasonable default for recovering true cell-to-cell matches?",
+  "applicable_card_ids": [
+    "gw-ot-small-epsilon-needs-log-sinkhorn"
+  ],
+  "is_distractor": false,
+  "notes": "Same card from the implementer's angle of choosing a library default epsilon, weighing stability against match quality; differs from sc-pos-008's user-tuning framing and points toward log-stabilization as the way to keep small epsilon."
+}

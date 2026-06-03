@@ -1,0 +1,9 @@
+{
+  "id": "sc-pos-061",
+  "prompt": "I'm running UnionCom as an unsupervised single-cell alignment method — by assumption I have no ground-truth cell correspondences. To pick the embedding dimension and matching hyperparameters I'm planning to grid-search and keep whichever run scores best on a metric computed from a small held-out set of cells whose true cross-modality pairing I happen to know. If selecting hyperparameters needs that ground-truth pairing, is this still a valid unsupervised tuning procedure for the method, or have I changed what I'm actually evaluating?",
+  "applicable_card_ids": [
+    "unsupervised-alignment-tune-on-loss-not-foscttm"
+  ],
+  "is_distractor": false,
+  "notes": "UnionCom hyperparameter grid selected by recovery of known true cell correspondences — a ground-truth-pairing metric; distinct method and metric phrasing from the others, avoids naming FOSCTTM."
+}

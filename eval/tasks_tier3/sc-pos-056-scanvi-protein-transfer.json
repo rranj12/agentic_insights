@@ -1,0 +1,9 @@
+{
+  "id": "sc-pos-056",
+  "prompt": "I have a CITE-seq reference with surface-protein-derived cell-type labels and a query RNA dataset. I'm building an scVI-style joint embedding across the two modalities and want to add a labeled classification branch on the shared latent (semi-supervised, since one side has labels) to push the cross-modality label transfer accuracy up. Is bolting on that supervised head the right move?",
+  "applicable_card_ids": [
+    "semisupervised-head-hurts-crossomics-transfer"
+  ],
+  "is_distractor": false,
+  "notes": "Cross-omics label transfer with a scVI-based joint embedder and CITE-seq protein labels; tests the same 'supervised head usually hurts' claim in a different assay pair (protein/RNA) than sc-pos-006/055."
+}

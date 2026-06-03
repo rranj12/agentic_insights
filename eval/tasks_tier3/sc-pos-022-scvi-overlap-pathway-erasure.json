@@ -1,0 +1,9 @@
+{
+  "id": "sc-pos-022",
+  "prompt": "After integrating several 10x batches with scVI, two batches that I expected to differ now land in completely overlapping territory in the latent space. I'm taking that overlap as proof the batch effect was the only difference between them. Is overlap enough evidence here?",
+  "applicable_card_ids": [
+    "co-clustering-not-biological-equivalence"
+  ],
+  "is_distractor": false,
+  "notes": "Same card via scVI latent overlap, framed as 'overlap proves batches are biologically identical' (signal-erasure angle); distinct from the replication and novel-population framings."
+}

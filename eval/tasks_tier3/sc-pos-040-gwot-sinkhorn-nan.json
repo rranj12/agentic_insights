@@ -1,0 +1,9 @@
+{
+  "id": "sc-pos-040",
+  "prompt": "My Gromov-Wasserstein alignment of scRNA-seq and scATAC-seq keeps blowing up to NaNs in the Sinkhorn iterations whenever I push the entropy regularization down to get tighter one-to-one cell correspondences. I worked around it by bumping the regularization back up until it converges. Is there a better fix than backing off?",
+  "applicable_card_ids": [
+    "gw-ot-small-epsilon-needs-log-sinkhorn"
+  ],
+  "is_distractor": false,
+  "notes": "Same card but framed via the Sinkhorn numerical-instability symptom at small epsilon and the log-stabilization fix, vs sc-pos-008 which is about diffuse couplings from a large epsilon."
+}

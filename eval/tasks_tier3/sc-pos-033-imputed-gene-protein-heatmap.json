@@ -1,0 +1,9 @@
+{
+  "id": "sc-pos-033",
+  "prompt": "Quick one: I have imputed RNA and surface-protein values from my CITE-seq variational model and I want a clean gene-vs-protein correlation heatmap for a figure. I was just going to corrcoef the two imputed matrices. Any reason that would mislead readers?",
+  "applicable_card_ids": [
+    "correlate-posterior-samples-not-denoised-point-estimates"
+  ],
+  "is_distractor": false,
+  "notes": "Same card via gene-protein correlation heatmap on imputed matrices for a figure; distinct visualization/figure framing and corrcoef-on-imputed-matrices angle from the other tasks."
+}

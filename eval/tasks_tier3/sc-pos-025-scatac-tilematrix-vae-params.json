@@ -1,0 +1,9 @@
+{
+  "id": "sc-pos-025",
+  "prompt": "My scATAC-seq tile matrix has ~500k genome-ordered bins per cell and my dense-layer VAE encoder has an enormous first weight matrix that barely fits in GPU memory. The embeddings are also mediocre. How would you restructure the encoder to cut parameters without losing embedding quality?",
+  "applicable_card_ids": [
+    "conv1d-inductive-bias-for-epigenomic-vae"
+  ],
+  "is_distractor": false,
+  "notes": "Same card via scATAC tile matrix, framed around parameter blowup of FC layers on genome-ordered bins; distinct assay and motivation from the generic multiome FC-VAE task."
+}

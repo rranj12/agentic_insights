@@ -1,0 +1,9 @@
+{
+  "id": "sc-pos-042",
+  "prompt": "I'm sweeping the entropy regularization for my SCOT-style Gromov-Wasserstein integration of CITE-seq and scRNA-seq and FOSCTTM keeps improving as I shrink it, but past a point the optimization becomes flaky and won't converge so I can't go lower. How do people push the regularization further down without the solver falling apart?",
+  "applicable_card_ids": [
+    "gw-ot-small-epsilon-needs-log-sinkhorn"
+  ],
+  "is_distractor": false,
+  "notes": "Same card via an epsilon sweep where FOSCTTM improves as epsilon shrinks but the solver destabilizes; distinct from sc-pos-008 (large epsilon choice) and sc-pos-040 (outright NaNs) by being about the convergence ceiling during tuning."
+}

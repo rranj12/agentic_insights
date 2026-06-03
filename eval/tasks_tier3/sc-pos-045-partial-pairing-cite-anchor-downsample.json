@@ -1,0 +1,9 @@
+{
+  "id": "sc-pos-045",
+  "prompt": "For a CITE-seq plus unimodal scRNA-seq integration I only have a small set of cells where both protein and RNA were jointly measured to serve as anchors. To stress-test, I'm planning to downsample those joint-measurement anchors and report alignment quality as a smooth function of how many I keep, assuming it'll just trend down gently. Is that a safe assumption?",
+  "applicable_card_ids": [
+    "partial-pairing-anchor-threshold-collapse"
+  ],
+  "is_distractor": false,
+  "notes": "Same card via CITE-seq protein/RNA anchors and an explicit anchor-downsampling sweep; sc-pos-002 is a fixed 8% RNA/ATAC overlap, this one is about expecting a smooth monotone curve under anchor reduction."
+}

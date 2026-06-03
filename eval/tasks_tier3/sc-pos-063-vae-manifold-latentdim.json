@@ -1,0 +1,9 @@
+{
+  "id": "sc-pos-063",
+  "prompt": "I built a VAE-based manifold-alignment model that maps two single-cell omics layers into a common latent without any paired cells or labels. To choose the latent dimensionality I want to evaluate, for a held-out subset where matched cells are actually known, how close each cell lands to its match across modalities, and pick the dimension that minimizes that gap. Reasonable selection metric given the method claims to be unsupervised?",
+  "applicable_card_ids": [
+    "unsupervised-alignment-tune-on-loss-not-foscttm"
+  ],
+  "is_distractor": false,
+  "notes": "VAE manifold-alignment, selecting latent dimensionality by a matched-cell proximity metric requiring known correspondences; distinct method and the hyperparameter being tuned (latent dim) differs from epochs/grid in the others."
+}

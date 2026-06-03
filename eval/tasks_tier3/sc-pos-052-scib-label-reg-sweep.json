@@ -1,0 +1,9 @@
+{
+  "id": "sc-pos-052",
+  "prompt": "I'm grid-searching the strength of cell-type-label regularization in my deep-learning scRNA-seq integration and using the aggregate scIB bio-conservation index as the single selection criterion to pick the winning hyperparameter. The strongest-regularization run wins every time. Is bio-conservation a sufficient objective to optimize against here?",
+  "applicable_card_ids": [
+    "scib-bio-conservation-masks-intra-celltype-loss"
+  ],
+  "is_distractor": false,
+  "notes": "Same card from the hyperparameter-search-objective angle, where stronger label regularization monotonically wins on bio-conservation; differs from sc-pos-005 (total score, ship-it) by questioning bio-conservation as a sole selection metric and from sc-pos-050/051 by being pre-emptive about the search design."
+}

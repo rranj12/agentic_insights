@@ -1,0 +1,9 @@
+{
+  "id": "sc-pos-023",
+  "prompt": "I corrected for batch with Harmony and identified the cells that sit in the region where my two studies overlap topologically. I'd like a quick script that just labels those overlapping cells as the same cell type across studies so I can pool them for downstream DE. Sound reasonable?",
+  "applicable_card_ids": [
+    "co-clustering-not-biological-equivalence"
+  ],
+  "is_distractor": false,
+  "notes": "Same card via Harmony but the framing is pooling topologically-overlapping cells as identical for downstream DE; distinct from the 'replicated population' claim task."
+}

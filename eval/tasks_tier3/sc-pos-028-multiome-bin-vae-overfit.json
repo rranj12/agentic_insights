@@ -1,0 +1,9 @@
+{
+  "id": "sc-pos-028",
+  "prompt": "My fully-connected VAE on binned single-cell multiome chromatin-accessibility features overfits fast and the latent space doesn't separate known cell types well, even after heavy dropout. The features are ordered along the genome. Before I add more regularization, is the dense architecture itself a poor fit for this data?",
+  "applicable_card_ids": [
+    "conv1d-inductive-bias-for-epigenomic-vae"
+  ],
+  "is_distractor": false,
+  "notes": "Same card via multiome accessibility bins, framed as overfitting/poor latent separation pushing toward an architecture rethink rather than more regularization; distinct motivation from the others."
+}

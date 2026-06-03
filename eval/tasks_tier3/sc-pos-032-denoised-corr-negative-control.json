@@ -1,0 +1,9 @@
+{
+  "id": "sc-pos-032",
+  "prompt": "A reviewer is skeptical of the feature-feature correlations I reported from my denoised single-cell probabilistic model — they came out suspiciously high even for gene pairs that shouldn't be related. I computed them on the model's expected expression values. How should I redo this so the correlations are trustworthy, and how would I sanity-check with a negative control?",
+  "applicable_card_ids": [
+    "correlate-posterior-samples-not-denoised-point-estimates"
+  ],
+  "is_distractor": false,
+  "notes": "Same card framed as debugging suspiciously-inflated correlations on posterior means plus a negative-control check; distinct reviewer/diagnostic framing from the straightforward how-to tasks."
+}

@@ -1,0 +1,9 @@
+{
+  "id": "sc-pos-053",
+  "prompt": "My benchmark of integration methods ranks them by scIB biological-conservation, and the top method uses heavy cell-type-label supervision. A reviewer says it erases a rare progenitor micro-population that one of the lower-ranked methods preserves. Should the leaderboard ranking stand, or am I missing something the score doesn't capture?",
+  "applicable_card_ids": [
+    "scib-bio-conservation-masks-intra-celltype-loss"
+  ],
+  "is_distractor": false,
+  "notes": "Same card via a method-benchmark/leaderboard framing where the top scIB method erases a rare micro-population; distinct from the other three by being about trusting cross-method rankings rather than tuning one model's regularization."
+}

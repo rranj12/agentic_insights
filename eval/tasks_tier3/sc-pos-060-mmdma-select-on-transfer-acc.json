@@ -1,0 +1,9 @@
+{
+  "id": "sc-pos-060",
+  "prompt": "I'm running MMD-MA to align scRNA and scATAC into a shared space with no cell correspondences and no annotations. I want to pick the kernel bandwidth and regularization weights by holding out a slice of cells, transferring labels across modalities, and choosing the config with the best transfer accuracy. Sound way to do model selection here?",
+  "applicable_card_ids": [
+    "unsupervised-alignment-tune-on-loss-not-foscttm"
+  ],
+  "is_distractor": false,
+  "notes": "Unsupervised alignment (MMD-MA), selecting hyperparameters via label-transfer accuracy (a label-dependent metric) without naming the rule; distinct method/metric from the FOSCTTM-named sc-pos-007."
+}
