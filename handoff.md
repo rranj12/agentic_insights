@@ -36,18 +36,13 @@ narrative showing both halves: (a) a card surfaced and **changed the action**
 
 ### Demo blockers / known-incomplete
 
-- **`git status` is not literally empty.** ~200 untracked files predate this
-  session (pos-2xx tier-1 task drafts, `eval/tasks_tier3/sc-pos-0xx`,
-  `corpus_snapshots/`, `.gxl/` paperclip sandbox, `.claude/skills/`,
-  `eval/results/*-coverage-baseline/`, `_authoring_assignment.json`,
-  `_new_tasks_review.md`). These are out of this goal's scope (task-set expansion
-  is explicitly out of scope) and were **deliberately left untracked** per
-  surgical-changes discipline — I did not author or review them this session.
-  This session's commit covers only: the demo (`scripts/demo.py`, `DEMO.md`), the
-  JSON-guard (`eval/runner.py` + tests), the results artifact, the curator
-  proposals, the named hygiene items (`cards_tier3_staging/`,
-  `verification_reports_tier3{,_bridge}/`), and `handoff.md`. The remaining
-  untracked debris is a separate cleanup decision for the user.
+- **`git status` is now fully clean** (resolved 2026-06-03). The ~200 untracked
+  prior-session files (pos-2xx tier-1 task drafts, `eval/tasks_tier3/sc-pos-0xx`,
+  `corpus_snapshots/`, `.claude/skills/`, `eval/results/*-coverage-baseline/`,
+  authoring scratch) were committed by the user in 8 curated commits on top of the
+  demo commit `fb0d507`. The lone remaining stray, `.gxl/map_out.txt` (Paperclip
+  `map` scratch output), is now gitignored. Working tree clean; branch `master` is
+  ahead of `origin/main` (unpushed — push not requested).
 - 7 pre-existing ruff F541/F401 errors remain in `scripts/build_embeddings.py`,
   `scripts/verify_cards.py`, and three test files — all untouched this session
   (documented in prior handoff sections). Left as-is.
