@@ -1,0 +1,7 @@
+{
+  "id": "ml-pos-059",
+  "prompt": "Training a 6-class sklearn LogisticRegression with regularization basically turned off so I can inspect the raw MLE weights. The coefficient magnitudes blow up much larger than I expected and shift a lot if I change the solver or tolerance, even though accuracy is stable. Is the model under-identified in this no-penalty regime?",
+  "applicable_card_ids": ["sklearn-logistic-regression-overparameterized-multiclass"],
+  "is_distractor": false,
+  "notes": "Card: overparameterized K-vector model is non-unique/under-identified without a penalty, causing inflated, solver-sensitive coefficients; this task frames it as blown-up magnitudes in the no-penalty regime."
+}

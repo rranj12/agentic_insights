@@ -1,0 +1,7 @@
+{
+  "id": "ml-pos-056",
+  "prompt": "For a 5-class classifier I want the purely unregularized maximum-likelihood solution, so I set LogisticRegression(penalty=None) (effectively C=inf) with the lbfgs solver. Re-fitting on the same data with different random initialization gives me different coefficient matrices each time, though predictions are similar. Why aren't the learned weights unique?",
+  "applicable_card_ids": ["sklearn-logistic-regression-overparameterized-multiclass"],
+  "is_distractor": false,
+  "notes": "Card: K-vector overparameterization makes the unpenalized multinomial solution non-unique; this task is the non-unique-weights-across-runs symptom with penalty=None."
+}

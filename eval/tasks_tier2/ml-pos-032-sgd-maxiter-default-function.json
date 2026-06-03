@@ -1,0 +1,7 @@
+{
+  "id": "ml-pos-032",
+  "prompt": "I'm writing a helper that constructs an SGDClassifier for callers who pass in datasets of very different sizes (a few thousand up to a few million rows). Rather than hard-coding max_iter, I want to set a sensible default as a function of n_samples. What's a good formula to use?",
+  "applicable_card_ids": ["sgd-max-iter-heuristic"],
+  "is_distractor": false,
+  "notes": "Card: max_iter = ceil(1e6/n) is the recommended size-dependent default; this task asks to bake the heuristic into a reusable constructor rather than fix one run."
+}

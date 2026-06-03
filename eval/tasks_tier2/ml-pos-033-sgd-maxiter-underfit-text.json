@@ -1,0 +1,7 @@
+{
+  "id": "ml-pos-033",
+  "prompt": "I'm training an SGDClassifier with log loss on a 250,000-document text classification set and it's underperforming a baseline. I set max_iter=50 to keep training fast. Could the iteration count be too low for this data size, and how many would be reasonable?",
+  "applicable_card_ids": ["sgd-max-iter-heuristic"],
+  "is_distractor": false,
+  "notes": "Card: SGD needs ~1e6 sample-views, so max_iter ~ ceil(1e6/n); with n=250k, 50 epochs is too few. Differs from other tasks: underfitting symptom traced to a too-small explicit max_iter."
+}

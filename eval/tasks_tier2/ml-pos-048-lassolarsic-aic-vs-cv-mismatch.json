@@ -1,0 +1,7 @@
+{
+  "id": "ml-pos-048",
+  "prompt": "On a small wide dataset (45 rows, 300 columns) the alpha LassoLarsIC selects with default settings is wildly different from what LassoCV picks on the same data, and the AIC curve looks degenerate. The two should be roughly in the same ballpark, right? What's making the information-criterion path misbehave at this size?",
+  "applicable_card_ids": ["sklearn-lasso-alpha-noise-variance-formula"],
+  "is_distractor": false,
+  "notes": "Card: the IC path relies on RSS/(n-p) noise variance only valid for n>p; with n=45<p=300 the estimate is broken, explaining the LassoLarsIC vs LassoCV divergence."
+}

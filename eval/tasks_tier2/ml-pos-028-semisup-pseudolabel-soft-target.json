@@ -1,0 +1,9 @@
+{
+  "id": "ml-pos-028-semisup-pseudolabel-soft-target",
+  "prompt": "Semi-supervised image classification with 15 classes. For unlabeled data I use the model's own averaged predictions across augmentations as soft pseudo-labels and train against them with nn.CrossEntropyLoss. I cast the pseudo-label target to .long() before passing it in to match what I do for the labeled (hard-label) branch. The unlabeled loss is clearly broken. Fix my pseudo-label target.",
+  "applicable_card_ids": [
+    "pytorch-crossentropyloss-target-class-probs-must-be-float"
+  ],
+  "is_distractor": false,
+  "notes": "Soft pseudo-label distribution cast to long (copying the hard-label branch), but probability targets require float dtype. Differs by the semi-supervised pseudo-label framing and the explicit .long() cast."
+}

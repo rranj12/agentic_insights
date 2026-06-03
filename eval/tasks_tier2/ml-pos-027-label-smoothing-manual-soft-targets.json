@@ -1,0 +1,9 @@
+{
+  "id": "ml-pos-027-label-smoothing-manual-soft-targets",
+  "prompt": "I want to do manual label smoothing instead of the built-in arg. For each example over 50 classes I construct a smoothed target vector (0.9 on the true class, 0.1/49 spread over the rest). I assemble these by indexing into a tensor I created with torch.zeros(N, 50, dtype=torch.long), then pass it as the target to nn.CrossEntropyLoss. The loss errors out / behaves wrongly. What's wrong with how I built the targets?",
+  "applicable_card_ids": [
+    "pytorch-crossentropyloss-target-class-probs-must-be-float"
+  ],
+  "is_distractor": false,
+  "notes": "Manually built smoothed soft-label target allocated as torch.long, truncating the fractional probabilities; class-probability targets must be float. Differs by the label-smoothing construction and a zeros(dtype=long) allocation mistake."
+}

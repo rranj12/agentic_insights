@@ -1,0 +1,7 @@
+{
+  "id": "ml-pos-031",
+  "prompt": "My SGDClassifier throws a ConvergenceWarning on a dataset of 40,000 samples. I keep bumping max_iter up by trial and error (500, then 2000, then 5000). Is there a quantitative starting estimate I can compute from the training-set size instead of guessing?",
+  "applicable_card_ids": ["sgd-max-iter-heuristic"],
+  "is_distractor": false,
+  "notes": "Card supplies the ceil(1e6/n) starting guess to replace trial-and-error; this task is the ConvergenceWarning-driven guessing on a mid-size dataset."
+}

@@ -1,0 +1,7 @@
+{
+  "id": "ml-pos-057",
+  "prompt": "I'm writing a report interpreting the per-class coefficients from a sklearn multinomial LogisticRegression (3 classes) to explain which features push toward each class. A reviewer expected only 2 independent coefficient vectors since one class is redundant. How should I explain why I have 3 sets of coefficients and whether they're individually meaningful?",
+  "applicable_card_ids": ["sklearn-logistic-regression-overparameterized-multiclass"],
+  "is_distractor": false,
+  "notes": "Card explains the K-vector design choice and its symmetry rationale vs K-1; this task is about interpreting/justifying the redundant K-th coefficient set rather than debugging an error."
+}

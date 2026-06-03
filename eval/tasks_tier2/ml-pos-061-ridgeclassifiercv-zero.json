@@ -1,0 +1,7 @@
+{
+  "id": "ml-pos-061",
+  "prompt": "I'm using RidgeClassifierCV and I want one of the candidate alphas to effectively be 'no shrinkage' so I can see whether regularization helps at all. I left cv unset to use the fast built-in path. Can I just add 0 to the alphas, or will that not work?",
+  "applicable_card_ids": ["sklearn-ridgecv-alpha-cannot-be-zero-for-loocv"],
+  "is_distractor": false,
+  "notes": "Card: the default LOO formulation forbids alpha=0; this task uses RidgeClassifierCV (not RidgeCV) and asks proactively before hitting the error."
+}

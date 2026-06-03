@@ -1,0 +1,7 @@
+{
+  "id": "ml-pos-053",
+  "prompt": "I'm setting up a binary LogisticRegression where getting the intercept/baseline rate right really matters (it feeds a downstream calibration step). I was going to use liblinear because it's fast on my small dataset. Is there a reason to prefer a different solver here, specifically regarding how the bias term is handled?",
+  "applicable_card_ids": ["sklearn-logistic-regression-liblinear-penalizes-intercept"],
+  "is_distractor": false,
+  "notes": "Card: liblinear penalizes the intercept (bad) while saga/lbfgs/newton-cg don't; this task is a proactive solver-selection question where the bias matters, not a post-hoc debug."
+}

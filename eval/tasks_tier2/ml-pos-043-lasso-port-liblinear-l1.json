@@ -1,0 +1,7 @@
+{
+  "id": "ml-pos-043",
+  "prompt": "We have a deployed sparse linear model whose L1 regularization strength was tuned as C=2. I'm re-expressing the same model as a sklearn Lasso, which parameterizes its regularization by `alpha` instead of `C`. I want the penalty strength to match exactly. What `alpha` corresponds to C=2 — is it just the reciprocal, or does the number of training samples factor into the conversion?",
+  "applicable_card_ids": ["sklearn-lasso-alpha-equals-one-over-c"],
+  "is_distractor": false,
+  "notes": "Card: alpha = 1/C or 1/(n_samples*C) when moving an L1 SVM penalty to Lasso; this task is a deployment re-expression from a tuned C=2."
+}

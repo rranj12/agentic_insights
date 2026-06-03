@@ -1,0 +1,7 @@
+{
+  "id": "ml-pos-039",
+  "prompt": "I'm trying to reproduce a colleague's SGDRegressor results exactly. They fit on a scipy.sparse CSC matrix; I loaded the same data but as a pandas DataFrame and passed dense values. Everything matches except the final intercept_ is off by a small but consistent amount. Before I dig further, is there a known reason sparse vs dense input would give a different intercept for the identical dataset?",
+  "applicable_card_ids": ["sgd-sparse-intercept-shrunk-learning-rate"],
+  "is_distractor": false,
+  "notes": "Card: identical data fit sparse vs dense gives different intercepts because sparse uses a 0.01x intercept learning rate; here it's a cross-person reproduction mismatch on the bias term."
+}

@@ -1,0 +1,7 @@
+{
+  "id": "ml-pos-045",
+  "prompt": "I'm doing AIC/BIC-based model selection with sklearn's LassoLarsIC on a genomics dataset: 80 samples, 5000 candidate gene features. I'm just calling LassoLarsIC(criterion='bic').fit(X, y) with defaults. The BIC values it returns look bizarre (some negative). Is my usage valid for this data shape?",
+  "applicable_card_ids": ["sklearn-lasso-alpha-noise-variance-formula"],
+  "is_distractor": false,
+  "notes": "Card: default noise_variance estimator sigma^2 = RSS/(n-p) is only valid when n_samples > n_features; here n=80 << p=5000 (genomics), so the IC scores are invalid."
+}

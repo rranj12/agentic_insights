@@ -1,0 +1,9 @@
+{
+  "id": "ml-pos-026-teacher-logits-as-target",
+  "prompt": "For knowledge distillation I'm feeding the teacher's raw output as the target to nn.CrossEntropyLoss on the student. The teacher returns logits of shape [batch, 30] (real-valued, can be negative, don't sum to anything in particular) and I pass them straight through as the float target alongside the student logits. The loss numbers look bizarre and training is unstable. Review my target setup.",
+  "applicable_card_ids": [
+    "pytorch-crossentropyloss-target-class-probs-must-be-float"
+  ],
+  "is_distractor": false,
+  "notes": "Target dtype is float (correct) but the values are unnormalized teacher logits, not a valid probability distribution; PyTorch does not validate this and yields misleading loss/unstable gradients. Differs by being the arbitrary-values branch of the card rather than the wrong-dtype branch."
+}

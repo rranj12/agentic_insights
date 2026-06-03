@@ -1,0 +1,7 @@
+{
+  "id": "ml-pos-062",
+  "prompt": "My RidgeCV call is blowing up with a division/linear-algebra error somewhere in the cross-validation and I traced it to the smallest alpha in my grid being 0.0. With explicit KFold passed as cv the same grid works fine. Why does the default cross-validation choke specifically on the zero alpha?",
+  "applicable_card_ids": ["sklearn-ridgecv-alpha-cannot-be-zero-for-loocv"],
+  "is_distractor": false,
+  "notes": "Card: alpha=0 is invalid only for the default LOO formula (works under explicit KFold); this task is the works-with-KFold-but-not-default contrast that pinpoints the LOO formulation."
+}

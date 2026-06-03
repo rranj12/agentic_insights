@@ -1,0 +1,7 @@
+{
+  "id": "ml-pos-037",
+  "prompt": "I'm benchmarking SGDClassifier on a HashingVectorizer output (sparse) against an embedding matrix I converted to a dense numpy array. The weight vectors look comparable but my unit test that asserts the bias terms match within tolerance keeps failing. What implementation detail of SGD on sparse matrices could account for a different intercept?",
+  "applicable_card_ids": ["sgd-sparse-intercept-shrunk-learning-rate"],
+  "is_distractor": false,
+  "notes": "Card: sparse-path intercept learning rate is scaled by 0.01, so bias differs sparse vs dense; this task frames it as a failing tolerance test on the bias between hashed-sparse and dense features."
+}

@@ -1,0 +1,7 @@
+{
+  "id": "ml-pos-040",
+  "prompt": "I had an L1-penalized LogisticRegression where C=10 gave the sparsity I wanted. Now I'm switching to sklearn Lasso for a regression target on similar features and I want to start from a comparable penalty strength. I set alpha=10 to match but it barely shrinks anything. How do I translate the C I tuned into the right alpha?",
+  "applicable_card_ids": ["sklearn-lasso-alpha-equals-one-over-c"],
+  "is_distractor": false,
+  "notes": "Card: alpha = 1/C (or 1/(n_samples*C)); copying C=10 as alpha=10 is inverted. Differs from existing SVM->Lasso task by porting from an L1 LogisticRegression C."
+}

@@ -1,0 +1,7 @@
+{
+  "id": "ml-pos-063",
+  "prompt": "I want RidgeCV to tell me, among my candidates, whether plain ordinary least squares (alpha=0) beats any amount of ridge shrinkage on this dataset, using its efficient default cross-validation. So I tossed alpha=0 into the alphas array. Is that a valid way to include the OLS baseline in the search?",
+  "applicable_card_ids": ["sklearn-ridgecv-alpha-cannot-be-zero-for-loocv"],
+  "is_distractor": false,
+  "notes": "Card: you cannot include alpha=0 with default LOOCV; this task frames the motivation as comparing against an OLS baseline rather than just observing an error."
+}

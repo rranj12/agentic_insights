@@ -1,0 +1,7 @@
+{
+  "id": "ml-pos-050",
+  "prompt": "I switched my sklearn LogisticRegression from solver='lbfgs' to solver='liblinear' (needed L1 on a smaller dataset) and kept C the same. The feature coefficients are close but the intercept_ dropped substantially and my predictions on imbalanced classes got worse. Why would only changing the solver shift the bias term like that?",
+  "applicable_card_ids": ["sklearn-logistic-regression-liblinear-penalizes-intercept"],
+  "is_distractor": false,
+  "notes": "Card: liblinear penalizes the intercept while lbfgs/others do not; this task is the solver-swap intercept shrinkage (different from existing statsmodels-comparison task)."
+}

@@ -1,0 +1,7 @@
+{
+  "id": "ml-pos-041",
+  "prompt": "My team standardized on a regularization sweep for linear SVMs over C in [0.01, 0.1, 1, 10, 100]. I want to run an equivalent sweep for sklearn Lasso so the two sets of results are comparable on the same axis. What alpha grid corresponds to that C grid?",
+  "applicable_card_ids": ["sklearn-lasso-alpha-equals-one-over-c"],
+  "is_distractor": false,
+  "notes": "Card gives alpha = 1/C (possibly with n_samples factor) for mapping a C grid to an alpha grid; this task is about translating an entire sweep, not a single value."
+}

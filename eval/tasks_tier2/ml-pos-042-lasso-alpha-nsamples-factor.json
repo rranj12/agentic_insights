@@ -1,0 +1,7 @@
+{
+  "id": "ml-pos-042",
+  "prompt": "I converted a well-performing SVM C to a Lasso alpha by taking the reciprocal, but the regularization still feels off by roughly a constant factor and the factor seems to track my training set size. I have 3,000 samples. Is the reciprocal alone the full story when mapping C to alpha?",
+  "applicable_card_ids": ["sklearn-lasso-alpha-equals-one-over-c"],
+  "is_distractor": false,
+  "notes": "Card: the mapping can be alpha = 1/(n_samples*C), not just 1/C; this task surfaces the n_samples factor specifically (off-by-a-size-dependent-constant)."
+}

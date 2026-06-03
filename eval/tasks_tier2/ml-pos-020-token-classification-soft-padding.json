@@ -1,0 +1,9 @@
+{
+  "id": "ml-pos-020-token-classification-soft-padding",
+  "prompt": "I'm training a token-level sequence labeler over 9 tags. Because of annotator disagreement my per-token targets are soft distributions of shape [batch, seq_len, 9], so I permute to [batch, 9, seq_len] for nn.CrossEntropyLoss. My sequences are padded, so I set ignore_index=-100 on the loss to skip the pad positions, but the loss barely changes whether I pad or not and the pad tokens still seem to influence training. What's going on?",
+  "applicable_card_ids": [
+    "pytorch-crossentropyloss-ignore-index-only-for-class-indices"
+  ],
+  "is_distractor": false,
+  "notes": "Soft per-token target distributions plus ignore_index for padding: ignore_index has no effect because targets are class probabilities, not class indices. Differs from other tasks by being token/sequence labeling with padding masks."
+}

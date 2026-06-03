@@ -1,0 +1,7 @@
+{
+  "id": "ml-pos-047",
+  "prompt": "Building a spectroscopy regression pipeline. I have 60 calibration samples but ~1000 wavelength channels as features, and I want to pick the regularization with LassoLarsIC(criterion='aic'). Should I be supplying the noise_variance argument explicitly, or is the default estimate fine for a wide matrix like this?",
+  "applicable_card_ids": ["sklearn-lasso-alpha-noise-variance-formula"],
+  "is_distractor": false,
+  "notes": "Card: when noise_variance is omitted it uses RSS/(n-p), valid only for n>p; here n=60 << p=1000 (spectroscopy), so user must supply it. Differs by asking proactively about the argument."
+}

@@ -1,0 +1,7 @@
+{
+  "id": "ml-pos-052",
+  "prompt": "Reviewing someone's sklearn code: they use LogisticRegression(solver='liblinear') and set intercept_scaling=1 with the default. They're confused that lowering C shrinks the intercept along with the weights. They expected the bias to stay free of regularization. Is their expectation wrong for this solver?",
+  "applicable_card_ids": ["sklearn-logistic-regression-liblinear-penalizes-intercept"],
+  "is_distractor": false,
+  "notes": "Card: liblinear is the one solver that penalizes the intercept (others don't), so lowering C does shrink the bias; this task is a code-review of the intercept_scaling/regularized-bias expectation."
+}

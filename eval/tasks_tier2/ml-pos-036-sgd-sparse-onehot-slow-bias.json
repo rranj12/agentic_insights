@@ -1,0 +1,7 @@
+{
+  "id": "ml-pos-036",
+  "prompt": "Training an SGDRegressor on a large one-hot encoded categorical feature matrix kept as a scipy sparse matrix. The coefficients stabilize quickly but the intercept seems to keep drifting and converges much more slowly than I'd expect for the number of epochs. Is this expected with sparse inputs?",
+  "applicable_card_ids": ["sgd-sparse-intercept-shrunk-learning-rate"],
+  "is_distractor": false,
+  "notes": "Card: on sparse input the intercept uses a 0.01x learning rate so it converges slowly relative to weights; here the situation is slow intercept convergence on one-hot sparse data (SGDRegressor)."
+}

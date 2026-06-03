@@ -1,0 +1,9 @@
+{
+  "id": "ml-pos-025-mixup-long-target-dtype",
+  "prompt": "I'm adding mixup to my CIFAR training loop. I build the mixed target as `targets = lam * F.one_hot(y_a, 10) + (1 - lam) * F.one_hot(y_b, 10)` and pass it to nn.CrossEntropyLoss. F.one_hot gives me an int64 tensor so my target ends up torch.long, but I'm getting a dtype/runtime error from the loss. Can you fix the target preparation?",
+  "applicable_card_ids": [
+    "pytorch-crossentropyloss-target-class-probs-must-be-float"
+  ],
+  "is_distractor": false,
+  "notes": "Mixup soft target accidentally stays long because F.one_hot returns int64; class-probability targets must be float to match input shape. Differs from siblings by the one_hot-leaves-it-long mechanism."
+}

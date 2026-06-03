@@ -1,0 +1,7 @@
+{
+  "id": "ml-pos-060",
+  "prompt": "I build my RidgeCV alpha grid programmatically as np.concatenate([[0.0], np.logspace(-3, 3, 20)]) so the unregularized fit is one of the candidates, then call .fit(X, y) with no cv argument. It errors out. The logspace values are all fine on their own. What's wrong with including the first entry?",
+  "applicable_card_ids": ["sklearn-ridgecv-alpha-cannot-be-zero-for-loocv"],
+  "is_distractor": false,
+  "notes": "Card: with default LOOCV, alpha=0 is invalid for the closed-form LOO error; this task is a programmatically-built grid where 0 is prepended (differs from the literal list in the existing task)."
+}

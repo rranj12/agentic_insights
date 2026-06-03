@@ -1,0 +1,9 @@
+{
+  "id": "ml-pos-023-distill-mask-low-confidence",
+  "prompt": "Distilling a 20-class classifier from a teacher. My targets are the teacher's softmax distributions, shape [batch, 20]. For batches where the teacher was low-confidence I zero out that example's target vector and set ignore_index=0 on nn.CrossEntropyLoss hoping to drop those examples from the gradient. They don't get dropped. What am I missing in the loss configuration?",
+  "applicable_card_ids": [
+    "pytorch-crossentropyloss-ignore-index-only-for-class-indices"
+  ],
+  "is_distractor": false,
+  "notes": "Distillation soft targets with ignore_index used to skip low-confidence teacher examples; ignore_index does nothing with probability targets. Differs from ml-pos-005 by being single-card (dtype is correct here, only the ignore_index masking is the issue) and from siblings by the low-confidence-filter framing."
+}

@@ -1,0 +1,7 @@
+{
+  "id": "ml-pos-046",
+  "prompt": "LassoLarsIC keeps raising a warning and the internal noise variance estimate it computes comes out negative on my dataset (n=120, p=140). I didn't pass anything for noise_variance, I let it estimate automatically. How does it derive that variance and why would it go negative here?",
+  "applicable_card_ids": ["sklearn-lasso-alpha-noise-variance-formula"],
+  "is_distractor": false,
+  "notes": "Card gives the exact estimator RSS/(n-p) and the n>p validity condition; this task is the negative-variance symptom with n (120) < p (140)."
+}

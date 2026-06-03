@@ -1,0 +1,7 @@
+{
+  "id": "ml-pos-038",
+  "prompt": "I have a high-dimensional sparse bag-of-words dataset and I'm fitting SGDClassifier with a fixed learning_rate='constant' and eta0 set. The feature weights move at the rate I'd predict from eta0, but the bias term moves about 100x slower per update. I didn't set anything special for the intercept. What's going on under the hood?",
+  "applicable_card_ids": ["sgd-sparse-intercept-shrunk-learning-rate"],
+  "is_distractor": false,
+  "notes": "Card states sparse input multiplies the intercept learning rate by 0.01 (the ~100x slower rate observed); this task pins the 100x effect to constant-eta0 fitting on sparse bag-of-words."
+}

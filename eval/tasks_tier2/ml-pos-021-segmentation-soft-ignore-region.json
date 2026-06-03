@@ -1,0 +1,9 @@
+{
+  "id": "ml-pos-021-segmentation-soft-ignore-region",
+  "prompt": "Semantic segmentation, 6 classes. My masks come from multiple raters so I built soft target maps of shape [batch, 6, H, W] that sum to 1 over the class channel. Some pixels are unlabeled (void), so I wanted those excluded from the loss via nn.CrossEntropyLoss(ignore_index=255) like I did before with integer masks. But the void pixels are clearly still contributing. Can you fix my loss call?",
+  "applicable_card_ids": [
+    "pytorch-crossentropyloss-ignore-index-only-for-class-indices"
+  ],
+  "is_distractor": false,
+  "notes": "Soft per-pixel target maps plus ignore_index for void pixels: ignore_index is silently ineffective with probability targets. Differs by being dense 2D segmentation with a void/ignore region rather than 1D tokens."
+}

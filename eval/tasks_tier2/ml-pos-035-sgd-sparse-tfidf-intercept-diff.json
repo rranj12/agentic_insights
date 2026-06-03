@@ -1,0 +1,7 @@
+{
+  "id": "ml-pos-035",
+  "prompt": "I trained an SGDClassifier on a TF-IDF text matrix (scipy CSR sparse) and then re-ran the exact same pipeline after calling .toarray() to densify the features. Same data, same random_state, but the fitted intercept_ comes out noticeably different between the two runs. Why would densifying change the bias term?",
+  "applicable_card_ids": ["sgd-sparse-intercept-shrunk-learning-rate"],
+  "is_distractor": false,
+  "notes": "Card explains SGD shrinks the intercept learning rate by 0.01 on sparse X, so sparse vs dense fits differ; this task is the dense-vs-sparse intercept comparison on TF-IDF text data."
+}

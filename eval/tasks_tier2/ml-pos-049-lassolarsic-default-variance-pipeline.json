@@ -1,0 +1,7 @@
+{
+  "id": "ml-pos-049",
+  "prompt": "Write me a clean function that fits LassoLarsIC for BIC-based feature selection on an arbitrary (X, y). It'll be called on various datasets, some of which are tall (many samples) and some short and wide (more features than samples). What should the function do about the noise variance so it doesn't silently produce garbage criteria on the wide ones?",
+  "applicable_card_ids": ["sklearn-lasso-alpha-noise-variance-formula"],
+  "is_distractor": false,
+  "notes": "Card: default noise_variance estimator RSS/(n-p) is invalid when n<=p, so a robust wrapper must handle wide matrices; this task asks for a general function rather than diagnosing one dataset."
+}

@@ -1,0 +1,7 @@
+{
+  "id": "ml-pos-051",
+  "prompt": "I'm fitting LogisticRegression with solver='liblinear' on a heavily imbalanced binary problem (about 3% positives), and the decision threshold seems systematically biased so I have to manually offset predict_proba to get sensible recall. With other solvers I didn't need that offset. Is liblinear treating the bias term differently?",
+  "applicable_card_ids": ["sklearn-logistic-regression-liblinear-penalizes-intercept"],
+  "is_distractor": false,
+  "notes": "Card: liblinear penalizes the intercept, breaking invariance to target shifts and degrading calibration on imbalanced data; this task is the systematic threshold bias on a rare-positive problem."
+}

@@ -1,0 +1,7 @@
+{
+  "id": "ml-pos-055",
+  "prompt": "I'm porting a multinomial logistic regression from a textbook that uses K-1 coefficient vectors for K classes (one class held as reference). When I fit sklearn LogisticRegression on my 4-class problem, coef_ has shape (4, n_features) instead of (3, n_features). Is sklearn doing something wrong, or am I supposed to drop a row to match the reference parameterization?",
+  "applicable_card_ids": ["sklearn-logistic-regression-overparameterized-multiclass"],
+  "is_distractor": false,
+  "notes": "Card: sklearn deliberately uses K (not K-1) weight vectors for symmetry; this task is the coef_ shape mismatch against a K-1 textbook reference."
+}

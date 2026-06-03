@@ -1,0 +1,9 @@
+{
+  "id": "ml-pos-022-mixup-skip-clean-samples",
+  "prompt": "I apply mixup in my image classifier, so for mixed samples my targets are blended one-hot vectors of shape [N, 100]. For the non-mixed (clean) samples in the same batch I leave the target row as all -100 and set ignore_index=-100 on nn.CrossEntropyLoss so those rows don't count. The loss never drops the way I expect and the 'ignored' rows still seem to matter. Review this.",
+  "applicable_card_ids": [
+    "pytorch-crossentropyloss-ignore-index-only-for-class-indices"
+  ],
+  "is_distractor": false,
+  "notes": "Mixup blended-probability targets plus an attempt to mask whole sample rows via ignore_index, which only works for integer class-index targets. Differs by trying to exclude entire samples (not pad positions) under mixup soft labels."
+}

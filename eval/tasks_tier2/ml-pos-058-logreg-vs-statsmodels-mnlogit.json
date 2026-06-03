@@ -1,0 +1,7 @@
+{
+  "id": "ml-pos-058",
+  "prompt": "I fit the same 4-class dataset with statsmodels MNLogit and with sklearn LogisticRegression (multinomial, very large C to mimic no regularization). statsmodels gives me 3 coefficient vectors and sklearn gives 4, and the numbers don't line up class-for-class. Are these two libraries even fitting the same model?",
+  "applicable_card_ids": ["sklearn-logistic-regression-overparameterized-multiclass"],
+  "is_distractor": false,
+  "notes": "Card: sklearn uses K weight vectors while standard MNLogit uses K-1 with a reference class; this task is the sklearn-vs-statsmodels coefficient-count/scale comparison."
+}

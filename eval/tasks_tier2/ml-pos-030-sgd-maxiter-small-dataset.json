@@ -1,0 +1,7 @@
+{
+  "id": "ml-pos-030",
+  "prompt": "I have an SGDRegressor and only about 5,000 training rows. I left max_iter at the default 1000 and it converges but I have a nagging feeling that's too few passes for so little data. Is there a principled way to pick the iteration count from the dataset size?",
+  "applicable_card_ids": ["sgd-max-iter-heuristic"],
+  "is_distractor": false,
+  "notes": "Card: max_iter ~ ceil(1e6/n); for small n=5000 that's ~200 epochs (more than default 1000? actually 200), the heuristic sets it from n. Differs from existing 2M-sample task by being a small dataset where you need MORE relative passes."
+}
