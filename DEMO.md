@@ -188,7 +188,7 @@ before it can reach `cards/`, catching two documented extraction failure modes
   faithful experience; the committed `abstention_summary.md` is the cached evidence.
 - **One known false-negative class** (tier-1 only): when the prompt explicitly names
   a discipline ("we follow TIGER STYLE"), the judge sometimes concludes the agent
-  already knows the specific instruction and drops the card. Documented in
-  `handoff.md`; does not affect the demo tasks.
+  already knows the specific instruction and drops the card. Does not affect the
+  demo tasks.
 - **Calibration gap on `lm-eval-yaml-include`:** the in-loop judge under-predicts a
   card the eval shows is load-bearing (calib_gap 0.85). Tracked, not yet closed.

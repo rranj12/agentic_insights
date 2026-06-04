@@ -13,3 +13,5 @@ verification_reports/
 .verify_cache/
 embeddings/
 .gxl/
+handoff.md
+*.pptx
