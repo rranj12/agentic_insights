@@ -151,4 +151,4 @@ corpus_snapshots/                    # frozen corpus per eval pass (reproducibil
 
 ## Attribution
 
-This project was designed, built, and evaluated solo. Claude Code (Anthropic's CLI) was used as a coding assistant throughout, and the Paperclip CLI was used for full-text paper extraction in the tier-3 corpus.
+This project was designed, built, and evaluated solo. Claude Code was used as a coding assistant throughout, and the Paperclip CLI was used for full-text paper extraction in the tier-3 corpus.
